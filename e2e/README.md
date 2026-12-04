@@ -609,8 +609,8 @@ explicit reason when upstream metadata advertises a lane that upstream itself do
 the lock updater preserves those authored exclusions.
 
 [`mod-compatibility-contract.json`](mod-compatibility-contract.json) locks Customizable Player
-Models, Ears, 3D Skin Layers, CustomNPCs-Unofficial, Essential, ReplayMod, and FancyMenu. Player
-Armor Stands is intentionally absent and unsupported. A runtime may install only the exact URL,
+Models, Ears, 3D Skin Layers, CustomNPCs-Unofficial, Essential, ReplayMod, FancyMenu and
+Architectury API. Player Armor Stands is intentionally absent and unsupported. A runtime may install only the exact URL,
 filename, byte size, SHA-256, and SHA-512 recorded in that contract. It never queries Modrinth for
 `latest`. A mod whose upstream requires projects that the packaged runtime does not install names
 them as `locked_dependencies` (FancyMenu: Konkrete and Melody); the lock updater selects each one
@@ -665,6 +665,17 @@ workflow for each locked mod:
   capture requires the rotate button and animation toggle to be hidden and inactive with it while
   Change Skin stays; the pause layout moves and enlarges the preview, and the applied capture
   requires the preview's exact layout box, the applied skin, and the rotate button back.
+- Architectury API is not an integration: Quick Skin no longer needs it (ADR 0020), but many packs
+  install it for other mods, so its lane installs it on the client and the server and checks
+  where Quick Skin's packets go. On Forge 1.20.1, where Architectury owns the one shared channel,
+  `LoaderNetwork.get()` must be `ArchitecturyForgeNetwork`; on every other loader it must stay
+  Quick Skin's own network, and in both the protocol must have negotiated over it. The two
+  checkpoints repeat `phase0-smoke`'s scenes and review regions (UUID default skin, then the
+  plaid arm), so an exact match inherits the clean pair's verdict, and the complete ordinary
+  suite that follows carries skins between two clients and the server over the same route. The
+  newest Architectury build of a target is locked like any other mod; the lanes whose newest
+  build needs a newer loader or Fabric API than the matrix pins, and NeoForge 26.1 and 26.1.1,
+  where Architectury 20.0.4 cannot start, are authored exclusions.
 
 The protected CPM fixture is the freely available `.cpmmodel` from
 [Alphs' Super Mario Skin Pack](https://ko-fi.com/s/1e9ed29b27). Alphs retains authorship; Quick Skin

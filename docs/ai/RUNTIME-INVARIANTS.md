@@ -137,7 +137,11 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   itself. The sync exchange there is Architectury's to the letter, including that the client
   answers with the serverbound ids it knows; the channel evidence rules above were built on those
   lists. Never register that channel while Architectury is loaded, and never touch an
-  Architectury class outside `ArchitecturyForgeNetwork`.
+  Architectury class outside `ArchitecturyForgeNetwork`. The packaged suite installs no
+  Architectury, so only the optional-mod wave's `architectury` lane covers the other mode: it
+  installs Architectury API on the client and the server and fails unless Forge 1.20.1 routes
+  through `ArchitecturyForgeNetwork`, every other loader keeps its own network, and the protocol
+  negotiated over it.
 - Every packet must fit the vanilla custom-payload limits of every supported version (32767 bytes
   serverbound, 1 MiB clientbound) without XL Packets or similar mods: anything that can grow with an
   asset travels in bounded chunks, and `WirePayloadBudget` with its test bounds each packet from the
@@ -1516,6 +1520,11 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   enforce Quick Skin's own expectations. External JARs must come from
   `e2e/mod-compatibility-contract.json` by exact HTTPS URL, filename, byte size, SHA-256, and
   SHA-512. CI never selects a newest upstream version or silently substitutes a dependency.
+  Architectury API is locked there as a lane of its own although Quick Skin has no Architectury
+  integration: its "integration" proof is the network route above (ADR 0020), its two local
+  checkpoints repeat `phase0-smoke`'s scenes and review regions, and it selects no remote or
+  additional profile, because the complete ordinary suite in the same lane already carries skins
+  between two clients and the server over that route.
 - Compatibility visual judgment must compare the exact compatibility-profile modded capture
   product with a contract-selected clean same-version, same-loader packaged capture while still
   judging every non-exact semantic group. A feature-specific reference override may select a more

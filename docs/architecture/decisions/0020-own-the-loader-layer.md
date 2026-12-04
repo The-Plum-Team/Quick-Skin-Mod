@@ -151,13 +151,24 @@ sources, branch by branch:
   watching. Run on NeoForge 1.21.1, 1.21.8 and 26.2, on Fabric 1.21.1, 1.21.4 and 1.21.11, and on
   Forge 1.20.1 in both of its modes. In every pair the skin reaches the server, the watcher
   downloads it and the cape shows.
-- The packaged suite runs one build against itself and no lane installs Architectury, so
-  neither a framing change nor Forge's through-Architectury mode is covered by CI. A change to a
-  `LoaderNetwork` repeats the mixed pairs by hand.
+- The packaged suite runs one build against itself and installs no Architectury. The optional-mod
+  wave's `architectury` lane (`e2e/mod-compatibility-contract.json`) installs the newest
+  Architectury API build of each target on the client and the server and runs the complete
+  ordinary suite beside it; its `mod-compatibility` scenario fails unless Forge 1.20.1 routes
+  through `ArchitecturyForgeNetwork`, every other loader keeps its own network and client loader,
+  and the protocol negotiated over that route. Run locally: Forge 1.20.1 (`mod-compatibility`,
+  `phase0-smoke`, `propagation`, `propagation-live`, all with Architectury's channel on the server
+  and both clients) and Fabric 1.21.1 (`mod-compatibility`, `phase0-smoke`, `propagation`).
+  Seven lanes are authored exclusions: NeoForge 26.1 and 26.1.1, where Architectury 20.0.4 cannot
+  register its handlers, and the 26.1.2, 26.2 and NeoForge 26.3 lanes whose newest Architectury
+  needs a newer loader or Fabric API than the matrix pins. A framing change is still not covered
+  by CI: a change to a `LoaderNetwork` repeats the mixed pairs by hand.
 
 ## What is left
 
-- An optional-mod lane with Architectury installed on Forge 1.20.1, so CI covers that mode.
+- The `architectury` lane's exclusions, once the matrix pins loaders and Fabric API recent
+  enough for the newest Architectury builds (refresh with
+  `e2e/update_mod_compatibility_lock.py --mod architectury`).
 - Extracting the layer into a shared, relocated library for the other mods.
 
 ## Consequences
