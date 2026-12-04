@@ -129,6 +129,11 @@ public class PlayerAppearanceService implements IPlayerAppearanceService, Remote
             repository.setAppearance(appearance);
         }
 
+        // A skin or cape withdrawn here may be baked into the skin the game resolved for this
+        // player. That lookup is rebuilt once the whole update is in: rebuilt half-way, it would
+        // bake again whatever the rest of the update is about to take off.
+        boolean rebuildVanillaSkin = false;
+
         // Update skin
         if (skinId != null) {
             boolean hadSkin = appearance.getSkinId() != null && !appearance.getSkinId().isEmpty();
@@ -143,9 +148,7 @@ public class PlayerAppearanceService implements IPlayerAppearanceService, Remote
                 // No Quick Skin skin: the vanilla skin keeps its own model (its profile's or the
                 // UUID default's). A forced model would draw a slim default skin with wide arms.
                 modelService.clearModelOverride(playerId);
-                if (hadSkin) {
-                    refreshVanillaSkinLookup(playerId);
-                }
+                rebuildVanillaSkin = hadSkin;
             } else {
                 // Store the REQUESTED model (not resolved) as override
                 // This allows "auto" to re-detect each time instead of locking to the first detection
@@ -190,8 +193,12 @@ public class PlayerAppearanceService implements IPlayerAppearanceService, Remote
             // all frames at once. Animations will be cleaned up when appropriate (e.g., when
             // the player disconnects or leaves the world).
 
+            boolean hadCape = appearance.getCapeId() != null && !appearance.getCapeId().isEmpty();
             appearance.setCapeId(capeId);
             appearance.setCapeLocation(null);
+            if (capeId.isEmpty() && hadCape) {
+                rebuildVanillaSkin = true;
+            }
 
             // Load the cape texture (static or atlas)
             //? if <1.21.11 {
@@ -207,6 +214,10 @@ public class PlayerAppearanceService implements IPlayerAppearanceService, Remote
 
                 registerCapeAnimation(capeId, capeLocation);
             }
+        }
+
+        if (rebuildVanillaSkin) {
+            refreshVanillaSkinLookup(playerId);
         }
 
         // Refresh player renderer
@@ -281,8 +292,13 @@ public class PlayerAppearanceService implements IPlayerAppearanceService, Remote
                 || PlayerAppearance.VANILLA_ELYTRA.equals(safeId) || appearance.getElytraLocation() != null)) {
             return;
         }
+        boolean hadElytra = appearance.getElytraId() != null && !appearance.getElytraId().isEmpty();
         appearance.setElytraId(safeId);
         resolveElytraLocation(playerId, appearance);
+        if (safeId.isEmpty() && hadElytra) {
+            // The elytra arrive after the skin and cape of the same update
+            refreshVanillaSkinLookup(playerId);
+        }
         refreshPlayerRenderer(playerId);
         eventBus.post(new PlayerAppearanceUpdateEvent(
                 playerId, appearance, PlayerAppearanceUpdateEvent.UpdateType.CAPE));
@@ -458,8 +474,10 @@ public class PlayerAppearanceService implements IPlayerAppearanceService, Remote
     }
 
     /**
-     * A withdrawn skin may still be baked into the skin this player's PlayerInfo resolved while it
-     * was active (Minecraft 1.21 and later). Rebuild that lookup so the vanilla skin returns.
+     * A withdrawn skin, cape or elytra texture may still be baked into the skin this player's
+     * PlayerInfo resolved while it was active (Minecraft 1.21 and later). Rebuild that lookup so
+     * the vanilla skin returns. The new lookup bakes whatever is still active when it is built, so
+     * call this only once nothing more of the same update is left to take off.
      */
     private static void refreshVanillaSkinLookup(UUID playerId) {
         Minecraft mc = Minecraft.getInstance();
