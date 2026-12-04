@@ -185,7 +185,6 @@ dependencies {
 
     val modImpl = if (isNoRemap) "implementation" else "modImplementation"
     modImpl("net.fabricmc:fabric-loader:${versionProp("fabric_loader_version")}")
-    modImpl("dev.architectury:architectury:${versionProp("architectury_api_version")}")
 
     "implementation"("com.twelvemonkeys.imageio:imageio-webp:3.15.3")
 

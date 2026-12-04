@@ -25,12 +25,12 @@ class PreviewReleasePolicyTest(unittest.TestCase):
         # screen, where Forge keeps only one interrupted as false, so an interrupt left the piece
         # on with Fabric 1.20.1 and the same build worked with Forge.
         source = code("event/ClientEvents.java")
-        start = source.index("ClientScreenInputEvent.MOUSE_RELEASED_PRE.register(")
-        end = source.index("ClientGuiEvent.RENDER_HUD.register(", start)
+        start = source.index("ClientHooks.SCREEN_MOUSE_RELEASED_PRE.register(")
+        end = source.index("ClientHooks.HUD_RENDER.register(", start)
         hook = source[start:end]
         self.assertIn("activeWidget.mouseReleased(mouseX, mouseY, button);", hook)
         self.assertNotIn("interrupt", hook)
-        self.assertIn("return EventResult.pass();", hook)
+        self.assertIn("return HookResult.pass();", hook)
 
 
 if __name__ == "__main__":

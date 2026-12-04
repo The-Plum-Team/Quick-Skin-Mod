@@ -277,7 +277,7 @@ After removing expired material, it evicts client recipes before server recipes 
 the loader's Maven downloads. Active leases in either store remain protected and can temporarily
 keep the total above that byte budget.
 
-Loader and Architectury Maven JAR hashes come from the strict SHA-256 entries in
+Loader and Fabric API Maven JAR hashes come from the strict SHA-256 entries in
 [`gradle/verification-metadata.xml`](../gradle/verification-metadata.xml), rather than a second
 checksum inventory. A leased dependency is installed into a game directory under its real Maven
 artifact name rather than the store blob's digest name, because loaders discover only `*.jar`;
@@ -406,8 +406,9 @@ removal. Each phase is released by an explicit observer acknowledgement relayed 
 server. Every optional-mod lane ends with a lane-specific `integration_visual` checkpoint whose
 reviewer expectation is overridden per mod.
 
-On Forge, `propagation` also reproduces a large modpack's late channel list. Architectury fills
-the server's receivable channels from `architectury:sync_ids`, which a busy client handles long
+On Forge, `propagation` also reproduces a large modpack's late channel list. The shared channel
+(Quick Skin's own in the packaged lanes, which install no Architectury) fills the server's
+receivable channels from `architectury:sync_ids`, which a busy client handles long
 after joining; with few mods it usually wins the race and the late path is never exercised. The
 harness's `LateServerChannelHold` therefore holds that one payload until the subject has applied
 its look and the observer starts `confirm_self`. Quick Skin must nevertheless negotiate at the

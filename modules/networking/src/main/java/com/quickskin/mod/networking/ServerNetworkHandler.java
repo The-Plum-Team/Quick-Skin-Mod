@@ -15,7 +15,6 @@ import com.quickskin.mod.server.storage.ServerAnimationCache;
 import com.quickskin.mod.server.storage.ServerAppearanceStorage;
 import com.quickskin.mod.server.storage.ServerTextureCache;
 import com.quickskin.mod.server.storage.TextureChunkAssembler;
-import dev.architectury.networking.NetworkManager;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import org.slf4j.Logger;
@@ -75,7 +74,7 @@ public class ServerNetworkHandler {
     }
 
     private static boolean acceptLegacyPacket(
-            ServerPlayer player, NetworkManager.PacketContext context) {
+            ServerPlayer player, PacketContext context) {
         ProtocolSessions.LegacyAdmission admission = ProtocolSessions.getInstance()
                 .acceptLegacyClient(player.getUUID(), player.connection);
         if (admission.accepted() && admission.becameReady()) {
@@ -91,14 +90,14 @@ public class ServerNetworkHandler {
     }
 
     private static boolean acceptSharedPacket(
-            ServerPlayer player, NetworkManager.PacketContext context) {
+            ServerPlayer player, PacketContext context) {
         ProtocolProfile profile = ProtocolNetwork.profile(player);
         return profile.negotiated() || acceptLegacyPacket(player, context);
     }
 
     /** Negotiates v2 before any v2 data packet is accepted. */
     public static void handleProtocolHello(
-            ProtocolHelloPayload payload, NetworkManager.PacketContext context) {
+            ProtocolHelloPayload payload, PacketContext context) {
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
         if (sender == null || payload.nonce() <= 0L) return;
         MinecraftServer server = sender.level().getServer();
@@ -123,7 +122,7 @@ public class ServerNetworkHandler {
     }
 
     public static void handleUpdateAppearanceV2(
-            UpdateAppearanceV2Payload payload, NetworkManager.PacketContext context) {
+            UpdateAppearanceV2Payload payload, PacketContext context) {
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
         if (sender == null || !ProtocolNetwork.acceptsV2(sender)
                 || !sender.getUUID().equals(payload.playerId())
@@ -147,7 +146,7 @@ public class ServerNetworkHandler {
 
     /** An appearance with the elytra's own cape, from a session that negotiated elytra-texture. */
     public static void handleUpdateAppearanceElytra(
-            UpdateAppearanceElytraPayload payload, NetworkManager.PacketContext context) {
+            UpdateAppearanceElytraPayload payload, PacketContext context) {
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
         if (sender == null || !ProtocolNetwork.acceptsV2(sender)
                 || !ProtocolNetwork.acceptsElytraTexture(ProtocolNetwork.profile(sender))
@@ -172,7 +171,7 @@ public class ServerNetworkHandler {
     }
 
     public static void handleRequestTextureV2(
-            RequestTextureV2Payload payload, NetworkManager.PacketContext context) {
+            RequestTextureV2Payload payload, PacketContext context) {
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
         if (sender == null || !ProtocolNetwork.acceptsV2(sender)
                 || !sender.getUUID().equals(payload.playerId())
@@ -193,7 +192,7 @@ public class ServerNetworkHandler {
     }
 
     public static void handleTextureChunkV2(
-            TextureChunkV2Payload payload, NetworkManager.PacketContext context) {
+            TextureChunkV2Payload payload, PacketContext context) {
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
         if (sender == null || !ProtocolNetwork.acceptsV2(sender)
                 || !NetworkSecurity.isValidTextureType(payload.textureType())
@@ -218,7 +217,7 @@ public class ServerNetworkHandler {
 
     public static void handleUploadAnimationMetadataV2(
             UploadAnimationMetadataV2Payload payload,
-            NetworkManager.PacketContext context) {
+            PacketContext context) {
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
         if (sender == null || !ProtocolNetwork.acceptsV2(sender)
                 || !ProtocolNetwork.profile(sender)
@@ -242,7 +241,7 @@ public class ServerNetworkHandler {
 
     /** A Quick Skin client reports a user-initiated upload to its own Mojang account. */
     public static void handleAccountSkinChanged(
-            AccountSkinChangedPayload payload, NetworkManager.PacketContext context) {
+            AccountSkinChangedPayload payload, PacketContext context) {
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
         if (!AccountSkinRefreshRequests.admits(sender, payload.playerId())
                 || !TextureTransferRateLimiter.getInstance().allowStorageMutation(
@@ -256,7 +255,7 @@ public class ServerNetworkHandler {
 
     /** A Quick Skin client asks for its own cosmetic nickname ({@code ""}: none). */
     public static void handleSetNickname(
-            SetNicknamePayload payload, NetworkManager.PacketContext context) {
+            SetNicknamePayload payload, PacketContext context) {
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
         if (!ServerNicknames.admits(sender, payload.playerId())
                 || !TextureTransferRateLimiter.getInstance().allowStorageMutation(
@@ -272,7 +271,7 @@ public class ServerNetworkHandler {
 
     /** A Quick Skin client says which of its own armour pieces it hides from everyone. */
     public static void handleArmorVisibility(
-            ArmorVisibilityPayload payload, NetworkManager.PacketContext context) {
+            ArmorVisibilityPayload payload, PacketContext context) {
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
         if (!ServerHiddenArmor.admits(sender, payload.playerId()) || !ServerHiddenArmor.admitsMask(sender, payload.hidden())
                 || !TextureTransferRateLimiter.getInstance().allowStorageMutation(
@@ -285,7 +284,7 @@ public class ServerNetworkHandler {
     }
 
     /** A Quick Skin client says what pose its player plays while its immersive skin menu is open. */
-    public static void handleImmersivePose(ImmersivePosePayload payload, NetworkManager.PacketContext context) {
+    public static void handleImmersivePose(ImmersivePosePayload payload, PacketContext context) {
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
         if (!ServerImmersivePoses.admits(sender, payload.playerId())
                 || !TextureTransferRateLimiter.getInstance().allowImmersivePose(sender.getUUID(), sender.connection)) return;
@@ -298,7 +297,7 @@ public class ServerNetworkHandler {
     }
 
     /** An admin's Quick Skin client hands out skins or keeps the skin pool. */
-    public static void handleSkinAdmin(SkinAdminPayload payload, NetworkManager.PacketContext context) {
+    public static void handleSkinAdmin(SkinAdminPayload payload, PacketContext context) {
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
         SkinAdminAction action = SkinAdminAction.fromCode(payload.action());
         if (action == null || !ServerSkinAssignments.admits(sender)
@@ -315,7 +314,7 @@ public class ServerNetworkHandler {
     /**
      * Handles skin/cape upload from client
      */
-    public static void handleUploadTexture(UploadTexturePayload payload, NetworkManager.PacketContext context) {
+    public static void handleUploadTexture(UploadTexturePayload payload, PacketContext context) {
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
         byte[] imageData = payload.imageData();
         if (sender == null || !acceptLegacyPacket(sender, context)
@@ -338,7 +337,7 @@ public class ServerNetworkHandler {
     /**
      * Handles appearance update from client
      */
-    public static void handleUpdateAppearance(UpdateAppearancePayload payload, NetworkManager.PacketContext context) {
+    public static void handleUpdateAppearance(UpdateAppearancePayload payload, PacketContext context) {
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
         if (sender == null || !acceptLegacyPacket(sender, context)
                 || !sender.getUUID().equals(payload.playerId())
@@ -366,7 +365,7 @@ public class ServerNetworkHandler {
     /**
      * Handles texture request from client
      */
-    public static void handleRequestTexture(RequestTexturePayload payload, NetworkManager.PacketContext context) {
+    public static void handleRequestTexture(RequestTexturePayload payload, PacketContext context) {
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
         if (sender == null || !acceptLegacyPacket(sender, context)
                 || !sender.getUUID().equals(payload.playerId())
@@ -395,7 +394,7 @@ public class ServerNetworkHandler {
     /**
      * Handles chunked texture upload from client
      */
-    public static void handleTextureChunk(TextureChunkPayload payload, NetworkManager.PacketContext context) {
+    public static void handleTextureChunk(TextureChunkPayload payload, PacketContext context) {
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
         byte[] chunkData = payload.chunkData();
         if (sender == null || !acceptLegacyPacket(sender, context) || chunkData == null
@@ -428,7 +427,7 @@ public class ServerNetworkHandler {
     /** Handles a retryable request for a complete, paced appearance roster. */
     public static void handleRequestAppearanceSnapshot(
             RequestAppearanceSnapshotPayload payload,
-            NetworkManager.PacketContext context) {
+            PacketContext context) {
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
         if (sender == null || !acceptSharedPacket(sender, context)
                 || !ProtocolNetwork.canReceiveAppearanceSnapshotComplete(sender)
@@ -566,7 +565,7 @@ public class ServerNetworkHandler {
     /**
      * Handles animation metadata upload from client
      */
-    public static void handleUploadAnimationMetadata(UploadAnimationMetadataPayload payload, NetworkManager.PacketContext context) {
+    public static void handleUploadAnimationMetadata(UploadAnimationMetadataPayload payload, PacketContext context) {
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
         if (sender == null || !acceptLegacyPacket(sender, context)
                 || !NetworkSecurity.isValidLegacyContentId(payload.hash())
@@ -593,7 +592,7 @@ public class ServerNetworkHandler {
     /**
      * Handles server config update from admin client
      */
-    public static void handleUpdateServerConfig(UpdateServerConfigPayload payload, NetworkManager.PacketContext context) {
+    public static void handleUpdateServerConfig(UpdateServerConfigPayload payload, PacketContext context) {
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
         if (sender == null || !acceptSharedPacket(sender, context)
                 || !TextureTransferRateLimiter.getInstance().allowStorageMutation(

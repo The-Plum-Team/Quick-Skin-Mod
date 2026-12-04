@@ -132,7 +132,6 @@ artifact advertises a wider compatibility range.
 
 Choose the jar whose Minecraft version and loader match your instance. Quick Skin also requires:
 
-- Architectury API for the selected Minecraft version and loader.
 - Fabric API on Fabric.
 - Forge when using the Forge artifact.
 - NeoForge when using the NeoForge artifact.

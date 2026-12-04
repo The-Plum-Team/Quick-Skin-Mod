@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.quickskin.mod.client.rendering.LocalLookPreview;
 import com.quickskin.mod.client.rendering.PlayerModelRenderer;
 import com.quickskin.mod.client.rendering.PreviewPlayerData;
-import dev.architectury.event.EventResult;
+import com.quickskin.mod.platform.HookResult;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -357,11 +357,11 @@ public class SkinPreviewOverlay {
         return mouseX >= left && mouseX <= right && mouseY >= top && mouseY <= cachedModelCenterY;
     }
 
-    public static EventResult onMouseClicked(double mouseX, double mouseY, int button) {
+    public static HookResult onMouseClicked(double mouseX, double mouseY, int button) {
         com.quickskin.mod.config.ClientConfig config = com.quickskin.mod.config.ClientConfig.getInstance();
         if (!config.showSkinPreviewOverlay || !config.enablePlayerPreviewCustomization || button != 0) {
             isDragging = false;
-            return EventResult.pass();
+            return HookResult.pass();
         }
 
         if (isMouseOver(mouseX, mouseY)) {
@@ -370,63 +370,63 @@ public class SkinPreviewOverlay {
             dragStartY = (int)mouseY;
             dragStartOffsetX = config.positionOffsetXHudOverlay;
             dragStartOffsetY = config.positionOffsetYHudOverlay;
-            return EventResult.interruptTrue();
+            return HookResult.interruptTrue();
         }
-        return EventResult.pass();
+        return HookResult.pass();
     }
 
-    public static EventResult onMouseReleased(double mouseX, double mouseY, int button) {
+    public static HookResult onMouseReleased(double mouseX, double mouseY, int button) {
         if (isDragging && button == 0) {
             isDragging = false;
             com.quickskin.mod.config.ClientConfig.getInstance().save(); // Save on release
-            return EventResult.interruptTrue();
+            return HookResult.interruptTrue();
         }
         if (isRightDragging && button == 1) {
             isRightDragging = false;
             com.quickskin.mod.config.ClientConfig.getInstance().save(); // Save on release
-            return EventResult.interruptTrue();
+            return HookResult.interruptTrue();
         }
-        return EventResult.pass();
+        return HookResult.pass();
     }
 
-    public static EventResult onMouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
+    public static HookResult onMouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
         if (isDragging && button == 0) {
             com.quickskin.mod.config.ClientConfig config = com.quickskin.mod.config.ClientConfig.getInstance();
             int newOffsetX = dragStartOffsetX + (int)(mouseX - dragStartX);
             int newOffsetY = dragStartOffsetY + (int)(mouseY - dragStartY);
             config.positionOffsetXHudOverlay = newOffsetX;
             config.positionOffsetYHudOverlay = newOffsetY;
-            return EventResult.interruptTrue();
+            return HookResult.interruptTrue();
         }
         if (isRightDragging && button == 1) {
             com.quickskin.mod.config.ClientConfig config = com.quickskin.mod.config.ClientConfig.getInstance();
             float rotationDelta = (float)(mouseX - rightDragStartX) * 0.5f; // Sensitivity
             config.hudOverlayRotation = initialRotationOnDrag - rotationDelta; // Changed from + to -
-            return EventResult.interruptTrue();
+            return HookResult.interruptTrue();
         }
-        return EventResult.pass();
+        return HookResult.pass();
     }
 
-    public static EventResult onRightMouseClicked(double mouseX, double mouseY, int button) {
+    public static HookResult onRightMouseClicked(double mouseX, double mouseY, int button) {
         com.quickskin.mod.config.ClientConfig config = com.quickskin.mod.config.ClientConfig.getInstance();
         if (!config.showSkinPreviewOverlay || !config.enablePlayerPreviewCustomization || button != 1) {
             isRightDragging = false;
-            return EventResult.pass();
+            return HookResult.pass();
         }
 
         if (isMouseOver(mouseX, mouseY)) {
             isRightDragging = true;
             rightDragStartX = (int)mouseX;
             initialRotationOnDrag = config.hudOverlayRotation;
-            return EventResult.interruptTrue();
+            return HookResult.interruptTrue();
         }
-        return EventResult.pass();
+        return HookResult.pass();
     }
 
-    public static EventResult onMouseScrolled(double mouseX, double mouseY, double delta) {
+    public static HookResult onMouseScrolled(double mouseX, double mouseY, double delta) {
         com.quickskin.mod.config.ClientConfig config = com.quickskin.mod.config.ClientConfig.getInstance();
         if (!config.showSkinPreviewOverlay || !config.enablePlayerPreviewCustomization) {
-            return EventResult.pass();
+            return HookResult.pass();
         }
 
         if (isMouseOver(mouseX, mouseY)) {
@@ -440,9 +440,9 @@ public class SkinPreviewOverlay {
                 config.sizeModelPreviewPercentageHudOverlay = newPercentage;
                 config.save();
             }
-            return EventResult.interruptTrue();
+            return HookResult.interruptTrue();
         }
-        return EventResult.pass();
+        return HookResult.pass();
     }
     //? if >=1.20.2 {
 

@@ -150,8 +150,36 @@ owns `ImmersivePoseBroadcast` (the client tick that reads the immersive view) an
 `ImmersivePoseViewers`, which `ServerRuntime` binds to read the entity tracker's `seenBy` through
 the accessors of ADR 0012.
 
-`PlatformHelper` is now a stable API in `platform-api`; Architectury binds its loader methods
-after the modules are assembled. Its old rendering forwards belong to `MinecraftCompat` in
+Quick Skin reaches the loader through its own layer (ADR 0020); no artifact needs Architectury
+API. `LoaderNetwork` (networking) registers and sends custom payloads and hands handlers Quick
+Skin's `PacketContext`; `ClientHooks`, `ScreenWidgets` and `ClientLoader` (the client module
+`client-hooks`) are the client's game events, key mappings and reload listeners; `ServerHooks`
+(`common`) the server's; `Hook` and `HookResult` (`platform-api`) the listener list and its
+answer. Feature code and the packaged harness register listeners on those hooks and never name a
+loader's event. Each loader project implements the layer with the loader's own API and installs
+it in its entry point before `QuickSkin.init()`; nothing is installed otherwise and `get()`
+fails. Fabric: `FabricLoaderNetwork` (from 1.20.5) or `FabricLegacyLoaderNetwork`,
+`FabricServerHooks` and `FabricClientLoader` on Fabric API, plus the mixins of
+`com.quickskin.mod.fabric.mixin` in `quickskin-fabric.mixins.json` where Fabric API has no event
+at the same moment; their targets are guarded by Minecraft version. NeoForge:
+`NeoForgeLoaderNetwork`, `NeoForgeServerHooks` and `NeoForgeClientLoader` on the mod and game
+buses. Forge: `ForgeServerHooks`, `ForgeClientLoader`, and one of two networks picked while the
+mod is constructed, `ArchitecturyForgeNetwork` when the mod `architectury` is loaded (it owns
+the shared channel then) and `ForgeLoaderNetwork` otherwise. A hook keeps the meaning it had
+through Architectury on each loader: the first listener's answer that is not a pass decides,
+Fabric stops the game's handling for either interruption and Forge and NeoForge only for a
+false one. Architectury API is a `modCompileOnly` input of the Forge project alone, for
+`ArchitecturyForgeNetwork`; no module, the common assembly, Fabric or NeoForge has it on any
+classpath. In the schema-3 release matrix a runtime row's `architectury` is optional, allowed
+only on a Forge row, and names the version that build compiles against (with its
+`architectury_api_version_<version>` property); no manifest may name Architectury
+(`matrix.py`, the FML metadata step and `verify_release.py` refuse it), the packaged runtime
+installs none and the publication lists none. Historical schema-2 matrices keep their
+runtime-required contract (`matrix.architectury_required`). Architectury Loom, its Gradle
+plugin and `@ExpectPlatform` remain the build.
+
+`PlatformHelper` is now a stable API in `platform-api`; Architectury's build plugin binds its
+loader methods after the modules are assembled. Its old rendering forwards belong to `MinecraftCompat` in
 `minecraft-adapter`. That facade selects four implementations by Minecraft API family: immediate
 GUI/model operations, RenderType GUI, RenderPipeline GUI and GUI extraction. Equivalent patch
 versions share an implementation. Native identifier/model package changes remain inside this
@@ -232,10 +260,8 @@ the tracked canonical source or active overlay instead.
 Minecraft modules that own a `src/legacy*` tree. Same-path Java files replace their canonical source;
 newer-only files carry whole-file Stonecutter guards. Mixin/resource overlays remain owned by the
 common assembly until their resource ownership and loader contracts are migrated.
-The shared NeoForge `legacy26_1` overlay contains the Architectury BreakEvent bridge and Screen
-access transformer for exactly the matrix-routed 26.1 and 26.1.1 targets. Its `test/java` directory
-runs only on that overlay and verifies the pinned upstream class shape and Screen hook calls.
-The 26.1.2, 26.2 and 26.3 artifacts must contain neither the bridge configuration nor its classes.
+The NeoForge `legacy26_1` overlay, which repaired Architectury's own BreakEvent bridge and Screen
+hooks on 26.1 and 26.1.1, went with that dependency (ADR 0020); no artifact carries it.
 
 `gradle/e2e-harness-conventions.gradle.kts` owns the exact E2E source roots, classpaths, generated
 contract source, and harness archive tasks for every active loader node. Loader build scripts may

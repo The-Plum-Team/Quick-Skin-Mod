@@ -5,7 +5,6 @@ import com.quickskin.mod.client.compat.ReplayModHelper;
 import com.quickskin.mod.networking.ClientNetworkHandler;
 import com.quickskin.mod.networking.ModNetworking;
 import com.quickskin.mod.networking.protocol.ProtocolSessions;
-import dev.architectury.utils.Env;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.FriendlyByteBuf;
@@ -70,11 +69,6 @@ public class ReplayModCompatMixin {
             @Override
             public void queue(Runnable runnable) {
                 Minecraft.getInstance().execute(runnable);
-            }
-
-            @Override
-            public Env getEnvironment() {
-                return Env.CLIENT;
             }
 
             @Override

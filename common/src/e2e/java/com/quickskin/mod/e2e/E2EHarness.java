@@ -1,5 +1,6 @@
 package com.quickskin.mod.e2e;
 
+import com.quickskin.mod.client.hooks.ClientHooks;
 import com.quickskin.mod.e2e.scenario.CpmFirstPersonScenario;
 import com.quickskin.mod.e2e.scenario.FullScenario;
 import com.quickskin.mod.e2e.scenario.FeatureNavigationScenario;
@@ -13,8 +14,6 @@ import com.quickskin.mod.e2e.scenario.SessionScenario;
 import com.quickskin.mod.e2e.scenario.ServerPolicyScenario;
 import com.quickskin.mod.e2e.generated.ScenarioContract;
 import com.quickskin.mod.e2e.generated.ScenarioContract.ScenarioId;
-import dev.architectury.event.events.client.ClientGuiEvent;
-import dev.architectury.event.events.client.ClientTickEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 
@@ -104,10 +103,11 @@ public final class E2EHarness {
             LateServerChannelHold.install();
         }
         E2EHarness h = new E2EHarness(version, role, scenarioId);
-        ClientTickEvent.CLIENT_POST.register(h::onTick);
-        ClientGuiEvent.RENDER_HUD.register((graphics, delta) -> h.onHudRendered());
-        ClientGuiEvent.RENDER_POST.register(
-                (screen, graphics, mouseX, mouseY, delta) -> h.onScreenRendered(screen)
+        // Quick Skin's own hooks, so the harness asks nothing of the loader that the mod does not
+        ClientHooks.CLIENT_TICK_END.register(h::onTick);
+        ClientHooks.HUD_RENDER.register((graphics, delta) -> h.onHudRendered());
+        ClientHooks.SCREEN_RENDER_POST.register(
+                (screen, graphics, mouseX, mouseY) -> h.onScreenRendered(screen)
         );
     }
 

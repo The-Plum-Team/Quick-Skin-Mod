@@ -41,19 +41,11 @@
       "version_type": "release",
       "modrinth_dependencies": [
         [
-          "architectury-api",
-          "required"
-        ],
-        [
           "fabric-api",
           "required"
         ]
       ],
       "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ],
         [
           "fabric-api",
           "requiredDependency"
@@ -68,19 +60,7 @@
       "game_versions": [
         "1.20.1"
       ],
-      "version_type": "release",
-      "modrinth_dependencies": [
-        [
-          "architectury-api",
-          "required"
-        ]
-      ],
-      "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ]
-      ]
+      "version_type": "release"
     },
     "fabric-1.20.4": {
       "minecraft": "1.20.4",
@@ -93,19 +73,11 @@
       "version_type": "release",
       "modrinth_dependencies": [
         [
-          "architectury-api",
-          "required"
-        ],
-        [
           "fabric-api",
           "required"
         ]
       ],
       "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ],
         [
           "fabric-api",
           "requiredDependency"
@@ -123,19 +95,11 @@
       "version_type": "release",
       "modrinth_dependencies": [
         [
-          "architectury-api",
-          "required"
-        ],
-        [
           "fabric-api",
           "required"
         ]
       ],
       "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ],
         [
           "fabric-api",
           "requiredDependency"
@@ -150,19 +114,7 @@
       "game_versions": [
         "1.20.6"
       ],
-      "version_type": "release",
-      "modrinth_dependencies": [
-        [
-          "architectury-api",
-          "required"
-        ]
-      ],
-      "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ]
-      ]
+      "version_type": "release"
     },
     "fabric-1.21": {
       "minecraft": "1.21",
@@ -175,19 +127,11 @@
       "version_type": "release",
       "modrinth_dependencies": [
         [
-          "architectury-api",
-          "required"
-        ],
-        [
           "fabric-api",
           "required"
         ]
       ],
       "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ],
         [
           "fabric-api",
           "requiredDependency"
@@ -202,19 +146,7 @@
       "game_versions": [
         "1.21"
       ],
-      "version_type": "release",
-      "modrinth_dependencies": [
-        [
-          "architectury-api",
-          "required"
-        ]
-      ],
-      "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ]
-      ]
+      "version_type": "release"
     },
     "fabric-1.21.1": {
       "minecraft": "1.21.1",
@@ -227,19 +159,11 @@
       "version_type": "release",
       "modrinth_dependencies": [
         [
-          "architectury-api",
-          "required"
-        ],
-        [
           "fabric-api",
           "required"
         ]
       ],
       "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ],
         [
           "fabric-api",
           "requiredDependency"
@@ -254,19 +178,7 @@
       "game_versions": [
         "1.21.1"
       ],
-      "version_type": "release",
-      "modrinth_dependencies": [
-        [
-          "architectury-api",
-          "required"
-        ]
-      ],
-      "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ]
-      ]
+      "version_type": "release"
     },
     "fabric-1.21.2": {
       "minecraft": "1.21.2",
@@ -279,19 +191,11 @@
       "version_type": "release",
       "modrinth_dependencies": [
         [
-          "architectury-api",
-          "required"
-        ],
-        [
           "fabric-api",
           "required"
         ]
       ],
       "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ],
         [
           "fabric-api",
           "requiredDependency"
@@ -306,19 +210,7 @@
       "game_versions": [
         "1.21.2"
       ],
-      "version_type": "release",
-      "modrinth_dependencies": [
-        [
-          "architectury-api",
-          "required"
-        ]
-      ],
-      "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ]
-      ]
+      "version_type": "release"
     },
     "fabric-1.21.3": {
       "minecraft": "1.21.3",
@@ -331,19 +223,11 @@
       "version_type": "release",
       "modrinth_dependencies": [
         [
-          "architectury-api",
-          "required"
-        ],
-        [
           "fabric-api",
           "required"
         ]
       ],
       "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ],
         [
           "fabric-api",
           "requiredDependency"
@@ -358,19 +242,7 @@
       "game_versions": [
         "1.21.3"
       ],
-      "version_type": "release",
-      "modrinth_dependencies": [
-        [
-          "architectury-api",
-          "required"
-        ]
-      ],
-      "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ]
-      ]
+      "version_type": "release"
     },
     "fabric-1.21.4": {
       "minecraft": "1.21.4",
@@ -383,19 +255,11 @@
       "version_type": "release",
       "modrinth_dependencies": [
         [
-          "architectury-api",
-          "required"
-        ],
-        [
           "fabric-api",
           "required"
         ]
       ],
       "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ],
         [
           "fabric-api",
           "requiredDependency"
@@ -410,19 +274,7 @@
       "game_versions": [
         "1.21.4"
       ],
-      "version_type": "release",
-      "modrinth_dependencies": [
-        [
-          "architectury-api",
-          "required"
-        ]
-      ],
-      "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ]
-      ]
+      "version_type": "release"
     },
     "fabric-1.21.5": {
       "minecraft": "1.21.5",
@@ -435,19 +287,11 @@
       "version_type": "release",
       "modrinth_dependencies": [
         [
-          "architectury-api",
-          "required"
-        ],
-        [
           "fabric-api",
           "required"
         ]
       ],
       "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ],
         [
           "fabric-api",
           "requiredDependency"
@@ -462,19 +306,7 @@
       "game_versions": [
         "1.21.5"
       ],
-      "version_type": "release",
-      "modrinth_dependencies": [
-        [
-          "architectury-api",
-          "required"
-        ]
-      ],
-      "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ]
-      ]
+      "version_type": "release"
     },
     "fabric-1.21.6": {
       "minecraft": "1.21.6",
@@ -487,19 +319,11 @@
       "version_type": "release",
       "modrinth_dependencies": [
         [
-          "architectury-api",
-          "required"
-        ],
-        [
           "fabric-api",
           "required"
         ]
       ],
       "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ],
         [
           "fabric-api",
           "requiredDependency"
@@ -514,19 +338,7 @@
       "game_versions": [
         "1.21.6"
       ],
-      "version_type": "release",
-      "modrinth_dependencies": [
-        [
-          "architectury-api",
-          "required"
-        ]
-      ],
-      "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ]
-      ]
+      "version_type": "release"
     },
     "fabric-1.21.7": {
       "minecraft": "1.21.7",
@@ -539,19 +351,11 @@
       "version_type": "release",
       "modrinth_dependencies": [
         [
-          "architectury-api",
-          "required"
-        ],
-        [
           "fabric-api",
           "required"
         ]
       ],
       "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ],
         [
           "fabric-api",
           "requiredDependency"
@@ -566,19 +370,7 @@
       "game_versions": [
         "1.21.7"
       ],
-      "version_type": "release",
-      "modrinth_dependencies": [
-        [
-          "architectury-api",
-          "required"
-        ]
-      ],
-      "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ]
-      ]
+      "version_type": "release"
     },
     "fabric-1.21.8": {
       "minecraft": "1.21.8",
@@ -591,19 +383,11 @@
       "version_type": "release",
       "modrinth_dependencies": [
         [
-          "architectury-api",
-          "required"
-        ],
-        [
           "fabric-api",
           "required"
         ]
       ],
       "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ],
         [
           "fabric-api",
           "requiredDependency"
@@ -618,19 +402,7 @@
       "game_versions": [
         "1.21.8"
       ],
-      "version_type": "release",
-      "modrinth_dependencies": [
-        [
-          "architectury-api",
-          "required"
-        ]
-      ],
-      "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ]
-      ]
+      "version_type": "release"
     },
     "fabric-1.21.9": {
       "minecraft": "1.21.9",
@@ -643,19 +415,11 @@
       "version_type": "release",
       "modrinth_dependencies": [
         [
-          "architectury-api",
-          "required"
-        ],
-        [
           "fabric-api",
           "required"
         ]
       ],
       "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ],
         [
           "fabric-api",
           "requiredDependency"
@@ -670,19 +434,7 @@
       "game_versions": [
         "1.21.9"
       ],
-      "version_type": "release",
-      "modrinth_dependencies": [
-        [
-          "architectury-api",
-          "required"
-        ]
-      ],
-      "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ]
-      ]
+      "version_type": "release"
     },
     "fabric-1.21.10": {
       "minecraft": "1.21.10",
@@ -695,19 +447,11 @@
       "version_type": "release",
       "modrinth_dependencies": [
         [
-          "architectury-api",
-          "required"
-        ],
-        [
           "fabric-api",
           "required"
         ]
       ],
       "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ],
         [
           "fabric-api",
           "requiredDependency"
@@ -722,19 +466,7 @@
       "game_versions": [
         "1.21.10"
       ],
-      "version_type": "release",
-      "modrinth_dependencies": [
-        [
-          "architectury-api",
-          "required"
-        ]
-      ],
-      "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ]
-      ]
+      "version_type": "release"
     },
     "fabric-1.21.11": {
       "minecraft": "1.21.11",
@@ -747,19 +479,11 @@
       "version_type": "release",
       "modrinth_dependencies": [
         [
-          "architectury-api",
-          "required"
-        ],
-        [
           "fabric-api",
           "required"
         ]
       ],
       "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ],
         [
           "fabric-api",
           "requiredDependency"
@@ -774,19 +498,7 @@
       "game_versions": [
         "1.21.11"
       ],
-      "version_type": "release",
-      "modrinth_dependencies": [
-        [
-          "architectury-api",
-          "required"
-        ]
-      ],
-      "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ]
-      ]
+      "version_type": "release"
     },
     "fabric-26.1": {
       "minecraft": "26.1",
@@ -799,19 +511,11 @@
       "version_type": "release",
       "modrinth_dependencies": [
         [
-          "architectury-api",
-          "required"
-        ],
-        [
           "fabric-api",
           "required"
         ]
       ],
       "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ],
         [
           "fabric-api",
           "requiredDependency"
@@ -826,19 +530,7 @@
       "game_versions": [
         "26.1"
       ],
-      "version_type": "release",
-      "modrinth_dependencies": [
-        [
-          "architectury-api",
-          "required"
-        ]
-      ],
-      "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ]
-      ]
+      "version_type": "release"
     },
     "fabric-26.1.1": {
       "minecraft": "26.1.1",
@@ -851,19 +543,11 @@
       "version_type": "release",
       "modrinth_dependencies": [
         [
-          "architectury-api",
-          "required"
-        ],
-        [
           "fabric-api",
           "required"
         ]
       ],
       "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ],
         [
           "fabric-api",
           "requiredDependency"
@@ -878,19 +562,7 @@
       "game_versions": [
         "26.1.1"
       ],
-      "version_type": "release",
-      "modrinth_dependencies": [
-        [
-          "architectury-api",
-          "required"
-        ]
-      ],
-      "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ]
-      ]
+      "version_type": "release"
     },
     "fabric-26.1.2": {
       "minecraft": "26.1.2",
@@ -903,19 +575,11 @@
       "version_type": "release",
       "modrinth_dependencies": [
         [
-          "architectury-api",
-          "required"
-        ],
-        [
           "fabric-api",
           "required"
         ]
       ],
       "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ],
         [
           "fabric-api",
           "requiredDependency"
@@ -930,19 +594,7 @@
       "game_versions": [
         "26.1.2"
       ],
-      "version_type": "release",
-      "modrinth_dependencies": [
-        [
-          "architectury-api",
-          "required"
-        ]
-      ],
-      "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ]
-      ]
+      "version_type": "release"
     },
     "fabric-26.2": {
       "minecraft": "26.2",
@@ -955,19 +607,11 @@
       "version_type": "release",
       "modrinth_dependencies": [
         [
-          "architectury-api",
-          "required"
-        ],
-        [
           "fabric-api",
           "required"
         ]
       ],
       "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ],
         [
           "fabric-api",
           "requiredDependency"
@@ -982,19 +626,7 @@
       "game_versions": [
         "26.2"
       ],
-      "version_type": "release",
-      "modrinth_dependencies": [
-        [
-          "architectury-api",
-          "required"
-        ]
-      ],
-      "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ]
-      ]
+      "version_type": "release"
     },
     "fabric-26.3": {
       "minecraft": "26.3",
@@ -1007,19 +639,11 @@
       "version_type": "release",
       "modrinth_dependencies": [
         [
-          "architectury-api",
-          "required"
-        ],
-        [
           "fabric-api",
           "required"
         ]
       ],
       "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ],
         [
           "fabric-api",
           "requiredDependency"
@@ -1034,19 +658,7 @@
       "game_versions": [
         "26.3"
       ],
-      "version_type": "release",
-      "modrinth_dependencies": [
-        [
-          "architectury-api",
-          "required"
-        ]
-      ],
-      "curseforge_relations": [
-        [
-          "architectury-api",
-          "requiredDependency"
-        ]
-      ]
+      "version_type": "release"
     }
   }
 }

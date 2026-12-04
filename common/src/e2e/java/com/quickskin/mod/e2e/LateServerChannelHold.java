@@ -1,8 +1,9 @@
 package com.quickskin.mod.e2e;
 
+import com.quickskin.mod.client.hooks.ClientHooks;
+import com.quickskin.mod.networking.LoaderNetwork;
 import com.quickskin.mod.networking.protocol.ProtocolProfile;
 import com.quickskin.mod.networking.protocol.ProtocolSessions;
-import dev.architectury.event.events.client.ClientTickEvent;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import net.minecraft.client.Minecraft;
@@ -18,7 +19,8 @@ import java.util.Map;
  * Delivers the server's Architectury channel list only after Quick Skin has joined, as a busy
  * modpack does.
  *
- * <p>Architectury on Forge fills {@code NetworkManager.canServerReceive} from
+ * <p>On Forge the channel's owner (Architectury where it is installed, else Quick Skin's own
+ * network, which speaks the same exchange) learns what the server receives from
  * {@code architectury:sync_ids}, which the server sends from its own login event. With few mods the
  * client handles that payload on the network thread and usually wins the race against the join
  * callback. In a large pack it is queued on the client thread behind other work (JEI took 40
@@ -38,6 +40,8 @@ public final class LateServerChannelHold {
     private static final String FORGE_LOADER = "net.minecraftforge.network.NetworkHooks";
     private static final String FORGE_IMPL = "dev.architectury.networking.forge.NetworkManagerImpl";
     private static final String RECEIVER = "dev.architectury.networking.NetworkManager$NetworkReceiver";
+    /** Quick Skin's own owner of the same channel, where Architectury is not installed. */
+    private static final String OWN_IMPL = "com.quickskin.mod.forge.ForgeLoaderNetwork";
     /** Safety valve so a failed step cannot keep the channel list away for the rest of the run. */
     private static final int AUTO_RELEASE_TICKS_IN_WORLD = 20 * 60;
 
@@ -64,19 +68,25 @@ public final class LateServerChannelHold {
         }
         applicable = true;
         try {
-            Class<?> impl = Class.forName(FORGE_IMPL);
-            Field s2cField = impl.getDeclaredField("S2C");
+            // Whoever owns the channel keeps the client's receivers in a map by payload id: Quick
+            // Skin's own network where Architectury is absent, else Architectury's
+            Object network = LoaderNetwork.get();
+            boolean own = network.getClass().getName().equals(OWN_IMPL);
+            Class<?> impl = own ? network.getClass() : Class.forName(FORGE_IMPL);
+            Field s2cField = impl.getDeclaredField(own ? "clientbound" : "S2C");
             Field idField = impl.getDeclaredField("SYNC_IDS");
             s2cField.setAccessible(true);
             idField.setAccessible(true);
             @SuppressWarnings("unchecked")
-            Map<Object, Object> receivers = (Map<Object, Object>) s2cField.get(null);
+            Map<Object, Object> receivers = (Map<Object, Object>) s2cField.get(own ? network : null);
             Object syncIds = idField.get(null);
             Object original = receivers.get(syncIds);
             if (original == null) throw new IllegalStateException("no receiver registered for " + syncIds);
-            Class<?> receiverType = Class.forName(RECEIVER, false, impl.getClassLoader());
+            Class<?> receiverType = own
+                    ? LoaderNetwork.Handler.class
+                    : Class.forName(RECEIVER, false, impl.getClassLoader());
             InvocationHandler handler = (proxy, method, args) -> switch (method.getName()) {
-                case "receive" -> {
+                case "receive", "handle" -> {
                     hold(method, args);
                     yield null;
                 }
@@ -89,8 +99,9 @@ public final class LateServerChannelHold {
                     receiverType.getClassLoader(), new Class<?>[]{receiverType}, handler);
             originalReceiver = original;
             receivers.put(syncIds, wrapper);
-            ClientTickEvent.CLIENT_POST.register(LateServerChannelHold::tick);
-            E2ELog.info("late server channel hold: installed for " + syncIds);
+            ClientHooks.CLIENT_TICK_END.register(LateServerChannelHold::tick);
+            E2ELog.info("late server channel hold: installed for " + syncIds
+                    + (own ? " on Quick Skin's own channel" : " on Architectury's channel"));
         } catch (Throwable error) {
             installError = error.toString();
             E2ELog.error("late server channel hold: could not install", error);

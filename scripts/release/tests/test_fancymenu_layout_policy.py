@@ -9,9 +9,9 @@ from scripts.architecture.source_inventory import java_source
 
 ROOT = Path(__file__).resolve().parents[3]
 FANCYMENU = re.compile(r"fancymenu|keksuccino", re.IGNORECASE)
-INIT_POST = "ClientGuiEvent.INIT_POST.register("
-RENDER_PRE = "ClientGuiEvent.RENDER_PRE.register("
-RENDER_POST = "ClientGuiEvent.RENDER_POST.register("
+INIT_POST = "ClientHooks.SCREEN_INIT_POST.register("
+RENDER_PRE = "ClientHooks.SCREEN_RENDER_PRE.register("
+RENDER_POST = "ClientHooks.SCREEN_RENDER_POST.register("
 GENERATED_PARTS = {"build", "versions", ".gradle", "generated"}
 
 

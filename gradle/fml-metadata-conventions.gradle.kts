@@ -52,12 +52,18 @@ fun normalizeFmlToml(file: java.io.File) {
     var displayNameCount = 0
     var displayUrlCount = 0
     var minecraftRangeCount = 0
-    var architecturyRangeCount = 0
+    var otherDependencyCount = 0
     var text = file.readLines(Charsets.UTF_8).joinToString("\n") { line ->
         val trimmed = line.trim()
         if (trimmed == "[[dependencies.quickskin]]") activeDependency = null
         if (trimmed.startsWith("modId = \"")) {
             activeDependency = trimmed.substringAfter('"').substringBefore('"')
+            // Quick Skin needs only its loader and Minecraft; Architectury API is not one of its
+            // dependencies on any target (ADR 0020)
+            if (activeDependency != "minecraft" && activeDependency != loader &&
+                activeDependency != "quickskin") {
+                otherDependencyCount++
+            }
         }
         when {
             trimmed.startsWith("loaderVersion = ") -> {
@@ -84,10 +90,6 @@ fun normalizeFmlToml(file: java.io.File) {
                 minecraftRangeCount++
                 "versionRange = \"${quoted(matrixString.apply(releaseArtifact, "metadata_range"))}\""
             }
-            activeDependency == "architectury" && trimmed.startsWith("versionRange = ") -> {
-                architecturyRangeCount++
-                "versionRange = \"${quoted(matrixString.apply(releaseMetadata, "architectury"))}\""
-            }
             activeDependency == loader && trimmed.startsWith("versionRange = ") -> {
                 loaderRangeCount++
                 "versionRange = \"${quoted(matrixString.apply(releaseMetadata, "loader"))}\""
@@ -105,12 +107,12 @@ fun normalizeFmlToml(file: java.io.File) {
     check(
         loaderApiCount == 1 && loaderRangeCount == 1 && licenseCount == 1 && issueCount == 1 &&
             displayNameCount == 1 && displayUrlCount == 1 && minecraftRangeCount == 1 &&
-            architecturyRangeCount == 1 && descriptionCount == 1
+            otherDependencyCount == 0 && descriptionCount == 1
     ) {
         "Unexpected $loaderLabel metadata shape in $file (loaderApi=$loaderApiCount, " +
             "loaderRange=$loaderRangeCount, license=$licenseCount, " +
             "issues=$issueCount, name=$displayNameCount, URL=$displayUrlCount, " +
-            "minecraft=$minecraftRangeCount, architectury=$architecturyRangeCount, " +
+            "minecraft=$minecraftRangeCount, otherDependencies=$otherDependencyCount, " +
             "description=$descriptionCount)"
     }
     file.writeText(text, Charsets.UTF_8)

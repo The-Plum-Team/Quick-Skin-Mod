@@ -14,10 +14,6 @@ import com.quickskin.mod.networking.payloads.CooldownUpdatePayload;
 import com.quickskin.mod.server.data.ServerCooldownManager;
 import com.quickskin.mod.server.storage.ServerAppearanceStorage;
 import com.quickskin.mod.runtime.ServerRuntime;
-import dev.architectury.event.events.common.CommandRegistrationEvent;
-import dev.architectury.event.events.common.LifecycleEvent;
-import dev.architectury.event.events.common.PlayerEvent;
-import dev.architectury.event.events.common.TickEvent;
 //? if >=1.20.5 {
 import com.quickskin.mod.networking.payloads.SyncAppearancePayload;
 //?}
@@ -25,7 +21,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 /**
  * Common event handlers (runs on both client and server)
- * Uses Architectury's event system for cross-platform compatibility
+ * Listens through {@link ServerHooks}, which the loader project calls
  */
 public class CommonEvents {
     private static boolean initialized;
@@ -48,7 +44,7 @@ public class CommonEvents {
         }
 
         // Player joins server
-        PlayerEvent.PLAYER_JOIN.register(player -> GameCallbacks.guarded(
+        ServerHooks.PLAYER_JOIN.register(player -> GameCallbacks.guarded(
                 "prepare a player who joined the server", () -> {
             // Phase 5: Load player's saved appearance from server storage
             com.quickskin.mod.common.data.PlayerAppearance savedAppearance =
@@ -108,7 +104,7 @@ public class CommonEvents {
         }));
 
         // Player quits server
-        PlayerEvent.PLAYER_QUIT.register(player -> GameCallbacks.guarded(
+        ServerHooks.PLAYER_QUIT.register(player -> GameCallbacks.guarded(
                 "release a player who left the server", () -> {
             ServerPlayer serverPlayer = (ServerPlayer) player;
             serverRuntime.playerDisconnected(
@@ -119,7 +115,7 @@ public class CommonEvents {
 
         // Player respawns (after death)
         //? if <1.20.2 {
-        PlayerEvent.PLAYER_RESPAWN.register((player, conqueredEnd) -> GameCallbacks.guarded(
+        ServerHooks.PLAYER_RESPAWN.register(player -> GameCallbacks.guarded(
                 "send a player the appearances again after a respawn", () -> {
             if (player instanceof ServerPlayer) {
                 ServerPlayer serverPlayer = (ServerPlayer) player;
@@ -131,7 +127,7 @@ public class CommonEvents {
         //?}
 
         // Player changes dimension
-        PlayerEvent.CHANGE_DIMENSION.register((player, oldLevel, newLevel) -> GameCallbacks.guarded(
+        ServerHooks.PLAYER_CHANGED_DIMENSION.register(player -> GameCallbacks.guarded(
                 "send a player the appearances again after a dimension change", () -> {
             // Re-sync appearance if needed (sometimes skins don't transfer across dimensions)
             if (player instanceof ServerPlayer) {
@@ -143,24 +139,24 @@ public class CommonEvents {
             }
         }));
 
-        TickEvent.SERVER_POST.register(ServerNetworkHandler::tickTextureResponses);
-        TickEvent.SERVER_POST.register(MissingModNotice::tick);
+        ServerHooks.SERVER_TICK_END.register(ServerNetworkHandler::tickTextureResponses);
+        ServerHooks.SERVER_TICK_END.register(MissingModNotice::tick);
 
         // Admin commands: /quickskin nickname ...
-        CommandRegistrationEvent.EVENT.register(com.quickskin.mod.networking.QuickSkinCommands::register);
+        ServerHooks.COMMANDS.register(com.quickskin.mod.networking.QuickSkinCommands::register);
 
         // Server starting
-        LifecycleEvent.SERVER_STARTING.register(server -> {
+        ServerHooks.SERVER_STARTING.register(server -> {
             serverRuntime.start(server);
         });
 
         // Server stopping
-        LifecycleEvent.SERVER_STOPPING.register(server -> {
+        ServerHooks.SERVER_STOPPING.register(server -> {
             serverRuntime.prepareStop(server);
         });
 
         // Server stopped
-        LifecycleEvent.SERVER_STOPPED.register(server -> {
+        ServerHooks.SERVER_STOPPED.register(server -> {
             serverRuntime.stop(server);
         });
 

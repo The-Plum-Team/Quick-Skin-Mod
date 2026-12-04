@@ -5,7 +5,7 @@ import com.quickskin.mod.client.gui.widget.PlayerWidget;
 import com.quickskin.mod.client.services.LocalAssetManager;
 import com.quickskin.mod.client.services.PreviewAnimationState;
 import com.quickskin.mod.common.data.AssetMetadata;
-import dev.architectury.event.events.client.ClientGuiEvent;
+import com.quickskin.mod.client.hooks.ClientHooks;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -47,7 +47,7 @@ public final class MenuIntegration {
         initialized = true;
 
         // Screen init (after screen is initialized, before render)
-        ClientGuiEvent.INIT_POST.register((client, screenAccess) -> {
+        ClientHooks.SCREEN_INIT_POST.register(screenAccess -> {
             Screen screen = screenAccess.getScreen();
 
             // Determine screen type for all menu screens
@@ -511,7 +511,7 @@ public final class MenuIntegration {
          * the preview's own screen because FancyMenu's layout editor, a screen of its own, edits
          * this same widget.
          */
-        ClientGuiEvent.RENDER_PRE.register((screen, graphics, mouseX, mouseY, delta) -> {
+        ClientHooks.SCREEN_RENDER_PRE.register((screen, graphics, mouseX, mouseY) -> {
             PlayerWidget widget = playerWidget;
             if (widget != null) {
                 widget.publishLayoutBounds();
@@ -520,7 +520,7 @@ public final class MenuIntegration {
                     applyPreviewControlVisibility(shown);
                 }
             }
-            return dev.architectury.event.EventResult.pass();
+            return com.quickskin.mod.platform.HookResult.pass();
         });
 
         /*
@@ -554,7 +554,7 @@ public final class MenuIntegration {
          */
         //? if <1.21.6 {
         //?} else {
-        ClientGuiEvent.RENDER_POST.register((screen, graphics, mouseX, mouseY, delta) -> {
+        ClientHooks.SCREEN_RENDER_POST.register((screen, graphics, mouseX, mouseY) -> {
             PlayerWidget widget = playerWidget;
             if (widget != null && widget.hasDeferredPreview()) {
                 graphics.nextStratum();

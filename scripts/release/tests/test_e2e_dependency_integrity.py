@@ -34,11 +34,14 @@ def runtime_dependency_coordinates(matrix_path: Path) -> set[tuple[str, str, str
                     f"fabric-api-{version}.jar",
                 )
             )
-        module = f"architectury-{loader}"
-        version = runtime["architectury"]["version"]
-        coordinates.add(
-            ("dev.architectury", module, version, f"{module}-{version}.jar")
-        )
+        # Schema 2 installed Architectury API beside every artifact; from schema 3 no lane
+        # installs it (ADR 0020)
+        if data.get("schema_version") == 2:
+            module = f"architectury-{loader}"
+            version = runtime["architectury"]["version"]
+            coordinates.add(
+                ("dev.architectury", module, version, f"{module}-{version}.jar")
+            )
     return coordinates
 
 

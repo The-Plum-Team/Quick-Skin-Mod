@@ -178,9 +178,6 @@ dependencies {
     }
     "neoForge"("net.neoforged:neoforge:${versionProp("neoforge_version")}")
 
-    val modImpl = if (isNoRemap) "implementation" else "modImplementation"
-    modImpl("dev.architectury:architectury-neoforge:${versionProp("architectury_api_version")}")
-
     "common"(project.files(commonProject.tasks.named("jar")))
     "shadowBundle"(project.files(commonProject.tasks.named("transformProductionNeoForge")))
     "shadowBundle"("com.twelvemonkeys.imageio:imageio-webp:3.15.3")

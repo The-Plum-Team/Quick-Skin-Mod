@@ -21,8 +21,7 @@ feature or introducing a feature-to-assembly dependency.
 An overlay is appropriate for a bounded loader or native API replacement that cannot share the
 canonical implementation. Declare its route in the matrix and share the directory across every
 compatible target. Resources may have their own replacement without a Java copy. For example, the
-NeoForge Architectury bridge uses one `legacy26_1` directory for two targets, including tests of
-the pinned upstream bytecode. Its classes and mixin configuration are absent from later targets.
+NeoForge `legacy1_21_1` directory holds one mixin list for the seven targets from 1.20.6 to 1.21.5.
 
 Inspect the resulting plan and build one target while iterating:
 

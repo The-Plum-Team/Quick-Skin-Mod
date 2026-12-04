@@ -18,7 +18,6 @@ import com.quickskin.mod.networking.packets.PacketHelper;
 //?} else {
 import com.quickskin.mod.networking.payloads.*;
 //?}
-import dev.architectury.networking.NetworkManager;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -52,13 +51,13 @@ public class ClientNetworkHandler {
     /** Accepts only an acknowledgement tied to this exact live connection and hello nonce. */
     //? if <1.20.5 {
     public static void handleProtocolAck(
-            FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+            FriendlyByteBuf buf, PacketContext context) {
         long nonce = buf.readLong();
         ProtocolAcknowledgement acknowledgement = new ProtocolAcknowledgement(
                 buf.readBoolean(), buf.readInt(), buf.readLong(), buf.readInt(), buf.readInt());
     //?} else {
     public static void handleProtocolAck(
-            ProtocolAckPayload payload, NetworkManager.PacketContext context) {
+            ProtocolAckPayload payload, PacketContext context) {
         long nonce = payload.nonce();
         ProtocolAcknowledgement acknowledgement = payload.acknowledgement();
     //?}
@@ -85,7 +84,7 @@ public class ClientNetworkHandler {
      * Handles appearance sync from server
      */
     //? if <1.20.5 {
-    public static void handleSyncAppearance(FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+    public static void handleSyncAppearance(FriendlyByteBuf buf, PacketContext context) {
         UUID playerId = PacketHelper.readPlayerId(buf);
         String skinId = PacketHelper.readString(buf, TextureTransferLimits.MAX_APPEARANCE_ID_BYTES);
         String capeId = PacketHelper.readString(buf, TextureTransferLimits.MAX_APPEARANCE_ID_BYTES);
@@ -93,7 +92,7 @@ public class ClientNetworkHandler {
         org.slf4j.LoggerFactory.getLogger("QuickSkin-CPM").info(
                 "handleSyncAppearance: player={} skinId={} model={}", playerId, skinId, model);
     //?} else {
-    public static void handleSyncAppearance(SyncAppearancePayload payload, NetworkManager.PacketContext context) {
+    public static void handleSyncAppearance(SyncAppearancePayload payload, PacketContext context) {
     //?}
         Object sourceConnection = packetConnectionIdentity(context);
         if (sourceConnection == null || !isCurrentConnection(sourceConnection)
@@ -156,7 +155,7 @@ public class ClientNetworkHandler {
 
     //? if <1.20.5 {
     public static void handleSyncAppearanceV2(
-            FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+            FriendlyByteBuf buf, PacketContext context) {
         UUID receivedPlayerId = PacketHelper.readPlayerId(buf);
         String receivedSkinId = PacketHelper.readString(
                 buf, TextureTransferLimits.MAX_APPEARANCE_ID_BYTES);
@@ -165,7 +164,7 @@ public class ClientNetworkHandler {
         String receivedModel = PacketHelper.readString(buf, TextureTransferLimits.MAX_MODEL_BYTES);
     //?} else {
     public static void handleSyncAppearanceV2(
-            SyncAppearanceV2Payload payload, NetworkManager.PacketContext context) {
+            SyncAppearanceV2Payload payload, PacketContext context) {
         UUID receivedPlayerId = payload.playerId();
         String receivedSkinId = payload.skinId();
         String receivedCapeId = payload.capeId();
@@ -199,7 +198,7 @@ public class ClientNetworkHandler {
     /** An appearance with the elytra's own cape, from a server that negotiated elytra-texture. */
     //? if <1.20.5 {
     public static void handleSyncAppearanceElytra(
-            FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+            FriendlyByteBuf buf, PacketContext context) {
         UUID receivedPlayerId = PacketHelper.readPlayerId(buf);
         String receivedSkinId = PacketHelper.readString(
                 buf, TextureTransferLimits.MAX_APPEARANCE_ID_BYTES);
@@ -210,7 +209,7 @@ public class ClientNetworkHandler {
         String receivedModel = PacketHelper.readString(buf, TextureTransferLimits.MAX_MODEL_BYTES);
     //?} else {
     public static void handleSyncAppearanceElytra(
-            SyncAppearanceElytraPayload payload, NetworkManager.PacketContext context) {
+            SyncAppearanceElytraPayload payload, PacketContext context) {
         UUID receivedPlayerId = payload.playerId();
         String receivedSkinId = payload.skinId();
         String receivedCapeId = payload.capeId();
@@ -291,7 +290,7 @@ public class ClientNetworkHandler {
      * Handles texture data from server
      */
     //? if <1.20.5 {
-    public static void handleSendTexture(FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+    public static void handleSendTexture(FriendlyByteBuf buf, PacketContext context) {
         String textureType = PacketHelper.readString(buf, TextureTransferLimits.MAX_TEXTURE_TYPE_BYTES);
         String hash = PacketHelper.readString(buf, TextureTransferLimits.CONTENT_ID_LENGTH);
         // A 2.x server relays each stored texture whole; decoding it must not end the session.
@@ -300,7 +299,7 @@ public class ClientNetworkHandler {
         org.slf4j.LoggerFactory.getLogger("QuickSkin-CPM").info(
                 "handleSendTexture: type={} hash={} size={}", textureType, hash, imageData.length);
     //?} else {
-    public static void handleSendTexture(SendTexturePayload payload, NetworkManager.PacketContext context) {
+    public static void handleSendTexture(SendTexturePayload payload, PacketContext context) {
     //?}
         Object sourceConnection = packetConnectionIdentity(context);
         if (sourceConnection == null || !isCurrentConnection(sourceConnection)
@@ -365,7 +364,7 @@ public class ClientNetworkHandler {
 
     //? if <1.20.5 {
     public static void handleSendTextureV2(
-            FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+            FriendlyByteBuf buf, PacketContext context) {
         String receivedTextureType = PacketHelper.readString(
                 buf, TextureTransferLimits.MAX_TEXTURE_TYPE_BYTES);
         String receivedHash = PacketHelper.readString(
@@ -374,7 +373,7 @@ public class ClientNetworkHandler {
                 buf, TextureTransferLimits.MAX_DIRECT_TEXTURE_BYTES);
     //?} else {
     public static void handleSendTextureV2(
-            SendTextureV2Payload payload, NetworkManager.PacketContext context) {
+            SendTextureV2Payload payload, PacketContext context) {
         String receivedTextureType = payload.textureType();
         String receivedHash = payload.contentId();
         byte[] receivedImageData = payload.imageData();
@@ -431,11 +430,11 @@ public class ClientNetworkHandler {
      * Handles animation metadata from server
      */
     //? if <1.20.5 {
-    public static void handleSendAnimationMetadata(FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+    public static void handleSendAnimationMetadata(FriendlyByteBuf buf, PacketContext context) {
         String hash = PacketHelper.readString(buf, TextureTransferLimits.CONTENT_ID_LENGTH);
         String metadataJson = PacketHelper.readString(buf, TextureTransferLimits.MAX_JSON_BYTES);
     //?} else {
-    public static void handleSendAnimationMetadata(SendAnimationMetadataPayload payload, NetworkManager.PacketContext context) {
+    public static void handleSendAnimationMetadata(SendAnimationMetadataPayload payload, PacketContext context) {
     //?}
         //? if <1.20.5 {
         String receivedHash = hash;
@@ -478,14 +477,14 @@ public class ClientNetworkHandler {
 
     //? if <1.20.5 {
     public static void handleSendAnimationMetadataV2(
-            FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+            FriendlyByteBuf buf, PacketContext context) {
         String receivedHash = PacketHelper.readString(
                 buf, TextureTransferLimits.MAX_CONTENT_ID_BYTES);
         String receivedMetadataJson = PacketHelper.readString(
                 buf, TextureTransferLimits.MAX_JSON_BYTES);
     //?} else {
     public static void handleSendAnimationMetadataV2(
-            SendAnimationMetadataV2Payload payload, NetworkManager.PacketContext context) {
+            SendAnimationMetadataV2Payload payload, PacketContext context) {
         String receivedHash = payload.contentId();
         String receivedMetadataJson = payload.metadataJson();
     //?}
@@ -607,10 +606,10 @@ public class ClientNetworkHandler {
      * Handles server config sync (server sends full config to client on join)
      */
     //? if <1.20.5 {
-    public static void handleSyncServerConfig(FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+    public static void handleSyncServerConfig(FriendlyByteBuf buf, PacketContext context) {
         String configJson = PacketHelper.readString(buf, TextureTransferLimits.MAX_JSON_BYTES);
     //?} else {
-    public static void handleSyncServerConfig(SyncServerConfigPayload payload, NetworkManager.PacketContext context) {
+    public static void handleSyncServerConfig(SyncServerConfigPayload payload, PacketContext context) {
     //?}
         //? if <1.20.5 {
         String receivedConfigJson = configJson;
@@ -732,14 +731,14 @@ public class ClientNetworkHandler {
      * Handles texture chunk from server (for large textures)
      */
     //? if <1.20.5 {
-    public static void handleSendTextureChunk(FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+    public static void handleSendTextureChunk(FriendlyByteBuf buf, PacketContext context) {
         String hash = buf.readUtf(TextureTransferLimits.CONTENT_ID_LENGTH);
         String textureType = buf.readUtf(TextureTransferLimits.MAX_TEXTURE_TYPE_BYTES);
         int chunkIndex = buf.readInt();
         int totalChunks = buf.readInt();
         byte[] chunkData = buf.readByteArray(TextureTransferLimits.MAX_WIRE_CHUNK_BYTES);
     //?} else {
-    public static void handleSendTextureChunk(SendTextureChunkPayload payload, NetworkManager.PacketContext context) {
+    public static void handleSendTextureChunk(SendTextureChunkPayload payload, PacketContext context) {
     //?}
         Object sourceConnection = packetConnectionIdentity(context);
         if (sourceConnection == null || !isCurrentConnection(sourceConnection)
@@ -778,7 +777,7 @@ public class ClientNetworkHandler {
 
     //? if <1.20.5 {
     public static void handleSendTextureChunkV2(
-            FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+            FriendlyByteBuf buf, PacketContext context) {
         String receivedHash = buf.readUtf(TextureTransferLimits.MAX_CONTENT_ID_BYTES);
         String receivedTextureType = buf.readUtf(TextureTransferLimits.MAX_TEXTURE_TYPE_BYTES);
         int receivedChunkIndex = buf.readInt();
@@ -786,7 +785,7 @@ public class ClientNetworkHandler {
         byte[] receivedChunkData = buf.readByteArray(TextureTransferLimits.MAX_WIRE_CHUNK_BYTES);
     //?} else {
     public static void handleSendTextureChunkV2(
-            SendTextureChunkV2Payload payload, NetworkManager.PacketContext context) {
+            SendTextureChunkV2Payload payload, PacketContext context) {
         String receivedHash = payload.contentId();
         String receivedTextureType = payload.textureType();
         int receivedChunkIndex = payload.chunkIndex();
@@ -828,10 +827,10 @@ public class ClientNetworkHandler {
      * Handles cooldown update from server
      */
     //? if <1.20.5 {
-    public static void handleCooldownUpdate(FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+    public static void handleCooldownUpdate(FriendlyByteBuf buf, PacketContext context) {
         long cooldownEndTime = buf.readLong();
         //?} else {
-    public static void handleCooldownUpdate(CooldownUpdatePayload payload, NetworkManager.PacketContext context) {
+    public static void handleCooldownUpdate(CooldownUpdatePayload payload, PacketContext context) {
     //?}
         Object sourceConnection = packetConnectionIdentity(context);
         if (sourceConnection == null || !isCurrentConnection(sourceConnection)
@@ -850,12 +849,12 @@ public class ClientNetworkHandler {
     /** Completes only the exact retryable appearance snapshot request for this connection. */
     //? if <1.20.5 {
     public static void handleAppearanceSnapshotComplete(
-            FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+            FriendlyByteBuf buf, PacketContext context) {
         long requestId = buf.readLong();
     //?} else {
     public static void handleAppearanceSnapshotComplete(
             AppearanceSnapshotCompletePayload payload,
-            NetworkManager.PacketContext context) {
+            PacketContext context) {
     //?}
         Object sourceConnection = packetConnectionIdentity(context);
         if (sourceConnection == null || !isCurrentConnection(sourceConnection)
@@ -884,14 +883,14 @@ public class ClientNetworkHandler {
 
     /** The server's answer to this session's latest nickname request. */
     //? if <1.20.5 {
-    public static void handleNicknameResult(FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+    public static void handleNicknameResult(FriendlyByteBuf buf, PacketContext context) {
         int requestId = buf.readInt();
         int statusCode = buf.readUnsignedByte();
         String nickname = PacketHelper.readString(buf, TextureTransferLimits.MAX_NICKNAME_CHARS);
         long retryAfterMillis = buf.readLong();
     //?} else {
     public static void handleNicknameResult(
-            NicknameResultPayload payload, NetworkManager.PacketContext context) {
+            NicknameResultPayload payload, PacketContext context) {
         int requestId = payload.requestId();
         int statusCode = payload.status();
         String nickname = payload.nickname();
@@ -914,7 +913,7 @@ public class ClientNetworkHandler {
 
     /** The nicknames of players on the server, which name tags show instead of their names. */
     //? if <1.20.5 {
-    public static void handleSyncNicknames(FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+    public static void handleSyncNicknames(FriendlyByteBuf buf, PacketContext context) {
         int count = buf.readInt();
         if (count < 0 || count > TextureTransferLimits.MAX_NICKNAME_ENTRIES) return;
         java.util.List<NicknameEntry> entries = new java.util.ArrayList<>(count);
@@ -925,7 +924,7 @@ public class ClientNetworkHandler {
         }
     //?} else {
     public static void handleSyncNicknames(
-            SyncNicknamesPayload payload, NetworkManager.PacketContext context) {
+            SyncNicknamesPayload payload, PacketContext context) {
         java.util.List<NicknameEntry> entries = payload.entries();
     //?}
         Object sourceConnection = packetConnectionIdentity(context);
@@ -960,12 +959,12 @@ public class ClientNetworkHandler {
      * spend a window of their own, never the appearance packets' control budget.
      */
     //? if <1.20.5 {
-    public static void handleSyncImmersivePose(FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+    public static void handleSyncImmersivePose(FriendlyByteBuf buf, PacketContext context) {
         java.util.UUID playerId = PacketHelper.readPlayerId(buf);
         ImmersivePose pose = ImmersivePoseCodec.read(buf);
     //?} else {
     public static void handleSyncImmersivePose(
-            SyncImmersivePosePayload payload, NetworkManager.PacketContext context) {
+            SyncImmersivePosePayload payload, PacketContext context) {
         java.util.UUID playerId = payload.playerId();
         ImmersivePose pose = payload.pose();
     //?}
@@ -993,12 +992,12 @@ public class ClientNetworkHandler {
 
     /** The skin an admin gave the local player on this server ({@code ""}: none any more). */
     //? if <1.20.5 {
-    public static void handleAssignedSkin(FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+    public static void handleAssignedSkin(FriendlyByteBuf buf, PacketContext context) {
         String skinId = PacketHelper.readString(buf, TextureTransferLimits.MAX_APPEARANCE_ID_BYTES);
         String model = PacketHelper.readString(buf, TextureTransferLimits.MAX_MODEL_BYTES);
     //?} else {
     public static void handleAssignedSkin(
-            AssignedSkinPayload payload, NetworkManager.PacketContext context) {
+            AssignedSkinPayload payload, PacketContext context) {
         String skinId = payload.skinId();
         String model = payload.model();
     //?}
@@ -1017,13 +1016,13 @@ public class ClientNetworkHandler {
 
     /** The server's answer to a skin request this admin's client made. */
     //? if <1.20.5 {
-    public static void handleSkinAdminResult(FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+    public static void handleSkinAdminResult(FriendlyByteBuf buf, PacketContext context) {
         int requestId = buf.readInt();
         int statusCode = buf.readUnsignedByte();
         int count = buf.readInt();
     //?} else {
     public static void handleSkinAdminResult(
-            SkinAdminResultPayload payload, NetworkManager.PacketContext context) {
+            SkinAdminResultPayload payload, PacketContext context) {
         int requestId = payload.requestId();
         int statusCode = payload.status();
         int count = payload.count();
@@ -1041,7 +1040,7 @@ public class ClientNetworkHandler {
 
     /** The server's skin pool and who has an assigned skin, for an admin's client. */
     //? if <1.20.5 {
-    public static void handleSkinAdminState(FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+    public static void handleSkinAdminState(FriendlyByteBuf buf, PacketContext context) {
         int poolSize = buf.readInt();
         if (poolSize < 0 || poolSize > TextureTransferLimits.MAX_POOL_SKINS) return;
         java.util.List<PoolSkinEntry> pool = new java.util.ArrayList<>(poolSize);
@@ -1057,7 +1056,7 @@ public class ClientNetworkHandler {
         for (int i = 0; i < assignedSize; i++) assigned.add(PacketHelper.readPlayerId(buf));
     //?} else {
     public static void handleSkinAdminState(
-            SkinAdminStatePayload payload, NetworkManager.PacketContext context) {
+            SkinAdminStatePayload payload, PacketContext context) {
         java.util.List<PoolSkinEntry> pool = payload.pool();
         java.util.List<java.util.UUID> assigned = payload.assigned();
     //?}
@@ -1154,7 +1153,7 @@ public class ClientNetworkHandler {
         return minecraft == null ? null : minecraft.getConnection();
     }
 
-    private static Object packetConnectionIdentity(NetworkManager.PacketContext context) {
+    private static Object packetConnectionIdentity(PacketContext context) {
         if (context instanceof ExplicitConnectionPacketContext explicit) {
             return explicit.connectionIdentity();
         }
@@ -1166,7 +1165,7 @@ public class ClientNetworkHandler {
     }
 
     /** Packet context used only by compatibility bridges that own an exact fake connection. */
-    public interface ExplicitConnectionPacketContext extends NetworkManager.PacketContext {
+    public interface ExplicitConnectionPacketContext extends PacketContext {
         Object connectionIdentity();
     }
 

@@ -26,6 +26,7 @@ Accepted project decisions:
 - [ADR 0017: Hide armour pieces from everyone](0017-hide-armour-pieces-from-everyone.md)
 - [ADR 0018: Give the elytra a cape of their own](0018-give-the-elytra-a-cape-of-their-own.md)
 - [ADR 0019: Show immersive poses to other players](0019-show-immersive-poses-to-other-players.md)
+- [ADR 0020: Own the loader layer instead of depending on Architectury API](0020-own-the-loader-layer.md)
 
 An ADR records the evidence and trade-offs behind a decision. Operational instructions remain in
 the focused human and AI documentation linked from the repository root. A later decision marks an

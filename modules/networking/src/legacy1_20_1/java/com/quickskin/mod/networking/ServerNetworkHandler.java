@@ -16,7 +16,6 @@ import com.quickskin.mod.server.storage.ServerAnimationCache;
 import com.quickskin.mod.server.storage.ServerAppearanceStorage;
 import com.quickskin.mod.server.storage.ServerTextureCache;
 import com.quickskin.mod.server.storage.TextureChunkAssembler;
-import dev.architectury.networking.NetworkManager;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -108,7 +107,7 @@ public class ServerNetworkHandler {
     }
 
     private static boolean acceptLegacyPacket(
-            ServerPlayer player, NetworkManager.PacketContext context) {
+            ServerPlayer player, PacketContext context) {
         ProtocolSessions.LegacyAdmission admission = ProtocolSessions.getInstance()
                 .acceptLegacyClient(player.getUUID(), player.connection);
         if (admission.accepted() && admission.becameReady()) {
@@ -124,13 +123,13 @@ public class ServerNetworkHandler {
     }
 
     private static boolean acceptSharedPacket(
-            ServerPlayer player, NetworkManager.PacketContext context) {
+            ServerPlayer player, PacketContext context) {
         ProtocolProfile profile = ProtocolNetwork.profile(player);
         return profile.negotiated() || acceptLegacyPacket(player, context);
     }
 
     public static void handleProtocolHello(
-            FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+            FriendlyByteBuf buf, PacketContext context) {
         long nonce = buf.readLong();
         ProtocolOffer offer = new ProtocolOffer(
                 buf.readInt(), buf.readInt(), buf.readLong(), buf.readInt(), buf.readInt());
@@ -157,7 +156,7 @@ public class ServerNetworkHandler {
     }
 
     public static void handleUpdateAppearanceV2(
-            FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+            FriendlyByteBuf buf, PacketContext context) {
         UUID playerId = PacketHelper.readPlayerId(buf);
         String skinId = PacketHelper.readString(buf, TextureTransferLimits.MAX_APPEARANCE_ID_BYTES);
         String capeId = PacketHelper.readString(buf, TextureTransferLimits.MAX_APPEARANCE_ID_BYTES);
@@ -184,7 +183,7 @@ public class ServerNetworkHandler {
 
     /** An appearance with the elytra's own cape, from a session that negotiated elytra-texture. */
     public static void handleUpdateAppearanceElytra(
-            FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+            FriendlyByteBuf buf, PacketContext context) {
         UUID playerId = PacketHelper.readPlayerId(buf);
         String skinId = PacketHelper.readString(buf, TextureTransferLimits.MAX_APPEARANCE_ID_BYTES);
         String capeId = PacketHelper.readString(buf, TextureTransferLimits.MAX_APPEARANCE_ID_BYTES);
@@ -213,7 +212,7 @@ public class ServerNetworkHandler {
     }
 
     public static void handleRequestTextureV2(
-            FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+            FriendlyByteBuf buf, PacketContext context) {
         UUID playerId = PacketHelper.readPlayerId(buf);
         String textureType = PacketHelper.readString(buf, TextureTransferLimits.MAX_TEXTURE_TYPE_BYTES);
         String contentId = PacketHelper.readString(buf, TextureTransferLimits.MAX_CONTENT_ID_BYTES);
@@ -235,7 +234,7 @@ public class ServerNetworkHandler {
     }
 
     public static void handleTextureChunkV2(
-            FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+            FriendlyByteBuf buf, PacketContext context) {
         String contentId = PacketHelper.readString(buf, TextureTransferLimits.MAX_CONTENT_ID_BYTES);
         String textureType = PacketHelper.readString(buf, TextureTransferLimits.MAX_TEXTURE_TYPE_BYTES);
         int chunkIndex = buf.readInt();
@@ -263,7 +262,7 @@ public class ServerNetworkHandler {
     }
 
     public static void handleUploadAnimationMetadataV2(
-            FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+            FriendlyByteBuf buf, PacketContext context) {
         String contentId = PacketHelper.readString(buf, TextureTransferLimits.MAX_CONTENT_ID_BYTES);
         String metadataJson = PacketHelper.readString(buf, TextureTransferLimits.MAX_JSON_BYTES);
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
@@ -288,7 +287,7 @@ public class ServerNetworkHandler {
 
     /** A Quick Skin client reports a user-initiated upload to its own Mojang account. */
     public static void handleAccountSkinChanged(
-            FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+            FriendlyByteBuf buf, PacketContext context) {
         UUID reportedPlayerId = PacketHelper.readPlayerId(buf);
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
         if (!AccountSkinRefreshRequests.admits(sender, reportedPlayerId)
@@ -303,7 +302,7 @@ public class ServerNetworkHandler {
 
     /** A Quick Skin client asks for its own cosmetic nickname ({@code ""}: none). */
     public static void handleSetNickname(
-            FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+            FriendlyByteBuf buf, PacketContext context) {
         UUID reportedPlayerId = PacketHelper.readPlayerId(buf);
         int requestId = buf.readInt();
         String nickname = PacketHelper.readString(buf, TextureTransferLimits.MAX_NICKNAME_CHARS);
@@ -319,7 +318,7 @@ public class ServerNetworkHandler {
     }
 
     /** A Quick Skin client says which of its own armour pieces it hides from everyone. */
-    public static void handleArmorVisibility(FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+    public static void handleArmorVisibility(FriendlyByteBuf buf, PacketContext context) {
         UUID reportedPlayerId = PacketHelper.readPlayerId(buf);
         int hidden = buf.readUnsignedByte();
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
@@ -333,7 +332,7 @@ public class ServerNetworkHandler {
     }
 
     /** A Quick Skin client says what pose its player plays while its immersive skin menu is open. */
-    public static void handleImmersivePose(FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+    public static void handleImmersivePose(FriendlyByteBuf buf, PacketContext context) {
         UUID reportedPlayerId = PacketHelper.readPlayerId(buf);
         int sequence = buf.readInt();
         ImmersivePose pose = ImmersivePoseCodec.read(buf);
@@ -347,7 +346,7 @@ public class ServerNetworkHandler {
     }
 
     /** An admin's Quick Skin client hands out skins or keeps the skin pool. */
-    public static void handleSkinAdmin(FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+    public static void handleSkinAdmin(FriendlyByteBuf buf, PacketContext context) {
         int requestId = buf.readInt();
         SkinAdminAction action = SkinAdminAction.fromCode(buf.readUnsignedByte());
         int count = buf.readInt();
@@ -373,7 +372,7 @@ public class ServerNetworkHandler {
      * Handles skin/cape upload from client
      * Packet format: UUID (player) + String (textureType) + byte[] (imageData)
      */
-    public static void handleUploadTexture(FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+    public static void handleUploadTexture(FriendlyByteBuf buf, PacketContext context) {
         // Read data from buffer
         UUID playerId = PacketHelper.readPlayerId(buf);
         String textureType = PacketHelper.readString(buf, TextureTransferLimits.MAX_TEXTURE_TYPE_BYTES);
@@ -401,7 +400,7 @@ public class ServerNetworkHandler {
      * Handles appearance update from client
      * Packet format: UUID (player) + String (skinId) + String (capeId) + String (model)
      */
-    public static void handleUpdateAppearance(FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+    public static void handleUpdateAppearance(FriendlyByteBuf buf, PacketContext context) {
         UUID playerId = PacketHelper.readPlayerId(buf);
         String skinId = PacketHelper.readString(buf, TextureTransferLimits.MAX_APPEARANCE_ID_BYTES);
         String capeId = PacketHelper.readString(buf, TextureTransferLimits.MAX_APPEARANCE_ID_BYTES);
@@ -435,7 +434,7 @@ public class ServerNetworkHandler {
      * Handles texture request from client
      * Packet format: UUID (player) + String (textureType) + String (hash)
      */
-    public static void handleRequestTexture(FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+    public static void handleRequestTexture(FriendlyByteBuf buf, PacketContext context) {
         UUID playerId = PacketHelper.readPlayerId(buf);
         String textureType = PacketHelper.readString(buf, TextureTransferLimits.MAX_TEXTURE_TYPE_BYTES);
         String hash = PacketHelper.readString(buf, TextureTransferLimits.CONTENT_ID_LENGTH);
@@ -468,7 +467,7 @@ public class ServerNetworkHandler {
      * Handles chunked texture upload from client
      * Packet format: String (hash) + String (textureType) + int (chunkIndex) + int (totalChunks) + byte[] (chunkData)
      */
-    public static void handleTextureChunk(FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+    public static void handleTextureChunk(FriendlyByteBuf buf, PacketContext context) {
         String hash = PacketHelper.readString(buf, TextureTransferLimits.CONTENT_ID_LENGTH);
         String textureType = PacketHelper.readString(buf, TextureTransferLimits.MAX_TEXTURE_TYPE_BYTES);
         int chunkIndex = buf.readInt();
@@ -505,7 +504,7 @@ public class ServerNetworkHandler {
 
     /** Handles a retryable request for a complete, paced appearance roster. */
     public static void handleRequestAppearanceSnapshot(
-            FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+            FriendlyByteBuf buf, PacketContext context) {
         UUID playerId = buf.readUUID();
         long requestId = buf.readLong();
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
@@ -645,7 +644,7 @@ public class ServerNetworkHandler {
      * Handles animation metadata upload from client
      * Packet format: String (hash) + String (metadataJson)
      */
-    public static void handleUploadAnimationMetadata(FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+    public static void handleUploadAnimationMetadata(FriendlyByteBuf buf, PacketContext context) {
         String hash = PacketHelper.readString(buf, TextureTransferLimits.CONTENT_ID_LENGTH);
         String metadataJson = PacketHelper.readString(buf, TextureTransferLimits.MAX_JSON_BYTES);
 
@@ -676,7 +675,7 @@ public class ServerNetworkHandler {
      * Handles server config update from admin client
      * Packet format: String (key) + boolean (value)
      */
-    public static void handleUpdateServerConfig(FriendlyByteBuf buf, NetworkManager.PacketContext context) {
+    public static void handleUpdateServerConfig(FriendlyByteBuf buf, PacketContext context) {
         String key = PacketHelper.readString(buf, TextureTransferLimits.MAX_CONFIG_KEY_BYTES);
         boolean value = buf.readBoolean();
         ServerPlayer sender = (ServerPlayer) context.getPlayer();
