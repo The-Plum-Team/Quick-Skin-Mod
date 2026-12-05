@@ -16,6 +16,7 @@ public class QuickSkinFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         AccessoryCapeVisibility.use(wearer -> LivingEntityFeatureRenderEvents.ALLOW_CAPE_RENDER.invoker().allowCapeRender(wearer));
+        com.quickskin.mod.client.hooks.ClientLoader.install(new FabricClientLoader());
         QuickSkinClient.init();
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> QuickSkinClient.close());
     }

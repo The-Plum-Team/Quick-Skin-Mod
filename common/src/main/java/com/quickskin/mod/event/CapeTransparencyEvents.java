@@ -1,7 +1,6 @@
 package com.quickskin.mod.event;
 
 import com.quickskin.mod.common.util.TextureAlphaDetector;
-import dev.architectury.registry.ReloadListenerRegistry;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 //? if <1.21.11 {
@@ -9,7 +8,6 @@ import net.minecraft.resources.ResourceLocation;
 //?} else {
 import net.minecraft.resources.Identifier;
 //?}
-import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.minecraft.server.packs.resources.ResourceManager;
 //? if <1.21.2 {
@@ -33,7 +31,8 @@ public class CapeTransparencyEvents implements PreparableReloadListener {
     //?}
 
     public static void register() {
-        ReloadListenerRegistry.register(PackType.CLIENT_RESOURCES, new CapeTransparencyEvents(), LISTENER_ID);
+        com.quickskin.mod.client.hooks.ClientLoader.get().registerReloadListener(
+                LISTENER_ID.getNamespace(), LISTENER_ID.getPath(), new CapeTransparencyEvents());
     }
 
     @Override

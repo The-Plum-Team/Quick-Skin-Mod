@@ -9,12 +9,11 @@ import com.quickskin.mod.common.event.PlayerAppearanceUpdateEvent;
 import com.quickskin.mod.common.event.ServerConfigSyncEvent;
 import com.quickskin.mod.common.event.SkinTexturesReloadedEvent;
 import com.quickskin.mod.runtime.ClientRuntime;
-import dev.architectury.event.EventResult;
-import dev.architectury.event.events.client.ClientGuiEvent;
-import dev.architectury.event.events.client.ClientPlayerEvent;
-import dev.architectury.event.events.client.ClientRawInputEvent;
-import dev.architectury.event.events.client.ClientScreenInputEvent;
-import dev.architectury.event.events.client.ClientTickEvent;
+import com.quickskin.mod.client.hooks.ClientHooks;
+import com.quickskin.mod.client.hooks.ClientLoader;
+//? if <1.20.2 {
+import com.quickskin.mod.platform.HookResult;
+//?}
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -63,10 +62,12 @@ public class ClientEvents {
         com.quickskin.mod.client.services.CpmLookArbiter.bindLiveSession(
                 () -> !com.quickskin.mod.client.compat.ReplayModHelper.isInReplay());
 
+        // The loader's events call the hooks registered below
+        ClientLoader.get().bindHooks();
         CapeTransparencyEvents.register();
 
         // Client tick (fires every game tick, ~20 times per second)
-        ClientTickEvent.CLIENT_POST.register(client -> {
+        ClientHooks.CLIENT_TICK_END.register(client -> {
             // The session user is not readable from every platform's client entry point, so retry
             // the own-skin bootstrap from the first tick that runs. It disarms itself once started.
             PlayerOwnSkinBootstrap.ensurePlayerOwnSkinExists();
@@ -91,7 +92,7 @@ public class ClientEvents {
         PlayerOwnSkinBootstrap.ensurePlayerOwnSkinExists();
 
         // Player joins world (client-side)
-        ClientPlayerEvent.CLIENT_PLAYER_JOIN.register(player -> GameCallbacks.guarded(
+        ClientHooks.PLAYER_JOIN.register(player -> GameCallbacks.guarded(
                 "set up its session for the world being joined", () -> {
             clientRuntime.beginSession(
                     player != null ? player.getUUID() : null,
@@ -110,7 +111,7 @@ public class ClientEvents {
         }));
 
         // Player quits world (client-side)
-        ClientPlayerEvent.CLIENT_PLAYER_QUIT.register(player -> GameCallbacks.guarded(
+        ClientHooks.PLAYER_QUIT.register(player -> GameCallbacks.guarded(
                 "end its session for the world being left", () -> {
             boolean ended = clientRuntime.endSession(
                     player != null ? player.getUUID() : null,
@@ -125,7 +126,7 @@ public class ClientEvents {
         }));
 
         // Respawn event (player dies and respawns)
-        ClientPlayerEvent.CLIENT_PLAYER_RESPAWN.register((oldPlayer, newPlayer) -> GameCallbacks.guarded(
+        ClientHooks.PLAYER_RESPAWN.register((oldPlayer, newPlayer) -> GameCallbacks.guarded(
                 "put the saved look back after a respawn", () -> {
 
             // Re-apply appearance after respawn
@@ -139,45 +140,22 @@ public class ClientEvents {
         com.quickskin.mod.client.gui.fan.FavouritesFanIntegration.init();
 
         //? if <1.20.2 {
-        ClientScreenInputEvent.MOUSE_RELEASED_PRE.register((client, screen, mouseX, mouseY, button) -> {
+        // A drag of the preview ends wherever the mouse is let go, so the preview hears of the
+        // release here. The screen still hears of it too: the skin menu takes a click on an
+        // armour piece at the release. Fabric keeps an interrupted release from the screen
+        // (Forge only one interrupted as false), which left the piece on there.
+        ClientHooks.SCREEN_MOUSE_RELEASED_PRE.register((client, screen, mouseX, mouseY, button) -> {
             com.quickskin.mod.client.gui.widget.PlayerWidget activeWidget =
                 com.quickskin.mod.client.gui.widget.PlayerWidget.getActiveInteractionWidget();
-        //?} else {
-        // Debug screen toggle (F3)
-            //? if <1.21.9 {
-        ClientScreenInputEvent.KEY_PRESSED_PRE.register((client, screen, keyCode, scanCode, modifiers) -> {
-            //?} else {
-        ClientScreenInputEvent.KEY_PRESSED_PRE.register((client, screen, keyEvent) -> {
-            //?}
-            // This event is for screen key presses
-            // Keybinds are handled separately in KeybindRegistry
-            return EventResult.pass();
-        });
-        //?}
-
-            //? if <1.20.2 {
-            // A drag of the preview ends wherever the mouse is let go, so the preview hears of the
-            // release here. The screen still hears of it too: the skin menu takes a click on an
-            // armour piece at the release. Fabric keeps an interrupted release from the screen
-            // (Forge only one interrupted as false), which left the piece on there.
             if (activeWidget != null && activeWidget.isInteracting()) {
                 activeWidget.mouseReleased(mouseX, mouseY, button);
             }
-            //?} else {
-        // Raw input (for global keybinds outside of screens)
-            //? if <1.21.9 {
-        ClientRawInputEvent.KEY_PRESSED.register((client, keyCode, scanCode, action, modifiers) -> {
-            //?} else {
-        ClientRawInputEvent.KEY_PRESSED.register((client, action, keyEvent) -> {
-            //?}
-            // Keybinds will be registered separately
-            // This is for raw key detection if needed
-            //?}
-            return EventResult.pass();
+            return HookResult.pass();
         });
+        //?}
 
         // CPM cache invalidation must happen after HUD extraction, including hidden HUDs.
-        ClientGuiEvent.RENDER_HUD.register((guiGraphics, tickDelta) -> {
+        ClientHooks.HUD_RENDER.register((guiGraphics, tickDelta) -> {
             if (getCurrentScreen(Minecraft.getInstance()) == null) {
                 com.quickskin.mod.client.compat.CPMCompatIntegration.onRenderedFrameBoundary();
             }

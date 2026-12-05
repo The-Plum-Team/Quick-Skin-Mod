@@ -1659,6 +1659,7 @@ class WorkflowSecurityTest(unittest.TestCase):
                 "essential",
                 "replaymod",
                 "fancymenu",
+                "architectury",
             },
             {item["id"] for item in contract["mods"]},
         )

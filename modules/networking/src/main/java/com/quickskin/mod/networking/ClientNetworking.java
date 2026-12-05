@@ -3,13 +3,12 @@ package com.quickskin.mod.networking;
 //? if >=1.20.5 {
 import com.quickskin.mod.networking.payloads.*;
 //?}
-import dev.architectury.networking.NetworkManager;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 
 /**
  * Client-side networking initialization
- * Registers client-side packet receivers (S2C) - Architectury 13.x for MC 1.21.1
+ * Registers client-side packet receivers (S2C) with the loader
  */
 @Environment(EnvType.CLIENT)
 public class ClientNetworking {
@@ -20,9 +19,8 @@ public class ClientNetworking {
      */
     public static void init() {
         // Register S2C (Server to Client) payload receivers
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(),
-            //? if <1.20.5 {
+        LoaderNetwork network = LoaderNetwork.get();
+        network.registerClientbound(//? if <1.20.5 {
             ModNetworking.SYNC_APPEARANCE,
             //?} else {
             SyncAppearancePayload.TYPE,
@@ -31,9 +29,7 @@ public class ClientNetworking {
             ClientNetworkHandler::handleSyncAppearance
         );
 
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(),
-            //? if <1.20.5 {
+        network.registerClientbound(//? if <1.20.5 {
             ModNetworking.SEND_TEXTURE,
             //?} else {
             SendTexturePayload.TYPE,
@@ -42,9 +38,7 @@ public class ClientNetworking {
             ClientNetworkHandler::handleSendTexture
         );
 
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(),
-            //? if <1.20.5 {
+        network.registerClientbound(//? if <1.20.5 {
             ModNetworking.SEND_TEXTURE_CHUNK,
             //?} else {
             SendTextureChunkPayload.TYPE,
@@ -53,9 +47,7 @@ public class ClientNetworking {
             ClientNetworkHandler::handleSendTextureChunk
         );
 
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(),
-            //? if <1.20.5 {
+        network.registerClientbound(//? if <1.20.5 {
             ModNetworking.SEND_ANIMATION_METADATA,
             //?} else {
             SendAnimationMetadataPayload.TYPE,
@@ -64,9 +56,7 @@ public class ClientNetworking {
             ClientNetworkHandler::handleSendAnimationMetadata
         );
 
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(),
-            //? if <1.20.5 {
+        network.registerClientbound(//? if <1.20.5 {
             ModNetworking.SYNC_SERVER_CONFIG,
             //?} else {
             SyncServerConfigPayload.TYPE,
@@ -75,9 +65,7 @@ public class ClientNetworking {
             ClientNetworkHandler::handleSyncServerConfig
         );
 
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(),
-            //? if <1.20.5 {
+        network.registerClientbound(//? if <1.20.5 {
             ModNetworking.COOLDOWN_UPDATE,
             //?} else {
             CooldownUpdatePayload.TYPE,
@@ -86,9 +74,7 @@ public class ClientNetworking {
             ClientNetworkHandler::handleCooldownUpdate
         );
 
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(),
-            //? if <1.20.5 {
+        network.registerClientbound(//? if <1.20.5 {
             ModNetworking.APPEARANCE_SNAPSHOT_COMPLETE,
             //?} else {
             AppearanceSnapshotCompletePayload.TYPE,
@@ -98,42 +84,30 @@ public class ClientNetworking {
         );
 
         //? if >=1.20.5 {
-        NetworkManager.registerReceiver(
-                NetworkManager.s2c(), ProtocolAckPayload.TYPE,
+        network.registerClientbound(ProtocolAckPayload.TYPE,
                 ProtocolAckPayload.CODEC, ClientNetworkHandler::handleProtocolAck);
-        NetworkManager.registerReceiver(
-                NetworkManager.s2c(), SyncAppearanceV2Payload.TYPE,
+        network.registerClientbound(SyncAppearanceV2Payload.TYPE,
                 SyncAppearanceV2Payload.CODEC, ClientNetworkHandler::handleSyncAppearanceV2);
-        NetworkManager.registerReceiver(
-                NetworkManager.s2c(), SendTextureV2Payload.TYPE,
+        network.registerClientbound(SendTextureV2Payload.TYPE,
                 SendTextureV2Payload.CODEC, ClientNetworkHandler::handleSendTextureV2);
-        NetworkManager.registerReceiver(
-                NetworkManager.s2c(), SendTextureChunkV2Payload.TYPE,
+        network.registerClientbound(SendTextureChunkV2Payload.TYPE,
                 SendTextureChunkV2Payload.CODEC, ClientNetworkHandler::handleSendTextureChunkV2);
-        NetworkManager.registerReceiver(
-                NetworkManager.s2c(), SendAnimationMetadataV2Payload.TYPE,
+        network.registerClientbound(SendAnimationMetadataV2Payload.TYPE,
                 SendAnimationMetadataV2Payload.CODEC,
                 ClientNetworkHandler::handleSendAnimationMetadataV2);
-        NetworkManager.registerReceiver(
-                NetworkManager.s2c(), NicknameResultPayload.TYPE,
+        network.registerClientbound(NicknameResultPayload.TYPE,
                 NicknameResultPayload.CODEC, ClientNetworkHandler::handleNicknameResult);
-        NetworkManager.registerReceiver(
-                NetworkManager.s2c(), SyncNicknamesPayload.TYPE,
+        network.registerClientbound(SyncNicknamesPayload.TYPE,
                 SyncNicknamesPayload.CODEC, ClientNetworkHandler::handleSyncNicknames);
-        NetworkManager.registerReceiver(
-                NetworkManager.s2c(), AssignedSkinPayload.TYPE,
+        network.registerClientbound(AssignedSkinPayload.TYPE,
                 AssignedSkinPayload.CODEC, ClientNetworkHandler::handleAssignedSkin);
-        NetworkManager.registerReceiver(
-                NetworkManager.s2c(), SkinAdminResultPayload.TYPE,
+        network.registerClientbound(SkinAdminResultPayload.TYPE,
                 SkinAdminResultPayload.CODEC, ClientNetworkHandler::handleSkinAdminResult);
-        NetworkManager.registerReceiver(
-                NetworkManager.s2c(), SkinAdminStatePayload.TYPE,
+        network.registerClientbound(SkinAdminStatePayload.TYPE,
                 SkinAdminStatePayload.CODEC, ClientNetworkHandler::handleSkinAdminState);
-        NetworkManager.registerReceiver(
-                NetworkManager.s2c(), SyncAppearanceElytraPayload.TYPE,
+        network.registerClientbound(SyncAppearanceElytraPayload.TYPE,
                 SyncAppearanceElytraPayload.CODEC, ClientNetworkHandler::handleSyncAppearanceElytra);
-        NetworkManager.registerReceiver(
-                NetworkManager.s2c(), SyncImmersivePosePayload.TYPE,
+        network.registerClientbound(SyncImmersivePosePayload.TYPE,
                 SyncImmersivePosePayload.CODEC, ClientNetworkHandler::handleSyncImmersivePose);
         //?}
 

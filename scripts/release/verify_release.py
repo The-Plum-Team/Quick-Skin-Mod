@@ -81,6 +81,11 @@ def dependency_by_id(metadata: dict[str, Any], mod_id: str) -> dict[str, Any]:
     return matches[0]
 
 
+# Quick Skin reaches every loader through its own layer (ADR 0020): no manifest may name
+# Architectury API, as a requirement or otherwise.
+ARCHITECTURY_MOD_IDS = frozenset({"architectury"})
+
+
 def has_dependency(metadata: dict[str, Any], mod_id: str) -> bool:
     dependencies = metadata.get("dependencies", {}).get("quickskin", [])
     return any(entry.get("modId") == mod_id for entry in dependencies)
@@ -111,8 +116,8 @@ def verify_fabric_metadata(
         "Fabric Minecraft range disagrees with release matrix",
     )
     require(
-        depends.get("architectury") == artifact["metadata"].get("architectury"),
-        "Fabric Architectury range disagrees with release matrix",
+        not any(key in ARCHITECTURY_MOD_IDS for key in (*depends, *metadata.get("recommends", {}))),
+        "Fabric metadata names Architectury API, which no Quick Skin artifact needs",
     )
     require(
         depends.get("fabricloader") == artifact["metadata"]["loader"],
@@ -185,17 +190,10 @@ def verify_fml_metadata(
         mc.get("versionRange") == artifact["metadata_range"],
         "FML Minecraft range disagrees with release matrix",
     )
-    if "architectury" in artifact["metadata"]:
-        require(
-            dependency_by_id(metadata, "architectury").get("versionRange")
-            == artifact["metadata"]["architectury"],
-            "FML Architectury range disagrees with release matrix",
-        )
-    else:
-        require(
-            not has_dependency(metadata, "architectury"),
-            "FML metadata declares Architectury, which the release matrix does not",
-        )
+    require(
+        not any(has_dependency(metadata, mod_id) for mod_id in ARCHITECTURY_MOD_IDS),
+        "FML metadata names Architectury API, which no Quick Skin artifact needs",
+    )
     require(artifact["loader"] in {"forge", "neoforge"}, "unsupported FML loader")
     loader_dependency = artifact["loader"]
     loader_metadata = dependency_by_id(metadata, loader_dependency)

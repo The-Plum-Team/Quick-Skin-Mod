@@ -143,24 +143,17 @@ def extract_branch_facts(data: Mapping[str, Any]) -> BranchFacts:
                 )
                 + "`"
             )
-        architectury = _mapping(
-            runtime.get("architectury"), name=f"runtime {node}.architectury"
-        )
-        pieces.append(
-            "Architectury API `"
-            + _non_empty_string(
-                architectury.get("version"),
-                name=f"runtime {node}.architectury.version",
+        # Only historical branches installed Architectury API in their packaged runtime; from
+        # schema 3 a row's version is a Forge build input, not a runtime pin (ADR 0020)
+        if release_matrix.architectury_required(data):
+            architectury = _mapping(
+                runtime.get("architectury"), name=f"runtime {node}.architectury"
             )
-            + "`"
-        )
-        compatibility_patch = runtime.get("compatibility_patch")
-        if compatibility_patch is not None:
             pieces.append(
-                "compatibility patch `"
+                "Architectury API `"
                 + _non_empty_string(
-                    compatibility_patch,
-                    name=f"runtime {node}.compatibility_patch",
+                    architectury.get("version"),
+                    name=f"runtime {node}.architectury.version",
                 )
                 + "`"
             )

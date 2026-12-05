@@ -1,7 +1,6 @@
 //? if >=1.20.5 && <26.1 {
 package com.quickskin.mod.networking;
 
-import dev.architectury.networking.NetworkManager;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -19,22 +18,22 @@ public final class PayloadNetworkTransport implements NetworkTransport {
 
     @Override
     public boolean canServerReceive(CustomPacketPayload.Type<?> type) {
-        return NetworkManager.canServerReceive(type);
+        return LoaderNetwork.get().canServerReceive(type);
     }
 
     @Override
     public boolean canPlayerReceive(ServerPlayer player, CustomPacketPayload.Type<?> type) {
-        return NetworkManager.canPlayerReceive(player, type);
+        return LoaderNetwork.get().canPlayerReceive(player, type);
     }
 
     @Override
     public void sendToServer(CustomPacketPayload payload) {
-        NetworkManager.sendToServer(payload);
+        LoaderNetwork.get().sendToServer(payload);
     }
 
     @Override
     public void sendToPlayer(ServerPlayer player, CustomPacketPayload payload) {
-        NetworkManager.sendToPlayer(player, payload);
+        LoaderNetwork.get().sendToPlayer(player, payload);
     }
 }
 //?}

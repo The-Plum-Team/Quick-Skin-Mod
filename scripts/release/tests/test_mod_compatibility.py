@@ -61,7 +61,7 @@ class ModCompatibilityContractTest(unittest.TestCase):
         path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
         return path
 
-    def test_lock_declares_only_the_seven_supported_integrations(self) -> None:
+    def test_lock_declares_only_the_eight_supported_integrations(self) -> None:
         contract = mod_compatibility.load_contract(self.contract_path)
 
         self.assertEqual(
@@ -73,11 +73,12 @@ class ModCompatibilityContractTest(unittest.TestCase):
                 "essential",
                 "replaymod",
                 "fancymenu",
+                "architectury",
             },
             {item.id for item in contract.mods},
         )
         self.assertNotIn("player-armor-stands", {item.id for item in contract.mods})
-        self.assertEqual(138, sum(len(item.artifacts) for item in contract.mods))
+        self.assertEqual(165, sum(len(item.artifacts) for item in contract.mods))
         cpm = contract.mod("cpm")
         self.assertIsNotNone(cpm.multiplayer)
         self.assertEqual(("compatibility-cpm",), cpm.additional_execution_profiles)
@@ -152,6 +153,51 @@ class ModCompatibilityContractTest(unittest.TestCase):
                     self.assertTrue(locked_file.url.startswith("https://cdn.modrinth.com/data/"))
                     self.assertRegex(locked_file.sha256, r"^[0-9a-f]{64}$")
                     self.assertRegex(locked_file.sha512, r"^[0-9a-f]{128}$")
+
+    def test_architectury_is_installed_everywhere_it_can_start_beside_quick_skin(self) -> None:
+        # Not a Quick Skin integration: the lane proves where Quick Skin's packets go when
+        # another mod brings Architectury API (ADR 0020), so it runs on both sides and repeats
+        # the clean smoke scenes rather than selecting its own references or remote scenarios.
+        contract = mod_compatibility.load_contract(self.contract_path)
+        architectury = contract.mod("architectury")
+        self.assertEqual("lhGA9TYQ", architectury.project_id)
+        self.assertEqual("client-and-server", architectury.install_on)
+        self.assertEqual(("fabric", "forge", "neoforge"), architectury.loaders)
+        self.assertEqual(("P7dR8mSH",), architectury.provided_dependencies)
+        self.assertEqual((), architectury.locked_dependencies)
+        self.assertIsNone(architectury.multiplayer)
+        self.assertIsNone(architectury.reference_captures)
+        self.assertEqual((), architectury.additional_execution_profiles)
+        self.assertEqual(
+            {
+                ("26.1", "neoforge"),
+                ("26.1.1", "neoforge"),
+                ("26.1.2", "fabric"),
+                ("26.1.2", "neoforge"),
+                ("26.2", "fabric"),
+                ("26.2", "neoforge"),
+                ("26.3", "neoforge"),
+            },
+            {(item.runtime_version, item.loader) for item in architectury.excluded_lanes},
+        )
+        forge = mod_compatibility.resolve_lane(
+            contract,
+            mod_id="architectury",
+            artifact_node="forge-1.20.1",
+            runtime_version="1.20.1",
+            loader="forge",
+        )
+        self.assertEqual("9.2.14+forge", forge.artifact.version_number)
+        plan = mod_compatibility.build_plan(
+            ROOT / "release" / "release-matrix.json", self.contract_path
+        )
+        lanes = {
+            lane["artifact_node"]
+            for lane in plan["runnable"]
+            if lane["compatibility_mod"] == "architectury"
+        }
+        self.assertIn("forge-1.20.1", lanes)
+        self.assertEqual(32, len(lanes))
 
     def test_fancymenu_locks_konkrete_and_melody_beside_every_artifact(self) -> None:
         contract = mod_compatibility.load_contract(self.contract_path)
@@ -1175,7 +1221,12 @@ class ModCompatibilityContractTest(unittest.TestCase):
                     compatibility_mod.review_regions.apply_local_skin_with_mod,
                     applied,
                 )
-                self.assertNotEqual(generic_applied, applied)
+                if compatibility_mod.id == "architectury":
+                    # Its checkpoints repeat phase0-smoke's scenes on purpose, so an exact match
+                    # of the authored regions inherits the clean pair's verdict.
+                    self.assertEqual((generic_baseline, generic_applied), (baseline, applied))
+                else:
+                    self.assertNotEqual(generic_applied, applied)
 
                 if compatibility_mod.multiplayer is not None:
                     remote = mod_compatibility_visual._compatibility_review_regions(

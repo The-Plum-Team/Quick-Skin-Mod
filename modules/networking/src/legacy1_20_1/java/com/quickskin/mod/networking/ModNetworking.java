@@ -6,7 +6,6 @@ import com.quickskin.mod.networking.protocol.ProtocolAcknowledgement;
 import com.quickskin.mod.networking.protocol.ProtocolOffer;
 import com.quickskin.mod.networking.protocol.ProtocolProfile;
 import com.quickskin.mod.networking.protocol.ProtocolSessions;
-import dev.architectury.networking.NetworkManager;
 import io.netty.buffer.Unpooled;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
@@ -124,170 +123,117 @@ public class ModNetworking implements NetworkTransport {
     @Override
     public void init() {
         // Register server-side packet receivers (C2S)
-        NetworkManager.registerReceiver(
-            NetworkManager.c2s(),
-            UPLOAD_SKIN,
+        LoaderNetwork.get().registerServerbound(UPLOAD_SKIN,
             ServerNetworkHandler::handleUploadTexture
         );
 
-        NetworkManager.registerReceiver(
-            NetworkManager.c2s(),
-            UPLOAD_CAPE,
+        LoaderNetwork.get().registerServerbound(UPLOAD_CAPE,
             ServerNetworkHandler::handleUploadTexture
         );
 
-        NetworkManager.registerReceiver(
-            NetworkManager.c2s(),
-            UPDATE_APPEARANCE,
+        LoaderNetwork.get().registerServerbound(UPDATE_APPEARANCE,
             ServerNetworkHandler::handleUpdateAppearance
         );
 
-        NetworkManager.registerReceiver(
-            NetworkManager.c2s(),
-            REQUEST_TEXTURE,
+        LoaderNetwork.get().registerServerbound(REQUEST_TEXTURE,
             ServerNetworkHandler::handleRequestTexture
         );
 
-        NetworkManager.registerReceiver(
-            NetworkManager.c2s(),
-            REQUEST_APPEARANCE_SNAPSHOT,
+        LoaderNetwork.get().registerServerbound(REQUEST_APPEARANCE_SNAPSHOT,
             ServerNetworkHandler::handleRequestAppearanceSnapshot
         );
 
-        NetworkManager.registerReceiver(
-            NetworkManager.c2s(),
-            UPLOAD_ANIMATION_METADATA,
+        LoaderNetwork.get().registerServerbound(UPLOAD_ANIMATION_METADATA,
             ServerNetworkHandler::handleUploadAnimationMetadata
         );
 
-        NetworkManager.registerReceiver(
-            NetworkManager.c2s(),
-            TEXTURE_CHUNK,
+        LoaderNetwork.get().registerServerbound(TEXTURE_CHUNK,
             ServerNetworkHandler::handleTextureChunk
         );
 
-        NetworkManager.registerReceiver(
-            NetworkManager.c2s(),
-            UPDATE_SERVER_CONFIG,
+        LoaderNetwork.get().registerServerbound(UPDATE_SERVER_CONFIG,
             ServerNetworkHandler::handleUpdateServerConfig
         );
 
-        NetworkManager.registerReceiver(
-            NetworkManager.c2s(), PROTOCOL_HELLO, ServerNetworkHandler::handleProtocolHello);
-        NetworkManager.registerReceiver(
-            NetworkManager.c2s(), UPDATE_APPEARANCE_V2,
+        LoaderNetwork.get().registerServerbound(PROTOCOL_HELLO, ServerNetworkHandler::handleProtocolHello);
+        LoaderNetwork.get().registerServerbound(UPDATE_APPEARANCE_V2,
             ServerNetworkHandler::handleUpdateAppearanceV2);
-        NetworkManager.registerReceiver(
-            NetworkManager.c2s(), REQUEST_TEXTURE_V2,
+        LoaderNetwork.get().registerServerbound(REQUEST_TEXTURE_V2,
             ServerNetworkHandler::handleRequestTextureV2);
-        NetworkManager.registerReceiver(
-            NetworkManager.c2s(), TEXTURE_CHUNK_V2,
+        LoaderNetwork.get().registerServerbound(TEXTURE_CHUNK_V2,
             ServerNetworkHandler::handleTextureChunkV2);
-        NetworkManager.registerReceiver(
-            NetworkManager.c2s(), UPLOAD_ANIMATION_METADATA_V2,
+        LoaderNetwork.get().registerServerbound(UPLOAD_ANIMATION_METADATA_V2,
             ServerNetworkHandler::handleUploadAnimationMetadataV2);
-        NetworkManager.registerReceiver(
-            NetworkManager.c2s(), ACCOUNT_SKIN_CHANGED,
+        LoaderNetwork.get().registerServerbound(ACCOUNT_SKIN_CHANGED,
             ServerNetworkHandler::handleAccountSkinChanged);
-        NetworkManager.registerReceiver(
-            NetworkManager.c2s(), SET_NICKNAME, ServerNetworkHandler::handleSetNickname);
-        NetworkManager.registerReceiver(
-            NetworkManager.c2s(), SKIN_ADMIN, ServerNetworkHandler::handleSkinAdmin);
-        NetworkManager.registerReceiver(
-            NetworkManager.c2s(), ARMOR_VISIBILITY, ServerNetworkHandler::handleArmorVisibility);
-        NetworkManager.registerReceiver(
-            NetworkManager.c2s(), UPDATE_APPEARANCE_ELYTRA, ServerNetworkHandler::handleUpdateAppearanceElytra);
-        NetworkManager.registerReceiver(
-            NetworkManager.c2s(), IMMERSIVE_POSE, ServerNetworkHandler::handleImmersivePose);
+        LoaderNetwork.get().registerServerbound(SET_NICKNAME, ServerNetworkHandler::handleSetNickname);
+        LoaderNetwork.get().registerServerbound(SKIN_ADMIN, ServerNetworkHandler::handleSkinAdmin);
+        LoaderNetwork.get().registerServerbound(ARMOR_VISIBILITY, ServerNetworkHandler::handleArmorVisibility);
+        LoaderNetwork.get().registerServerbound(UPDATE_APPEARANCE_ELYTRA, ServerNetworkHandler::handleUpdateAppearanceElytra);
+        LoaderNetwork.get().registerServerbound(IMMERSIVE_POSE, ServerNetworkHandler::handleImmersivePose);
 
     }
 
     @Override
     public void initClient() {
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(),
-            SYNC_APPEARANCE,
+        LoaderNetwork.get().registerClientbound(SYNC_APPEARANCE,
             ClientNetworkHandler::handleSyncAppearance
         );
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(),
-            SEND_TEXTURE,
+        LoaderNetwork.get().registerClientbound(SEND_TEXTURE,
             ClientNetworkHandler::handleSendTexture
         );
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(),
-            SEND_TEXTURE_CHUNK,
+        LoaderNetwork.get().registerClientbound(SEND_TEXTURE_CHUNK,
             ClientNetworkHandler::handleSendTextureChunk
         );
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(),
-            SEND_ANIMATION_METADATA,
+        LoaderNetwork.get().registerClientbound(SEND_ANIMATION_METADATA,
             ClientNetworkHandler::handleSendAnimationMetadata
         );
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(),
-            SYNC_SERVER_CONFIG,
+        LoaderNetwork.get().registerClientbound(SYNC_SERVER_CONFIG,
             ClientNetworkHandler::handleSyncServerConfig
         );
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(),
-            COOLDOWN_UPDATE,
+        LoaderNetwork.get().registerClientbound(COOLDOWN_UPDATE,
             ClientNetworkHandler::handleCooldownUpdate
         );
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(),
-            APPEARANCE_SNAPSHOT_COMPLETE,
+        LoaderNetwork.get().registerClientbound(APPEARANCE_SNAPSHOT_COMPLETE,
             ClientNetworkHandler::handleAppearanceSnapshotComplete
         );
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(), PROTOCOL_ACK, ClientNetworkHandler::handleProtocolAck);
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(), SYNC_APPEARANCE_V2,
+        LoaderNetwork.get().registerClientbound(PROTOCOL_ACK, ClientNetworkHandler::handleProtocolAck);
+        LoaderNetwork.get().registerClientbound(SYNC_APPEARANCE_V2,
             ClientNetworkHandler::handleSyncAppearanceV2);
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(), SEND_TEXTURE_V2,
+        LoaderNetwork.get().registerClientbound(SEND_TEXTURE_V2,
             ClientNetworkHandler::handleSendTextureV2);
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(), SEND_TEXTURE_CHUNK_V2,
+        LoaderNetwork.get().registerClientbound(SEND_TEXTURE_CHUNK_V2,
             ClientNetworkHandler::handleSendTextureChunkV2);
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(), SEND_ANIMATION_METADATA_V2,
+        LoaderNetwork.get().registerClientbound(SEND_ANIMATION_METADATA_V2,
             ClientNetworkHandler::handleSendAnimationMetadataV2);
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(), NICKNAME_RESULT, ClientNetworkHandler::handleNicknameResult);
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(), SYNC_NICKNAMES, ClientNetworkHandler::handleSyncNicknames);
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(), ASSIGNED_SKIN, ClientNetworkHandler::handleAssignedSkin);
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(), SKIN_ADMIN_RESULT, ClientNetworkHandler::handleSkinAdminResult);
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(), SKIN_ADMIN_STATE, ClientNetworkHandler::handleSkinAdminState);
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(), SYNC_APPEARANCE_ELYTRA, ClientNetworkHandler::handleSyncAppearanceElytra);
-        NetworkManager.registerReceiver(
-            NetworkManager.s2c(), SYNC_IMMERSIVE_POSE, ClientNetworkHandler::handleSyncImmersivePose);
+        LoaderNetwork.get().registerClientbound(NICKNAME_RESULT, ClientNetworkHandler::handleNicknameResult);
+        LoaderNetwork.get().registerClientbound(SYNC_NICKNAMES, ClientNetworkHandler::handleSyncNicknames);
+        LoaderNetwork.get().registerClientbound(ASSIGNED_SKIN, ClientNetworkHandler::handleAssignedSkin);
+        LoaderNetwork.get().registerClientbound(SKIN_ADMIN_RESULT, ClientNetworkHandler::handleSkinAdminResult);
+        LoaderNetwork.get().registerClientbound(SKIN_ADMIN_STATE, ClientNetworkHandler::handleSkinAdminState);
+        LoaderNetwork.get().registerClientbound(SYNC_APPEARANCE_ELYTRA, ClientNetworkHandler::handleSyncAppearanceElytra);
+        LoaderNetwork.get().registerClientbound(SYNC_IMMERSIVE_POSE, ClientNetworkHandler::handleSyncImmersivePose);
     }
 
     @Override
     public boolean canServerReceiveAppearance() {
-        return NetworkManager.canServerReceive(UPDATE_APPEARANCE);
+        return LoaderNetwork.get().canServerReceive(UPDATE_APPEARANCE);
     }
 
     @Override
     public boolean canServerReceiveAppearanceSnapshot() {
-        return NetworkManager.canServerReceive(REQUEST_APPEARANCE_SNAPSHOT);
+        return LoaderNetwork.get().canServerReceive(REQUEST_APPEARANCE_SNAPSHOT);
     }
 
     @Override
     public boolean canServerReceiveProtocolHello() {
-        return NetworkManager.canServerReceive(PROTOCOL_HELLO);
+        return LoaderNetwork.get().canServerReceive(PROTOCOL_HELLO);
     }
 
     @Override
     public boolean canServerReceiveLegacyProtocol() {
-        return NetworkManager.canServerReceive(UPDATE_APPEARANCE)
-                && NetworkManager.canServerReceive(REQUEST_TEXTURE);
+        return LoaderNetwork.get().canServerReceive(UPDATE_APPEARANCE)
+                && LoaderNetwork.get().canServerReceive(REQUEST_TEXTURE);
     }
 
     @Override
@@ -309,7 +255,7 @@ public class ModNetworking implements NetworkTransport {
                     ModNetworking.APPEARANCE_SNAPSHOT_COMPLETE;
             case PROTOCOL_ACK -> ModNetworking.PROTOCOL_ACK;
         };
-        return NetworkManager.canPlayerReceive(player, channel);
+        return LoaderNetwork.get().canPlayerReceive(player, channel);
     }
 
     @Override
@@ -338,7 +284,7 @@ public class ModNetworking implements NetworkTransport {
     @Override
     public void sendAppearanceToServer(
             UUID playerId, String skinId, String capeId, String model) {
-        NetworkManager.sendToServer(
+        LoaderNetwork.get().sendToServer(
                 UPDATE_APPEARANCE,
                 PacketHelper.createUpdateAppearancePacket(playerId, skinId, capeId, model));
     }
@@ -352,7 +298,7 @@ public class ModNetworking implements NetworkTransport {
         buffer.writeInt(chunkIndex);
         buffer.writeInt(totalChunks);
         buffer.writeByteArray(chunkData);
-        NetworkManager.sendToServer(TEXTURE_CHUNK, buffer);
+        LoaderNetwork.get().sendToServer(TEXTURE_CHUNK, buffer);
     }
 
     @Override
@@ -360,19 +306,19 @@ public class ModNetworking implements NetworkTransport {
         FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
         buffer.writeUtf(hash);
         PacketHelper.writeAnimationMetadata(buffer, metadataJson);
-        NetworkManager.sendToServer(UPLOAD_ANIMATION_METADATA, buffer);
+        LoaderNetwork.get().sendToServer(UPLOAD_ANIMATION_METADATA, buffer);
     }
 
     @Override
     public void requestTextureFromServer(UUID playerId, String textureType, String hash) {
-        NetworkManager.sendToServer(
+        LoaderNetwork.get().sendToServer(
                 REQUEST_TEXTURE,
                 PacketHelper.createRequestTexturePacket(playerId, textureType, hash));
     }
 
     @Override
     public void requestAppearanceSnapshotFromServer(UUID playerId, long requestId) {
-        NetworkManager.sendToServer(
+        LoaderNetwork.get().sendToServer(
                 REQUEST_APPEARANCE_SNAPSHOT,
                 PacketHelper.createRequestAppearanceSnapshotPacket(playerId, requestId));
     }
@@ -382,7 +328,7 @@ public class ModNetworking implements NetworkTransport {
         FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
         buffer.writeUtf(key);
         buffer.writeBoolean(value);
-        NetworkManager.sendToServer(UPDATE_SERVER_CONFIG, buffer);
+        LoaderNetwork.get().sendToServer(UPDATE_SERVER_CONFIG, buffer);
     }
 
     @Override
@@ -394,13 +340,13 @@ public class ModNetworking implements NetworkTransport {
         buffer.writeLong(offer.capabilityMask());
         buffer.writeInt(offer.maximumTextureBytes());
         buffer.writeInt(offer.maximumChunkBytes());
-        NetworkManager.sendToServer(PROTOCOL_HELLO, buffer);
+        LoaderNetwork.get().sendToServer(PROTOCOL_HELLO, buffer);
     }
 
     @Override
     public void sendAppearanceWithElytraToServer(
             UUID playerId, String skinId, String capeId, String elytraId, String model) {
-        NetworkManager.sendToServer(
+        LoaderNetwork.get().sendToServer(
                 UPDATE_APPEARANCE_ELYTRA,
                 PacketHelper.createAppearanceWithElytraPacket(playerId, skinId, capeId, elytraId, model));
     }
@@ -408,7 +354,7 @@ public class ModNetworking implements NetworkTransport {
     @Override
     public void sendAppearanceV2ToServer(
             UUID playerId, String skinId, String capeId, String model) {
-        NetworkManager.sendToServer(
+        LoaderNetwork.get().sendToServer(
                 UPDATE_APPEARANCE_V2,
                 PacketHelper.createUpdateAppearancePacket(playerId, skinId, capeId, model));
     }
@@ -423,7 +369,7 @@ public class ModNetworking implements NetworkTransport {
         buffer.writeInt(chunkIndex);
         buffer.writeInt(totalChunks);
         buffer.writeByteArray(chunkData);
-        NetworkManager.sendToServer(TEXTURE_CHUNK_V2, buffer);
+        LoaderNetwork.get().sendToServer(TEXTURE_CHUNK_V2, buffer);
     }
 
     @Override
@@ -431,7 +377,7 @@ public class ModNetworking implements NetworkTransport {
         FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
         buffer.writeUtf(contentId, TextureTransferLimits.MAX_CONTENT_ID_BYTES);
         PacketHelper.writeAnimationMetadata(buffer, metadataJson);
-        NetworkManager.sendToServer(UPLOAD_ANIMATION_METADATA_V2, buffer);
+        LoaderNetwork.get().sendToServer(UPLOAD_ANIMATION_METADATA_V2, buffer);
     }
 
     @Override
@@ -441,14 +387,14 @@ public class ModNetworking implements NetworkTransport {
         buffer.writeUUID(playerId);
         buffer.writeUtf(textureType, TextureTransferLimits.MAX_TEXTURE_TYPE_BYTES);
         buffer.writeUtf(contentId, TextureTransferLimits.MAX_CONTENT_ID_BYTES);
-        NetworkManager.sendToServer(REQUEST_TEXTURE_V2, buffer);
+        LoaderNetwork.get().sendToServer(REQUEST_TEXTURE_V2, buffer);
     }
 
     @Override
     public void sendAccountSkinChangedToServer(UUID playerId) {
         FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
         buffer.writeUUID(playerId);
-        NetworkManager.sendToServer(ACCOUNT_SKIN_CHANGED, buffer);
+        LoaderNetwork.get().sendToServer(ACCOUNT_SKIN_CHANGED, buffer);
     }
 
     @Override
@@ -457,7 +403,7 @@ public class ModNetworking implements NetworkTransport {
         buffer.writeUUID(playerId);
         buffer.writeInt(requestId);
         buffer.writeUtf(nickname, TextureTransferLimits.MAX_NICKNAME_CHARS);
-        NetworkManager.sendToServer(SET_NICKNAME, buffer);
+        LoaderNetwork.get().sendToServer(SET_NICKNAME, buffer);
     }
 
     @Override
@@ -465,7 +411,7 @@ public class ModNetworking implements NetworkTransport {
         FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
         buffer.writeUUID(playerId);
         buffer.writeByte(hidden);
-        NetworkManager.sendToServer(ARMOR_VISIBILITY, buffer);
+        LoaderNetwork.get().sendToServer(ARMOR_VISIBILITY, buffer);
     }
 
     @Override
@@ -474,7 +420,7 @@ public class ModNetworking implements NetworkTransport {
         buffer.writeUUID(playerId);
         buffer.writeInt(sequence);
         ImmersivePoseCodec.write(buffer, pose);
-        NetworkManager.sendToServer(IMMERSIVE_POSE, buffer);
+        LoaderNetwork.get().sendToServer(IMMERSIVE_POSE, buffer);
     }
 
     @Override
@@ -482,7 +428,7 @@ public class ModNetworking implements NetworkTransport {
         FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
         buffer.writeUUID(playerId);
         ImmersivePoseCodec.write(buffer, pose);
-        NetworkManager.sendToPlayer(player, SYNC_IMMERSIVE_POSE, buffer);
+        LoaderNetwork.get().sendToPlayer(player, SYNC_IMMERSIVE_POSE, buffer);
     }
 
     @Override
@@ -499,7 +445,7 @@ public class ModNetworking implements NetworkTransport {
         buffer.writeUtf(skinId, TextureTransferLimits.MAX_APPEARANCE_ID_BYTES);
         buffer.writeUtf(model, TextureTransferLimits.MAX_MODEL_BYTES);
         buffer.writeUtf(name, TextureTransferLimits.MAX_POOL_SKIN_NAME_CHARS);
-        NetworkManager.sendToServer(SKIN_ADMIN, buffer);
+        LoaderNetwork.get().sendToServer(SKIN_ADMIN, buffer);
     }
 
     @Override
@@ -507,7 +453,7 @@ public class ModNetworking implements NetworkTransport {
         FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
         buffer.writeUtf(skinId, TextureTransferLimits.MAX_APPEARANCE_ID_BYTES);
         buffer.writeUtf(model, TextureTransferLimits.MAX_MODEL_BYTES);
-        NetworkManager.sendToPlayer(player, ASSIGNED_SKIN, buffer);
+        LoaderNetwork.get().sendToPlayer(player, ASSIGNED_SKIN, buffer);
     }
 
     @Override
@@ -516,7 +462,7 @@ public class ModNetworking implements NetworkTransport {
         buffer.writeInt(requestId);
         buffer.writeByte(status);
         buffer.writeInt(count);
-        NetworkManager.sendToPlayer(player, SKIN_ADMIN_RESULT, buffer);
+        LoaderNetwork.get().sendToPlayer(player, SKIN_ADMIN_RESULT, buffer);
     }
 
     @Override
@@ -534,7 +480,7 @@ public class ModNetworking implements NetworkTransport {
         }
         buffer.writeInt(assigned.size());
         for (UUID playerId : assigned) buffer.writeUUID(playerId);
-        NetworkManager.sendToPlayer(player, SKIN_ADMIN_STATE, buffer);
+        LoaderNetwork.get().sendToPlayer(player, SKIN_ADMIN_STATE, buffer);
     }
 
     @Override
@@ -545,7 +491,7 @@ public class ModNetworking implements NetworkTransport {
         buffer.writeByte(status);
         buffer.writeUtf(nickname, TextureTransferLimits.MAX_NICKNAME_CHARS);
         buffer.writeLong(retryAfterMillis);
-        NetworkManager.sendToPlayer(player, NICKNAME_RESULT, buffer);
+        LoaderNetwork.get().sendToPlayer(player, NICKNAME_RESULT, buffer);
     }
 
     @Override
@@ -559,20 +505,20 @@ public class ModNetworking implements NetworkTransport {
             buffer.writeUUID(entry.playerId());
             buffer.writeUtf(entry.nickname(), TextureTransferLimits.MAX_NICKNAME_CHARS);
         }
-        NetworkManager.sendToPlayer(player, SYNC_NICKNAMES, buffer);
+        LoaderNetwork.get().sendToPlayer(player, SYNC_NICKNAMES, buffer);
     }
 
     @Override
     public void sendCooldownToPlayer(ServerPlayer player, long cooldownEndTime) {
         FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
         buffer.writeLong(cooldownEndTime);
-        NetworkManager.sendToPlayer(player, COOLDOWN_UPDATE, buffer);
+        LoaderNetwork.get().sendToPlayer(player, COOLDOWN_UPDATE, buffer);
     }
 
     @Override
     public void sendTextureToPlayer(
             ServerPlayer player, String textureType, String hash, byte[] imageData) {
-        NetworkManager.sendToPlayer(
+        LoaderNetwork.get().sendToPlayer(
                 player, SEND_TEXTURE,
                 PacketHelper.createSendTexturePacket(textureType, hash, imageData));
     }
@@ -587,13 +533,13 @@ public class ModNetworking implements NetworkTransport {
         buffer.writeInt(chunkIndex);
         buffer.writeInt(totalChunks);
         buffer.writeByteArray(chunkData);
-        NetworkManager.sendToPlayer(player, SEND_TEXTURE_CHUNK, buffer);
+        LoaderNetwork.get().sendToPlayer(player, SEND_TEXTURE_CHUNK, buffer);
     }
 
     @Override
     public void sendAppearanceToPlayer(
             ServerPlayer player, UUID playerId, String skinId, String capeId, String model) {
-        NetworkManager.sendToPlayer(
+        LoaderNetwork.get().sendToPlayer(
                 player, SYNC_APPEARANCE,
                 PacketHelper.createSyncAppearancePacket(playerId, skinId, capeId, model));
     }
@@ -601,14 +547,14 @@ public class ModNetworking implements NetworkTransport {
     @Override
     public void sendAnimationMetadataToPlayer(
             ServerPlayer player, String hash, String metadataJson) {
-        NetworkManager.sendToPlayer(
+        LoaderNetwork.get().sendToPlayer(
                 player, SEND_ANIMATION_METADATA,
                 PacketHelper.createSendAnimationMetadataPacket(hash, metadataJson));
     }
 
     @Override
     public void sendServerConfigToPlayer(ServerPlayer player, String configJson) {
-        NetworkManager.sendToPlayer(
+        LoaderNetwork.get().sendToPlayer(
                 player, SYNC_SERVER_CONFIG,
                 PacketHelper.createSyncServerConfigPacket(configJson));
     }
@@ -616,7 +562,7 @@ public class ModNetworking implements NetworkTransport {
     @Override
     public void sendAppearanceSnapshotCompleteToPlayer(
             ServerPlayer player, long requestId) {
-        NetworkManager.sendToPlayer(
+        LoaderNetwork.get().sendToPlayer(
                 player, APPEARANCE_SNAPSHOT_COMPLETE,
                 PacketHelper.createAppearanceSnapshotCompletePacket(requestId));
     }
@@ -631,7 +577,7 @@ public class ModNetworking implements NetworkTransport {
         buffer.writeLong(acknowledgement.capabilityMask());
         buffer.writeInt(acknowledgement.maximumTextureBytes());
         buffer.writeInt(acknowledgement.maximumChunkBytes());
-        NetworkManager.sendToPlayer(player, PROTOCOL_ACK, buffer);
+        LoaderNetwork.get().sendToPlayer(player, PROTOCOL_ACK, buffer);
     }
 
     @Override
@@ -641,7 +587,7 @@ public class ModNetworking implements NetworkTransport {
         buffer.writeUtf(textureType, TextureTransferLimits.MAX_TEXTURE_TYPE_BYTES);
         buffer.writeUtf(contentId, TextureTransferLimits.MAX_CONTENT_ID_BYTES);
         buffer.writeByteArray(imageData);
-        NetworkManager.sendToPlayer(player, SEND_TEXTURE_V2, buffer);
+        LoaderNetwork.get().sendToPlayer(player, SEND_TEXTURE_V2, buffer);
     }
 
     @Override
@@ -654,13 +600,13 @@ public class ModNetworking implements NetworkTransport {
         buffer.writeInt(chunkIndex);
         buffer.writeInt(totalChunks);
         buffer.writeByteArray(chunkData);
-        NetworkManager.sendToPlayer(player, SEND_TEXTURE_CHUNK_V2, buffer);
+        LoaderNetwork.get().sendToPlayer(player, SEND_TEXTURE_CHUNK_V2, buffer);
     }
 
     @Override
     public void sendAppearanceWithElytraToPlayer(
             ServerPlayer player, UUID playerId, String skinId, String capeId, String elytraId, String model) {
-        NetworkManager.sendToPlayer(
+        LoaderNetwork.get().sendToPlayer(
                 player, SYNC_APPEARANCE_ELYTRA,
                 PacketHelper.createAppearanceWithElytraPacket(playerId, skinId, capeId, elytraId, model));
     }
@@ -668,7 +614,7 @@ public class ModNetworking implements NetworkTransport {
     @Override
     public void sendAppearanceV2ToPlayer(
             ServerPlayer player, UUID playerId, String skinId, String capeId, String model) {
-        NetworkManager.sendToPlayer(
+        LoaderNetwork.get().sendToPlayer(
                 player, SYNC_APPEARANCE_V2,
                 PacketHelper.createSyncAppearancePacket(playerId, skinId, capeId, model));
     }
@@ -679,6 +625,6 @@ public class ModNetworking implements NetworkTransport {
         FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
         buffer.writeUtf(contentId, TextureTransferLimits.MAX_CONTENT_ID_BYTES);
         PacketHelper.writeAnimationMetadata(buffer, metadataJson);
-        NetworkManager.sendToPlayer(player, SEND_ANIMATION_METADATA_V2, buffer);
+        LoaderNetwork.get().sendToPlayer(player, SEND_ANIMATION_METADATA_V2, buffer);
     }
 }

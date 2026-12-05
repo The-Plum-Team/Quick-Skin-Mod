@@ -69,11 +69,6 @@ KQUEUE_UNSUPPORTED_PLATFORM_CAUSE = (
 )
 DEBUG_FILE_APPENDER_FAILURE = "An exception occurred processing Appender DebugFile"
 DEBUG_FILE_APPENDER_STACK_WINDOW = 96
-COMPATIBILITY_LOG_MARKERS = {
-    "neoforge-26.1-break-event-v1": (
-        "Quick Skin applied Architectury NeoForge 26.1 BreakEvent compatibility patch"
-    ),
-}
 
 SCENARIO_CONTRACT = default_contract()
 
@@ -716,22 +711,11 @@ def copy_verified(
     return destination
 
 
-def maven_dependency_url(loader: str, version: str, fabric_api: bool = False) -> tuple[str, str]:
-    if fabric_api:
-        filename = f"fabric-api-{version}.jar"
-        encoded = urllib.parse.quote(version, safe="+.-_")
-        return (
-            f"https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/{encoded}/{filename}",
-            filename,
-        )
-    module = {
-        "fabric": "architectury-fabric",
-        "forge": "architectury-forge",
-        "neoforge": "architectury-neoforge",
-    }[loader]
-    filename = f"{module}-{version}.jar"
+def fabric_api_url(version: str) -> tuple[str, str]:
+    filename = f"fabric-api-{version}.jar"
+    encoded = urllib.parse.quote(version, safe="+.-_")
     return (
-        f"https://maven.architectury.dev/dev/architectury/{module}/{version}/{filename}",
+        f"https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/{encoded}/{filename}",
         filename,
     )
 
@@ -762,27 +746,20 @@ def runtime_dependencies(
     store: RuntimeStore,
     verification_metadata: Path,
 ) -> Iterator[list[RuntimeDependency]]:
-    """Lease runtime dependencies whose hashes come only from Gradle's trust authority."""
+    """Lease runtime dependencies whose hashes come only from Gradle's trust authority.
+
+    Fabric API on Fabric is the only one. Quick Skin needs no Architectury API on any target
+    (ADR 0020), so no lane installs it, which is what proves each JAR runs without it; a row's
+    ``architectury`` only names what the Forge build compiles against.
+    """
 
     specifications: list[tuple[str, str, str, str, str]] = []
     if row["loader"] == "fabric":
         version = row["fabric_api"]
-        url, filename = maven_dependency_url("fabric", version, fabric_api=True)
+        url, filename = fabric_api_url(version)
         specifications.append(
             ("net.fabricmc.fabric-api", "fabric-api", version, url, filename)
         )
-
-    architectury = row["architectury"]
-    if architectury["kind"] != "maven":
-        raise RuntimeFailure(f"unknown Architectury dependency kind {architectury['kind']!r}")
-    module = {
-        "fabric": "architectury-fabric",
-        "forge": "architectury-forge",
-        "neoforge": "architectury-neoforge",
-    }[row["loader"]]
-    version = architectury["version"]
-    url, filename = maven_dependency_url(row["loader"], version)
-    specifications.append(("dev.architectury", module, version, url, filename))
 
     with ExitStack() as leases:
         dependencies: list[RuntimeDependency] = []
@@ -2366,27 +2343,6 @@ def scan_runtime_logs(
         raise RuntimeFailure("fatal runtime log evidence:\n" + "\n".join(hits[:30]))
 
 
-def require_compatibility_marker(logs: list[Path], row: Mapping[str, Any]) -> None:
-    patch = row.get("compatibility_patch")
-    if patch is None:
-        return
-    marker = COMPATIBILITY_LOG_MARKERS.get(patch)
-    if marker is None:
-        raise RuntimeFailure(f"unknown runtime compatibility patch {patch!r}")
-    missing: list[str] = []
-    for log in logs:
-        try:
-            content = log.read_text(encoding="utf-8", errors="replace")
-        except OSError as exc:
-            raise RuntimeFailure(f"cannot read compatibility log {log}: {exc}") from exc
-        if marker not in content:
-            missing.append(str(log))
-    if missing:
-        raise RuntimeFailure(
-            f"compatibility patch {patch!r} was not observed in every process: {missing}"
-        )
-
-
 def artifact_record(manifest: dict[str, Any], node: str) -> dict[str, Any]:
     records = [record for record in manifest.get("artifacts", []) if record.get("artifact_node") == node]
     if len(records) != 1:
@@ -2994,7 +2950,6 @@ def run_packaged_row(
             for role in roles
         }
         scan_runtime_logs(runtime_logs)
-        require_compatibility_marker(runtime_logs, row)
         crash_reports = list(profile.rglob("crash-reports/*.txt"))
         if crash_reports:
             raise RuntimeFailure(f"runtime produced crash reports: {crash_reports}")

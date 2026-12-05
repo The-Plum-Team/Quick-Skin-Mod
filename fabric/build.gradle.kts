@@ -127,7 +127,6 @@ dependencies {
     val modImpl = if (isNoRemap) "implementation" else "modImplementation"
     modImpl("net.fabricmc:fabric-loader:${versionProp("fabric_loader_version")}")
     modImpl("net.fabricmc.fabric-api:fabric-api:${versionProp("fabric_api_version")}")
-    modImpl("dev.architectury:architectury-fabric:${versionProp("architectury_api_version")}")
 
     "common"(project.files(commonProject.tasks.named("jar")))
     "shadowBundle"(project.files(commonProject.tasks.named("transformProductionFabric")))
@@ -171,7 +170,6 @@ tasks.processResources {
         contact["issues"] = matrixString.apply(releaseProject, "issues")
         depends["fabricloader"] = matrixString.apply(releaseMetadata, "loader")
         depends["minecraft"] = matrixString.apply(releaseArtifact, "metadata_range")
-        depends["architectury"] = matrixString.apply(releaseMetadata, "architectury")
         val suggestions = releaseMetadata["suggests"]
         if (suggestions is Map<*, *>) {
             json["suggests"] = suggestions

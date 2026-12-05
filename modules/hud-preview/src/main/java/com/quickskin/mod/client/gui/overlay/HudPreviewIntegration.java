@@ -1,10 +1,8 @@
 package com.quickskin.mod.client.gui.overlay;
 
 import com.quickskin.mod.config.ClientConfig;
-import dev.architectury.event.EventResult;
-import dev.architectury.event.events.client.ClientGuiEvent;
-import dev.architectury.event.events.client.ClientScreenInputEvent;
-import dev.architectury.event.events.client.ClientTickEvent;
+import com.quickskin.mod.client.hooks.ClientHooks;
+import com.quickskin.mod.platform.HookResult;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 //? if <26.3 {
@@ -27,7 +25,7 @@ public final class HudPreviewIntegration {
         if (initialized) return;
         initialized = true;
 
-        ClientTickEvent.CLIENT_POST.register(client -> {
+        ClientHooks.CLIENT_TICK_END.register(client -> {
             // Handle HUD overlay dragging only when a GUI is open (cursor is visible)
             if (!client.mouseHandler.isMouseGrabbed()) {
                 //? if <1.21.9 {
@@ -81,9 +79,9 @@ public final class HudPreviewIntegration {
 
         // Use PRE event for scrolling so we can interrupt it
         //? if <1.20.2 {
-        ClientScreenInputEvent.MOUSE_SCROLLED_PRE.register((client, screen, mouseX, mouseY, amount) -> {
+        ClientHooks.SCREEN_MOUSE_SCROLLED_PRE.register((client, screen, mouseX, mouseY, amount) -> {
         //?} else {
-        ClientScreenInputEvent.MOUSE_SCROLLED_PRE.register((client, screen, mouseX, mouseY, amountX, amountY) -> {
+        ClientHooks.SCREEN_MOUSE_SCROLLED_PRE.register((client, screen, mouseX, mouseY, amountX, amountY) -> {
         //?}
             // Forward scroll events to the HUD overlay if the cursor is visible
             if (!client.mouseHandler.isMouseGrabbed()) {
@@ -93,11 +91,11 @@ public final class HudPreviewIntegration {
                 return SkinPreviewOverlay.onMouseScrolled(mouseX, mouseY, amountY);
                 //?}
             }
-            return EventResult.pass();
+            return HookResult.pass();
         });
 
         // HUD render (for potential skin preview overlay)
-        ClientGuiEvent.RENDER_HUD.register((guiGraphics, tickDelta) -> {
+        ClientHooks.HUD_RENDER.register((guiGraphics, tickDelta) -> {
             // Get the setting from the client configuration
             boolean showOverlay = ClientConfig.getInstance().showSkinPreviewOverlay;
             if (showOverlay) {

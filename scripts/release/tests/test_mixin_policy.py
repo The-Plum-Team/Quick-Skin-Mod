@@ -151,7 +151,6 @@ NICKNAME_MIXIN_PACKAGE = "com.quickskin.mod.mixin.nickname"
 NEOFORGE_NICKNAME_CONFIG = ROOT / "neoforge" / "src" / "main" / "resources" / "quickskin-nicknames.mixins.json"
 NEOFORGE_MOD_TOMLS = (
     ROOT / "neoforge" / "src" / "main" / "resources" / "META-INF" / "neoforge.mods.toml",
-    ROOT / "neoforge" / "src" / "legacy26_1" / "resources" / "META-INF" / "neoforge.mods.toml",
 )
 
 # Third-party integrations remain fail-local in production. Their targets are either selected by

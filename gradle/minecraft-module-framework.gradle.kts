@@ -26,10 +26,10 @@ dependencies {
         val loom = project.extensions.getByName("loom")
         add("mappings", loom.javaClass.getMethod("officialMojangMappings").invoke(loom))
     }
-    // Environment annotations and Architectury's stable GUI/event API are platform inputs.
+    // Environment annotations are the one platform input. Modules reach the loader only through
+    // Quick Skin's own layer (ADR 0020), never through Architectury API.
     val modConfiguration = if (noRemap) "implementation" else "modImplementation"
     add(modConfiguration, "net.fabricmc:fabric-loader:${rootProject.property("fabric_loader_version_$suffix")}")
-    add(modConfiguration, "dev.architectury:architectury:${rootProject.property("architectury_api_version_$suffix")}")
 }
 val frameworkDependencies = configurations.associate { it.name to it.dependencies.toList() }
 extensions.extraProperties.set("quickSkinFrameworkDependencies", frameworkDependencies)

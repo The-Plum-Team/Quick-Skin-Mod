@@ -1,9 +1,9 @@
-"""Both shapes of a schema-3 matrix's Architectury dependency (ADR 0020).
+"""Architectury API in a schema-3 matrix and its manifests (ADR 0020).
 
-An artifact either needs Architectury API installed beside it, as every release up to 5.0.2 did
-(its metadata declares the range, its runtime row locks the version), or it does not (no
-metadata, and the runtime row names Architectury only where the Forge build compiles against
-it). The protected validator accepts both, so the matrix can move from one to the other.
+No Quick Skin artifact needs Architectury API: no metadata declares it, no manifest names it and
+no publication lists it. A runtime row names it only where the build compiles against it, which
+is the Forge network bridge. Historical schema-2 matrices keep their rule, a locked Architectury
+on every row and in every manifest. (#2239 accepted both schema-3 shapes while the matrix moved.)
 """
 
 from __future__ import annotations
@@ -23,16 +23,9 @@ import verify_release  # noqa: E402
 
 
 def compile_only(data: dict) -> dict:
-    """The matrix with no artifact needing Architectury; Forge rows keep it for compiling."""
+    """A copy of the checked-in matrix, which already needs no Architectury."""
 
-    data = copy.deepcopy(data)
-    for artifact in data["artifacts"]:
-        artifact["metadata"].pop("architectury", None)
-    for runtime in data["runtimes"]:
-        runtime.pop("compatibility_patch", None)
-        if runtime["loader"] != "forge":
-            runtime.pop("architectury", None)
-    return data
+    return copy.deepcopy(data)
 
 
 class ArchitecturyMatrixShapesTest(unittest.TestCase):
@@ -54,18 +47,16 @@ class ArchitecturyMatrixShapesTest(unittest.TestCase):
                 del properties[key]
         return properties
 
-    def test_the_checked_in_shape_stays_valid(self) -> None:
-        release_matrix.validate_matrix(self.current)
-        release_matrix.validate_build_property_values(self.current, self.properties)
-        artifact = self.current["artifacts"][0]
-        self.assertTrue(release_matrix.architectury_required(self.current, artifact))
-
-    def test_artifacts_that_do_not_need_architectury_are_valid(self) -> None:
+    def test_the_checked_in_matrix_needs_no_architectury(self) -> None:
         data = compile_only(self.current)
         release_matrix.validate_matrix(data)
         release_matrix.validate_build_property_values(data, self.properties_for(data))
+        self.assertFalse(release_matrix.architectury_required(data))
+        self.assertEqual(
+            {row["loader"] for row in data["runtimes"] if "architectury" in row}, {"forge"}
+        )
         for artifact in data["artifacts"]:
-            self.assertFalse(release_matrix.architectury_required(data, artifact))
+            self.assertNotIn("architectury", artifact["metadata"])
         publications = release_matrix.gha_matrix(data, "publications", "1.2.3")["include"]
         self.assertNotIn("architectury", json.dumps(publications))
 
@@ -73,26 +64,27 @@ class ArchitecturyMatrixShapesTest(unittest.TestCase):
         data = compile_only(self.current)
         row = next(row for row in data["runtimes"] if row["loader"] == "fabric")
         row["architectury"] = {"kind": "maven", "version": "9.2.14"}
-        with self.assertRaisesRegex(release_matrix.MatrixError, "only the Forge build compiles"):
+        with self.assertRaisesRegex(release_matrix.MatrixError, "only the Forge build compiles against"):
             release_matrix.validate_matrix(data)
 
-    def test_a_declared_dependency_needs_its_locked_version(self) -> None:
+    def test_no_artifact_may_declare_architectury(self) -> None:
         data = compile_only(self.current)
-        artifact = next(a for a in data["artifacts"] if a["loader"] == "fabric")
-        artifact["metadata"]["architectury"] = ">=9.2.14"
-        with self.assertRaisesRegex(release_matrix.MatrixError, "does not lock"):
+        artifact = next(a for a in data["artifacts"] if a["loader"] == "forge")
+        artifact["metadata"]["architectury"] = "[9.2.14,)"
+        with self.assertRaisesRegex(release_matrix.MatrixError, "no Quick Skin artifact needs"):
             release_matrix.validate_matrix(data)
 
-    def test_a_patch_needs_an_artifact_that_needs_architectury(self) -> None:
+    def test_no_runtime_may_patch_architectury(self) -> None:
         data = compile_only(self.current)
         row = next(row for row in data["runtimes"] if row["loader"] == "neoforge")
         row["compatibility_patch"] = "neoforge-26.1-break-event-v1"
-        with self.assertRaisesRegex(release_matrix.MatrixError, "does not need"):
+        with self.assertRaisesRegex(release_matrix.MatrixError, "none exists"):
             release_matrix.validate_matrix(data)
 
     def test_unknown_architectury_fields_are_refused(self) -> None:
         data = copy.deepcopy(self.current)
-        data["runtimes"][0]["architectury"]["scope"] = "build"
+        row = next(row for row in data["runtimes"] if "architectury" in row)
+        row["architectury"]["scope"] = "build"
         with self.assertRaisesRegex(release_matrix.MatrixError, "unknown fields"):
             release_matrix.validate_matrix(data)
 
@@ -210,34 +202,24 @@ NEOFORGE_NAMES = {
 
 
 class ArchitecturyManifestTest(unittest.TestCase):
-    def test_fabric_manifest_follows_the_matrix_either_way(self) -> None:
-        for declared in (">=13.0.6", None):
-            with self.subTest(declared=declared):
-                verify_release.verify_fabric_metadata(
-                    fabric_manifest(declared), FABRIC_NAMES, fabric_artifact(declared), PROJECT, "1.0.0"
-                )
-        for manifest, artifact in ((None, ">=13.0.6"), (">=13.0.6", None)):
-            with self.subTest(manifest=manifest, artifact=artifact):
-                with self.assertRaises(verify_release.VerificationError):
-                    verify_release.verify_fabric_metadata(
-                        fabric_manifest(manifest), FABRIC_NAMES, fabric_artifact(artifact),
-                        PROJECT, "1.0.0",
-                    )
+    def test_fabric_manifest_names_no_architectury(self) -> None:
+        verify_release.verify_fabric_metadata(
+            fabric_manifest(None), FABRIC_NAMES, fabric_artifact(None), PROJECT, "1.0.0"
+        )
+        with self.assertRaisesRegex(verify_release.VerificationError, "names Architectury"):
+            verify_release.verify_fabric_metadata(
+                fabric_manifest(">=13.0.6"), FABRIC_NAMES, fabric_artifact(None), PROJECT, "1.0.0"
+            )
 
-    def test_fml_manifest_follows_the_matrix_either_way(self) -> None:
-        for declared in ("[13.0.6,)", None):
-            with self.subTest(declared=declared):
-                verify_release.verify_fml_metadata(
-                    neoforge_manifest(declared), NEOFORGE_NAMES, neoforge_artifact(declared),
-                    PROJECT, "1.0.0", "",
-                )
-        for manifest, artifact in ((None, "[13.0.6,)"), ("[13.0.6,)", None)):
-            with self.subTest(manifest=manifest, artifact=artifact):
-                with self.assertRaises(verify_release.VerificationError):
-                    verify_release.verify_fml_metadata(
-                        neoforge_manifest(manifest), NEOFORGE_NAMES, neoforge_artifact(artifact),
-                        PROJECT, "1.0.0", "",
-                    )
+    def test_fml_manifest_names_no_architectury(self) -> None:
+        verify_release.verify_fml_metadata(
+            neoforge_manifest(None), NEOFORGE_NAMES, neoforge_artifact(None), PROJECT, "1.0.0", ""
+        )
+        with self.assertRaisesRegex(verify_release.VerificationError, "names Architectury"):
+            verify_release.verify_fml_metadata(
+                neoforge_manifest("[13.0.6,)"), NEOFORGE_NAMES, neoforge_artifact(None),
+                PROJECT, "1.0.0", "",
+            )
 
 
 if __name__ == "__main__":

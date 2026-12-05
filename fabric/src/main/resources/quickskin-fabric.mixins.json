@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "package": "com.quickskin.mod.fabric.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "minVersion": "0.8",
+  "mixins": [
+    "DedicatedServerHooksMixin",
+    "PlayerListHooksMixin",
+    "ServerPlayerHooksMixin"
+  ],
+  "client": [
+    "ClientPacketListenerHooksMixin",
+    "GuiHooksMixin",
+    "IntegratedServerHooksMixin",
+    "KeyboardHandlerHooksMixin",
+    "MinecraftHooksMixin",
+    "MouseHandlerHooksMixin",
+    "ScreenHooksMixin",
+    "ScreenWidgetInvoker"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -44,7 +44,7 @@
       },
       {
         "path": "scripts/release/matrix.py",
-        "sha256": "1264b57ab7041918d523dc82562564c8c0518de5b05a7c5ed4872a0e1c66bc54"
+        "sha256": "a7feb6f4c4092f1c8c6ad78e543375850d4a5c02612b0e020f6b51efc3ec8020"
       },
       {
         "path": "scripts/release/release_identity.py",
@@ -52,7 +52,7 @@
       },
       {
         "path": "scripts/release/verify_release.py",
-        "sha256": "3d86d6de378e23ab98fe58d866ad1a582767462993d364a783213d728d3b5c1e"
+        "sha256": "385cf321ec345bd15f5d58f04d97d70cc3e66c9153f230f8c46d1541338e4ddb"
       }
     ],
     "path": "scripts/ci/mod_base_build_adapter.py",

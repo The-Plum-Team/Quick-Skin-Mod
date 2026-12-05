@@ -15,8 +15,12 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 public class QuickSkinForge {
 
     public QuickSkinForge(net.neoforged.bus.api.IEventBus modEventBus, net.neoforged.api.distmarker.Dist dist) {
-        // Note: Architectury automatically registers events for NeoForge
-        // No manual event bus registration needed in 1.21.1
+        // Quick Skin's own loader layer: nothing of this target goes through Architectury
+        com.quickskin.mod.networking.LoaderNetwork.install(new NeoForgeLoaderNetwork(modEventBus, dist));
+        NeoForgeServerHooks.bind();
+        if (dist.isClient()) {
+            QuickSkinForgeClient.installLoader(modEventBus);
+        }
         // Quick Skin's keys must exist before NeoForge registers the controls and reads their bindings
         if (dist.isClient()) {
             QuickSkinForgeClient.registerKeys();

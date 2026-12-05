@@ -147,6 +147,13 @@ The optional `-deobf` suffix is required by Loom's unobfuscated NeoForge path: t
 are rebuilt locally and are intentionally nondeterministic, so recording a generated checksum
 would make identical clean CI runs disagree. The trust rule remains confined to the synthetic
 `net.minecraft` coordinate shape and does not cover any publisher artifact.
+The plain `minecraft-merged` name (`minecraft-merged-deobf` for the unobfuscated 26.x
+targets) is Loom's shared merged game JAR in the Gradle home's `LoomGlobalMinecraft` file
+repository, which a project resolves when none of its mod
+dependencies processes the game JAR (interface injection, access wideners). Quick Skin's
+modules and common assembly resolve it since they stopped compiling against Architectury API
+(ADR 0020); before, Architectury's interface injection made Loom write a project-processed
+`minecraft-merged-<hash>` JAR for each of them.
 The optional lowercase 10-hex suffix (`-[0-9a-f]{10}`, never combined with `-deobf`) is Loom's
 project-processed Forge/NeoForge game JAR, for example
 `neoforge-26.1.1.15-beta-minecraft-merged-df325f964f`. Loom writes it only into the project's own
@@ -213,6 +220,6 @@ resolves it. Do not switch the mode to `lenient` or `off`, and do not trust the 
    `.sha512` sidecar, and inspect that the artifact still contains only the expected content.
 3. Record the new value as an `<also-trust>` child of the existing `<sha256>` entry, as the Fabric
    API 1.21.1 modules already do, in a reviewed pull request that names the evidence. The
-   exception is a JAR the packaged-runtime store downloads (the aggregate `fabric-api` JAR and
-   the Architectury JARs of the matrix): the store pins only the primary value, so there the new
-   value becomes the primary one and the old value moves to `<also-trust>`.
+   exception is a JAR the packaged-runtime store downloads (the aggregate `fabric-api` JAR, the
+   only one since no lane installs Architectury API): the store pins only the primary value, so
+   there the new value becomes the primary one and the old value moves to `<also-trust>`.
