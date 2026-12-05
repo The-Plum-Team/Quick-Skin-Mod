@@ -38,13 +38,16 @@ REQUIRED_RUNTIME_FIELDS = {
     "java",
     "loader_version",
     "installer",
-    "architectury",
     "scheduled_anchor",
     "pr_anchor",
 }
 
 KNOWN_LOADERS = {"fabric", "forge", "neoforge"}
 KNOWN_COMPATIBILITY_PATCHES = {"neoforge-26.1-break-event-v1"}
+# A schema-3 artifact may stop needing Architectury API (ADR 0020). Its metadata then declares no
+# such dependency, and its runtime row names Architectury only where the build still compiles
+# against it: Forge's network bridge, which uses Architectury when another mod installed it.
+ARCHITECTURY_COMPILE_ONLY_LOADERS = {"forge"}
 MODRINTH_VERSION_NUMBER_LIMIT = 32
 LOADER_DISPLAY_NAMES = {
     "fabric": "Fabric",
@@ -182,6 +185,16 @@ def read_properties(path: Path) -> dict[str, str]:
     return properties
 
 
+def architectury_required(data: dict[str, Any], artifact: dict[str, Any]) -> bool:
+    """Whether the artifact needs Architectury API installed beside it.
+
+    Every schema-2 artifact does. A schema-3 artifact does exactly when its metadata declares
+    the dependency; otherwise its runtime row's ``architectury``, if any, is compile-only.
+    """
+
+    return data.get("schema_version") == 2 or "architectury" in artifact["metadata"]
+
+
 def validate_build_property_values(
     data: dict[str, Any], properties: dict[str, str]
 ) -> None:
@@ -195,9 +208,11 @@ def validate_build_property_values(
 
         suffix = version.replace(".", "_")
         runtime = runtimes[artifact["artifact_node"]]
-        expected_properties = {
-            f"architectury_api_version_{suffix}": runtime["architectury"]["version"],
-        }
+        expected_properties: dict[str, Any] = {}
+        if "architectury" in runtime:
+            expected_properties[f"architectury_api_version_{suffix}"] = (
+                runtime["architectury"]["version"]
+            )
         if artifact["loader"] == "fabric":
             expected_properties.update(
                 {
@@ -230,6 +245,18 @@ def validate_build_property_values(
                 )
 
     supported_suffixes = {version.replace(".", "_") for version in versions}
+    compiled_suffixes = {
+        runtimes[artifact["artifact_node"]]["runtime_version"].replace(".", "_")
+        for artifact in data["artifacts"]
+        if "architectury" in runtimes[artifact["artifact_node"]]
+    }
+    for key in properties:
+        suffix = key.removeprefix("architectury_api_version_")
+        if key != suffix and suffix in supported_suffixes and suffix not in compiled_suffixes:
+            raise MatrixError(
+                f"Gradle property {key} names Architectury for a version no build compiles "
+                "against it"
+            )
     for key in properties:
         for prefix in VERSIONED_PROPERTY_PREFIXES:
             if key.startswith(prefix) and key.removeprefix(prefix) not in supported_suffixes:
@@ -583,7 +610,8 @@ def validate_matrix(
                 "runtime rows must not own E2E scenario policy; normalize "
                 "the legacy scenario field"
             )
-        missing = REQUIRED_RUNTIME_FIELDS - runtime.keys()
+        required = REQUIRED_RUNTIME_FIELDS | ({"architectury"} if schema == 2 else set())
+        missing = required - runtime.keys()
         if missing:
             raise MatrixError(f"runtime row missing {sorted(missing)}: {runtime}")
         for key in ("artifact_node", "runtime_version", "loader", "loader_version", "installer"):
@@ -619,14 +647,17 @@ def validate_matrix(
                 raise MatrixError(f"Fabric runtime {node} must lock Fabric API")
         elif "fabric_api" in runtime:
             raise MatrixError(f"non-Fabric runtime {node} must not declare Fabric API")
-        architectury = runtime.get("architectury", {})
-        if (
-            not isinstance(architectury, dict)
-            or architectury.get("kind") != "maven"
-            or not isinstance(architectury.get("version"), str)
-            or not architectury["version"]
-        ):
-            raise MatrixError(f"runtime {node} must use a locked Maven Architectury version")
+        if "architectury" in runtime:
+            architectury = runtime["architectury"]
+            if (
+                not isinstance(architectury, dict)
+                or architectury.get("kind") != "maven"
+                or not isinstance(architectury.get("version"), str)
+                or not architectury["version"]
+            ):
+                raise MatrixError(f"runtime {node} must use a locked Maven Architectury version")
+            if set(architectury) - {"kind", "version"}:
+                raise MatrixError(f"runtime {node} Architectury has unknown fields")
         compatibility_patch = runtime.get("compatibility_patch")
         if compatibility_patch is not None:
             if (
@@ -696,8 +727,22 @@ def validate_matrix(
                 f"artifact {node} must declare its Minecraft range only in metadata_range"
             )
         validate_metadata_range(node, loader, version, artifact["metadata_range"])
-        architectury_version = runtime_by_node[node]["architectury"]["version"]
-        compatibility_patch = runtime_by_node[node].get("compatibility_patch")
+        runtime = runtime_by_node[node]
+        compatibility_patch = runtime.get("compatibility_patch")
+        if not architectury_required(data, artifact):
+            if "architectury" in runtime and loader not in ARCHITECTURY_COMPILE_ONLY_LOADERS:
+                raise MatrixError(
+                    f"runtime {node} names Architectury, which its artifact does not need and "
+                    "only the Forge build compiles against"
+                )
+            if compatibility_patch is not None:
+                raise MatrixError(
+                    f"runtime {node} patches Architectury, which its artifact does not need"
+                )
+            continue
+        if "architectury" not in runtime:
+            raise MatrixError(f"artifact {node} declares Architectury its runtime does not lock")
+        architectury_version = runtime["architectury"]["version"]
         expected_architectury = (
             f"[{architectury_version}]"
             if compatibility_patch is not None
@@ -853,7 +898,9 @@ def gha_matrix(
         for artifact in data["artifacts"]:
             identity = release_id(data, mod_version,
                 target=artifact["artifact_version"] if data.get("schema_version") == 3 else None)
-            dependencies = ["architectury-api(required)"]
+            dependencies = (
+                ["architectury-api(required)"] if architectury_required(data, artifact) else []
+            )
             if artifact["loader"] == "fabric":
                 dependencies.append("fabric-api(required)")
             filename = Path(artifact["jar"].replace("{mod_version}", mod_version)).name
