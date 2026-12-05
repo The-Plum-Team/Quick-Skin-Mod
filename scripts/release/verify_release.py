@@ -81,6 +81,11 @@ def dependency_by_id(metadata: dict[str, Any], mod_id: str) -> dict[str, Any]:
     return matches[0]
 
 
+def has_dependency(metadata: dict[str, Any], mod_id: str) -> bool:
+    dependencies = metadata.get("dependencies", {}).get("quickskin", [])
+    return any(entry.get("modId") == mod_id for entry in dependencies)
+
+
 def verify_fabric_metadata(
     raw: bytes,
     names: set[str],
@@ -106,7 +111,7 @@ def verify_fabric_metadata(
         "Fabric Minecraft range disagrees with release matrix",
     )
     require(
-        depends.get("architectury") == artifact["metadata"]["architectury"],
+        depends.get("architectury") == artifact["metadata"].get("architectury"),
         "Fabric Architectury range disagrees with release matrix",
     )
     require(
@@ -176,15 +181,21 @@ def verify_fml_metadata(
     require(metadata.get("issueTrackerURL") == project["issues"], "wrong FML issue URL")
     require(mod.get("displayURL") == project["homepage"], "wrong FML homepage")
     mc = dependency_by_id(metadata, "minecraft")
-    architectury = dependency_by_id(metadata, "architectury")
     require(
         mc.get("versionRange") == artifact["metadata_range"],
         "FML Minecraft range disagrees with release matrix",
     )
-    require(
-        architectury.get("versionRange") == artifact["metadata"]["architectury"],
-        "FML Architectury range disagrees with release matrix",
-    )
+    if "architectury" in artifact["metadata"]:
+        require(
+            dependency_by_id(metadata, "architectury").get("versionRange")
+            == artifact["metadata"]["architectury"],
+            "FML Architectury range disagrees with release matrix",
+        )
+    else:
+        require(
+            not has_dependency(metadata, "architectury"),
+            "FML metadata declares Architectury, which the release matrix does not",
+        )
     require(artifact["loader"] in {"forge", "neoforge"}, "unsupported FML loader")
     loader_dependency = artifact["loader"]
     loader_metadata = dependency_by_id(metadata, loader_dependency)
