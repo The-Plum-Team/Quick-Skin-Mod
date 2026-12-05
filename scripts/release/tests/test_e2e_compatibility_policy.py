@@ -379,6 +379,7 @@ class E2ECompatibilityPolicyTest(unittest.TestCase):
             "essential",
             "replaymod",
             "fancymenu",
+            "architectury",
         ):
             with self.subTest(mod_id=mod_id):
                 self.assertIn(f'case "{mod_id}"', feature)
@@ -397,6 +398,7 @@ class E2ECompatibilityPolicyTest(unittest.TestCase):
             "new PauseScreen(true)",
             'menuControl("rotateButton")',
             'menuControl("animationToggleButton")',
+            "CompatibilityProbe.architecturyRouting(true)",
         ):
             with self.subTest(proof=required_feature_proof):
                 self.assertIn(required_feature_proof, feature)

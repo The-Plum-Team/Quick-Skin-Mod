@@ -17,6 +17,11 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 @Mod.EventBusSubscriber(modid = QuickSkinInfo.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class QuickSkinForgeClient {
 
+    /** Installs the client half of Quick Skin's loader layer, before its keys are created. */
+    static void installLoader(net.minecraftforge.eventbus.api.IEventBus modEventBus) {
+        com.quickskin.mod.client.hooks.ClientLoader.install(new ForgeClientLoader(modEventBus));
+    }
+
     /** Registers Quick Skin's keys while the mod is built, before the controls are read. */
     static void registerKeys() {
         com.quickskin.mod.client.input.KeybindRegistry.registerKeys();

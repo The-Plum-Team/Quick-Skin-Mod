@@ -68,49 +68,6 @@ class ReleaseMatrixMutationTest(unittest.TestCase):
         path.write_text("package com.quickskin.mod; final class Fixture {}\n", encoding="utf-8")
         return path
 
-    def neoforge_compatibility_matrix(self) -> dict:
-        data = self.mutated()
-        version = data["unit_test_version"]
-        artifact = self.fml_artifact(data)
-        old_loader = artifact["loader"]
-        old_node = artifact["artifact_node"]
-        runtime = next(
-            row for row in data["runtimes"] if row["artifact_node"] == old_node
-        )
-        old_installer = runtime["installer"]
-
-        node = f"neoforge-{version}"
-        artifact["artifact_node"] = node
-        artifact["loader"] = "neoforge"
-        production_task = "shadowJar" if artifact["no_remap"] else "remapJar"
-        harness_task = (
-            "e2eHarnessJar" if artifact["no_remap"] else "remapE2EHarnessJar"
-        )
-        artifact["gradle_task"] = f":neoforge:{version}:{production_task}"
-        artifact["harness_task"] = f":neoforge:{version}:{harness_task}"
-        artifact["jar"] = (
-            f"neoforge/versions/{version}/build/libs/"
-            f"Quick Skin - NeoForge - {version}-{{mod_version}}.jar"
-        )
-        artifact["harness_jar"] = (
-            f"neoforge/versions/{version}/build/libs/"
-            f"Quick Skin E2E - NeoForge - {version}-0.0.0.jar"
-        )
-        artifact["metadata"]["file"] = "META-INF/neoforge.mods.toml"
-        artifact["metadata"]["architectury"] = "[20.0.4]"
-
-        runtime["artifact_node"] = node
-        runtime["loader"] = "neoforge"
-        runtime["architectury"]["version"] = "20.0.4"
-        runtime["compatibility_patch"] = "neoforge-26.1-break-event-v1"
-        runtime["installer"] = f"neoforge-{runtime['loader_version']}"
-        data["installers"][runtime["installer"]] = data["installers"].pop(
-            old_installer
-        )
-        data["source_overlays"]["neoforge"] = data["source_overlays"].pop(old_loader)
-        data["project"]["release_branch"] = f"fabric-and-neoforge-{version}"
-        return data
-
     def test_checked_in_matrix_is_valid(self) -> None:
         release_matrix.validate_matrix(self.mutated())
 
@@ -280,33 +237,80 @@ class ReleaseMatrixMutationTest(unittest.TestCase):
             )
             release_matrix.validate_matrix(written)
 
-    def test_runtime_compatibility_patch_is_known_neoforge_only_and_exact(self) -> None:
-        release_matrix.validate_matrix(self.neoforge_compatibility_matrix())
+    def test_no_runtime_row_may_name_a_compatibility_patch(self) -> None:
+        data = self.mutated()
+        data["runtimes"][0]["compatibility_patch"] = "neoforge-26.1-break-event-v1"
+        self.assert_invalid(data, "names a compatibility patch; none exists")
 
-        unknown = self.neoforge_compatibility_matrix()
-        next(
-            row for row in unknown["runtimes"] if row["loader"] == "neoforge"
-        )["compatibility_patch"] = "unknown"
-        self.assert_invalid(unknown, "unknown compatibility patch")
+    def shared_source_matrix(self) -> dict:
+        return release_matrix.read_matrix_data(ROOT / "release/release-matrix.json")
 
-        wrong_type = self.neoforge_compatibility_matrix()
-        next(
-            row for row in wrong_type["runtimes"] if row["loader"] == "neoforge"
-        )["compatibility_patch"] = []
-        self.assert_invalid(wrong_type, "unknown compatibility patch")
-
-        wrong_loader = self.mutated()
-        fabric = next(
-            row for row in wrong_loader["runtimes"] if row["loader"] == "fabric"
+    def test_shared_source_artifacts_need_no_architectury(self) -> None:
+        data = self.shared_source_matrix()
+        release_matrix.validate_matrix(data)
+        self.assertFalse(release_matrix.architectury_required(data))
+        self.assertEqual(
+            ["forge"],
+            sorted({row["loader"] for row in data["runtimes"] if "architectury" in row}),
         )
-        fabric["compatibility_patch"] = "neoforge-26.1-break-event-v1"
-        self.assert_invalid(wrong_loader, "only on NeoForge")
+        for row in release_matrix.gha_matrix(data, "publications", "1.2.3")["include"]:
+            with self.subTest(publication=row["artifact_node"]):
+                self.assertNotIn("architectury", json.dumps(row))
 
-        broad_dependency = self.neoforge_compatibility_matrix()
-        self.fml_artifact(broad_dependency)["metadata"]["architectury"] = (
-            "[20.0.4,)"
-        )
-        self.assert_invalid(broad_dependency, "metadata disagrees with its tested Architectury")
+        declared = self.shared_source_matrix()
+        self.artifact(declared, "fabric")["metadata"]["architectury"] = ">=1"
+        self.assert_invalid(declared, "declares Architectury, which no Quick Skin artifact needs")
+
+        for loader in ("fabric", "neoforge"):
+            compiled = self.shared_source_matrix()
+            next(row for row in compiled["runtimes"] if row["loader"] == loader)[
+                "architectury"
+            ] = {"kind": "maven", "version": "1.0.0"}
+            with self.subTest(loader=loader):
+                self.assert_invalid(compiled, "only the Forge build compiles against")
+
+        for field, value in (("scope", "build"), ("required", False)):
+            unknown = self.shared_source_matrix()
+            next(row for row in unknown["runtimes"] if row["loader"] == "forge")[
+                "architectury"
+            ][field] = value
+            with self.subTest(field=field):
+                self.assert_invalid(unknown, "Architectury has unknown fields")
+
+        unlocked = self.shared_source_matrix()
+        next(row for row in unlocked["runtimes"] if row["loader"] == "forge")[
+            "architectury"
+        ] = {"kind": "maven", "version": ""}
+        self.assert_invalid(unlocked, "must use a locked Maven Architectury version")
+
+    def test_architectury_properties_follow_the_rows_that_compile_against_it(self) -> None:
+        data = self.shared_source_matrix()
+        properties = release_matrix.read_properties(ROOT / "gradle.properties")
+        release_matrix.validate_build_property_values(data, properties)
+
+        stale = dict(properties, architectury_api_version_1_21_1="13.0.6")
+        with self.assertRaisesRegex(release_matrix.MatrixError, "no build compiles against it"):
+            release_matrix.validate_build_property_values(data, stale)
+
+        missing = dict(properties)
+        del missing["architectury_api_version_1_20_1"]
+        with self.assertRaisesRegex(release_matrix.MatrixError, "architectury_api_version_1_20_1"):
+            release_matrix.validate_build_property_values(data, missing)
+
+    def test_historical_matrix_still_requires_architectury_beside_every_artifact(self) -> None:
+        data = self.mutated()
+        self.assertTrue(release_matrix.architectury_required(data))
+        for row in release_matrix.gha_matrix(data, "publications", "1.2.3")["include"]:
+            with self.subTest(publication=row["artifact_node"]):
+                self.assertIn("architectury-api(required)", json.dumps(row))
+
+        unlocked = self.mutated()
+        del unlocked["runtimes"][0]["architectury"]
+        self.assert_invalid(unlocked, "runtime row missing \\['architectury'\\]")
+
+        undeclared = self.mutated()
+        del self.artifact(undeclared, "fabric")["metadata"]["architectury"]
+        self.assert_invalid(undeclared, "metadata disagrees with its tested Architectury")
 
     def test_version_can_explicitly_select_no_remap(self) -> None:
         data = self.mutated()

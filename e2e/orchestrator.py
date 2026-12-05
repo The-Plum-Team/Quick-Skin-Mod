@@ -184,7 +184,6 @@ def print_rows(
                     "scenario": scenario,
                     "jar_sha256": manifest_hash(manifest, row["artifact_node"]),
                     "port": 0,
-                    "architectury_kind": row["architectury"]["kind"],
                 }
             )
     print(json.dumps({"include": resolved}, indent=2))

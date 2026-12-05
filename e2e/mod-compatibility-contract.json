@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "lock_revision": "2026-11-06",
+  "lock_revision": "2026-12-04",
   "artifact_source": {
     "kind": "modrinth-v2",
     "api_base": "https://api.modrinth.com/v2",
@@ -3884,6 +3884,622 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "architectury",
+      "name": "Architectury API",
+      "project_id": "lhGA9TYQ",
+      "install_on": "client-and-server",
+      "loaders": [
+        "fabric",
+        "forge",
+        "neoforge"
+      ],
+      "allowed_version_types": [
+        "release"
+      ],
+      "provided_dependencies": [
+        "P7dR8mSH"
+      ],
+      "locked_dependencies": [],
+      "evidence": {
+        "baseline_with_mod": "A stable third-person flat-world view shows the complete local player before the local skin is applied, with Architectury API installed on the client and the server. The UUID-selected vanilla default skin is intact; modern defaults such as Noor with a red top and green trousers are valid. The scene matches a run without Architectury: no missing, duplicated or corrupted player geometry or texture.",
+        "apply_local_skin_with_mod": "A normal first-person world view whose lower-right player arm wears Quick Skin's dark charcoal-and-gray plaid sleeve with a brown hand, applied while Architectury API is installed. The arm matches a run without Architectury: no default skin left behind, no missing or corrupted texture."
+      },
+      "review_regions": {
+        "baseline_with_mod": [[0.42, 0.34, 0.58, 0.86]],
+        "apply_local_skin_with_mod": [[0.7, 0.42, 1.0, 0.98]]
+      },
+      "reference_captures": null,
+      "additional_execution_profiles": [],
+      "multiplayer": null,
+      "excluded_lanes": [
+        {
+          "runtime_version": "26.1",
+          "loader": "neoforge",
+          "reason": "Architectury 20.0.4 for NeoForge was compiled against the BreakBlockEvent of NeoForge 26.1.2 and cannot register its event handlers on NeoForge 26.1.0"
+        },
+        {
+          "runtime_version": "26.1.1",
+          "loader": "neoforge",
+          "reason": "Architectury 20.0.4 for NeoForge was compiled against the BreakBlockEvent of NeoForge 26.1.2 and cannot register its event handlers on NeoForge 26.1.1"
+        },
+        {
+          "runtime_version": "26.1.2",
+          "loader": "fabric",
+          "reason": "Architectury 20.2.19 for Minecraft 26.1.2 on Fabric requires Fabric API 0.154.0 or newer - the release matrix pins 0.151.0"
+        },
+        {
+          "runtime_version": "26.1.2",
+          "loader": "neoforge",
+          "reason": "Architectury 20.2.19 for Minecraft 26.1.2 on NeoForge requires NeoForge 26.1.2.99 or newer - the release matrix pins 26.1.2.76"
+        },
+        {
+          "runtime_version": "26.2",
+          "loader": "fabric",
+          "reason": "Architectury 21.2.14 for Minecraft 26.2 on Fabric requires Fabric Loader 0.19.5 and Fabric API 0.160.0 or newer - the release matrix pins 0.19.3 and 0.152.2"
+        },
+        {
+          "runtime_version": "26.2",
+          "loader": "neoforge",
+          "reason": "Architectury 21.2.14 for Minecraft 26.2 on NeoForge requires NeoForge 26.2.0.82 or newer - the release matrix pins 26.2.0.10-beta"
+        },
+        {
+          "runtime_version": "26.3",
+          "loader": "neoforge",
+          "reason": "Architectury 22.1.7 for Minecraft 26.3 on NeoForge requires NeoForge 26.3.0.48-beta or newer - the release matrix pins 26.3.0.3-beta"
+        }
+      ],
+      "supported_game_versions": null,
+      "artifacts": [
+        {
+          "version_id": "WbL7MStR",
+          "version_number": "9.2.14+fabric",
+          "version_type": "release",
+          "published_at": "2024-02-26T13:18:58.334386Z",
+          "loader": "fabric",
+          "game_versions": [
+            "1.20.1"
+          ],
+          "files": [
+            {
+              "filename": "architectury-9.2.14-fabric.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/WbL7MStR/architectury-9.2.14-fabric.jar",
+              "size": 585207,
+              "sha256": "bd7a7032bedb2ff96c6991a846a44c857336a51442a105f5859017e8ba9d1321",
+              "sha512": "4cb8f009fd522d68a795d2cf5a657bdbe248b32ba7c33cd968f5ab521e9d60e198f8a3f6c50e7d960a2b8f50375116be0db1fd44b5710ea758697d8ea70d15de"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "1MKTLiiG",
+          "version_number": "9.2.14+forge",
+          "version_type": "release",
+          "published_at": "2024-02-26T13:19:00.816154Z",
+          "loader": "forge",
+          "game_versions": [
+            "1.20.1"
+          ],
+          "files": [
+            {
+              "filename": "architectury-9.2.14-forge.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/1MKTLiiG/architectury-9.2.14-forge.jar",
+              "size": 580602,
+              "sha256": "218b471d0b8a1f6cda14cfc1beb9eeb0df54304500acc6c5613d9b88ec65d9af",
+              "sha512": "cf67f2050cafa00f0bee42e6d7bef77fdb808ac4f71742f7b4d6d5c1e6ffb49561a5a252f332d2b78a9767bdb5faa284611790dba303fbdc736ae36d794f61c7"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "kVjQWX0l",
+          "version_number": "11.1.17+fabric",
+          "version_type": "release",
+          "published_at": "2024-03-11T11:27:04.119806Z",
+          "loader": "fabric",
+          "game_versions": [
+            "1.20.4"
+          ],
+          "files": [
+            {
+              "filename": "architectury-11.1.17-fabric.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/kVjQWX0l/architectury-11.1.17-fabric.jar",
+              "size": 587429,
+              "sha256": "0762da4c5697abe1f87997dbdd6f2823420b7cc6c05aa4768c08318252e04903",
+              "sha512": "294112b2db8b5cef2051fede57dfacfb00cc7fce737cbf7db3c2de8b81f0cd17bd29a3e2849c3e05bd9e801fbfa3d14e5a83b6531b3d37e5d7c650cff4714362"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "ZFDazCA3",
+          "version_number": "11.1.17+minecraftforge",
+          "version_type": "release",
+          "published_at": "2024-03-11T11:27:08.153417Z",
+          "loader": "forge",
+          "game_versions": [
+            "1.20.4"
+          ],
+          "files": [
+            {
+              "filename": "architectury-11.1.17-minecraftforge.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/ZFDazCA3/architectury-11.1.17-minecraftforge.jar",
+              "size": 597386,
+              "sha256": "d1f6a9232d448bef3c56ea81a7d20938a29d59a4794a680bc38c669b8142f0a4",
+              "sha512": "7bf9ab6110d73a7eb849b3e3ecea7d234d49c7763fdff4dfc58b8349ecd47c7d5cd52ee8af3a8b589cb562369b3381b63e60cce8a873006d71014465ac2dd60a"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "1ROEGmfO",
+          "version_number": "11.1.17+neoforge",
+          "version_type": "release",
+          "published_at": "2024-03-11T11:27:11.110815Z",
+          "loader": "neoforge",
+          "game_versions": [
+            "1.20.4"
+          ],
+          "files": [
+            {
+              "filename": "architectury-11.1.17-neoforge.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/1ROEGmfO/architectury-11.1.17-neoforge.jar",
+              "size": 582572,
+              "sha256": "26b08f8c57ad907657a03cf70d0c2f0e946bc045c544cb755795bfaaabf59f0d",
+              "sha512": "0061c053d714b5c5df547aaafef96c9a0e9a1132a2de26e3a0ad49f51647285b979aba14a1b6f97bccf750baed63c1766f8ea4315ccf3395640011f6023acae0"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "vvN5UGnq",
+          "version_number": "12.1.4+fabric",
+          "version_type": "release",
+          "published_at": "2024-07-22T09:02:18.861323Z",
+          "loader": "fabric",
+          "game_versions": [
+            "1.20.6"
+          ],
+          "files": [
+            {
+              "filename": "architectury-12.1.4-fabric.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/vvN5UGnq/architectury-12.1.4-fabric.jar",
+              "size": 601612,
+              "sha256": "df1cfcc8fbc924aa4f5748fa09eb5a785406607d6d30ba1916c760234acd06fb",
+              "sha512": "d622784913c4be3ad045c0c04f2d0af937def79d84070a2724fb486cd47591375115aa929424aca5308d331317afbae9f677c31fd6e9893e419c8b3ba7dca8b2"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "whouAO7b",
+          "version_number": "12.1.4+neoforge",
+          "version_type": "release",
+          "published_at": "2024-07-22T09:02:20.916167Z",
+          "loader": "neoforge",
+          "game_versions": [
+            "1.20.6"
+          ],
+          "files": [
+            {
+              "filename": "architectury-12.1.4-neoforge.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/whouAO7b/architectury-12.1.4-neoforge.jar",
+              "size": 585010,
+              "sha256": "5572ef623056e098614e1b1d936c4026afd3d0d3d1a9a8892982c8be7e7b2ff0",
+              "sha512": "b0f2288b0afadc2b5a2a59b2bdbb4275820605ae84501026ca2b8aab29fbbb3bafe4c4d2647b4fc2eeef55c7c350a943f951a01a29bdedc04198ffc750fefe33"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "WklfM1A0",
+          "version_number": "13.0.12+fabric",
+          "version_type": "release",
+          "published_at": "2026-11-14T11:30:41.018726Z",
+          "loader": "fabric",
+          "game_versions": [
+            "1.21",
+            "1.21.1"
+          ],
+          "files": [
+            {
+              "filename": "architectury-13.0.12-fabric.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/WklfM1A0/architectury-13.0.12-fabric.jar",
+              "size": 600949,
+              "sha256": "6caac47b3cdae0bcc6ccfbe31dbecc87dab5f43ac461a87f21c63498e8e90ca5",
+              "sha512": "e436b24aa54f9401bd0c3bfff95fd8df1fe44ebb7ea6e41aca0b337e09413265fbf96761065b8d7ebf3fabe45bd0fad0dee43d302efbf43e7bb8853dc9c821af"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "xGfBrBzj",
+          "version_number": "13.0.12+neoforge",
+          "version_type": "release",
+          "published_at": "2026-11-14T11:30:41.016741Z",
+          "loader": "neoforge",
+          "game_versions": [
+            "1.21",
+            "1.21.1"
+          ],
+          "files": [
+            {
+              "filename": "architectury-13.0.12-neoforge.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar",
+              "size": 584731,
+              "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0",
+              "sha512": "286127f99708d1e2723e1dcc9104ebcab258f04db92040fc2394e5b7faf36d731ef3b84e592d94ec0d0f7f899eca84f806b1e012223da4894d4d8af5030ffe0f"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "i3y5Sm14",
+          "version_number": "14.0.4+fabric",
+          "version_type": "release",
+          "published_at": "2024-10-27T07:27:03.978837Z",
+          "loader": "fabric",
+          "game_versions": [
+            "1.21.2",
+            "1.21.3"
+          ],
+          "files": [
+            {
+              "filename": "architectury-14.0.4-fabric.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/i3y5Sm14/architectury-14.0.4-fabric.jar",
+              "size": 592902,
+              "sha256": "2528e2d6b7d36803ebd78a2e9a84b0f3b54b59addaaa7369af4521602a44337a",
+              "sha512": "81e4d80ee4cca362b795ad2b0e673a663d4370c9ff8a5a8eddb2e15775cff4b609ba7b48a165dd0b2f3193ee3ffc64e2b7db1353ec3dee7696d10c526f1f65f3"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "avlNAUxs",
+          "version_number": "14.0.4+neoforge",
+          "version_type": "release",
+          "published_at": "2024-10-27T07:27:05.849260Z",
+          "loader": "neoforge",
+          "game_versions": [
+            "1.21.2",
+            "1.21.3"
+          ],
+          "files": [
+            {
+              "filename": "architectury-14.0.4-neoforge.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/avlNAUxs/architectury-14.0.4-neoforge.jar",
+              "size": 581564,
+              "sha256": "95342fdf991ef4db2aecd2d1ba63939d2cc1575bd305462e936fd240664cea55",
+              "sha512": "cb19d97cf0be6124530cebc88d3cef5eefa38f787195175a018bf8cca702aa41dd9b2c426ed8a5e1684b82635e4641172e864018c18cbb629bfa39dc0c988109"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "73nlw3WM",
+          "version_number": "15.0.3+fabric",
+          "version_type": "release",
+          "published_at": "2025-02-18T14:53:21.570735Z",
+          "loader": "fabric",
+          "game_versions": [
+            "1.21.4"
+          ],
+          "files": [
+            {
+              "filename": "architectury-15.0.3-fabric.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/73nlw3WM/architectury-15.0.3-fabric.jar",
+              "size": 589645,
+              "sha256": "9e11f81ee786401a26de486a9798687559a5329fec3cd415e94fa3c3958352f3",
+              "sha512": "6acc7cfccfc6e93fd8c1895fb2c489cbabd27265f38f7cbad98ddaab2cb2e6d1601633bd12cf26fc0bb100a87949ee06b872f333cf7b8490cccc0082ac586dcb"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "qOJoTaPQ",
+          "version_number": "15.0.3+neoforge",
+          "version_type": "release",
+          "published_at": "2025-02-18T14:53:24.181896Z",
+          "loader": "neoforge",
+          "game_versions": [
+            "1.21.4"
+          ],
+          "files": [
+            {
+              "filename": "architectury-15.0.3-neoforge.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/qOJoTaPQ/architectury-15.0.3-neoforge.jar",
+              "size": 578885,
+              "sha256": "2bfefce2f9c3af117aa8bb22ecc83fe38a244efdb161b4da3d7286662f03b076",
+              "sha512": "f844f220b5547b6b4ff14ec605da08853b56e051fa6f7ff817282ffebadd999f77a24df3991df22ac0149448b7acbb5a1ec094d5aad4ff0c302f7d5f8161cb69"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "ImZUcNzP",
+          "version_number": "16.1.4+fabric",
+          "version_type": "release",
+          "published_at": "2025-04-10T06:55:12.101440Z",
+          "loader": "fabric",
+          "game_versions": [
+            "1.21.5"
+          ],
+          "files": [
+            {
+              "filename": "architectury-16.1.4-fabric.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/ImZUcNzP/architectury-16.1.4-fabric.jar",
+              "size": 589366,
+              "sha256": "a9d53c7c4f6aa3329c27f2b882b9cae9e38706fd6b61cc922e4b8529e8ab031b",
+              "sha512": "2edf94af0b6fc9e72e91b4a094e7168b4c2fedbdc0c0713b01d817e4294e297a75fdd8cd89e6e50a9a559d7bf0ad75fcb93d35e1b0beb62c9d1d814f94b53cdf"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "sqGCUsVI",
+          "version_number": "16.1.4+neoforge",
+          "version_type": "release",
+          "published_at": "2025-04-10T06:55:14.586067Z",
+          "loader": "neoforge",
+          "game_versions": [
+            "1.21.5"
+          ],
+          "files": [
+            {
+              "filename": "architectury-16.1.4-neoforge.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/sqGCUsVI/architectury-16.1.4-neoforge.jar",
+              "size": 577347,
+              "sha256": "410d26d4eb7d8480ba4132dadf564f36ad37cf2cb4bab9b4dd2d97334cb7ca6c",
+              "sha512": "9bb30b46b28c00edc8af819014bd0a6341a264ed2a2939aba474a3b6e91597baa16d1ff5e14888ed7e4b8ae352dfeb7c3796ce01f88dd0edcfc2eded520584e1"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "VxCkJjz7",
+          "version_number": "17.0.6+fabric",
+          "version_type": "release",
+          "published_at": "2025-06-20T01:10:48.154496Z",
+          "loader": "fabric",
+          "game_versions": [
+            "1.21.6"
+          ],
+          "files": [
+            {
+              "filename": "architectury-17.0.6-fabric.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/VxCkJjz7/architectury-17.0.6-fabric.jar",
+              "size": 589649,
+              "sha256": "85e8578a6629fbde45f2315f9fc3cc3ff21b3e22ab29fb07a0858c52a93a93a2",
+              "sha512": "5abc7591f6f4c538b8f52c4b9fceab057d84d24d3044efa6aa6455a061689c9be39439c260b62231f1b963156dd8f4447c147bb2eea45e16b4f8266a4bde988b"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "KFBGyMei",
+          "version_number": "17.0.6+neoforge",
+          "version_type": "release",
+          "published_at": "2025-06-20T01:10:51.199306Z",
+          "loader": "neoforge",
+          "game_versions": [
+            "1.21.6"
+          ],
+          "files": [
+            {
+              "filename": "architectury-17.0.6-neoforge.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/KFBGyMei/architectury-17.0.6-neoforge.jar",
+              "size": 577681,
+              "sha256": "a967d522738de3e957fc2ff13683490d91f84c3d08dc81477f71ceb1f46b27e5",
+              "sha512": "c64f75d901f0e61f1aef46547142cccef16ce524664a425540b8804d969325afe1d80d77adc4ccb7ee521ac64cf895a5f7eb7181463496eb0005c88b25115eea"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "XcJm5LH4",
+          "version_number": "17.0.8+fabric",
+          "version_type": "release",
+          "published_at": "2025-07-23T15:29:07.354795Z",
+          "loader": "fabric",
+          "game_versions": [
+            "1.21.7",
+            "1.21.8"
+          ],
+          "files": [
+            {
+              "filename": "architectury-17.0.8-fabric.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/XcJm5LH4/architectury-17.0.8-fabric.jar",
+              "size": 589654,
+              "sha256": "b5d051f8effe8f9476f9375e11e48dfafb821791435b8fe368869900397f05d5",
+              "sha512": "7965ed7140c9f50cfcf8cf9b415de90497ae44ea4fb6dfe21704c6eba4210d0a34a4a0b0b6baf8b3e9d3b1cb70d0df79ef1ba93d04b5557f09a754959ac9c8b0"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "L9u1QLTx",
+          "version_number": "17.0.8+neoforge",
+          "version_type": "release",
+          "published_at": "2025-07-23T15:29:09.630398Z",
+          "loader": "neoforge",
+          "game_versions": [
+            "1.21.7",
+            "1.21.8"
+          ],
+          "files": [
+            {
+              "filename": "architectury-17.0.8-neoforge.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/L9u1QLTx/architectury-17.0.8-neoforge.jar",
+              "size": 578391,
+              "sha256": "98ad15b0710a22f4e1874bf7b5eb9dd633ee530bd0e0b16d33504dc669830ebc",
+              "sha512": "089f10acd12634791817362a50c7eae6383c26ac648f785b0e4faa1e387acd6a552d2ef39ef8be59fb26d31badcfaaa886c0f8bf6d37ce218d14530ba354c5bc"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "qkIZZKUH",
+          "version_number": "18.0.5+fabric",
+          "version_type": "release",
+          "published_at": "2025-10-14T00:17:09.890836Z",
+          "loader": "fabric",
+          "game_versions": [
+            "1.21.9"
+          ],
+          "files": [
+            {
+              "filename": "architectury-18.0.5-fabric.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/qkIZZKUH/architectury-18.0.5-fabric.jar",
+              "size": 577577,
+              "sha256": "17323cbfe80eaf735c312b3ac96bc3602a0d682a728252d0b6478f88a44743cf",
+              "sha512": "afbfa5feefd47dd2c4a9ae72ac5b812f134d3d7098662e5cceab6179ca54b450c1fe9a9c949bff81f5cb026ebd186e4c208d6304a8fb363d1ded53187d133b4e"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "54QMD2an",
+          "version_number": "18.0.5+neoforge",
+          "version_type": "release",
+          "published_at": "2025-10-14T00:17:12.123050Z",
+          "loader": "neoforge",
+          "game_versions": [
+            "1.21.9"
+          ],
+          "files": [
+            {
+              "filename": "architectury-18.0.5-neoforge.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/54QMD2an/architectury-18.0.5-neoforge.jar",
+              "size": 564983,
+              "sha256": "401d0796787875737933553683e6817485be5f5be5ba939b58a9957f803e6429",
+              "sha512": "b63f8cacaf6f39d69411db6ed09f5e1f833a5839bbe54d7f3b51e62a65eb3e740fbd6083444697532c02f5aea2413d9f367e6cfd75b673f37a31a08c8ebb4d8b"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "9eRDsZKH",
+          "version_number": "18.0.8+fabric",
+          "version_type": "release",
+          "published_at": "2025-12-02T11:15:54.840799Z",
+          "loader": "fabric",
+          "game_versions": [
+            "1.21.10"
+          ],
+          "files": [
+            {
+              "filename": "architectury-18.0.8-fabric.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/9eRDsZKH/architectury-18.0.8-fabric.jar",
+              "size": 575956,
+              "sha256": "a5cfdf71eaa280cdc110d3b5e0079d3fa60651a4aa52d92c9a3b54624cca0813",
+              "sha512": "38e8c335f04783242d9ded589b8999b85d37620e22afbdfcbbc231c248c7cef7f210c38d63ac7eb01a68a76243b1ae5bcb0a21918f587f83e6a1941f622f2cb7"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "Z4ZAg0kG",
+          "version_number": "18.0.8+neoforge",
+          "version_type": "release",
+          "published_at": "2025-12-02T11:15:57.570421Z",
+          "loader": "neoforge",
+          "game_versions": [
+            "1.21.10"
+          ],
+          "files": [
+            {
+              "filename": "architectury-18.0.8-neoforge.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/Z4ZAg0kG/architectury-18.0.8-neoforge.jar",
+              "size": 565219,
+              "sha256": "33b7daf0d67cc5a648fc3fc220aa9427fa770cc6a8d40cd35f0e53a1f3fd6134",
+              "sha512": "d86630cb62a0bc9248adcfb4fdd92bab5a864179672b139d9a0d40a68b881125a0d4d0a593a190fdbbef5490e101fca5c6b5c9ff90eef95de6316ccf7a6b4efe"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "uNdfrcQ8",
+          "version_number": "19.0.1+fabric",
+          "version_type": "release",
+          "published_at": "2025-12-16T04:24:40.738870Z",
+          "loader": "fabric",
+          "game_versions": [
+            "1.21.11"
+          ],
+          "files": [
+            {
+              "filename": "architectury-19.0.1-fabric.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/uNdfrcQ8/architectury-19.0.1-fabric.jar",
+              "size": 568474,
+              "sha256": "661395d6f0bef0d3a794e2db74df5600c7387ba6fb946b172315977201a667c7",
+              "sha512": "7ca532844a0ed3d35e8515e13d1e84f8eadfceaae93281b79ad6b4dac253f4634e3dfcc7592f9543871dec117e1a3092c196ba5eae33735162de223be19dc4ad"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "EvL9NK2R",
+          "version_number": "19.0.1+neoforge",
+          "version_type": "release",
+          "published_at": "2025-12-16T04:24:43.844528Z",
+          "loader": "neoforge",
+          "game_versions": [
+            "1.21.11"
+          ],
+          "files": [
+            {
+              "filename": "architectury-19.0.1-neoforge.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/EvL9NK2R/architectury-19.0.1-neoforge.jar",
+              "size": 562565,
+              "sha256": "ce3e44b04edf63bde1d92b8b667eefb771c723bedcbf984426b3c3e1a68ae42d",
+              "sha512": "9862cd53bdcdb01abcf18789dd9ceb11f492e2189577c5a15538f726db0dc5b38591ff3a8f5e59c616422c4e85e46cba9d94bb25bd3d697c5689155d5cd958e2"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "TZJ7aDWD",
+          "version_number": "20.0.4+fabric",
+          "version_type": "release",
+          "published_at": "2026-06-03T16:35:06.923884Z",
+          "loader": "fabric",
+          "game_versions": [
+            "26.1",
+            "26.1.1"
+          ],
+          "files": [
+            {
+              "filename": "architectury-fabric-20.0.4.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/TZJ7aDWD/architectury-fabric-20.0.4.jar",
+              "size": 572494,
+              "sha256": "1838923266bf1ef8ff8c945fa80a8504131960615c562f6596d8ac0aa83842ef",
+              "sha512": "b3e06deafe05292699777221399a57a8a8890facadc9148a4194947167e968414da7c80138d4133cc681f8d852417fc7130584b69be6325da9c16567c7f0307e"
+            }
+          ],
+          "dependencies": []
+        },
+        {
+          "version_id": "BqvOgTp1",
+          "version_number": "22.1.7+fabric",
+          "version_type": "release",
+          "published_at": "2026-11-24T21:55:36.610503Z",
+          "loader": "fabric",
+          "game_versions": [
+            "26.3"
+          ],
+          "files": [
+            {
+              "filename": "architectury-fabric-22.1.7.jar",
+              "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/BqvOgTp1/architectury-fabric-22.1.7.jar",
+              "size": 652866,
+              "sha256": "06b9e9cf5395789a00c47332dbb8d502e91286f77974f650a0267440dc401d52",
+              "sha512": "fb3f351c63ce6dea91b71b596a63a540e72c964522d537af1ca0f12ca09e57d06d418f9d89463cc5042ad0f6ec4ca9db07dae9f1225928ebdb1669d7bb902bdb"
+            }
+          ],
+          "dependencies": []
         }
       ]
     }

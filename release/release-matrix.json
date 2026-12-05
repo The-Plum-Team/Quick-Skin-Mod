@@ -36,9 +36,7 @@
       "1.21.2": "legacy1_21_1",
       "1.21.3": "legacy1_21_1",
       "1.21.4": "legacy1_21_1",
-      "1.21.5": "legacy1_21_1",
-      "26.1": "legacy26_1",
-      "26.1.1": "legacy26_1"
+      "1.21.5": "legacy1_21_1"
     }
   },
   "installers": {
@@ -140,8 +138,7 @@
       ],
       "metadata": {
         "file": "fabric.mod.json",
-        "loader": ">=0.17.0",
-        "architectury": ">=9.2.14"
+        "loader": ">=0.17.0"
       }
     },
     {
@@ -162,7 +159,6 @@
         "file": "META-INF/mods.toml",
         "loader_api": "[47,)",
         "loader": "[47,)",
-        "architectury": "[9.2.14,)",
         "pack_format": 15,
         "server_data_pack_format": 15
       }
@@ -183,8 +179,7 @@
       ],
       "metadata": {
         "file": "fabric.mod.json",
-        "loader": ">=0.16.0",
-        "architectury": ">=11.1.17"
+        "loader": ">=0.16.0"
       }
     },
     {
@@ -203,8 +198,7 @@
       ],
       "metadata": {
         "file": "fabric.mod.json",
-        "loader": ">=0.16.0",
-        "architectury": ">=12.1.4"
+        "loader": ">=0.16.0"
       }
     },
     {
@@ -225,7 +219,6 @@
         "file": "META-INF/neoforge.mods.toml",
         "loader_api": "[3,)",
         "loader": "[20.6,)",
-        "architectury": "[12.1.4,)",
         "pack_format": 15,
         "server_data_pack_format": 15
       }
@@ -246,8 +239,7 @@
       ],
       "metadata": {
         "file": "fabric.mod.json",
-        "loader": ">=0.16.0",
-        "architectury": ">=13.0.6"
+        "loader": ">=0.16.0"
       }
     },
     {
@@ -268,7 +260,6 @@
         "file": "META-INF/neoforge.mods.toml",
         "loader_api": "[4,)",
         "loader": "[21.0,)",
-        "architectury": "[13.0.6,)",
         "pack_format": 15,
         "server_data_pack_format": 15
       }
@@ -289,8 +280,7 @@
       ],
       "metadata": {
         "file": "fabric.mod.json",
-        "loader": ">=0.16.0",
-        "architectury": ">=13.0.6"
+        "loader": ">=0.16.0"
       }
     },
     {
@@ -311,7 +301,6 @@
         "file": "META-INF/neoforge.mods.toml",
         "loader_api": "[4,)",
         "loader": "[21.1,)",
-        "architectury": "[13.0.6,)",
         "pack_format": 15,
         "server_data_pack_format": 15
       }
@@ -332,8 +321,7 @@
       ],
       "metadata": {
         "file": "fabric.mod.json",
-        "loader": ">=0.16.9",
-        "architectury": ">=14.0.4"
+        "loader": ">=0.16.9"
       }
     },
     {
@@ -354,7 +342,6 @@
         "file": "META-INF/neoforge.mods.toml",
         "loader_api": "[4,)",
         "loader": "[21.2,)",
-        "architectury": "[14.0.4,)",
         "pack_format": 42,
         "server_data_pack_format": 57
       }
@@ -375,8 +362,7 @@
       ],
       "metadata": {
         "file": "fabric.mod.json",
-        "loader": ">=0.16.9",
-        "architectury": ">=14.0.4"
+        "loader": ">=0.16.9"
       }
     },
     {
@@ -397,7 +383,6 @@
         "file": "META-INF/neoforge.mods.toml",
         "loader_api": "[4,)",
         "loader": "[21.3,)",
-        "architectury": "[14.0.4,)",
         "pack_format": 42,
         "server_data_pack_format": 57
       }
@@ -418,8 +403,7 @@
       ],
       "metadata": {
         "file": "fabric.mod.json",
-        "loader": ">=0.17.0",
-        "architectury": ">=15.0.3"
+        "loader": ">=0.17.0"
       }
     },
     {
@@ -440,7 +424,6 @@
         "file": "META-INF/neoforge.mods.toml",
         "loader_api": "[4,)",
         "loader": "[21.4,)",
-        "architectury": "[15.0.3,)",
         "pack_format": 46,
         "server_data_pack_format": 61
       }
@@ -461,8 +444,7 @@
       ],
       "metadata": {
         "file": "fabric.mod.json",
-        "loader": ">=0.16.10",
-        "architectury": ">=16.1.4"
+        "loader": ">=0.16.10"
       }
     },
     {
@@ -483,7 +465,6 @@
         "file": "META-INF/neoforge.mods.toml",
         "loader_api": "[4,)",
         "loader": "[21.5,)",
-        "architectury": "[16.1.4,)",
         "pack_format": 55,
         "server_data_pack_format": 71
       }
@@ -504,8 +485,7 @@
       ],
       "metadata": {
         "file": "fabric.mod.json",
-        "loader": ">=0.16.14",
-        "architectury": ">=17.0.6"
+        "loader": ">=0.16.14"
       }
     },
     {
@@ -526,7 +506,6 @@
         "file": "META-INF/neoforge.mods.toml",
         "loader_api": "[4,)",
         "loader": "[21.6,)",
-        "architectury": "[17.0.6,)",
         "pack_format": 63,
         "server_data_pack_format": 80
       }
@@ -547,8 +526,7 @@
       ],
       "metadata": {
         "file": "fabric.mod.json",
-        "loader": ">=0.16.14",
-        "architectury": ">=17.0.8"
+        "loader": ">=0.16.14"
       }
     },
     {
@@ -569,7 +547,6 @@
         "file": "META-INF/neoforge.mods.toml",
         "loader_api": "[4,)",
         "loader": "[21.7,)",
-        "architectury": "[17.0.8,)",
         "pack_format": 64,
         "server_data_pack_format": 81
       }
@@ -590,8 +567,7 @@
       ],
       "metadata": {
         "file": "fabric.mod.json",
-        "loader": ">=0.16.14",
-        "architectury": ">=17.0.8"
+        "loader": ">=0.16.14"
       }
     },
     {
@@ -612,7 +588,6 @@
         "file": "META-INF/neoforge.mods.toml",
         "loader_api": "[4,)",
         "loader": "[21.8,)",
-        "architectury": "[17.0.8,)",
         "pack_format": 64,
         "server_data_pack_format": 81
       }
@@ -633,8 +608,7 @@
       ],
       "metadata": {
         "file": "fabric.mod.json",
-        "loader": ">=0.17.2",
-        "architectury": ">=18.0.5"
+        "loader": ">=0.17.2"
       }
     },
     {
@@ -655,7 +629,6 @@
         "file": "META-INF/neoforge.mods.toml",
         "loader_api": "[4,)",
         "loader": "[21.9,)",
-        "architectury": "[18.0.5,)",
         "pack_format": 69,
         "server_data_pack_format": 88
       }
@@ -676,8 +649,7 @@
       ],
       "metadata": {
         "file": "fabric.mod.json",
-        "loader": ">=0.17.2",
-        "architectury": ">=18.0.8"
+        "loader": ">=0.17.2"
       }
     },
     {
@@ -698,7 +670,6 @@
         "file": "META-INF/neoforge.mods.toml",
         "loader_api": "[4,)",
         "loader": "[21.10,)",
-        "architectury": "[18.0.8,)",
         "pack_format": 69,
         "server_data_pack_format": 88
       }
@@ -719,8 +690,7 @@
       ],
       "metadata": {
         "file": "fabric.mod.json",
-        "loader": ">=0.17.2",
-        "architectury": ">=19.0.1"
+        "loader": ">=0.17.2"
       }
     },
     {
@@ -741,7 +711,6 @@
         "file": "META-INF/neoforge.mods.toml",
         "loader_api": "[4,)",
         "loader": "[21.11,)",
-        "architectury": "[19.0.1,)",
         "pack_format": 15,
         "server_data_pack_format": 15
       }
@@ -762,8 +731,7 @@
       ],
       "metadata": {
         "file": "fabric.mod.json",
-        "loader": ">=0.18.0",
-        "architectury": ">=20.0.4"
+        "loader": ">=0.18.0"
       }
     },
     {
@@ -784,7 +752,6 @@
         "file": "META-INF/neoforge.mods.toml",
         "loader_api": "[1,)",
         "loader": "[26.1,)",
-        "architectury": "[20.0.4]",
         "pack_format": 15,
         "server_data_pack_format": 15
       }
@@ -805,8 +772,7 @@
       ],
       "metadata": {
         "file": "fabric.mod.json",
-        "loader": ">=0.18.0",
-        "architectury": ">=20.0.4"
+        "loader": ">=0.18.0"
       }
     },
     {
@@ -827,7 +793,6 @@
         "file": "META-INF/neoforge.mods.toml",
         "loader_api": "[1,)",
         "loader": "[26.1.1,)",
-        "architectury": "[20.0.4]",
         "pack_format": 15,
         "server_data_pack_format": 15
       }
@@ -848,8 +813,7 @@
       ],
       "metadata": {
         "file": "fabric.mod.json",
-        "loader": ">=0.18.0",
-        "architectury": ">=20.0.6"
+        "loader": ">=0.18.0"
       }
     },
     {
@@ -870,7 +834,6 @@
         "file": "META-INF/neoforge.mods.toml",
         "loader_api": "[1,)",
         "loader": "[26.1.2,)",
-        "architectury": "[20.0.6,)",
         "pack_format": 15,
         "server_data_pack_format": 15
       }
@@ -891,8 +854,7 @@
       ],
       "metadata": {
         "file": "fabric.mod.json",
-        "loader": ">=0.19.0",
-        "architectury": ">=21.0.2"
+        "loader": ">=0.19.0"
       }
     },
     {
@@ -913,7 +875,6 @@
         "file": "META-INF/neoforge.mods.toml",
         "loader_api": "[1,)",
         "loader": "[26.2,)",
-        "architectury": "[21.0.2,)",
         "pack_format": 88,
         "server_data_pack_format": 107
       }
@@ -934,8 +895,7 @@
       ],
       "metadata": {
         "file": "fabric.mod.json",
-        "loader": ">=0.19.5",
-        "architectury": ">=22.0.1"
+        "loader": ">=0.19.5"
       }
     },
     {
@@ -956,7 +916,6 @@
         "file": "META-INF/neoforge.mods.toml",
         "loader_api": "[1,)",
         "loader": "[26.3,)",
-        "architectury": "[22.0.1,)",
         "pack_format": 97,
         "server_data_pack_format": 121
       }
@@ -973,10 +932,6 @@
       "loader_version": "0.17.3",
       "installer": "fabric-1.1.0",
       "fabric_api": "0.92.6+1.20.1",
-      "architectury": {
-        "kind": "maven",
-        "version": "9.2.14"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1006,10 +961,6 @@
       "loader_version": "0.16.9",
       "installer": "fabric-1.1.0",
       "fabric_api": "0.97.3+1.20.4",
-      "architectury": {
-        "kind": "maven",
-        "version": "11.1.17"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1023,10 +974,6 @@
       "loader_version": "0.16.9",
       "installer": "fabric-1.1.0",
       "fabric_api": "0.100.8+1.20.6",
-      "architectury": {
-        "kind": "maven",
-        "version": "12.1.4"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1039,10 +986,6 @@
       "java": 21,
       "loader_version": "20.6.144",
       "installer": "neoforge-20.6.144",
-      "architectury": {
-        "kind": "maven",
-        "version": "12.1.4"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1056,10 +999,6 @@
       "loader_version": "0.16.9",
       "installer": "fabric-1.1.0",
       "fabric_api": "0.102.0+1.21",
-      "architectury": {
-        "kind": "maven",
-        "version": "13.0.6"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1072,10 +1011,6 @@
       "java": 21,
       "loader_version": "21.0.167",
       "installer": "neoforge-21.0.167",
-      "architectury": {
-        "kind": "maven",
-        "version": "13.0.6"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1089,10 +1024,6 @@
       "loader_version": "0.16.9",
       "installer": "fabric-1.1.0",
       "fabric_api": "0.110.0+1.21.1",
-      "architectury": {
-        "kind": "maven",
-        "version": "13.0.6"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1105,10 +1036,6 @@
       "java": 21,
       "loader_version": "21.1.77",
       "installer": "neoforge-21.1.77",
-      "architectury": {
-        "kind": "maven",
-        "version": "13.0.6"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1122,10 +1049,6 @@
       "loader_version": "0.16.9",
       "installer": "fabric-1.1.0",
       "fabric_api": "0.106.1+1.21.2",
-      "architectury": {
-        "kind": "maven",
-        "version": "14.0.4"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1138,10 +1061,6 @@
       "java": 21,
       "loader_version": "21.2.1-beta",
       "installer": "neoforge-21.2.1-beta",
-      "architectury": {
-        "kind": "maven",
-        "version": "14.0.4"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1155,10 +1074,6 @@
       "loader_version": "0.16.9",
       "installer": "fabric-1.1.0",
       "fabric_api": "0.114.1+1.21.3",
-      "architectury": {
-        "kind": "maven",
-        "version": "14.0.4"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1171,10 +1086,6 @@
       "java": 21,
       "loader_version": "21.3.97",
       "installer": "neoforge-21.3.97",
-      "architectury": {
-        "kind": "maven",
-        "version": "14.0.4"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1188,10 +1099,6 @@
       "loader_version": "0.17.0",
       "installer": "fabric-1.1.0",
       "fabric_api": "0.111.0+1.21.4",
-      "architectury": {
-        "kind": "maven",
-        "version": "15.0.3"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1204,10 +1111,6 @@
       "java": 21,
       "loader_version": "21.4.156",
       "installer": "neoforge-21.4.156",
-      "architectury": {
-        "kind": "maven",
-        "version": "15.0.3"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1221,10 +1124,6 @@
       "loader_version": "0.16.10",
       "installer": "fabric-1.1.0",
       "fabric_api": "0.126.0+1.21.5",
-      "architectury": {
-        "kind": "maven",
-        "version": "16.1.4"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1237,10 +1136,6 @@
       "java": 21,
       "loader_version": "21.5.82",
       "installer": "neoforge-21.5.82",
-      "architectury": {
-        "kind": "maven",
-        "version": "16.1.4"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1254,10 +1149,6 @@
       "loader_version": "0.16.14",
       "installer": "fabric-1.1.0",
       "fabric_api": "0.127.1+1.21.6",
-      "architectury": {
-        "kind": "maven",
-        "version": "17.0.6"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1270,10 +1161,6 @@
       "java": 21,
       "loader_version": "21.6.20-beta",
       "installer": "neoforge-21.6.20-beta",
-      "architectury": {
-        "kind": "maven",
-        "version": "17.0.6"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1287,10 +1174,6 @@
       "loader_version": "0.16.14",
       "installer": "fabric-1.1.0",
       "fabric_api": "0.128.1+1.21.7",
-      "architectury": {
-        "kind": "maven",
-        "version": "17.0.8"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1303,10 +1186,6 @@
       "java": 21,
       "loader_version": "21.7.25-beta",
       "installer": "neoforge-21.7.25-beta",
-      "architectury": {
-        "kind": "maven",
-        "version": "17.0.8"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1320,10 +1199,6 @@
       "loader_version": "0.16.14",
       "installer": "fabric-1.1.0",
       "fabric_api": "0.129.0+1.21.8",
-      "architectury": {
-        "kind": "maven",
-        "version": "17.0.8"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1336,10 +1211,6 @@
       "java": 21,
       "loader_version": "21.8.52",
       "installer": "neoforge-21.8.52",
-      "architectury": {
-        "kind": "maven",
-        "version": "17.0.8"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1353,10 +1224,6 @@
       "loader_version": "0.17.3",
       "installer": "fabric-1.1.0",
       "fabric_api": "0.134.1+1.21.9",
-      "architectury": {
-        "kind": "maven",
-        "version": "18.0.5"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1369,10 +1236,6 @@
       "java": 21,
       "loader_version": "21.9.16-beta",
       "installer": "neoforge-21.9.16-beta",
-      "architectury": {
-        "kind": "maven",
-        "version": "18.0.5"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1386,10 +1249,6 @@
       "loader_version": "0.18.4",
       "installer": "fabric-1.1.0",
       "fabric_api": "0.138.4+1.21.10",
-      "architectury": {
-        "kind": "maven",
-        "version": "18.0.8"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1402,10 +1261,6 @@
       "java": 21,
       "loader_version": "21.10.64",
       "installer": "neoforge-21.10.64",
-      "architectury": {
-        "kind": "maven",
-        "version": "18.0.8"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1419,10 +1274,6 @@
       "loader_version": "0.18.4",
       "installer": "fabric-1.1.0",
       "fabric_api": "0.141.3+1.21.11",
-      "architectury": {
-        "kind": "maven",
-        "version": "19.0.1"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1435,10 +1286,6 @@
       "java": 21,
       "loader_version": "21.11.38-beta",
       "installer": "neoforge-21.11.38-beta",
-      "architectury": {
-        "kind": "maven",
-        "version": "19.0.1"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1452,10 +1299,6 @@
       "loader_version": "0.19.3",
       "installer": "fabric-1.1.0",
       "fabric_api": "0.145.1+26.1",
-      "architectury": {
-        "kind": "maven",
-        "version": "20.0.4"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1468,11 +1311,6 @@
       "java": 25,
       "loader_version": "26.1.0.19-beta",
       "installer": "neoforge-26.1.0.19-beta",
-      "architectury": {
-        "kind": "maven",
-        "version": "20.0.4"
-      },
-      "compatibility_patch": "neoforge-26.1-break-event-v1",
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1486,10 +1324,6 @@
       "loader_version": "0.19.3",
       "installer": "fabric-1.1.0",
       "fabric_api": "0.145.4+26.1.1",
-      "architectury": {
-        "kind": "maven",
-        "version": "20.0.4"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1502,11 +1336,6 @@
       "java": 25,
       "loader_version": "26.1.1.15-beta",
       "installer": "neoforge-26.1.1.15-beta",
-      "architectury": {
-        "kind": "maven",
-        "version": "20.0.4"
-      },
-      "compatibility_patch": "neoforge-26.1-break-event-v1",
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1520,10 +1349,6 @@
       "loader_version": "0.19.3",
       "installer": "fabric-1.1.0",
       "fabric_api": "0.151.0+26.1.2",
-      "architectury": {
-        "kind": "maven",
-        "version": "20.0.6"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1536,10 +1361,6 @@
       "java": 25,
       "loader_version": "26.1.2.76",
       "installer": "neoforge-26.1.2.76",
-      "architectury": {
-        "kind": "maven",
-        "version": "20.0.6"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1553,10 +1374,6 @@
       "loader_version": "0.19.3",
       "installer": "fabric-1.1.0",
       "fabric_api": "0.152.2+26.2",
-      "architectury": {
-        "kind": "maven",
-        "version": "21.0.2"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1569,10 +1386,6 @@
       "java": 25,
       "loader_version": "26.2.0.10-beta",
       "installer": "neoforge-26.2.0.10-beta",
-      "architectury": {
-        "kind": "maven",
-        "version": "21.0.2"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1586,10 +1399,6 @@
       "loader_version": "0.19.5",
       "installer": "fabric-1.1.0",
       "fabric_api": "0.160.6+26.3",
-      "architectury": {
-        "kind": "maven",
-        "version": "22.0.1"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     },
@@ -1602,10 +1411,6 @@
       "java": 25,
       "loader_version": "26.3.0.3-beta",
       "installer": "neoforge-26.3.0.3-beta",
-      "architectury": {
-        "kind": "maven",
-        "version": "22.0.1"
-      },
       "scheduled_anchor": true,
       "pr_anchor": true
     }

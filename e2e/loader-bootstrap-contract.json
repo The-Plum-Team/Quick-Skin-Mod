@@ -21,8 +21,8 @@
     }
   },
   "build_scripts": {
-    "fabric": "b53c9ecff61d87bc35b08d35cc1941bad292ce86b448f60afc57486d99692903",
-    "forge": "55626a219345f16f8a95f41e50f2603643780a378c43d0b562e5718beeda4048",
-    "neoforge": "2514927ba9c664c35d0a55b07dbe60682c018dfc4a4e9512fac83dbf0b07a02c"
+    "fabric": "cb34fbfaa646a3c6f41f3c1e94e65eb7ad43bff3b0272374b859d6307fb6c072",
+    "forge": "d956bacaa2b0ba612d763a45d85e87aadeb07903f5a0bc06a54b013c4d974987",
+    "neoforge": "21115a2f92b7679267c96bdcf9b7f907cb41c976753de6dabfcc7ec4c8e5336e"
   }
 }

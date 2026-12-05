@@ -2,10 +2,9 @@ package com.quickskin.mod.client.input;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.quickskin.mod.platform.QuickSkinInfo;
-import dev.architectury.event.EventResult;
-import dev.architectury.event.events.client.ClientScreenInputEvent;
-import dev.architectury.event.events.client.ClientTickEvent;
-import dev.architectury.registry.client.keymappings.KeyMappingRegistry;
+import com.quickskin.mod.client.hooks.ClientHooks;
+import com.quickskin.mod.client.hooks.ClientLoader;
+import com.quickskin.mod.platform.HookResult;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.KeyMapping;
@@ -64,7 +63,7 @@ public class KeybindRegistry {
             InputConstants.UNKNOWN.getValue(),
             CATEGORY
         );
-        KeyMappingRegistry.register(key);
+        ClientLoader.get().registerKeyMapping(key);
         return key;
     }
 
@@ -77,27 +76,27 @@ public class KeybindRegistry {
         registerKeys();
 
         // Register tick handler to check for key presses
-        ClientTickEvent.CLIENT_POST.register(client -> {
+        ClientHooks.CLIENT_TICK_END.register(client -> {
             handleKeyPresses(client, openSkinMenu);
         });
 
         // Over a screen the game hands no key to its key mappings, so the title screen and the
         // pause menu read the skin menu's key here, before the screen sees it
         //? if <1.21.9 {
-        ClientScreenInputEvent.KEY_PRESSED_PRE.register((client, screen, keyCode, scanCode, modifiers) ->
+        ClientHooks.SCREEN_KEY_PRESSED_PRE.register((client, screen, keyCode, scanCode, modifiers) ->
                 onScreenKey(screen, OPEN_SKIN_MENU.matches(keyCode, scanCode), openSkinMenu));
         //?} else {
-        ClientScreenInputEvent.KEY_PRESSED_PRE.register((client, screen, keyEvent) ->
+        ClientHooks.SCREEN_KEY_PRESSED_PRE.register((client, screen, keyEvent) ->
                 onScreenKey(screen, OPEN_SKIN_MENU.matches(keyEvent), openSkinMenu));
         //?}
     }
 
-    private static EventResult onScreenKey(Screen screen, boolean skinMenuKey, Runnable openSkinMenu) {
+    private static HookResult onScreenKey(Screen screen, boolean skinMenuKey, Runnable openSkinMenu) {
         if (!skinMenuKey || OPEN_SKIN_MENU.isUnbound() || !ScreenKeys.opensSkinMenuOver(screen)) {
-            return EventResult.pass();
+            return HookResult.pass();
         }
         openSkinMenu.run();
-        return EventResult.interruptTrue();
+        return HookResult.interruptTrue();
     }
 
     /**

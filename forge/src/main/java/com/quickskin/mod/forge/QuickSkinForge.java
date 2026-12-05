@@ -2,7 +2,6 @@ package com.quickskin.mod.forge;
 
 import com.quickskin.mod.QuickSkin;
 import com.quickskin.mod.platform.QuickSkinInfo;
-import dev.architectury.platform.forge.EventBuses;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -18,12 +17,17 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 public class QuickSkinForge {
 
     public QuickSkinForge() {
-        // CRITICAL: Register Architectury event bus with Forge
-        // This is required for Architectury events to work on Forge
-        EventBuses.registerModEventBus(
-            QuickSkinInfo.MOD_ID,
-            FMLJavaModLoadingContext.get().getModEventBus()
-        );
+        // Quick Skin's own loader layer (ADR 0020). Architectury carries every mod's packets in one
+        // Forge channel that only one mod may own: where another mod brought it, Quick Skin's
+        // packets go on travelling through it, and where it is absent Quick Skin owns that channel
+        com.quickskin.mod.networking.LoaderNetwork.install(
+                net.minecraftforge.fml.ModList.get().isLoaded("architectury")
+                        ? new ArchitecturyForgeNetwork()
+                        : new ForgeLoaderNetwork());
+        ForgeServerHooks.bind();
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            QuickSkinForgeClient.installLoader(FMLJavaModLoadingContext.get().getModEventBus());
+        }
         // Quick Skin's keys must exist before Forge registers the controls and reads their bindings
         if (FMLEnvironment.dist == Dist.CLIENT) {
             QuickSkinForgeClient.registerKeys();

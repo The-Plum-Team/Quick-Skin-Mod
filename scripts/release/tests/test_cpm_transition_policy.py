@@ -53,7 +53,7 @@ class CpmTransitionPolicyTest(unittest.TestCase):
         self.assertIn("prepareForBackgroundModelLoading();", client_events)
         self.assertLess(
             client_events.index("prepareForBackgroundModelLoading();"),
-            client_events.index("ClientPlayerEvent.CLIENT_PLAYER_JOIN.register"),
+            client_events.index("ClientHooks.PLAYER_JOIN.register"),
         )
         tick_retry = source[
             source.index("public static void prepareForBackgroundModelLoading()") : source.index(

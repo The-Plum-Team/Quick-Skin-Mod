@@ -17,7 +17,7 @@ EXPECTED_LOCAL_TRUST = {
     (r"^loom$", r"^mappings$"),
     (
         r"^net[.]minecraft$",
-        r"^(minecraft-merged-[0-9a-f]{10}|(?:forge|neoforge)-[0-9A-Za-z.+_-]+-minecraft-merged(?:-deobf|-[0-9a-f]{10})?)$",
+        r"^(minecraft-merged(?:-deobf|-[0-9a-f]{10})?|(?:forge|neoforge)-[0-9A-Za-z.+_-]+-minecraft-merged(?:-deobf|-[0-9a-f]{10})?)$",
     ),
     (r"^net[.]minecraftforge[.][0-9a-f]{64}$", r"^fmlloader$"),
     (r"^net[.]neoforged[.]fancymodloader[.][0-9a-f]{64}$", r"^loader$"),
@@ -153,6 +153,10 @@ class DependencySecurityPolicyTest(unittest.TestCase):
             ("remapped.net.fabricmc.fabric-api", "fabric-api-base-65f153da"),
             ("loom", "mappings"),
             ("net.minecraft", "minecraft-merged-bdabb3aae4"),
+            # A project with no mod dependency that processes the game JAR (Quick Skin's
+            # modules and common assembly since ADR 0020) resolves Loom's shared merged JAR.
+            ("net.minecraft", "minecraft-merged"),
+            ("net.minecraft", "minecraft-merged-deobf"),
             ("net.minecraft", "forge-1.20.1-47.4.9-minecraft-merged"),
             ("net.minecraft", "neoforge-21.11.38-beta-minecraft-merged"),
             ("net.minecraft", "neoforge-26.2.0.6-beta-minecraft-merged-deobf"),
@@ -170,6 +174,9 @@ class DependencySecurityPolicyTest(unittest.TestCase):
             ("loom", "mappings-extra"),
             ("net.minecraft.evil", "minecraft-merged-bdabb3aae4"),
             ("net.minecraft", "minecraft"),
+            ("net.minecraft", "minecraft-merged-extra"),
+            ("net.minecraft", "minecraft-merged-bdabb3aae"),
+            ("net.minecraft", "minecraft-merged-deobf-bdabb3aae4"),
             ("net.minecraft", "forge-1.20.1-47.4.9-minecraft-merged-deobf-extra"),
             ("net.minecraft", "neoforged-26.2.0.6-beta-minecraft-merged-deobf"),
             ("net.minecraft", "neoforge-26.1.1.15-beta-minecraft-merged-df325f964"),
@@ -264,11 +271,6 @@ class DependencySecurityPolicyTest(unittest.TestCase):
                 properties["fabric_api_version_1_20_1"],
             ),
             ("net.minecraftforge", "forge", properties["forge_version_1_20_1"]),
-            (
-                "dev.architectury",
-                "architectury-fabric",
-                properties["architectury_api_version_1_20_1"],
-            ),
             (
                 "dev.architectury",
                 "architectury-forge",

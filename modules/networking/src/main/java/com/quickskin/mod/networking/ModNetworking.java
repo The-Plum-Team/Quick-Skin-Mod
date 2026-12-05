@@ -1,15 +1,12 @@
 package com.quickskin.mod.networking;
 
 import com.quickskin.mod.networking.payloads.*;
-import dev.architectury.networking.NetworkManager;
-import dev.architectury.platform.Platform;
-import net.fabricmc.api.EnvType;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
  * Central networking registry for QuickSkin
- * Registers all packet payloads used by the mod (Architectury 13.x for MC 1.21.1)
+ * Registers all packet payloads used by the mod with the loader
  */
 //? if <26.1 {
 public class ModNetworking {
@@ -30,125 +27,100 @@ public class ModNetworking implements NetworkTransport {
     public void init() {
     //?}
         // Register C2S (Client to Server) payload receivers
-        NetworkManager.registerReceiver(
-                NetworkManager.c2s(),
-                UploadTexturePayload.TYPE,
+        LoaderNetwork network = LoaderNetwork.get();
+        network.registerServerbound(UploadTexturePayload.TYPE,
                 UploadTexturePayload.CODEC,
                 ServerNetworkHandler::handleUploadTexture
         );
 
-        NetworkManager.registerReceiver(
-                NetworkManager.c2s(),
-                UpdateAppearancePayload.TYPE,
+        network.registerServerbound(UpdateAppearancePayload.TYPE,
                 UpdateAppearancePayload.CODEC,
                 ServerNetworkHandler::handleUpdateAppearance
         );
 
-        NetworkManager.registerReceiver(
-                NetworkManager.c2s(),
-                RequestTexturePayload.TYPE,
+        network.registerServerbound(RequestTexturePayload.TYPE,
                 RequestTexturePayload.CODEC,
                 ServerNetworkHandler::handleRequestTexture
         );
 
-        NetworkManager.registerReceiver(
-                NetworkManager.c2s(),
-                RequestAppearanceSnapshotPayload.TYPE,
+        network.registerServerbound(RequestAppearanceSnapshotPayload.TYPE,
                 RequestAppearanceSnapshotPayload.CODEC,
                 ServerNetworkHandler::handleRequestAppearanceSnapshot
         );
 
-        NetworkManager.registerReceiver(
-                NetworkManager.c2s(),
-                TextureChunkPayload.TYPE,
+        network.registerServerbound(TextureChunkPayload.TYPE,
                 TextureChunkPayload.CODEC,
                 ServerNetworkHandler::handleTextureChunk
         );
 
-        NetworkManager.registerReceiver(
-                NetworkManager.c2s(),
-                UploadAnimationMetadataPayload.TYPE,
+        network.registerServerbound(UploadAnimationMetadataPayload.TYPE,
                 UploadAnimationMetadataPayload.CODEC,
                 ServerNetworkHandler::handleUploadAnimationMetadata
         );
 
-        NetworkManager.registerReceiver(
-                NetworkManager.c2s(),
-                UpdateServerConfigPayload.TYPE,
+        network.registerServerbound(UpdateServerConfigPayload.TYPE,
                 UpdateServerConfigPayload.CODEC,
                 ServerNetworkHandler::handleUpdateServerConfig
         );
 
-        NetworkManager.registerReceiver(
-                NetworkManager.c2s(), ProtocolHelloPayload.TYPE,
+        network.registerServerbound(ProtocolHelloPayload.TYPE,
                 ProtocolHelloPayload.CODEC, ServerNetworkHandler::handleProtocolHello);
-        NetworkManager.registerReceiver(
-                NetworkManager.c2s(), UpdateAppearanceV2Payload.TYPE,
+        network.registerServerbound(UpdateAppearanceV2Payload.TYPE,
                 UpdateAppearanceV2Payload.CODEC, ServerNetworkHandler::handleUpdateAppearanceV2);
-        NetworkManager.registerReceiver(
-                NetworkManager.c2s(), RequestTextureV2Payload.TYPE,
+        network.registerServerbound(RequestTextureV2Payload.TYPE,
                 RequestTextureV2Payload.CODEC, ServerNetworkHandler::handleRequestTextureV2);
-        NetworkManager.registerReceiver(
-                NetworkManager.c2s(), TextureChunkV2Payload.TYPE,
+        network.registerServerbound(TextureChunkV2Payload.TYPE,
                 TextureChunkV2Payload.CODEC, ServerNetworkHandler::handleTextureChunkV2);
-        NetworkManager.registerReceiver(
-                NetworkManager.c2s(), UploadAnimationMetadataV2Payload.TYPE,
+        network.registerServerbound(UploadAnimationMetadataV2Payload.TYPE,
                 UploadAnimationMetadataV2Payload.CODEC,
                 ServerNetworkHandler::handleUploadAnimationMetadataV2);
-        NetworkManager.registerReceiver(
-                NetworkManager.c2s(), AccountSkinChangedPayload.TYPE,
+        network.registerServerbound(AccountSkinChangedPayload.TYPE,
                 AccountSkinChangedPayload.CODEC, ServerNetworkHandler::handleAccountSkinChanged);
-        NetworkManager.registerReceiver(
-                NetworkManager.c2s(), SetNicknamePayload.TYPE,
+        network.registerServerbound(SetNicknamePayload.TYPE,
                 SetNicknamePayload.CODEC, ServerNetworkHandler::handleSetNickname);
-        NetworkManager.registerReceiver(
-                NetworkManager.c2s(), ArmorVisibilityPayload.TYPE,
+        network.registerServerbound(ArmorVisibilityPayload.TYPE,
                 ArmorVisibilityPayload.CODEC, ServerNetworkHandler::handleArmorVisibility);
-        NetworkManager.registerReceiver(
-                NetworkManager.c2s(), SkinAdminPayload.TYPE,
+        network.registerServerbound(SkinAdminPayload.TYPE,
                 SkinAdminPayload.CODEC, ServerNetworkHandler::handleSkinAdmin);
-        NetworkManager.registerReceiver(
-                NetworkManager.c2s(), UpdateAppearanceElytraPayload.TYPE,
+        network.registerServerbound(UpdateAppearanceElytraPayload.TYPE,
                 UpdateAppearanceElytraPayload.CODEC, ServerNetworkHandler::handleUpdateAppearanceElytra);
-        NetworkManager.registerReceiver(
-                NetworkManager.c2s(), ImmersivePosePayload.TYPE,
+        network.registerServerbound(ImmersivePosePayload.TYPE,
                 ImmersivePosePayload.CODEC, ServerNetworkHandler::handleImmersivePose);
 
         // Register S2C (Server to Client) payload types ONLY on servers (not clients)
         // On clients, ClientNetworking.registerReceiver() handles both type and handler registration
         // This prevents duplicate registration errors on clients
-        // Use Architectury's cross-platform environment detection
-        if (Platform.getEnv() == EnvType.SERVER) {
+        if (network.isDedicatedServer()) {
             // We're on a dedicated server
-            NetworkManager.registerS2CPayloadType(SyncAppearancePayload.TYPE, SyncAppearancePayload.CODEC);
-            NetworkManager.registerS2CPayloadType(SendTexturePayload.TYPE, SendTexturePayload.CODEC);
-            NetworkManager.registerS2CPayloadType(SendTextureChunkPayload.TYPE, SendTextureChunkPayload.CODEC);
-            NetworkManager.registerS2CPayloadType(SendAnimationMetadataPayload.TYPE, SendAnimationMetadataPayload.CODEC);
-            NetworkManager.registerS2CPayloadType(SyncServerConfigPayload.TYPE, SyncServerConfigPayload.CODEC);
-            NetworkManager.registerS2CPayloadType(CooldownUpdatePayload.TYPE, CooldownUpdatePayload.CODEC);
-            NetworkManager.registerS2CPayloadType(
+            network.registerClientboundType(SyncAppearancePayload.TYPE, SyncAppearancePayload.CODEC);
+            network.registerClientboundType(SendTexturePayload.TYPE, SendTexturePayload.CODEC);
+            network.registerClientboundType(SendTextureChunkPayload.TYPE, SendTextureChunkPayload.CODEC);
+            network.registerClientboundType(SendAnimationMetadataPayload.TYPE, SendAnimationMetadataPayload.CODEC);
+            network.registerClientboundType(SyncServerConfigPayload.TYPE, SyncServerConfigPayload.CODEC);
+            network.registerClientboundType(CooldownUpdatePayload.TYPE, CooldownUpdatePayload.CODEC);
+            network.registerClientboundType(
                     AppearanceSnapshotCompletePayload.TYPE,
                     AppearanceSnapshotCompletePayload.CODEC);
-            NetworkManager.registerS2CPayloadType(ProtocolAckPayload.TYPE, ProtocolAckPayload.CODEC);
-            NetworkManager.registerS2CPayloadType(SyncAppearanceV2Payload.TYPE, SyncAppearanceV2Payload.CODEC);
-            NetworkManager.registerS2CPayloadType(SendTextureV2Payload.TYPE, SendTextureV2Payload.CODEC);
-            NetworkManager.registerS2CPayloadType(
+            network.registerClientboundType(ProtocolAckPayload.TYPE, ProtocolAckPayload.CODEC);
+            network.registerClientboundType(SyncAppearanceV2Payload.TYPE, SyncAppearanceV2Payload.CODEC);
+            network.registerClientboundType(SendTextureV2Payload.TYPE, SendTextureV2Payload.CODEC);
+            network.registerClientboundType(
                     SendTextureChunkV2Payload.TYPE, SendTextureChunkV2Payload.CODEC);
-            NetworkManager.registerS2CPayloadType(
+            network.registerClientboundType(
                     SendAnimationMetadataV2Payload.TYPE, SendAnimationMetadataV2Payload.CODEC);
-            NetworkManager.registerS2CPayloadType(
+            network.registerClientboundType(
                     NicknameResultPayload.TYPE, NicknameResultPayload.CODEC);
-            NetworkManager.registerS2CPayloadType(
+            network.registerClientboundType(
                     SyncNicknamesPayload.TYPE, SyncNicknamesPayload.CODEC);
-            NetworkManager.registerS2CPayloadType(
+            network.registerClientboundType(
                     AssignedSkinPayload.TYPE, AssignedSkinPayload.CODEC);
-            NetworkManager.registerS2CPayloadType(
+            network.registerClientboundType(
                     SkinAdminResultPayload.TYPE, SkinAdminResultPayload.CODEC);
-            NetworkManager.registerS2CPayloadType(
+            network.registerClientboundType(
                     SkinAdminStatePayload.TYPE, SkinAdminStatePayload.CODEC);
-            NetworkManager.registerS2CPayloadType(
+            network.registerClientboundType(
                     SyncAppearanceElytraPayload.TYPE, SyncAppearanceElytraPayload.CODEC);
-            NetworkManager.registerS2CPayloadType(
+            network.registerClientboundType(
                     SyncImmersivePosePayload.TYPE, SyncImmersivePosePayload.CODEC);
         }
     }
@@ -161,22 +133,22 @@ public class ModNetworking implements NetworkTransport {
 
     @Override
     public boolean canServerReceive(CustomPacketPayload.Type<?> type) {
-        return NetworkManager.canServerReceive(type);
+        return LoaderNetwork.get().canServerReceive(type);
     }
 
     @Override
     public boolean canPlayerReceive(ServerPlayer player, CustomPacketPayload.Type<?> type) {
-        return NetworkManager.canPlayerReceive(player, type);
+        return LoaderNetwork.get().canPlayerReceive(player, type);
     }
 
     @Override
     public void sendToServer(CustomPacketPayload payload) {
-        NetworkManager.sendToServer(payload);
+        LoaderNetwork.get().sendToServer(payload);
     }
 
     @Override
     public void sendToPlayer(ServerPlayer player, CustomPacketPayload payload) {
-        NetworkManager.sendToPlayer(player, payload);
+        LoaderNetwork.get().sendToPlayer(player, payload);
     }
     //?}
 }

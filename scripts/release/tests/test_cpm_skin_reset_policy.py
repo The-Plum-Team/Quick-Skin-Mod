@@ -254,7 +254,7 @@ class CpmSkinResetPolicyTest(unittest.TestCase):
         self.assertEqual(4, neoforge.count(gate))
 
         events = CLIENT_EVENTS.read_text(encoding="utf-8")
-        client_tick = events[events.index("ClientTickEvent.CLIENT_POST.register(") :]
+        client_tick = events[events.index("ClientHooks.CLIENT_TICK_END.register(") :]
         client_tick = client_tick[: client_tick.index("});")]
         self.assertIn("CpmLookArbiter.tick();", client_tick)
         self.assertIn("CpmLookArbiter.bindLiveSession(", events)

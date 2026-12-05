@@ -53,16 +53,17 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   explicit v1 evidence, and absent Quick Skin channels remain local-only. Reject v2 traffic before
   successful negotiation and clear only the exact profile on disconnect or all profiles at
   shutdown.
-- Channel evidence is not final at the client's join callback. Architectury on Forge 1.20.1 delivers
-  the server's channel list after the join, either on the network thread (a race) or on the client
+- Channel evidence is not final at the client's join callback. On Forge 1.20.1 the shared channel
+  (Architectury's, or Quick Skin's own copy of it where Architectury is absent) delivers the
+  server's channel list after the join, either on the network thread (a race) or on the client
   thread queued behind other work (40 seconds behind JEI in a 370-mod pack). The client keeps
   observing for the connection's lifetime (`ClientChannelDiscovery`), sends its hello as soon as the
   hello channel appears, concludes v1 only after two agreeing observations, and never replaces a
   nonce after its hello was sent. On Forge the server's join-time probe always sees an empty client
   list, so the server re-probes unclassified exact connections with the same two-observation rule.
 - On Forge the FML login handshake, which completes before the join, is earlier hello evidence: a
-  server that declares Quick Skin 3 or newer together with Architectury's `architectury:network`
-  channel receives the hello at the join. That declaration is a peer hint, not authority; only the
+  server that declares Quick Skin 3 or newer together with the `architectury:network` channel
+  (whoever owns it there) receives the hello at the join. That declaration is a peer hint, not authority; only the
   authenticated acknowledgement negotiates, a negotiated v2 profile (not the late channel list)
   gates the snapshot request, and a server declaring neither is left to channel discovery.
 - Admit protocol hellos through the exact-connection rate budget before queuing main-thread work,
@@ -120,6 +121,27 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   `update_server_config` `allowHdSkins`, which sets 0 or 64, applies it to the cache at once and
   broadcasts the settings; a client whose synced limit changed sends its own look again, so an HD
   skin is withdrawn or sent. Older servers ignore the key.
+- What a packet looks like on the wire does not depend on what registers it. Releases up to
+  5.0.2 sent through Architectury, so from Minecraft 1.20.5 every payload body is a VarInt length
+  followed by its codec's bytes, and a NeoForge channel is optional at version `quickskin`;
+  before 1.20.5 Fabric carries one channel per id with the bare buffer; and on Forge 1.20.1
+  every packet is the payload id plus its bytes inside the one event channel
+  `architectury:network`, with the `architectury:sync_ids` exchange saying which ids each side
+  receives. `WireFraming` and each `LoaderNetwork` keep exactly that, so a client and a server on
+  different Quick Skin versions, with or without Architectury installed, still talk (ADR 0020).
+  Verify a new or changed `LoaderNetwork` against a released build in both directions; the
+  packaged suite runs one build against itself and cannot see a framing change.
+- Forge lets one mod own a channel name. `QuickSkinForge` therefore picks once, while the mod is
+  constructed: `ArchitecturyForgeNetwork` (through Architectury's `NetworkManager`) when the mod
+  `architectury` is loaded, else `ForgeLoaderNetwork`, which registers `architectury:network`
+  itself. The sync exchange there is Architectury's to the letter, including that the client
+  answers with the serverbound ids it knows; the channel evidence rules above were built on those
+  lists. Never register that channel while Architectury is loaded, and never touch an
+  Architectury class outside `ArchitecturyForgeNetwork`. The packaged suite installs no
+  Architectury, so only the optional-mod wave's `architectury` lane covers the other mode: it
+  installs Architectury API on the client and the server and fails unless Forge 1.20.1 routes
+  through `ArchitecturyForgeNetwork`, every other loader keeps its own network, and the protocol
+  negotiated over it.
 - Every packet must fit the vanilla custom-payload limits of every supported version (32767 bytes
   serverbound, 1 MiB clientbound) without XL Packets or similar mods: anything that can grow with an
   asset travels in bounded chunks, and `WirePayloadBudget` with its test bounds each packet from the
@@ -241,7 +263,7 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   The nickname mixins are degradable and NeoForge loads them from
   `quickskin-nicknames.mixins.json`, because it never reads `quickskin.mixins.json`.
 - `/quickskin` (`QuickSkinCommands`, networking) is Quick Skin's only command root, registered
-  through Architectury's `CommandRegistrationEvent` and offered only to permission level 2. An
+  through `ServerHooks.COMMANDS` and offered only to permission level 2. An
   admin's nickname is a separate layer of the player's store entry (`assigned`): it shows
   instead of the player's own, which is kept, follows the same rules without the cooldown,
   blocks no one's choice but the player's, and is told only to that player and through vanilla's
@@ -1015,9 +1037,9 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   notice. While it is open:
   - `MouseTurnMixin` hands the mouse movement gathered for the camera to the fan, so the view
     holds still;
-  - Architectury's raw input events give it the mouse buttons and the wheel; a left click wears
-    the pointed card, while a right click, the key again or a click with the pointer by the hotbar
-    closes it;
+  - the raw input hooks of `ClientHooks` give it the mouse buttons and the wheel; a left click
+    wears the pointed card, while a right click, the key again or a click with the pointer by the
+    hotbar closes it;
   - Esc closes it too. Forge reports keys only after the game has handled them, so
     `PauseGameMixin` closes the fan in `Minecraft.pauseGame` instead, before the game opens the
     pause menu or pauses its sounds; a window that loses focus pauses on the next tick. Should
@@ -1046,7 +1068,7 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   (`KeybindRegistry.registerKeys`), before Minecraft registers the controls and reads their
   saved bindings; a key registered later works but forgets its binding at every restart.
 - Minecraft hands a key to its key mappings only while no screen is open, so over a screen Quick
-  Skin reads its keys from Architectury's `ClientScreenInputEvent.KEY_PRESSED_PRE`, before the
+  Skin reads its keys from `ClientHooks.SCREEN_KEY_PRESSED_PRE`, before the
   screen does, and only over the screens `ScreenKeys` allows: the skin menu's key over the title
   screen and the pause menu, the favourites key over the pause menu, which it closes to open the
   fan in the world. Nowhere else: chat, a world's name, search boxes and other mods' fields
@@ -1503,6 +1525,11 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   enforce Quick Skin's own expectations. External JARs must come from
   `e2e/mod-compatibility-contract.json` by exact HTTPS URL, filename, byte size, SHA-256, and
   SHA-512. CI never selects a newest upstream version or silently substitutes a dependency.
+  Architectury API is locked there as a lane of its own although Quick Skin has no Architectury
+  integration: its "integration" proof is the network route above (ADR 0020), its two local
+  checkpoints repeat `phase0-smoke`'s scenes and review regions, and it selects no remote or
+  additional profile, because the complete ordinary suite in the same lane already carries skins
+  between two clients and the server over that route.
 - Compatibility visual judgment must compare the exact compatibility-profile modded capture
   product with a contract-selected clean same-version, same-loader packaged capture while still
   judging every non-exact semantic group. A feature-specific reference override may select a more

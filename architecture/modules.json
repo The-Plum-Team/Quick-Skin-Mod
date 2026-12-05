@@ -503,13 +503,26 @@
       "libraries": {}
     },
     {
+      "id": "client-hooks",
+      "path": "modules/client-hooks",
+      "kind": "minecraft",
+      "environment": "client",
+      "api": [
+        "platform-api"
+      ],
+      "implementation": [],
+      "runtime_only": [],
+      "libraries": {}
+    },
+    {
       "id": "client-input",
       "path": "modules/client-input",
       "kind": "minecraft",
       "environment": "client",
       "api": [],
       "implementation": [
-        "platform-api"
+        "platform-api",
+        "client-hooks"
       ],
       "runtime_only": [],
       "libraries": {}
@@ -734,7 +747,8 @@
         "player-preview",
         "preview-rendering",
         "essential-integration",
-        "cpm-integration"
+        "cpm-integration",
+        "client-hooks"
       ],
       "runtime_only": [],
       "libraries": {}
@@ -749,7 +763,8 @@
         "appearance-data",
         "asset-catalog",
         "configuration",
-        "preview-rendering"
+        "preview-rendering",
+        "client-hooks"
       ],
       "runtime_only": [],
       "libraries": {}
@@ -771,7 +786,8 @@
         "minecraft-adapter",
         "platform-api",
         "player-preview",
-        "ui-foundation"
+        "ui-foundation",
+        "client-hooks"
       ],
       "runtime_only": [],
       "libraries": {}
@@ -807,6 +823,7 @@
         "appearance-services",
         "preview-rendering",
         "ui-foundation",
+        "client-hooks",
         "client-input",
         "player-preview",
         "cape-editor",

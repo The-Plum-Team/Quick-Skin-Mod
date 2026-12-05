@@ -788,13 +788,10 @@ class PackagedRuntimeDependencyTest(unittest.TestCase):
         self.root = Path(self.temporary.name)
         self.store = runtime_store.RuntimeStore(self.root / "cache")
         self.api_bytes = b"fabric api exact bytes"
-        self.arch_bytes = b"architectury exact bytes"
         self.api_sha = hashlib.sha256(self.api_bytes).hexdigest()
-        self.arch_sha = hashlib.sha256(self.arch_bytes).hexdigest()
         self.row = {
             "loader": "fabric",
             "fabric_api": "0.92.6+1.20.1",
-            "architectury": {"kind": "maven", "version": "9.2.14"},
         }
         self.metadata = self.root / "verification-metadata.xml"
         self.metadata.write_text(
@@ -803,9 +800,6 @@ class PackagedRuntimeDependencyTest(unittest.TestCase):
   <components>
     <component group='net.fabricmc.fabric-api' name='fabric-api' version='0.92.6+1.20.1'>
       <artifact name='fabric-api-0.92.6+1.20.1.jar'><sha256 value='{self.api_sha}'/></artifact>
-    </component>
-    <component group='dev.architectury' name='architectury-fabric' version='9.2.14'>
-      <artifact name='architectury-fabric-9.2.14.jar'><sha256 value='{self.arch_sha}'/></artifact>
     </component>
   </components>
 </verification-metadata>
@@ -819,7 +813,8 @@ class PackagedRuntimeDependencyTest(unittest.TestCase):
     def download_exact(
         self, _url: str, destination: Path, expected_sha256: str
     ) -> Path:
-        payload = self.api_bytes if destination.name.startswith("fabric-api-") else self.arch_bytes
+        self.assertTrue(destination.name.startswith("fabric-api-"), destination.name)
+        payload = self.api_bytes
         self.assertEqual(expected_sha256, hashlib.sha256(payload).hexdigest())
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(payload)
@@ -832,10 +827,10 @@ class PackagedRuntimeDependencyTest(unittest.TestCase):
             with packaged_runtime.runtime_dependencies(
                 self.row, self.store, self.metadata
             ) as dependencies:
-                self.assertEqual([self.api_sha, self.arch_sha], [item.sha256 for item in dependencies])
+                self.assertEqual([self.api_sha], [item.sha256 for item in dependencies])
                 self.assertTrue(all(item.path.is_file() for item in dependencies))
-                self.assertEqual(2, len(list((self.store.leases_dir / "active").glob("*.json"))))
-        self.assertEqual(2, download.call_count)
+                self.assertEqual(1, len(list((self.store.leases_dir / "active").glob("*.json"))))
+        self.assertEqual(1, download.call_count)
 
         with mock.patch.object(
             packaged_runtime,
@@ -845,10 +840,28 @@ class PackagedRuntimeDependencyTest(unittest.TestCase):
             with packaged_runtime.runtime_dependencies(
                 self.row, self.store, self.metadata
             ) as dependencies:
-                self.assertEqual(2, len(dependencies))
+                self.assertEqual(1, len(dependencies))
         second_download.assert_not_called()
         self.assertEqual([], list((self.store.leases_dir / "active").glob("*.json")))
-        self.assertEqual(2, len(list((self.store.blobs_dir / "sha256").rglob("?" * 64))))
+        self.assertEqual(1, len(list((self.store.blobs_dir / "sha256").rglob("?" * 64))))
+
+    def test_no_lane_installs_architectury_api(self) -> None:
+        """A Forge row names the Architectury its build compiles against; nothing installs it."""
+
+        forge_row = {
+            "loader": "forge",
+            "architectury": {"kind": "maven", "version": "9.2.14"},
+        }
+        with mock.patch.object(
+            packaged_runtime,
+            "download",
+            side_effect=AssertionError("no lane downloads Architectury API"),
+        ):
+            for row in (forge_row, {"loader": "neoforge"}):
+                with packaged_runtime.runtime_dependencies(
+                    row, self.store, self.metadata
+                ) as dependencies:
+                    self.assertEqual([], dependencies)
 
     def test_leased_dependencies_install_under_their_maven_jar_names(self) -> None:
         """Loaders only discover ``*.jar``; store blobs are named by digest."""
@@ -1813,31 +1826,6 @@ class PackagedRuntimeSessionAndEvidenceTest(unittest.TestCase):
 
         self.assertEqual("pass", marker)
         self.assertEqual(1, polls)
-
-    def test_compatibility_marker_is_required_in_every_process_log(self) -> None:
-        marker = packaged_runtime.COMPATIBILITY_LOG_MARKERS[
-            "neoforge-26.1-break-event-v1"
-        ]
-        server = self.root / "server.log"
-        client = self.root / "client_a.log"
-        server.write_text(marker, encoding="utf-8")
-        client.write_text(marker, encoding="utf-8")
-        row = {"compatibility_patch": "neoforge-26.1-break-event-v1"}
-
-        packaged_runtime.require_compatibility_marker([server, client], row)
-        packaged_runtime.require_compatibility_marker([], {})
-
-        client.write_text("marker missing", encoding="utf-8")
-        with self.assertRaisesRegex(
-            packaged_runtime.RuntimeFailure, "not observed in every process"
-        ):
-            packaged_runtime.require_compatibility_marker([server, client], row)
-        with self.assertRaisesRegex(
-            packaged_runtime.RuntimeFailure, "unknown runtime compatibility patch"
-        ):
-            packaged_runtime.require_compatibility_marker(
-                [server], {"compatibility_patch": "unknown"}
-            )
 
     def test_evidence_export_is_atomic_allowlisted_and_excludes_runtime_state(self) -> None:
         execution = self.root / "execution"

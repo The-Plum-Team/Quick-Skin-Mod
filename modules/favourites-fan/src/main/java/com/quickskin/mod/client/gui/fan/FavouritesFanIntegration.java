@@ -3,13 +3,9 @@ package com.quickskin.mod.client.gui.fan;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.quickskin.mod.client.gui.GuiCompat;
 import com.quickskin.mod.client.input.KeybindRegistry;
+import com.quickskin.mod.client.hooks.ClientHooks;
 import com.quickskin.mod.client.input.ScreenKeys;
-import dev.architectury.event.CompoundEventResult;
-import dev.architectury.event.EventResult;
-import dev.architectury.event.events.client.ClientGuiEvent;
-import dev.architectury.event.events.client.ClientRawInputEvent;
-import dev.architectury.event.events.client.ClientScreenInputEvent;
-import dev.architectury.event.events.client.ClientTickEvent;
+import com.quickskin.mod.platform.HookResult;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.KeyMapping;
@@ -36,7 +32,7 @@ public final class FavouritesFanIntegration {
         KeybindRegistry.registerKeys();
         key = KeybindRegistry.FAVOURITES_FAN;
 
-        ClientTickEvent.CLIENT_POST.register(client -> {
+        ClientHooks.CLIENT_TICK_END.register(client -> {
             while (key.consumeClick()) {
                 FavouritesFan.toggle(client);
             }
@@ -44,51 +40,51 @@ public final class FavouritesFanIntegration {
         });
 
         //? if <1.21.9 {
-        ClientRawInputEvent.MOUSE_CLICKED_PRE.register((client, button, action, mods) -> onButton(client, button, action));
+        ClientHooks.RAW_MOUSE_CLICKED_PRE.register((client, button, action, mods) -> onButton(client, button, action));
         //?} else {
-        ClientRawInputEvent.MOUSE_CLICKED_PRE.register((client, info, action) -> onButton(client, info.button(), action));
+        ClientHooks.RAW_MOUSE_CLICKED_PRE.register((client, info, action) -> onButton(client, info.button(), action));
         //?}
 
         //? if <1.20.2 {
-        ClientRawInputEvent.MOUSE_SCROLLED.register((client, amount) -> onScroll(amount));
+        ClientHooks.RAW_MOUSE_SCROLLED.register((client, amount) -> onScroll(amount));
         //?} else {
-        ClientRawInputEvent.MOUSE_SCROLLED.register((client, amountX, amountY) -> onScroll(amountY));
+        ClientHooks.RAW_MOUSE_SCROLLED.register((client, amountX, amountY) -> onScroll(amountY));
         //?}
 
         //? if <1.21.9 {
-        ClientRawInputEvent.KEY_PRESSED.register((client, keyCode, scanCode, action, modifiers) -> onKey(keyCode, action));
+        ClientHooks.RAW_KEY_PRESSED.register((client, keyCode, scanCode, action, modifiers) -> onKey(keyCode, action));
         //?} else {
-        ClientRawInputEvent.KEY_PRESSED.register((client, action, keyEvent) -> onKey(GuiCompat.keyCode(keyEvent), action));
+        ClientHooks.RAW_KEY_PRESSED.register((client, action, keyEvent) -> onKey(GuiCompat.keyCode(keyEvent), action));
         //?}
 
         // The fan is a layer over the world, never over a screen: from the pause menu its key goes
         // back to the game and opens it there. The game hands no key to its key mappings while a
         // screen is open, so the pause menu's key is read here, before the menu sees it
         //? if <1.21.9 {
-        ClientScreenInputEvent.KEY_PRESSED_PRE.register((client, screen, keyCode, scanCode, modifiers) ->
+        ClientHooks.SCREEN_KEY_PRESSED_PRE.register((client, screen, keyCode, scanCode, modifiers) ->
                 onScreenKey(client, screen, key.matches(keyCode, scanCode)));
         //?} else {
-        ClientScreenInputEvent.KEY_PRESSED_PRE.register((client, screen, keyEvent) ->
+        ClientHooks.SCREEN_KEY_PRESSED_PRE.register((client, screen, keyEvent) ->
                 onScreenKey(client, screen, key.matches(keyEvent)));
         //?}
 
         // Esc reaches the fan here only on some loaders (Forge reports keys after the game handled
         // them); elsewhere PauseGameMixin keeps the game from pausing. Should that hook not apply,
         // the pause menu Esc opens is what closes the fan
-        ClientGuiEvent.SET_SCREEN.register(screen -> {
+        ClientHooks.SET_SCREEN.register(screen -> {
             if (screen instanceof PauseScreen && FavouritesFan.capturesMouse() && GuiCompat.currentScreen() == null) {
                 FavouritesFan.close();
-                return CompoundEventResult.interruptFalse(screen);
+                return HookResult.interruptFalse();
             }
-            return CompoundEventResult.pass();
+            return HookResult.pass();
         });
 
-        ClientGuiEvent.RENDER_HUD.register((graphics, tickDelta) -> FanRenderer.render(graphics));
+        ClientHooks.HUD_RENDER.register((graphics, tickDelta) -> FanRenderer.render(graphics));
     }
 
-    private static EventResult onButton(Minecraft client, int button, int action) {
+    private static HookResult onButton(Minecraft client, int button, int action) {
         if (!FavouritesFan.capturesMouse() || GuiCompat.currentScreen() != null) {
-            return EventResult.pass();
+            return HookResult.pass();
         }
         if (action == InputConstants.PRESS) {
             if (button == InputConstants.MOUSE_BUTTON_LEFT) {
@@ -97,33 +93,33 @@ public final class FavouritesFanIntegration {
                 FavouritesFan.close();
             }
         }
-        return EventResult.interruptTrue();
+        return HookResult.interruptTrue();
     }
 
-    private static EventResult onScroll(double amount) {
+    private static HookResult onScroll(double amount) {
         if (!FavouritesFan.capturesMouse() || GuiCompat.currentScreen() != null) {
-            return EventResult.pass();
+            return HookResult.pass();
         }
         FavouritesFan.scroll(amount);
-        return EventResult.interruptTrue();
+        return HookResult.interruptTrue();
     }
 
-    private static EventResult onKey(int keyCode, int action) {
+    private static HookResult onKey(int keyCode, int action) {
         if (FavouritesFan.capturesMouse() && GuiCompat.currentScreen() == null
                 && keyCode == InputConstants.KEY_ESCAPE && action == InputConstants.PRESS) {
             FavouritesFan.close();
-            return EventResult.interruptTrue();
+            return HookResult.interruptTrue();
         }
-        return EventResult.pass();
+        return HookResult.pass();
     }
 
-    private static EventResult onScreenKey(Minecraft client, Screen screen, boolean fanKey) {
+    private static HookResult onScreenKey(Minecraft client, Screen screen, boolean fanKey) {
         if (!fanKey || key.isUnbound() || client.player == null || !ScreenKeys.opensFavouritesOver(screen)) {
-            return EventResult.pass();
+            return HookResult.pass();
         }
         GuiCompat.openScreen(null);
         FavouritesFan.toggle(client);
-        return EventResult.interruptTrue();
+        return HookResult.interruptTrue();
     }
 
     /** Puts the fan away with the session, as leaving a world does. */

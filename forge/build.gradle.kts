@@ -89,7 +89,9 @@ dependencies {
     "minecraft"("net.minecraft:minecraft:${versionProp("minecraft_version")}")
     "mappings"(project.extensions.getByType<LoomGradleExtensionAPI>().officialMojangMappings())
     "forge"("net.minecraftforge:forge:${versionProp("forge_version")}")
-    "modImplementation"(
+    // Compile-only: ArchitecturyForgeNetwork talks to Architectury when another mod installed it
+    // (ADR 0020). Nothing of it is bundled or required at run time.
+    "modCompileOnly"(
         "dev.architectury:architectury-forge:${versionProp("architectury_api_version")}"
     )
 

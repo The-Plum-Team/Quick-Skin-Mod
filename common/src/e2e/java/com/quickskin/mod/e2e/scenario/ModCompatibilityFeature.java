@@ -26,6 +26,7 @@ import com.quickskin.mod.common.data.PlayerAppearance;
 import com.quickskin.mod.common.data.TextureQuality;
 import com.quickskin.mod.common.util.ModelMesh;
 import com.quickskin.mod.config.ClientConfig;
+import com.quickskin.mod.e2e.CompatibilityProbe;
 import com.quickskin.mod.e2e.DefaultSkinEvidenceView;
 import com.quickskin.mod.e2e.E2ELog;
 import com.quickskin.mod.e2e.Step;
@@ -121,6 +122,7 @@ interface ModCompatibilityFeature {
             case "essential" -> new EssentialFeature(minecraft);
             case "replaymod" -> new ReplayModFeature(minecraft);
             case "fancymenu" -> new FancyMenuFeature(minecraft);
+            case "architectury" -> new ArchitecturyFeature(minecraft);
             default -> new UnsupportedFeature(minecraft, modId);
         };
     }
@@ -1377,6 +1379,68 @@ interface ModCompatibilityFeature {
             float towardNpc = (float) Math.toDegrees(Math.atan2(-dx, dz));
             DefaultSkinEvidenceView.pinStandingPose(minecraft.player, towardNpc - 18.0f);
             return true;
+        }
+    }
+
+    /**
+     * Architectury API beside Quick Skin, as most packs install it for other mods (ADR 0020).
+     * Quick Skin has no Architectury feature: the two checkpoints repeat phase0-smoke's scenes,
+     * which must not change, and the proof is where Quick Skin's packets go. On Forge 1.20.1 they
+     * travel through Architectury's channel, elsewhere through Quick Skin's own network, and in
+     * both the protocol must have negotiated over it. The ordinary suite the lane runs afterwards
+     * carries skins between two clients and the server over the same route.
+     */
+    final class ArchitecturyFeature extends BaseFeature {
+        ArchitecturyFeature(Minecraft minecraft) {
+            super(minecraft);
+        }
+
+        @Override
+        public void prepareBaseline() {
+            holdFullBody();
+        }
+
+        @Override
+        public boolean baselineReady() {
+            return VanillaShim.isExpectedDefaultSkinResolved(minecraft.player)
+                    && CompatibilityProbe.architecturyRouting(true).active()
+                    && holdFullBody();
+        }
+
+        @Override
+        public Step.Result assertBaseline() {
+            CompatibilityProbe.Result routing = CompatibilityProbe.architecturyRouting(true);
+            if (!routing.active()) return Step.Result.fail(routing.detail());
+            String expected = VanillaShim.expectedDefaultSkinTexture(minecraft.player);
+            String actual = VanillaShim.skinTexture(minecraft.player);
+            if (expected == null || !expected.equals(actual)) {
+                return Step.Result.fail("default skin did not stabilize beside Architectury: "
+                        + "expected=" + expected + " actual=" + actual);
+            }
+            return Step.Result.pass(routing.detail() + "; defaultSkin=" + actual
+                    + "; full-body evidence held");
+        }
+
+        @Override
+        public void applyQuickSkinFeature() {
+            DefaultSkinEvidenceView.enterFirstPerson(minecraft);
+            try {
+                importAndApply(TestAssets.makeClassicSkin());
+            } catch (Exception exception) {
+                failure = "plaid skin fixture failed beside Architectury: " + concise(exception);
+            }
+        }
+
+        @Override
+        public boolean quickSkinFeatureReady() {
+            return failure != null || activeSkinReady();
+        }
+
+        @Override
+        public Step.Result assertQuickSkinFeature() {
+            CompatibilityProbe.Result routing = CompatibilityProbe.architecturyRouting(true);
+            if (!routing.active()) return Step.Result.fail(routing.detail());
+            return activeSkinAssertion(routing.detail());
         }
     }
 

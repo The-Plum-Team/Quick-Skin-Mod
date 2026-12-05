@@ -277,7 +277,7 @@ After removing expired material, it evicts client recipes before server recipes 
 the loader's Maven downloads. Active leases in either store remain protected and can temporarily
 keep the total above that byte budget.
 
-Loader and Architectury Maven JAR hashes come from the strict SHA-256 entries in
+Loader and Fabric API Maven JAR hashes come from the strict SHA-256 entries in
 [`gradle/verification-metadata.xml`](../gradle/verification-metadata.xml), rather than a second
 checksum inventory. A leased dependency is installed into a game directory under its real Maven
 artifact name rather than the store blob's digest name, because loaders discover only `*.jar`;
@@ -406,8 +406,9 @@ removal. Each phase is released by an explicit observer acknowledgement relayed 
 server. Every optional-mod lane ends with a lane-specific `integration_visual` checkpoint whose
 reviewer expectation is overridden per mod.
 
-On Forge, `propagation` also reproduces a large modpack's late channel list. Architectury fills
-the server's receivable channels from `architectury:sync_ids`, which a busy client handles long
+On Forge, `propagation` also reproduces a large modpack's late channel list. The shared channel
+(Quick Skin's own in the packaged lanes, which install no Architectury) fills the server's
+receivable channels from `architectury:sync_ids`, which a busy client handles long
 after joining; with few mods it usually wins the race and the late path is never exercised. The
 harness's `LateServerChannelHold` therefore holds that one payload until the subject has applied
 its look and the observer starts `confirm_self`. Quick Skin must nevertheless negotiate at the
@@ -608,8 +609,8 @@ explicit reason when upstream metadata advertises a lane that upstream itself do
 the lock updater preserves those authored exclusions.
 
 [`mod-compatibility-contract.json`](mod-compatibility-contract.json) locks Customizable Player
-Models, Ears, 3D Skin Layers, CustomNPCs-Unofficial, Essential, ReplayMod, and FancyMenu. Player
-Armor Stands is intentionally absent and unsupported. A runtime may install only the exact URL,
+Models, Ears, 3D Skin Layers, CustomNPCs-Unofficial, Essential, ReplayMod, FancyMenu and
+Architectury API. Player Armor Stands is intentionally absent and unsupported. A runtime may install only the exact URL,
 filename, byte size, SHA-256, and SHA-512 recorded in that contract. It never queries Modrinth for
 `latest`. A mod whose upstream requires projects that the packaged runtime does not install names
 them as `locked_dependencies` (FancyMenu: Konkrete and Melody); the lock updater selects each one
@@ -664,6 +665,17 @@ workflow for each locked mod:
   capture requires the rotate button and animation toggle to be hidden and inactive with it while
   Change Skin stays; the pause layout moves and enlarges the preview, and the applied capture
   requires the preview's exact layout box, the applied skin, and the rotate button back.
+- Architectury API is not an integration: Quick Skin no longer needs it (ADR 0020), but many packs
+  install it for other mods, so its lane installs it on the client and the server and checks
+  where Quick Skin's packets go. On Forge 1.20.1, where Architectury owns the one shared channel,
+  `LoaderNetwork.get()` must be `ArchitecturyForgeNetwork`; on every other loader it must stay
+  Quick Skin's own network, and in both the protocol must have negotiated over it. The two
+  checkpoints repeat `phase0-smoke`'s scenes and review regions (UUID default skin, then the
+  plaid arm), so an exact match inherits the clean pair's verdict, and the complete ordinary
+  suite that follows carries skins between two clients and the server over the same route. The
+  newest Architectury build of a target is locked like any other mod; the lanes whose newest
+  build needs a newer loader or Fabric API than the matrix pins, and NeoForge 26.1 and 26.1.1,
+  where Architectury 20.0.4 cannot start, are authored exclusions.
 
 The protected CPM fixture is the freely available `.cpmmodel` from
 [Alphs' Super Mario Skin Pack](https://ko-fi.com/s/1e9ed29b27). Alphs retains authorship; Quick Skin

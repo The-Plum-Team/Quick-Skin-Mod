@@ -29,15 +29,15 @@ class WorldEntryPolicyTest(unittest.TestCase):
 
     def test_the_client_session_callbacks_cannot_throw_into_the_game(self) -> None:
         source = code("event/ClientEvents.java")
-        for event in ("CLIENT_PLAYER_JOIN", "CLIENT_PLAYER_QUIT", "CLIENT_PLAYER_RESPAWN"):
+        for event in ("PLAYER_JOIN", "PLAYER_QUIT", "PLAYER_RESPAWN"):
             with self.subTest(event=event):
-                self.assert_guarded(source, f"ClientPlayerEvent.{event}")
+                self.assert_guarded(source, f"ClientHooks.{event}")
 
     def test_the_server_player_callbacks_cannot_throw_into_the_game(self) -> None:
         source = code("event/CommonEvents.java")
-        for event in ("PLAYER_JOIN", "PLAYER_QUIT", "PLAYER_RESPAWN", "CHANGE_DIMENSION"):
+        for event in ("PLAYER_JOIN", "PLAYER_QUIT", "PLAYER_RESPAWN", "PLAYER_CHANGED_DIMENSION"):
             with self.subTest(event=event):
-                self.assert_guarded(source, f"PlayerEvent.{event}")
+                self.assert_guarded(source, f"ServerHooks.{event}")
 
     def test_the_guard_logs_and_swallows_only_quick_skins_own_failures(self) -> None:
         source = code("event/GameCallbacks.java")

@@ -21,6 +21,11 @@ import net.neoforged.neoforge.event.GameShuttingDownEvent;
 //?}
 public class QuickSkinForgeClient {
 
+    /** Installs NeoForge's implementation of the client's loader layer, before the keys exist. */
+    static void installLoader(net.neoforged.bus.api.IEventBus modEventBus) {
+        com.quickskin.mod.client.hooks.ClientLoader.install(new NeoForgeClientLoader(modEventBus));
+    }
+
     /** Registers Quick Skin's keys while the mod is built, before the controls are read. */
     static void registerKeys() {
         com.quickskin.mod.client.input.KeybindRegistry.registerKeys();
