@@ -854,7 +854,12 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   entry CPM already has, kept per player for 100 ms), so CPM's hook at the tail of that lookup
   binds the model's texture. An empty skin id sets no model override, so the vanilla skin keeps
   its own model, and from Minecraft 1.21 it rebuilds the vanilla skin lookup PlayerInfo resolved
-  while the skin was active (`QuickSkinSkinLookupAccess`). Where CPM reads Quick Skin skins (the
+  while the skin was active (`QuickSkinSkinLookupAccess`). The rebuilt lookup bakes whatever Quick
+  Skin texture is still active when it is built, so `applyLook` rebuilds it once, after the skin
+  and the cape of the update are both in, also for a cape withdrawn alone, and `applyElytra` again
+  for a withdrawn elytra texture: rebuilt in between, it kept the cape the same update took off,
+  which other players then went on seeing on a player who had picked a CPM model. Where CPM reads
+  Quick Skin skins (the
   embedded-PNG bridge), a network skin whose file CPM asked for before its bytes arrived makes CPM
   load its players again once it is stored, so a model embedded in it loads. That one coalesced
   reload (`CpmMissedSkinFiles`, at most 256 misses, `onMissedNetworkSkinStored`) is the only

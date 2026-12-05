@@ -399,15 +399,14 @@ class CpmSkinResetPolicyTest(unittest.TestCase):
         set_skin = apply_look.index("appearance.setSkinId(skinId);")
         empty = apply_look.index("if (skinId.isEmpty()) {")
         clear = apply_look.index("modelService.clearModelOverride(playerId);")
-        refresh = apply_look.index("refreshVanillaSkinLookup(playerId);")
+        rebuild = apply_look.index("rebuildVanillaSkin = hadSkin;")
         override = apply_look.index("modelService.setModelOverride(playerId, requestedModel);")
         self.assertLess(had_skin, set_skin)
         self.assertLess(set_skin, empty)
         self.assertLess(empty, clear)
-        self.assertLess(clear, refresh)
-        self.assertLess(refresh, override)
-        self.assertIn("if (hadSkin) {", apply_look[clear:refresh])
-        self.assertIn("} else {", apply_look[refresh:override])
+        self.assertLess(clear, rebuild)
+        self.assertLess(rebuild, override)
+        self.assertIn("} else {", apply_look[rebuild:override])
         self.assertEqual(1, apply_look.count("setModelOverride("))
 
         self.assertIn("QuickSkinSkinLookupAccess lookup", source)
@@ -421,6 +420,48 @@ class CpmSkinResetPolicyTest(unittest.TestCase):
             self.assertIn("@Mutable", mixin)
             self.assertIn("this.skinLookup = createSkinLookup(this.profile);", mixin)
             self.assertIn("this.skinLookup = null;", mixin)
+
+    def test_a_withdrawn_look_rebuilds_the_vanilla_skin_after_the_whole_update(self) -> None:
+        # The rebuilt lookup bakes whatever is still active when it is built. Rebuilt in the skin
+        # block, it baked the cape the same update was about to take off, and other players kept
+        # seeing that cape on a player who had picked a CPM model.
+        source = PLAYER_APPEARANCE_SERVICE.read_text(encoding="utf-8")
+        start = source.index("public void applyLook(")
+        apply_look = source[start : source.index("private void syncIfLocal(", start)]
+
+        self.assertEqual(1, apply_look.count("refreshVanillaSkinLookup(playerId);"))
+        declared = apply_look.index("boolean rebuildVanillaSkin = false;")
+        skin = apply_look.index("rebuildVanillaSkin = hadSkin;")
+        had_cape = apply_look.index(
+            "boolean hadCape = appearance.getCapeId() != null && !appearance.getCapeId().isEmpty();"
+        )
+        set_cape = apply_look.index("appearance.setCapeId(capeId);")
+        cape = apply_look.index("if (capeId.isEmpty() && hadCape) {")
+        guarded = apply_look.index("if (rebuildVanillaSkin) {")
+        refresh = apply_look.index("refreshVanillaSkinLookup(playerId);")
+        renderer = apply_look.index("refreshPlayerRenderer(playerId);")
+        self.assertLess(declared, skin)
+        self.assertLess(skin, had_cape)
+        self.assertLess(had_cape, set_cape)
+        self.assertLess(set_cape, cape)
+        self.assertIn("rebuildVanillaSkin = true;", apply_look[cape:guarded])
+        self.assertLess(cape, guarded)
+        self.assertLess(guarded, refresh)
+        self.assertLess(refresh, renderer)
+
+        # The elytra of an update arrive in a call of their own, after its skin and cape
+        start = source.index("public void applyElytra(")
+        apply_elytra = source[start : source.index("public void applyElytraFromNetwork(", start)]
+        had_elytra = apply_elytra.index(
+            "boolean hadElytra = appearance.getElytraId() != null && !appearance.getElytraId().isEmpty();"
+        )
+        set_elytra = apply_elytra.index("appearance.setElytraId(safeId);")
+        withdrawn = apply_elytra.index("if (safeId.isEmpty() && hadElytra) {")
+        refresh = apply_elytra.index("refreshVanillaSkinLookup(playerId);")
+        self.assertLess(had_elytra, set_elytra)
+        self.assertLess(set_elytra, withdrawn)
+        self.assertLess(withdrawn, refresh)
+        self.assertLess(refresh, apply_elytra.index("refreshPlayerRenderer(playerId);"))
 
     def test_network_skin_arrival_refreshes_cpm_only_after_a_recorded_miss(self) -> None:
         cache = NETWORK_TEXTURE_CACHE.read_text(encoding="utf-8")
