@@ -29,6 +29,7 @@
     "immersive.ImmersiveGameRendererAccessor",
     "immersive.ImmersiveGameRendererMixin",
     "immersive.ImmersiveGuiMixin",
+    "immersive.ImmersiveHudMixin",
     "immersive.ImmersiveLivingRendererMixin",
     "immersive.ImmersiveLookElytraMixin",
     "immersive.ImmersiveLookRendererMixin",

@@ -1,5 +1,34 @@
 # Changelog
 
+## 5.0.3 (2026-12-07)
+
+### Added
+
+- **Open the skin menu from Mod Menu**
+> Quick Skin's Config button in Mod Menu, and in the Mods list on Forge and NeoForge, now opens the skin menu, where the settings button opens Quick Skin's settings.
+
+- **The skin menu key works on the title screen and in the pause menu**
+> The key that opens the skin menu did nothing outside a world or with the pause menu open. It now opens the menu there too, unless you are typing in a text box. The favourites key works over the pause menu as well.
+
+### Changed
+
+- **Architectury API is no longer needed**
+> Quick Skin now runs without Architectury API on every Minecraft version and loader, so there is one mod less to install and keep up to date. Packs that have it for other mods keep working.
+
+- **Hiding the Change Skin button no longer needs a key**
+> The option that removes the Change Skin button from the title screen and the pause menu now works whether or not a key opens the skin menu. You can still open the menu from Mod Menu, the Mods list or its key.
+
+### Fixes
+
+- **The immersive skin menu shows only your character and the menu, as with F1**
+> In the immersive skin menu the Blur mod blurred your character, and the chat, the scoreboard, the player list and other mods' HUD stayed on screen. With Legendary Additions' F1 cycle the hand, the hotbar and the crosshair came back too, and JourneyMap drew its minimap behind the menu. While the menu is open the game now draws as with F1, and Blur blurs your menus again once it closes.
+
+- **The immersive camera no longer moves away in small windows**
+> In windows of about 1000x560 and smaller the skin menu's model shrank to make room for the website buttons, and in a world the camera stepped far back from your character. The model and your character keep their size at any window size.
+
+- **Other players with CPM no longer see your old cape on a CPM model**
+> When you picked a CPM model after a skin with a cape, other players who also run CPM kept seeing that cape on your model until they relogged. It now comes off for them too.
+
 ## 5.0.2 (2026-11-24)
 
 ### Added

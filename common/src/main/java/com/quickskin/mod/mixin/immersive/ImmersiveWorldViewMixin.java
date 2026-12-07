@@ -426,4 +426,16 @@ public abstract class ImmersiveWorldViewMixin {
         return projection;
     }
 //?}
+
+    /**
+     * No first-person hand while the view runs, also when another mod has undone the hidden GUI
+     * that otherwise keeps it away: the camera is away from the player's eyes. The method has one
+     * overload on every version.
+     */
+    @Inject(method = "renderItemInHand", at = @At("HEAD"), cancellable = true, require = 0, expect = 1, allow = 1)
+    private void quickskin$noHandInImmersiveView(CallbackInfo callback) {
+        if (ImmersiveMode.running()) {
+            callback.cancel();
+        }
+    }
 }

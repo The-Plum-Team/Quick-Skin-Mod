@@ -95,7 +95,7 @@ public class ActionButtonsPanel extends AbstractWidget {
         // The middle row stands out as far on both sides. The website bubble opens beside the
         // left one and may then cover the skin column's edge; it only has to stay on screen
         int leftBulge = Math.max(0, Math.min(ARC_BULGE,
-                iconX - minimumButtonWidth(screen.getFont()) + ICON_BUTTON_SIZE - BUBBLE_SCREEN_MARGIN));
+                iconX - bubbleReach(screen.getFont())));
         int rightBulge = rightBulge(layout);
         int websitesX = iconX - leftBulge;
         bodyWidthButton = new IconButton(
@@ -194,6 +194,19 @@ public class ActionButtonsPanel extends AbstractWidget {
     }
 
     /**
+     * The open website bubble, pointer included, as {left, top, right, bottom}; null while it is
+     * closed.
+     */
+    @org.jetbrains.annotations.Nullable
+    public float[] openWebsitesBubble() {
+        if (!websitesOpen || websitesBubble == null) {
+            return null;
+        }
+        return new float[]{websitesBubble.getX(), websitesBubble.getY(),
+                websitesBubble.getX() + websitesBubble.getWidth(), websitesBubble.getY() + websitesBubble.getHeight()};
+    }
+
+    /**
      * The left column's tooltips, which open to the left so they never cover the model; Skin
      * websites shows none while its bubble is open beside it.
      */
@@ -246,9 +259,17 @@ public class ActionButtonsPanel extends AbstractWidget {
         return Math.max(0, Math.min(ARC_BULGE, layout.buttonWidth() - ICON_BUTTON_SIZE));
     }
 
-    /** The narrowest column that holds an icon button with the website bubble beside it. */
-    public static int minimumButtonWidth(net.minecraft.client.gui.Font font) {
-        return bubbleWidth(choiceWidth(font)) + POINTER_GAP + ICON_BUTTON_SIZE;
+    /** The narrowest column of floating buttons: an icon button and its middle row's bulge. */
+    public static int minimumColumnWidth() {
+        return ICON_BUTTON_SIZE + ARC_BULGE;
+    }
+
+    /**
+     * How far left of the left column's icon buttons the screen must reach for the website bubble,
+     * which opens there, to stay on screen.
+     */
+    public static int bubbleReach(net.minecraft.client.gui.Font font) {
+        return bubbleWidth(choiceWidth(font)) + POINTER_GAP + BUBBLE_SCREEN_MARGIN;
     }
 
     /** The width of the website choices: the wider of the two labels at full size. */

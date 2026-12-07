@@ -13,6 +13,7 @@
     "ImmersiveGameRendererAccessor",
     "ImmersiveGameRendererMixin",
     "ImmersiveGuiMixin",
+    "ImmersiveHudMixin",
     "ImmersiveLivingRendererMixin",
     "ImmersiveLookElytraMixin",
     "ImmersiveLookRendererMixin",
