@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="203" height="24" viewBox="0 0 203 24" role="img" aria-label="E2E: Passed; covered commit ea0b72d8e97c033406761e7de0c9c53f53f4cceb; observed 2026-12-05T17:05:42Z">
-  <title>E2E: Passed; covered commit ea0b72d8e97c033406761e7de0c9c53f53f4cceb; observed 2026-12-05T17:05:42Z</title>
-  <rect width="203" height="24" rx="4" fill="#238636"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="24" viewBox="0 0 210 24" role="img" aria-label="E2E: Pending; covered commit ff231a8e33201810739e5bf33fe8fcbb3f3f6291; observed 2026-12-07T16:22:48Z">
+  <title>E2E: Pending; covered commit ff231a8e33201810739e5bf33fe8fcbb3f3f6291; observed 2026-12-07T16:22:48Z</title>
+  <rect width="210" height="24" rx="4" fill="#9a6700"/>
   <path d="M4 0H40V24H4Q0 24 0 20V4Q0 0 4 0" fill="#24292f"/>
   <g fill="#fff" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11">
     <text x="20" y="16">E2E</text>
-    <text x="121.5" y="16">Passed · ea0b72d8e97c</text>
+    <text x="125" y="16">Pending · ff231a8e3320</text>
   </g>
 </svg>
