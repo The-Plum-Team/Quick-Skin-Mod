@@ -231,6 +231,14 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
                     skinContextMenu.getY() + skinContextMenu.getHeight() + 1.0f,
                     com.quickskin.mod.client.immersive.ImmersiveLayout.Hinge.LEFT, 0.0f, IMMERSIVE_COLUMN_SWING));
         }
+        float[] bubble = actionButtonsPanel == null ? null : actionButtonsPanel.openWebsitesBubble();
+        if (bubble != null && bubble[0] < columnRight) {
+            // In a narrow window the website bubble opens over the skin column's edge: like a
+            // skin's menu it then stands in the column's plane, whole, instead of being cut there
+            panels.add(new com.quickskin.mod.client.immersive.ImmersiveLayout.Panel(
+                    bubble[0] - 1.0f, bubble[1] - 1.0f, bubble[2] + 1.0f, bubble[3] + 1.0f,
+                    com.quickskin.mod.client.immersive.ImmersiveLayout.Hinge.LEFT, 0.0f, IMMERSIVE_COLUMN_SWING));
+        }
         panels.add(new com.quickskin.mod.client.immersive.ImmersiveLayout.Panel(0.0f, 0.0f, columnRight, this.height,
                 com.quickskin.mod.client.immersive.ImmersiveLayout.Hinge.LEFT, IMMERSIVE_COLUMN_SWING));
         return new com.quickskin.mod.client.immersive.ImmersiveLayout(immersiveFeetX, immersiveFeetY, immersiveScale,
@@ -529,13 +537,19 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
         float heightCap = Math.min(MAX_MODEL_SCALE, Math.min(
                 (confirmY - RING_CLEARANCE - modelTop) / (MODEL_HEIGHT_PER_SCALE + RING_DEPTH_PER_SCALE),
                 this.height * MODEL_HEIGHT_SHARE / MODEL_HEIGHT_PER_SCALE));
-        // The floating buttons flank it: in a narrow canvas they narrow down to their labels
-        // before the model shrinks to make room for them
+        // The floating buttons flank it: in a narrow canvas their columns narrow down to the icon
+        // buttons before the model shrinks to make room for them. The website bubble opens
+        // outwards from the left column, over the skin column if it must, and only has to stay
+        // on screen, so it narrows nothing but the model's room from the screen's left edge;
+        // reserving it beside the skin column halved the model, and with it the immersive
+        // player's size, in windows of about 1000x560 and smaller.
         int sideRoom = Math.min(centerX - sideStart, sideEnd - centerX) - BUTTON_GAP;
         int buttonWidth = Math.max(
-                ActionButtonsPanel.minimumButtonWidth(this.font),
+                ActionButtonsPanel.minimumColumnWidth(),
                 Math.min(PREFERRED_BUTTON_WIDTH, sideRoom - (int) (heightCap * HALF_WIDTH_PER_SCALE)));
-        float widthCap = (sideRoom - buttonWidth) / HALF_WIDTH_PER_SCALE;
+        float widthCap = Math.min((sideRoom - buttonWidth) / HALF_WIDTH_PER_SCALE,
+                (centerX - BUTTON_GAP - ActionButtonsPanel.ICON_BUTTON_SIZE - ActionButtonsPanel.bubbleReach(this.font))
+                        / HALF_WIDTH_PER_SCALE);
         float scaleCap = Math.max(MIN_MODEL_SCALE, Math.min(heightCap, widthCap));
         int ringDepth = RING_CLEARANCE + (int) Math.ceil(scaleCap * RING_DEPTH_PER_SCALE);
         // On a canvas taller than the group needs, centre the name tag, model and Confirm between
