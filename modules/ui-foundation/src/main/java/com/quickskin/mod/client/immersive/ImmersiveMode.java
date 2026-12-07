@@ -291,6 +291,11 @@ public final class ImmersiveMode {
             stop(minecraft);
             return;
         }
+        // Hidden again each frame, as F1 hides it: a mod may show it again before the frame
+        // (Legendary Additions' F1 cycle writes the option at the start of every frame)
+        if (!hudHidden(minecraft)) {
+            hideHud(minecraft, true);
+        }
         if (opening && !wanted) {
             // The mouse is the game's again from here on
             cursorToRestore = true;

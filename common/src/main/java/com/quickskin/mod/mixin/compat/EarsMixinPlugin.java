@@ -27,7 +27,8 @@ public class EarsMixinPlugin implements IMixinConfigPlugin {
     private static final String REAL_CAMERA_TEXTURE_ID_MIXIN = "RealCameraTextureIdMixin";
     private static final List<String> JOURNEYMAP_MIXINS = List.of(
             "JourneyMapIgnSkinMixin",
-            "JourneyMapTextureCacheMixin"
+            "JourneyMapTextureCacheMixin",
+            "JourneyMapImmersiveMinimapMixin"
     );
     private static final String JOURNEYMAP_IGN_SKIN = "journeymap/client/texture/IgnSkin.class";
 
@@ -37,6 +38,10 @@ public class EarsMixinPlugin implements IMixinConfigPlugin {
     private static final String TACZ_PREVIEW_ANIMATION_MIXIN = "TaczPreviewAnimationMixin";
     private static final String TACZ_ANIMATION_MANAGER =
             "com/tacz/guns/compat/playeranimator/animation/AnimationManager.class";
+
+    private static final String SATIN_SCREEN_BLUR_MIXIN = "SatinScreenBlurMixin";
+    private static final String SATIN_MANAGED_SHADER_EFFECT =
+            "ladysnake/satin/impl/ResettableManagedShaderEffect.class";
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -102,6 +107,11 @@ public class EarsMixinPlugin implements IMixinConfigPlugin {
         //?}
         if (mixinNamed(mixinClassName, TACZ_PREVIEW_ANIMATION_MIXIN)) {
             return classFileExists(TACZ_ANIMATION_MANAGER);
+        }
+        // Satin, which the Blur mod bundles, is resource-gated like TaCZ: a client without it logs
+        // nothing for its @Pseudo target.
+        if (mixinNamed(mixinClassName, SATIN_SCREEN_BLUR_MIXIN)) {
+            return classFileExists(SATIN_MANAGED_SHADER_EFFECT);
         }
         // Cosmetic Armor Reworked's render handler is @Pseudo and resource-gated like TaCZ's, so a
         // client without that mod or its fork logs nothing for it.

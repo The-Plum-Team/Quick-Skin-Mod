@@ -699,6 +699,25 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   Its vertices keep their sky
   and block light, texture colour and overlay. The terrain and the player's ground shadow use
   their usual lighting.
+- While the immersive view runs (`ImmersiveMode.running`) the game draws as with F1 and no screen
+  open. The view hides the GUI (the option to 26.1, the HUD's own state from 26.2) and hides it
+  again at the start of every frame, because a mod may show it meanwhile (Legendary Additions' F1
+  cycle writes the option at every render tick, which brought back the hand, hotbar, crosshair
+  and chat in a player's pack); the HUD is
+  not drawn at all (`ImmersiveHudMixin`: `Gui.render` to 1.21.11, `Gui.extractRenderState` on 26.1
+  to 26.1.2, `Hud.extractRenderState` from 26.2; on Forge 1.20.1, whose `ForgeGui.render` replaces
+  `Gui.render`, `ImmersiveHiddenHud` cancels `RenderGuiEvent.Pre`): with a screen open the game
+  still draws the vignette, helmet, frost and portal overlays, the scoreboard, the chat and the
+  player list, which ignore the option, and so do many other mods' HUD layers. The first-person
+  hand is not drawn either (`renderItemInHand`, one overload on every version), whatever another
+  mod does with the option. JourneyMap's minimap behind screens, which it draws under every open
+  screen from `ScreenEventHandler.onScreenPreRender` whatever the option says, is skipped too
+  (`JourneyMapImmersiveMinimapMixin`, gated with the other JourneyMap shims); Xaero's minimap
+  draws with the HUD and needs nothing. The Blur mod's screen blur, a Satin post effect of its `blur`
+  namespace, is skipped for the same time (`SatinScreenBlurMixin`, before 1.21, gated on Satin's
+  class file), so the player is never blurred and Blur, whose own state is left alone, blurs the
+  pause menu again once the view has ended. The game's own blur (1.20.5 on), which Blur+ drives,
+  comes from a screen's background, which a floating screen never draws.
 - The immersive view runs on every supported version. Its hooks
   (`com.quickskin.mod.mixin.immersive`) have one canonical copy each in `common/src/main`, never an
   overlay copy, and each declares its type outside every Stonecutter guard: Fabric and Forge list
@@ -757,8 +776,8 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   (`renderWithTooltipAndSubtitles` from 1.21.9), before its deferred tooltip, the game's own
   `GuiRenderer.render` runs once more with the floating picture swapped in as
   `Minecraft.mainRenderTarget` (`ImmersiveTargetAccessor`, swapped back in a `finally`): it draws
-  everything extracted so far this frame, which is the screen while the HUD is hidden (a HUD
-  layer that ignores hiding, or vanilla's sleep fade, floats with it), and empties the state. The
+  everything extracted so far this frame, which is the screen alone, since the HUD is not drawn
+  while the view runs (`ImmersiveHudMixin`), and empties the state. The
   mesh then goes into the state as one premultiplied `GuiElementRenderState`, at most once a frame
   (the hook before the toasts hands it while the view closes), and the vanilla tooltip and Quick
   Skin's held-back ones (`ImmersiveMode.above`) follow above it, moved to the real mouse on the

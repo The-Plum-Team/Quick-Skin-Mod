@@ -22,12 +22,14 @@
     "EarsFiveBuzzMixin",
     "CpmModelDefinitionLoaderMixin",
     "TaczPreviewAnimationMixin",
+    "SatinScreenBlurMixin",
     "CosmeticArmorRenderMixin",
     "CpmRenderDepthMixin",
     "CpmSubmitCollectorMixin",
     "RealCameraTextureIdMixin",
     "JourneyMapIgnSkinMixin",
-    "JourneyMapTextureCacheMixin"
+    "JourneyMapTextureCacheMixin",
+    "JourneyMapImmersiveMinimapMixin"
   ],
   "injectors": {
     "defaultRequire": 0
