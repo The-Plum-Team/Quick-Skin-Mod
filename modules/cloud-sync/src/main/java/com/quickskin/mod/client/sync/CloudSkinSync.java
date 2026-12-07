@@ -35,23 +35,33 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * Keeps the skin library of a premium Minecraft account in the Quick Skin cloud, so every
- * modpack and computer the player signs in on lists the same skins and capes.
+ * Backs up the skin library of a premium Minecraft account to the Quick Skin cloud: what this
+ * computer imports, renames, marks, assigns or deletes is sent, and nothing in the cloud changes
+ * this computer's library ({@link #DOWNLOADS}).
  *
  * <p>On by default ({@link ClientConfig#cloudSkinSync}). An account Mojang does not accept, such
  * as an offline one, is never synced: its library stays on this computer as before. Rounds run
- * on one daemon thread of their own, one at a time: a round reads what changed in the cloud,
- * downloads what this computer lacks, uploads what the cloud lacks and sends deletions both ways
- * ({@link SyncPlanner}). The library is read and changed only on the client thread. Downloads
- * land in the library folder imports use, are verified against their content id and decoded
- * before they are kept, and are never larger than {@link SkinSyncApi#MAX_BLOB_BYTES}. A skin or
- * cape the player wears, or the own skin, is never deleted by a deletion made elsewhere.
+ * on one daemon thread of their own, one at a time: a round reads what changed in the cloud and
+ * plans both sides ({@link SyncPlanner}), then sends this computer's new entries, changes and
+ * deletions. An entry only the cloud holds stays in the cloud, and a change the cloud made to an
+ * entry this computer holds loses to this computer's, which a later round sends. With downloads
+ * on, the round also takes the cloud's entries and changes: downloads land in the library folder
+ * imports use, are verified against their content id and decoded before they are kept, and a
+ * skin or cape the player wears, or the own skin, is never deleted by a deletion made elsewhere.
+ * The library is read and changed only on the client thread.
  */
 @Environment(EnvType.CLIENT)
 public final class CloudSkinSync {
     private static final String DISABLE_PROPERTY = "quickskin.cloudSync";
     private static final String URL_PROPERTY = "quickskin.cloudSyncUrl";
-    private static final long FIRST_ROUND_DELAY_MS = 15_000;
+    private static final long NOT_READY_RETRY_MS = 1_000;
+    /**
+     * Whether the cloud may change this computer's library. Off: the cloud is a backup that only
+     * receives, so this computer's library always wins and nothing from the cloud is downloaded,
+     * renamed or deleted here. {@code -Dquickskin.cloudSync.downloads=true} turns the two-way sync
+     * on, for testing.
+     */
+    static final boolean DOWNLOADS = Boolean.getBoolean("quickskin.cloudSync.downloads");
     private static final long LOCAL_CHECK_MS = 20_000;
     private static final long CLOUD_CHECK_MS = 5 * 60_000;
     private static final long REFUSED_ACCOUNT_RETRY_MS = 60 * 60_000;
@@ -112,17 +122,20 @@ public final class CloudSkinSync {
         if (!isEnabled() || RUNNING.get()) return;
         long now = System.currentTimeMillis();
         if (startedAt < 0) {
+            // The first round starts at once, so the library is in the cloud before the player closes the game
             startedAt = now;
-            nextLocalCheck = now + FIRST_ROUND_DELAY_MS;
-            nextCloudCheck = nextLocalCheck;
-            return;
+            nextLocalCheck = now;
+            nextCloudCheck = now;
         }
         if (now < nextLocalCheck) return;
         nextLocalCheck = now + LOCAL_CHECK_MS;
 
         Minecraft minecraft = Minecraft.getInstance();
         User user = minecraft.getUser();
-        if (user == null || user.getProfileId() == null) return;
+        if (user == null || user.getProfileId() == null) {
+            nextLocalCheck = now + NOT_READY_RETRY_MS;
+            return;
+        }
         UUID account = user.getProfileId();
         Long refused = refusedUntil.get(account);
         if (refused != null && now < refused) return;
@@ -134,7 +147,10 @@ public final class CloudSkinSync {
         }
 
         Map<String, LibraryEntry> local = snapshotLocal();
-        if (local == null) return;
+        if (local == null) {
+            nextLocalCheck = now + NOT_READY_RETRY_MS;
+            return;
+        }
         boolean cloudDue = now >= nextCloudCheck;
         if (!cloudDue && local.equals(lastPushedLocal)) return;
 
@@ -165,15 +181,26 @@ public final class CloudSkinSync {
         LocalAssetManager assets = LocalAssetManager.getInstance();
         if (assets.getSkinsDirectory() == null) return null;
         Map<String, LibraryEntry> local = new HashMap<>();
+        boolean models = assets.isCpmAvailable();
         for (AssetMetadata skin : assets.getAllSkins()) {
-            if (!skin.isSkin() || skin.isCpmModel() || !syncable(skin)) continue;
-            LibraryEntry entry = LibraryEntry.local(LibraryEntry.SKIN, skin.hash(),
+            if (skin.isCpmModel()) {
+                if (!models || !syncable(skin, ".cpmmodel")) continue;
+                LibraryEntry entry = LibraryEntry.local(LibraryEntry.MODEL, skin.hash(),
+                        LibraryEntry.fitName(skin.friendlyName(), "model"), null, assets.isFavorite(skin.hash()));
+                local.put(entry.key(), entry);
+                continue;
+            }
+            if (!skin.isSkin() || !syncable(skin, ".png")) continue;
+            LibraryEntry entry = LibraryEntry.skin(skin.hash(),
                     LibraryEntry.fitName(skin.friendlyName(), "skin"),
-                    assets.getSkinModelPreference(skin.hash()), assets.isFavorite(skin.hash()));
+                    assets.getSkinModelPreference(skin.hash()), assets.isFavorite(skin.hash()),
+                    assets.getSkinCape(skin.hash()), assets.getSkinElytra(skin.hash()));
             local.put(entry.key(), entry);
         }
         for (AssetMetadata cape : assets.getAssetsByType("cape")) {
-            if (!cape.isCape() || cape.isAnimated() || !syncable(cape)) continue;
+            if (!cape.isCape() || !(syncable(cape, ".png") || syncable(cape, ".gif"))) continue;
+            // An animated atlas travels with its frame timing, which must be known here
+            if (cape.isAnimated() && isPng(cape) && assets.getAnimationMetadata(cape.hash()) == null) continue;
             LibraryEntry entry = LibraryEntry.local(LibraryEntry.CAPE, cape.hash(),
                     LibraryEntry.fitName(cape.friendlyName(), "cape"), null, false);
             local.put(entry.key(), entry);
@@ -181,16 +208,46 @@ public final class CloudSkinSync {
         return Map.copyOf(local);
     }
 
-    /** Only a PNG file the cloud can hold travels; anything else stays on this computer. */
-    private static boolean syncable(AssetMetadata asset) {
+    /** A file of this kind the cloud can hold; anything else stays on this computer. */
+    private static boolean syncable(AssetMetadata asset, String extension) {
         Path path = LocalAssetManager.getInstance().getSourcePath(asset.hash());
-        return path != null && path.getFileName().toString().toLowerCase(java.util.Locale.ROOT).endsWith(".png")
+        return path != null && path.getFileName().toString().toLowerCase(java.util.Locale.ROOT).endsWith(extension)
                 && asset.fileSize() > 0 && asset.fileSize() <= SkinSyncApi.MAX_BLOB_BYTES;
     }
 
+    private static boolean isPng(AssetMetadata asset) {
+        Path path = LocalAssetManager.getInstance().getSourcePath(asset.hash());
+        return path != null && path.getFileName().toString().toLowerCase(java.util.Locale.ROOT).endsWith(".png");
+    }
+
+    /** The content id of a file of this kind, as the catalog computes it. */
+    private static String contentId(String kind, byte[] bytes) {
+        return LibraryEntry.MODEL.equals(kind) ? HashUtil.computeContentId(bytes)
+                : HashUtil.computeAssetContentId(bytes, kind);
+    }
+
+    private static boolean isGif(byte[] bytes) {
+        return bytes.length >= 6 && bytes[0] == 'G' && bytes[1] == 'I' && bytes[2] == 'F' && bytes[3] == '8'
+                && (bytes[4] == '7' || bytes[4] == '9') && bytes[5] == 'a';
+    }
+
+    private static volatile SkinSyncApi api;
+
+    /** One client for the session, so the address that answered last is tried first. */
     private static SkinSyncApi api() {
-        String base = System.getProperty(URL_PROPERTY, SkinSyncApi.DEFAULT_BASE_URL);
-        return new SkinSyncApi(base, SkinSyncApi.DEFAULT_MOJANG_JOIN_URL,
+        SkinSyncApi current = api;
+        if (current == null) api = current = newApi();
+        return current;
+    }
+
+    private static SkinSyncApi newApi() {
+        String override = System.getProperty(URL_PROPERTY);
+        if (override != null) {
+            return new SkinSyncApi(override, SkinSyncApi.DEFAULT_MOJANG_CERTIFICATES_URL,
+                    "QuickSkin/" + PlatformHelper.getModVersion() + " (cloud skin sync)");
+        }
+        return new SkinSyncApi(SkinSyncApi.DEFAULT_BASE_URL, SkinSyncApi.FALLBACK_BASE_URL,
+                SkinSyncApi.DEFAULT_MOJANG_CERTIFICATES_URL,
                 "QuickSkin/" + PlatformHelper.getModVersion() + " (cloud skin sync)");
     }
 
@@ -224,14 +281,38 @@ public final class CloudSkinSync {
             // A cloud that cannot say what changed hands the whole library: both sides merge,
             // and nothing here is deleted for an entry the cloud no longer lists.
             Map<String, LibraryEntry> known = page.reset() ? Map.of() : state.known;
+            List<LibraryEntry> remote = page.entries();
+            // Without CPM this instance lists no models: they are left out of the round, or they
+            // would read as deleted here, and their agreed state is kept for an instance with CPM.
+            Map<String, LibraryEntry> keptModels = new HashMap<>();
+            boolean modelsPending = false;
+            if (!LocalAssetManager.getInstance().isCpmAvailable()) {
+                Map<String, LibraryEntry> withoutModels = new HashMap<>();
+                for (Map.Entry<String, LibraryEntry> entry : known.entrySet()) {
+                    (LibraryEntry.MODEL.equals(entry.getValue().kind()) ? keptModels : withoutModels)
+                            .put(entry.getKey(), entry.getValue());
+                }
+                known = withoutModels;
+                for (LibraryEntry entry : remote) {
+                    LibraryEntry agreedModel = keptModels.get(entry.key());
+                    if (LibraryEntry.MODEL.equals(entry.kind())
+                            && (agreedModel == null || agreedModel.rev() < entry.rev())) {
+                        modelsPending = true; // an instance with CPM must still see this change
+                    }
+                }
+                remote = remote.stream().filter(entry -> !LibraryEntry.MODEL.equals(entry.kind())).toList();
+            }
             SyncPlanner.Plan plan;
             synchronized (ignored) {
-                plan = SyncPlanner.plan(local, known, page.entries(), Set.copyOf(ignored));
+                plan = SyncPlanner.plan(local, known, remote, Set.copyOf(ignored));
             }
             Map<String, LibraryEntry> agreed = new HashMap<>(plan.known());
+            agreed.putAll(keptModels);
 
             // 1. Downloads: verified bytes written beside the imports, catalogued on the client thread
-            List<LibraryEntry> downloads = plan.downloads();
+            // Upload only: the cloud's own entries are left in the cloud, and its changes to entries
+            // this computer holds lose to this computer's choices, which the next round sends.
+            List<LibraryEntry> downloads = DOWNLOADS ? plan.downloads() : List.of();
             boolean allDownloaded = downloads.size() <= MAX_DOWNLOADS_PER_ROUND;
             Map<LibraryEntry, Path> stored = new HashMap<>();
             for (LibraryEntry entry : downloads.subList(0, Math.min(downloads.size(), MAX_DOWNLOADS_PER_ROUND))) {
@@ -248,8 +329,9 @@ public final class CloudSkinSync {
             }
 
             // 2. Local changes the cloud made, applied where the library lives
-            CompletableFuture<Set<String>> keptHere = onClientThread(() -> applyLocally(plan, stored));
-            Set<String> kept = keptHere.get(30, TimeUnit.SECONDS);
+            Set<String> kept = DOWNLOADS
+                    ? onClientThread(() -> applyLocally(plan, stored)).get(30, TimeUnit.SECONDS)
+                    : Set.of();
             for (LibraryEntry entry : stored.keySet()) agreed.put(entry.key(), entry);
             synchronized (ignored) {
                 ignored.addAll(kept);
@@ -264,12 +346,17 @@ public final class CloudSkinSync {
             changes.addAll(plan.cloudDeletes());
             pushChanges(api, token, changes, local, agreed);
 
-            if (allDownloaded) state.rev = Math.max(state.rev, page.rev());
+            if (allDownloaded && !modelsPending) state.rev = Math.max(state.rev, page.rev());
             state.known = agreed;
             state.save(file);
             lastPushedLocal = local;
             nextCloudCheck = System.currentTimeMillis() + CLOUD_CHECK_MS;
             if (!ClientConfig.getInstance().cloudSyncNoticeShown) noticePending = true;
+            int deletedHere = !DOWNLOADS ? 0 : plan.localDeletes().size() - (int) plan.localDeletes().stream()
+                    .filter(gone -> kept.contains(gone.key())).count();
+            QuickSkinInfo.LOGGER.info("Cloud skin sync done: {} in the cloud, {} downloaded, {} sent, {} deleted here",
+                    agreed.values().stream().filter(entry -> !entry.deleted()).count(), stored.size(),
+                    changes.size(), deletedHere);
         } catch (SkinSyncApi.ApiException error) {
             backoff = error.retryAfterSeconds() > 0 ? error.retryAfterSeconds() * 1000 : FAILURE_BACKOFF_MS;
             QuickSkinInfo.LOGGER.info("Cloud skin sync paused: {}", error.getMessage());
@@ -307,7 +394,7 @@ public final class CloudSkinSync {
             if (refused.status() == 403 || refused.status() == 401) {
                 // Not a premium account Mojang accepts: its library stays on this computer
                 refusedUntil.put(account.uuid(), now + REFUSED_ACCOUNT_RETRY_MS);
-                QuickSkinInfo.LOGGER.info("Cloud skin sync is off for this account: Mojang did not accept its session");
+                QuickSkinInfo.LOGGER.info("Cloud skin sync is off for this account for now: {}", refused.getMessage());
                 return null;
             }
             throw refused;
@@ -367,7 +454,20 @@ public final class CloudSkinSync {
         } catch (IOException unreadable) {
             return false;
         }
-        if (!entry.id().equals(HashUtil.computeAssetContentId(bytes, entry.kind()))) return false;
+        if (!entry.id().equals(contentId(entry.kind(), bytes))) return false;
+        if (LibraryEntry.CAPE.equals(entry.kind()) && !isGif(bytes)) {
+            // An animated atlas carries its frame timing inside the PNG it uploads
+            com.quickskin.mod.common.data.AnimationMetadata animation =
+                    LocalAssetManager.getInstance().getAnimationMetadata(entry.id());
+            if (animation != null) {
+                try {
+                    bytes = com.quickskin.mod.common.util.PngAnimationIdentity.attach(bytes, animation.toJson());
+                } catch (IOException tooLarge) {
+                    return false;
+                }
+            }
+        }
+        if (bytes.length > SkinSyncApi.MAX_BLOB_BYTES) return false;
         pace();
         api.putBlob(token, entry.kind(), entry.id(), bytes);
         return true;
@@ -375,12 +475,40 @@ public final class CloudSkinSync {
 
     /** Writes a downloaded file beside the imports once it proves to be what the cloud named. */
     private static Path storeDownload(LibraryEntry entry, byte[] bytes) throws IOException {
-        if (bytes.length == 0 || !entry.id().equals(HashUtil.computeAssetContentId(bytes, entry.kind()))) {
-            QuickSkinInfo.LOGGER.warn("Cloud skin sync discarded a download that does not match its id");
-            return null;
-        }
-        if (SafeImageReader.readPng(bytes) == null) return null;
+        if (bytes.length == 0) return null;
         LocalAssetManager assets = LocalAssetManager.getInstance();
+        if (LibraryEntry.MODEL.equals(entry.kind())) {
+            if (!entry.id().equals(contentId(entry.kind(), bytes))) return discarded();
+            return assets.storeCpmModel(LibraryEntry.fitName(entry.name(), "model") + ".cpmmodel", bytes);
+        }
+        String extension = ".png";
+        if (LibraryEntry.CAPE.equals(entry.kind()) && isGif(bytes)) {
+            if (!entry.id().equals(contentId(entry.kind(), bytes))) return discarded();
+            extension = ".gif";
+        } else {
+            String timing = com.quickskin.mod.common.util.PngAnimationIdentity.extract(bytes);
+            if (timing != null) {
+                // An animated atlas: its timing goes beside the library, the PNG as it was catalogued
+                if (!LibraryEntry.CAPE.equals(entry.kind())
+                        || !isPlausibleTiming(timing)) {
+                    return discarded();
+                }
+                byte[] atlas = com.quickskin.mod.common.util.PngAnimationIdentity.detach(bytes);
+                if (entry.id().equals(contentId(entry.kind(), atlas))) {
+                    bytes = atlas;
+                } else if (!entry.id().equals(contentId(entry.kind(), bytes))) {
+                    return discarded();
+                }
+                Path animations = assets.getAnimationsDirectory();
+                Files.createDirectories(animations);
+                Path timingFile = animations.resolve(entry.id() + ".json").normalize();
+                if (!timingFile.getParent().equals(animations.normalize())) return discarded();
+                Files.writeString(timingFile, timing);
+            } else if (!entry.id().equals(contentId(entry.kind(), bytes))) {
+                return discarded();
+            }
+            if (SafeImageReader.readPng(bytes) == null) return null;
+        }
         Path directory = LibraryEntry.SKIN.equals(entry.kind())
                 ? assets.getSkinsDirectory() : assets.getCapesDirectory();
         if (directory == null) return null;
@@ -391,7 +519,7 @@ public final class CloudSkinSync {
         try {
             Files.write(temporary, bytes);
             for (int counter = 0; counter < 1000; counter++) {
-                Path target = root.resolve(base + (counter == 0 ? "" : "_" + counter) + ".png").normalize();
+                Path target = root.resolve(base + (counter == 0 ? "" : "_" + counter) + extension).normalize();
                 if (!target.getParent().equals(root)) throw new IOException("download escaped its folder");
                 try {
                     Files.createFile(target);
@@ -409,6 +537,35 @@ public final class CloudSkinSync {
         } finally {
             Files.deleteIfExists(temporary);
         }
+    }
+
+    /**
+     * A first check of a downloaded cape's frame timing; the catalog validates it again, fully,
+     * before it uses it, and ignores timing it refuses.
+     */
+    private static boolean isPlausibleTiming(String json) {
+        if (json.length() > 64 * 1024) return false;
+        try {
+            com.quickskin.mod.common.data.AnimationMetadata timing =
+                    com.quickskin.mod.common.data.AnimationMetadata.fromJson(json);
+            if (timing == null || timing.frames() == null || timing.frameCount() < 2
+                    || timing.frameCount() > 1024 || timing.frames().isEmpty()) {
+                return false;
+            }
+            for (com.quickskin.mod.common.data.AnimationMetadata.FrameData frame : timing.frames()) {
+                if (frame == null || frame.delay() <= 0 || frame.index() < 0 || frame.index() >= timing.frameCount()) {
+                    return false;
+                }
+            }
+            return true;
+        } catch (RuntimeException invalid) {
+            return false;
+        }
+    }
+
+    private static Path discarded() {
+        QuickSkinInfo.LOGGER.warn("Cloud skin sync discarded a download that does not match its id");
+        return null;
     }
 
     private static void pace() throws InterruptedException {
@@ -447,7 +604,7 @@ public final class CloudSkinSync {
             boolean worn = id.equals(primary(assets, config.activeSkinHash))
                     || config.activeCapeHash.endsWith(id);
             boolean own = id.equals(primary(assets, config.playerOwnSkinHash));
-            boolean last = LibraryEntry.SKIN.equals(gone.kind()) && !assets.keepsAListedSkin(List.of(id));
+            boolean last = !LibraryEntry.CAPE.equals(gone.kind()) && !assets.keepsAListedSkin(List.of(id));
             if (worn || own || last || !assets.deleteAsset(id)) kept.add(gone.key());
         }
         return kept;
@@ -468,9 +625,16 @@ public final class CloudSkinSync {
             if (!entry.model().equals(assets.getSkinModelPreference(entry.id()))) {
                 assets.setSkinModelPreference(entry.id(), entry.model());
             }
-            if (entry.favorite() != assets.isFavorite(entry.id())) {
-                assets.setFavorite(entry.id(), entry.favorite());
+            if (!java.util.Objects.equals(entry.cape(), assets.getSkinCape(entry.id()))) {
+                assets.setSkinCape(entry.id(), entry.cape());
             }
+            if (!java.util.Objects.equals(entry.elytra(), assets.getSkinElytra(entry.id()))) {
+                assets.setSkinElytra(entry.id(), entry.elytra());
+            }
+        }
+        if ((LibraryEntry.SKIN.equals(entry.kind()) || LibraryEntry.MODEL.equals(entry.kind()))
+                && entry.favorite() != assets.isFavorite(entry.id())) {
+            assets.setFavorite(entry.id(), entry.favorite());
         }
     }
 }

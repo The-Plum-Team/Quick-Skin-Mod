@@ -56,6 +56,15 @@ class PngAnimationIdentityTest {
                 + ",\"index\":0}],\"frameCount\":1}";
     }
 
+    @Test
+    void detachingGivesBackTheExactPngThatWasAttached() throws Exception {
+        byte[] original = png();
+        byte[] attached = PngAnimationIdentity.attach(original, metadata(50));
+        assertNotEquals(original.length, attached.length);
+        assertArrayEquals(original, PngAnimationIdentity.detach(attached));
+        assertArrayEquals(original, PngAnimationIdentity.detach(original));
+    }
+
     private static byte[] png() throws Exception {
         BufferedImage image = new BufferedImage(64, 32, BufferedImage.TYPE_INT_ARGB);
         image.setRGB(0, 0, 0x7f336699);

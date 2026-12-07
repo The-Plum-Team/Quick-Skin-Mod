@@ -352,20 +352,42 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   library has no choice for (`sharedLibraryPreferencesMerged`); the instance's file is never
   changed. A folder that cannot be created or written leaves the instance on its own folders, as
   before, and `-Dquickskin.sharedLibrary=false` or the packaged E2E harness never use it.
-  Capes' animation atlases, CPM models and the cape editor's sources stay per instance.
-- `CloudSkinSync` (cloud-sync) keeps a premium account's library in the Quick Skin website's
-  cloud (`/api/sync/v1`, keyed by the account UUID), on by default (`cloudSkinSync`, in the
+  An animated cape's frame timing is kept in the library's `animations` folder, so the cape
+  animates in every instance; timing an older version wrote into the instance's cache is copied
+  there when it is read. CPM selects a model only by its path inside `player_models`, so the
+  library's `cpm-models` folder is mirrored into each instance's `player_models/quickskin-library`
+  before the scan (`CpmLibraryMirror`): a model kept elsewhere in `player_models` joins the
+  library, the library's models are copied in, and a mirrored copy whose model left the library
+  (deleted in another instance) is deleted; nothing outside that subfolder is ever deleted by the
+  mirror. Deleting a model deletes the library's copy too. GIF capes' decoded atlases and the
+  cape editor's sources stay per instance.
+- `CloudSkinSync` (cloud-sync) backs up a premium account's library to the Quick Skin website's
+  cloud: upload only (`CloudSkinSync.DOWNLOADS` is off unless `-Dquickskin.cloudSync.downloads=true`),
+  so the cloud never adds, renames or deletes anything in the local library; an entry only the
+  cloud holds stays there, and a change the cloud made to a local entry loses to the local one,
+  which a later round sends. The cloud (`/api/sync/v1`, keyed by the account UUID), reached first through the relay
+  `sync.quickskin.net` on a server outside Cloudflare, because Spanish networks block
+  Cloudflare's shared addresses during football matches, and through `api.quickskin.net` when
+  the relay cannot be reached (`SkinSyncApi` keeps the address that answered), on by default (`cloudSkinSync`, in the
   Modpack tab) and told once in the skin menu (`cloudSyncNoticeShown`). The client proves the
-  account by Mojang's session join on a challenge the website hands out, which the website checks
-  with `hasJoined`: the access token goes only to Mojang, and an account Mojang refuses (offline)
-  is never synced. Rounds run one at a time on their own daemon thread, at most every 20 seconds
-  for local changes and 5 minutes for the cloud's, spaced 600 ms per request; the library is read
+  account with its Mojang player certificate (`PlayerCertificate`, the chat-signing key of
+  1.19+, fetched from `api.minecraftservices.com/player/certificates`): it signs the challenge
+  the website hands out with that key, and the website checks Mojang's signature on the
+  certificate offline, since Mojang refuses every request from Cloudflare Workers, `hasJoined`
+  included. The access token goes only to Mojang, and an account Mojang refuses (offline) is
+  never synced. The first round starts as soon as the client ticks; rounds run one at a time on
+  their own daemon thread, at most every 20 seconds for local changes and 5 minutes for the
+  cloud's, spaced 600 ms per request, and each finished round logs its counts; the library is read
   and changed only on the client thread. `SyncPlanner` compares both sides with what they last
   agreed on (`cloud-sync/<uuid>.json` beside the library): new entries travel both ways,
   deletions too, and a change made on both sides keeps this computer's. A cloud `reset` (pruned
-  tombstones, a recreated account) merges both sides and deletes nothing. Only static PNG skins
-  and capes up to 2 MiB travel, with name, model and favourite; a download is kept only when its
-  bytes hash to the id the cloud named and decode as a PNG. A deletion made elsewhere never
+  tombstones, a recreated account) merges both sides and deletes nothing. Skins, capes (PNG or
+  GIF; an animated atlas uploads with its timing in a `qsMD` chunk, which the download removes
+  again before checking the id) and, where CPM is installed, CPM models travel, each up to
+  50 MiB, with name, favourite and, for a skin, its model and the cape and elytra it puts on. A
+  download is kept only when its bytes hash to the id the cloud named and a skin or cape decodes
+  as an image. An instance without CPM leaves models out of the round, keeps their agreed state
+  and does not advance the shared revision past a model change it did not take. A deletion made elsewhere never
   deletes the worn skin or cape, the own skin or the last listed skin; such an entry and one the
   cloud refuses (quota) stay local for the session.
 - The skin menu's list always keeps at least one skin or CPM model: marking or deleting the last

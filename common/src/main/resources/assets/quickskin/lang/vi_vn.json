@@ -271,9 +271,9 @@
   "quickskin.settings.player_skins.open": "Mở",
   "quickskin.settings.enable_own_skin": "Tự động nhập skin của tài khoản",
   "quickskin.settings.own_skin_tooltip": "Khi khởi động, tải skin tài khoản Minecraft của bạn và thêm vào danh sách.",
-  "quickskin.settings.cloud_sync": "Đồng bộ skin với tài khoản Minecraft",
-  "quickskin.settings.cloud_sync_tooltip": "Chỉ tài khoản bản quyền. Lưu skin và áo choàng của bạn trên đám mây Quick Skin để mọi modpack và máy tính đều có.",
-  "quickskin.cloud_sync.notice": "Skin của bạn giờ được đồng bộ với tài khoản Minecraft. Bạn có thể tắt trong Cài đặt.",
+  "quickskin.settings.cloud_sync": "Sao lưu skin vào tài khoản Minecraft",
+  "quickskin.settings.cloud_sync_tooltip": "Chỉ dành cho tài khoản bản quyền. Lưu một bản sao skin, áo choàng và mô hình CPM của bạn trên đám mây Quick Skin, gắn với tài khoản của bạn. Không gì trên đám mây thay đổi skin trên máy tính này.",
+  "quickskin.cloud_sync.notice": "Skin của bạn giờ được sao lưu vào tài khoản Minecraft. Bạn có thể tắt trong Cài đặt.",
   "quickskin.settings.server_notice": "Chỉ quản trị viên mới có thể thay đổi các cài đặt này",
 
   "_comment_preview": "=== Player Preview ===",

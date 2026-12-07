@@ -72,6 +72,27 @@ public final class PngAnimationIdentity {
         return output.toByteArray();
     }
 
+    /**
+     * The PNG without its timing document: every other chunk is copied unchanged, so detaching
+     * what {@link #attach} added gives back the exact bytes it was given.
+     */
+    public static byte[] detach(byte[] png) throws IOException {
+        // Validates the complete chunk walk and any identity chunk first
+        extract(png);
+        ByteArrayOutputStream output = new ByteArrayOutputStream(png.length);
+        output.write(png, 0, PNG_SIGNATURE.length);
+        int cursor = PNG_SIGNATURE.length;
+        while (cursor <= png.length - 12) {
+            int length = readInt(png, cursor);
+            int chunkEnd = cursor + 12 + length;
+            if (readInt(png, cursor + 4) != IDENTITY_CHUNK) {
+                output.write(png, cursor, chunkEnd - cursor);
+            }
+            cursor = chunkEnd;
+        }
+        return output.toByteArray();
+    }
+
     /** Extracts the exact embedded timing document, or {@code null} for a legacy/static PNG. */
     public static String extract(byte[] png) throws IOException {
         if (png == null || png.length < PNG_SIGNATURE.length + 12

@@ -275,9 +275,9 @@
   "quickskin.settings.player_skins.open": "Abrir",
   "quickskin.settings.enable_own_skin": "Importar automáticamente la skin de tu cuenta",
   "quickskin.settings.own_skin_tooltip": "Al iniciar, descarga la skin de tu cuenta de Minecraft y la agrega a tu lista.",
-  "quickskin.settings.cloud_sync": "Sincronizar tus skins con tu cuenta de Minecraft",
-  "quickskin.settings.cloud_sync_tooltip": "Solo cuentas premium. Guarda tus skins y capas en la nube de Quick Skin para que aparezcan en todos tus modpacks y computadoras.",
-  "quickskin.cloud_sync.notice": "Tus skins se sincronizan con tu cuenta de Minecraft. Puedes desactivarlo en Ajustes.",
+  "quickskin.settings.cloud_sync": "Guardar una copia de tus skins en tu cuenta de Minecraft",
+  "quickskin.settings.cloud_sync_tooltip": "Solo cuentas premium. Guarda una copia de tus skins, capas y modelos de CPM en la nube de Quick Skin, ligada a tu cuenta. Nada de la nube cambia las skins de esta computadora.",
+  "quickskin.cloud_sync.notice": "Ahora se guarda una copia de tus skins en tu cuenta de Minecraft. Puedes desactivarlo en Ajustes.",
   "quickskin.settings.server_notice": "Solo los administradores pueden cambiar esta configuración",
 
   "_comment_preview": "=== Player Preview ===",

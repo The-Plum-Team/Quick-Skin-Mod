@@ -100,6 +100,30 @@ class SyncPlannerTest {
     }
 
     @Test
+    void aCapeGivenToASkinElsewhereIsGivenHereToo() {
+        LibraryEntry plain = LibraryEntry.skin(A, "Mine", "auto", false, null, null);
+        Map<String, LibraryEntry> known = map(plain.withRev(3));
+        LibraryEntry withCape = new LibraryEntry(LibraryEntry.SKIN, A, "Mine", "auto", false, false, 6,
+                "local_cape:" + B, "");
+        SyncPlanner.Plan plan = plan(map(plain), known, List.of(withCape));
+        assertEquals(List.of(withCape), plan.localUpdates());
+        assertTrue(plan.uploads().isEmpty());
+    }
+
+    @Test
+    void onlySkinsCarryAModelTypeAndACapeOfTheirOwn() {
+        LibraryEntry model = new LibraryEntry(LibraryEntry.MODEL, A, "Robot", "slim", true, false, 0,
+                "local_cape:" + B, "");
+        assertEquals(null, model.model());
+        assertEquals(null, model.cape());
+        assertTrue(model.favorite());
+        LibraryEntry cape = new LibraryEntry(LibraryEntry.CAPE, B, "Red", "slim", true, false, 0, "x", "y");
+        assertEquals(null, cape.cape());
+        assertTrue(!cape.favorite());
+        assertEquals(null, LibraryEntry.validChoice("x".repeat(LibraryEntry.MAX_CHOICE_LENGTH + 1)));
+    }
+
+    @Test
     void namesAreFittedToWhatTheCloudAccepts() {
         assertEquals("a_b", LibraryEntry.fitName("a/b", "skin"));
         assertEquals("skin", LibraryEntry.fitName("  ", "skin"));
