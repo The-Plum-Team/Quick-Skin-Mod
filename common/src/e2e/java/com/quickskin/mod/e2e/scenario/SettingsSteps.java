@@ -1,5 +1,6 @@
 package com.quickskin.mod.e2e.scenario;
 
+import com.quickskin.mod.client.gui.GuiCompat;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.quickskin.mod.client.gui.panel.ActionButtonsPanel;
 import com.quickskin.mod.client.gui.screen.PlayerSkinMenuScreen;
@@ -610,7 +611,7 @@ final class SettingsSteps {
     private static int probeRight(ActionButtonsPanel panel, int left, int top, int bottom) {
         int right = panel.getX() + panel.getWidth() / 2;
         for (Button button : panel.buttons()) {
-            if (button == null || !button.visible) continue;
+            if (button == null || !GuiCompat.isVisible(button)) continue;
             boolean overlapsRows = button.getY() < bottom && button.getY() + button.getHeight() > top;
             if (overlapsRows && button.getX() > left) {
                 right = Math.min(right, button.getX() - 2);

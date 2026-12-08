@@ -1,5 +1,7 @@
 package com.quickskin.mod.client.immersive;
 
+import com.quickskin.mod.platform.MouseState;
+import com.quickskin.mod.common.util.Clamp;
 import com.quickskin.mod.config.ClientConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -307,7 +309,7 @@ public final class ImmersiveMode {
             warmUp--;
             seconds = 0.0f;
         }
-        progress = Mth.clamp(progress + (opening ? seconds / OPEN_SECONDS : -seconds / CLOSE_SECONDS), 0.0f, 1.0f);
+        progress = Clamp.clamp(progress + (opening ? seconds / OPEN_SECONDS : -seconds / CLOSE_SECONDS), 0.0f, 1.0f);
         ImmersiveTrace.frame(measured, seconds, progress);
         if (progress >= 1.0f) {
             if (!settled) {
@@ -434,8 +436,8 @@ public final class ImmersiveMode {
         cursorToRestore = false;
         ImmersiveTrace.begin("open");
         startYaw = player.getViewYRot(partialTick);
-        realCursorX = minecraft.mouseHandler.xpos();
-        realCursorY = minecraft.mouseHandler.ypos();
+        realCursorX = MouseState.xpos();
+        realCursorY = MouseState.ypos();
         hudWasHidden = hudHidden(minecraft);
         hideHud(minecraft, true);
     }
@@ -602,7 +604,7 @@ public final class ImmersiveMode {
         if (!opening && openScreen(minecraft) != null) return;
         float eased = ease(progress);
         // The screen takes shape once the camera has turned towards it, and leaves with the camera
-        float alpha = opening ? Mth.clamp((eased - 0.35f) / 0.5f, 0.0f, 1.0f) : eased * eased;
+        float alpha = opening ? Clamp.clamp((eased - 0.35f) / 0.5f, 0.0f, 1.0f) : eased * eased;
         ImmersiveFrame leaving = outgoingFrame;
         if (switchSeconds >= 0.0f && leaving != null) {
             // The screen this one took the place of fades out under it while it fades in

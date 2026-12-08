@@ -12,7 +12,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.resources.Identifier;
 //?}
+//? if <26.4 {
 import net.minecraft.client.renderer.RenderPipelines;
+//?} else {
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
+//?}
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -63,7 +68,11 @@ public final class PipelineMinecraftCompat implements MinecraftCompat {
     public void blit(GuiGraphics graphics, Identifier texture, int x, int y, int blitOffset,
     //?}
                      float u, float v, int width, int height, int textureWidth, int textureHeight) {
+        //? if <26.4 {
         graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, width, height, textureWidth, textureHeight);
+        //?} else {
+        graphics.blit(GuiPipeline.TEXTURED, texture, x, y, u, v, width, height, textureWidth, textureHeight);
+        //?}
     }
 
     @Override
@@ -74,8 +83,13 @@ public final class PipelineMinecraftCompat implements MinecraftCompat {
     //?}
                      float u, float v, int regionWidth, int regionHeight,
                      int textureWidth, int textureHeight) {
+        //? if <26.4 {
         graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, width, height,
                 regionWidth, regionHeight, textureWidth, textureHeight);
+        //?} else {
+        graphics.blit(GuiPipeline.TEXTURED, texture, x, y, u, v, width, height,
+                regionWidth, regionHeight, textureWidth, textureHeight);
+        //?}
     }
 
     private static void initializeCloakField() {

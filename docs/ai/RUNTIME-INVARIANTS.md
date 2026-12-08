@@ -174,6 +174,14 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   identity under the immutable v1 alias contract and must never be rewritten locally.
 - Client caches are keyed by both hash and texture type. The same PNG bytes may validly exist as a
   skin and a cape; never collapse typed keys back to a hash-only cache or resource path.
+- Quick Skin's own textures (skins, capes, animation frames, previews, faces) are
+  `QuickSkinTexture`s (`minecraft-adapter`): the game's `DynamicTexture` to 26.3, GPU resources
+  handed to the texture manager through an `ExternalTextureProvider` from 26.4, which removed
+  `DynamicTexture`. That manager never frees what an external provider gives it, and a resource
+  reload releases and recreates every entry through the same call, so from 26.4 Quick Skin keeps
+  its registered textures itself: register them with `QuickSkinTexture.register`, read their
+  pixels with `QuickSkinTexture.pixelsOf`, and release every location Quick Skin registered with
+  `QuickSkinTexture.release`, never with the texture manager's own `release`.
 - Renderer-confirmed skin/cape use receives only a short, bounded working-set preference. Cache
   entry, byte, and pixel caps remain hard even when every resident texture is visible.
 - Animated canonical PNGs carry exact `qsMD` metadata through `PngAnimationIdentity`. Changing frame
@@ -654,6 +662,11 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
 - The immersive orbit keeps its distance near walls on every supported target. The aperture
   uses the same camera geometry, support height, core radius and breathing dither falloff
   across renderers. Only foreground terrain between the camera and the player is eligible.
+  Minecraft 26.4 replaced the render backend the aperture draws through (pipelines, render
+  passes and their uniforms): until it is ported there, `ModernAperture`, `ApertureSectionDraw`,
+  `ApertureSections` and their terrain, block entity, sign and Sodium hooks stop at 26.3, and on
+  26.4 the camera comes closer to the player instead of opening the wall (`ImmersiveMode`'s
+  room clamp, as when no aperture is enabled).
 - Through 1.21.5 the renderer uses two world passes. When the near plane cuts into
   solid terrain, the renderer draws the intersected models' interior faces with the block's
   textures and biome tint. The light at the player keeps those faces legible. A circular opening

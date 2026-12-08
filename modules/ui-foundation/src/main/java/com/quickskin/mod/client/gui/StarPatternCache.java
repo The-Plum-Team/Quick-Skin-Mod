@@ -3,9 +3,8 @@ package com.quickskin.mod.client.gui;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.quickskin.mod.platform.QuickSkinInfo;
 import com.quickskin.mod.platform.MinecraftCompat;
+import com.quickskin.mod.platform.QuickSkinTexture;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
-import com.quickskin.mod.platform.MinecraftTextureUploads;
 //? if <1.21.11 {
 import net.minecraft.resources.ResourceLocation;
 //?} else {
@@ -35,7 +34,7 @@ public class StarPatternCache {
     private static final int CACHE_TILES_WIDTH = 64; // Pre-generated texture has 64 tiles width
     private static final int CACHE_TILES_HEIGHT = 32; // Pre-generated texture has 32 tiles height
 
-    private static DynamicTexture cachedTexture = null;
+    private static QuickSkinTexture cachedTexture = null;
     //? if <1.21.11 {
     private static ResourceLocation cachedTextureLocation = null;
     //?} else {
@@ -77,15 +76,15 @@ public class StarPatternCache {
             cachedTextureHeight = cachedImage.getHeight();
 
             // Upload to GPU
-            cachedTexture = MinecraftTextureUploads.create(() -> "quickskin_star_cache", cachedImage);
+            cachedTexture = QuickSkinTexture.create(() -> "quickskin_star_cache", cachedImage);
             //? if <1.21.4 {
-            cachedTextureLocation = mc.getTextureManager().register("quickskin_star_cache", cachedTexture);
+            cachedTextureLocation = cachedTexture.registerDynamic("quickskin_star_cache");
             //?} else if <1.21.11 {
             cachedTextureLocation = ResourceLocation.fromNamespaceAndPath(QuickSkinInfo.MOD_ID, "star_cache");
-            mc.getTextureManager().register(cachedTextureLocation, cachedTexture);
+            cachedTexture.register(cachedTextureLocation);
             //?} else {
             cachedTextureLocation = Identifier.fromNamespaceAndPath(QuickSkinInfo.MOD_ID, "star_cache");
-            mc.getTextureManager().register(cachedTextureLocation, cachedTexture);
+            cachedTexture.register(cachedTextureLocation);
             //?}
             //? if <1.21.11 {
             cachedTexture.setFilter(true, false);
@@ -160,17 +159,17 @@ public class StarPatternCache {
 
             cachedTextureWidth = size;
             cachedTextureHeight = size;
-            cachedTexture = MinecraftTextureUploads.create(() -> "quickskin_star_cache_fallback", fallbackImage);
+            cachedTexture = QuickSkinTexture.create(() -> "quickskin_star_cache_fallback", fallbackImage);
             //? if <1.21.4 {
-            cachedTextureLocation = mc.getTextureManager().register("quickskin_star_cache_fallback", cachedTexture);
+            cachedTextureLocation = cachedTexture.registerDynamic("quickskin_star_cache_fallback");
             //?} else if <1.21.11 {
             cachedTextureLocation = ResourceLocation.fromNamespaceAndPath(
                     QuickSkinInfo.MOD_ID, "star_cache_fallback");
-            mc.getTextureManager().register(cachedTextureLocation, cachedTexture);
+            cachedTexture.register(cachedTextureLocation);
             //?} else {
             cachedTextureLocation = Identifier.fromNamespaceAndPath(
                     QuickSkinInfo.MOD_ID, "star_cache_fallback");
-            mc.getTextureManager().register(cachedTextureLocation, cachedTexture);
+            cachedTexture.register(cachedTextureLocation);
             //?}
             //? if <1.21.11 {
             cachedTexture.setFilter(true, false);

@@ -1,9 +1,10 @@
 package com.quickskin.mod.client.gui.widget;
 
+import com.quickskin.mod.client.gui.GuiCompat;
+
 //? if <1.21.6 {
 import com.mojang.blaze3d.systems.RenderSystem;
 //?}
-import com.quickskin.mod.client.gui.GuiCompat;
 //? if <26.1 {
 import net.minecraft.client.gui.GuiGraphics;
 //?} else {
@@ -61,7 +62,14 @@ public class IconActionButton extends Button {
     protected void renderContents(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
         renderDefaultSprite(graphics);
         //?} else {
+    //? if <26.4 {
     protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    //?} else {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTicks = graphics.partialTicks();
+    //?}
         extractDefaultSprite(graphics);
         //?}
     //?}

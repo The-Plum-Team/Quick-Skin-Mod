@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "lane_count": 39,
+  "lane_count": 41,
   "unit_test_version": "1.20.1",
   "project": {
     "name": "Quick Skin",
@@ -119,6 +119,10 @@
     "neoforge-26.3.0.3-beta": {
       "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.3.0.3-beta/neoforge-26.3.0.3-beta-installer.jar",
       "sha256": "1bad40deae960e81d13d533970aeccdc7cfced8adf89726fa730807654d28ed9"
+    },
+    "neoforge-26.4.0.0-beta": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.4.0.0-beta/neoforge-26.4.0.0-beta-installer.jar",
+      "sha256": "7267e1ad716b0a0d58a8cae21833da7f01bb006366bb73e45fe963bebbca8827"
     }
   },
   "artifacts": [
@@ -919,6 +923,47 @@
         "pack_format": 97,
         "server_data_pack_format": 121
       }
+    },
+    {
+      "artifact_node": "fabric-26.4",
+      "artifact_version": "26.4",
+      "loader": "fabric",
+      "java": 25,
+      "no_remap": true,
+      "metadata_range": "=26.4",
+      "gradle_task": ":fabric:26.4:shadowJar",
+      "harness_task": ":fabric:26.4:e2eHarnessJar",
+      "jar": "fabric/versions/26.4/build/libs/Quick Skin - Fabric - 26.4-{mod_version}.jar",
+      "harness_jar": "fabric/versions/26.4/build/libs/Quick Skin E2E - Fabric - 26.4-0.0.0.jar",
+      "game_versions": [
+        "26.4"
+      ],
+      "metadata": {
+        "file": "fabric.mod.json",
+        "loader": ">=0.20.1"
+      }
+    },
+    {
+      "artifact_node": "neoforge-26.4",
+      "artifact_version": "26.4",
+      "loader": "neoforge",
+      "java": 25,
+      "no_remap": true,
+      "metadata_range": "[26.4,26.4.1)",
+      "gradle_task": ":neoforge:26.4:shadowJar",
+      "harness_task": ":neoforge:26.4:e2eHarnessJar",
+      "jar": "neoforge/versions/26.4/build/libs/Quick Skin - NeoForge - 26.4-{mod_version}.jar",
+      "harness_jar": "neoforge/versions/26.4/build/libs/Quick Skin E2E - NeoForge - 26.4-0.0.0.jar",
+      "game_versions": [
+        "26.4"
+      ],
+      "metadata": {
+        "file": "META-INF/neoforge.mods.toml",
+        "loader_api": "[1,)",
+        "loader": "[26.4.0.0-beta,)",
+        "pack_format": 104,
+        "server_data_pack_format": 129
+      }
     }
   ],
   "runtimes": [
@@ -1411,6 +1456,31 @@
       "java": 25,
       "loader_version": "26.3.0.3-beta",
       "installer": "neoforge-26.3.0.3-beta",
+      "scheduled_anchor": true,
+      "pr_anchor": true
+    },
+    {
+      "artifact_node": "fabric-26.4",
+      "runtime_version": "26.4",
+      "loader": "fabric",
+      "jar_sha256": "from:artifact-manifest",
+      "port": 0,
+      "java": 25,
+      "loader_version": "0.20.1",
+      "installer": "fabric-1.1.0",
+      "fabric_api": "0.169.2+26.4",
+      "scheduled_anchor": true,
+      "pr_anchor": true
+    },
+    {
+      "artifact_node": "neoforge-26.4",
+      "runtime_version": "26.4",
+      "loader": "neoforge",
+      "jar_sha256": "from:artifact-manifest",
+      "port": 0,
+      "java": 25,
+      "loader_version": "26.4.0.0-beta",
+      "installer": "neoforge-26.4.0.0-beta",
       "scheduled_anchor": true,
       "pr_anchor": true
     }

@@ -366,7 +366,9 @@ public abstract class ImmersiveWorldViewMixin {
     @Inject(method = "renderLevel(Lnet/minecraft/client/DeltaTracker;)V", at = @At("RETURN"), require = 0, expect = 1)
     private void quickskin$worldPassEnds(DeltaTracker deltaTracker, CallbackInfo callback) {
         WorldPose.forgetPassDraws();
+        //? if <26.4 {
         com.quickskin.mod.client.immersive.ApertureSectionDraw.finishWorld();
+        //?}
         ImmersiveMode.worldPass(false);
     }
     //?} else {
@@ -379,7 +381,9 @@ public abstract class ImmersiveWorldViewMixin {
     @Inject(method = "renderLevel()V", at = @At("RETURN"), require = 0, expect = 1)
     private void quickskin$worldPassEnds(CallbackInfo callback) {
         WorldPose.forgetPassDraws();
+        //? if <26.4 {
         com.quickskin.mod.client.immersive.ApertureSectionDraw.finishWorld();
+        //?}
         ImmersiveMode.worldPass(false);
     }
     //?}
@@ -419,7 +423,9 @@ public abstract class ImmersiveWorldViewMixin {
             index = 0, require = 0, expect = 1, allow = 1)
     //?}
     private Matrix4f quickskin$keepLevelProjection(Matrix4f projection) {
+        //? if <26.4 {
         com.quickskin.mod.client.immersive.ModernAperture.prepare(projection, null);
+        //?}
         if (ImmersiveMode.posesPlayer()) {
             WorldArmor.levelProjection(projection);
         }

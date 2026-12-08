@@ -211,7 +211,14 @@ public class UploadToMojangScreen extends Screen {
     //? if <26.1 {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
     //?} else {
+    //? if <26.4 {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    //?} else {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTicks = graphics.partialTicks();
+    //?}
     //?}
         // Render parent screen in background
         if (this.parent != null) {
@@ -355,7 +362,11 @@ public class UploadToMojangScreen extends Screen {
         //? if <26.1 {
         super.render(graphics, mouseX, mouseY, partialTicks);
         //?} else {
+        //? if <26.4 {
         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+        //?} else {
+        super.extractRenderState(graphics);
+        //?}
         //?}
     }
 

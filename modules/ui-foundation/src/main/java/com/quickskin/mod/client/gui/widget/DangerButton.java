@@ -34,7 +34,14 @@ public class DangerButton extends Button {
         //? if <26.1 {
     protected void renderContents(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
         //?} else {
+    //? if <26.4 {
     protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    //?} else {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTicks = graphics.partialTicks();
+    //?}
         //?}
     //?}
         // Determine background color based on hover state

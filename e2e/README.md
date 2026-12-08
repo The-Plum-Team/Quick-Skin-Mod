@@ -59,6 +59,8 @@ This `master` shared source exercises the following exact packaged lanes:
 | `neoforge-26.2` | `26.2` | NeoForge | `25` | `11` |
 | `fabric-26.3` | `26.3` | Fabric | `25` | `11` |
 | `neoforge-26.3` | `26.3` | NeoForge | `25` | `11` |
+| `fabric-26.4` | `26.4` | Fabric | `25` | `11` |
+| `neoforge-26.4` | `26.4` | NeoForge | `25` | `11` |
 
 Scenario contract SHA-256: `ac9c1c95f94df8764a9ed88b8f8fedba07c599dfcea299189c122b1d34b8cb90`
 Contract totals: `136` ordered steps, `99` captures.

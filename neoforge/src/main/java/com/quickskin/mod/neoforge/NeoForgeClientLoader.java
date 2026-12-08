@@ -154,8 +154,13 @@ final class NeoForgeClientLoader implements ClientLoader {
         IEventBus bus = NeoForge.EVENT_BUS;
         bus.addListener(EventPriority.HIGH, false, ClientTickEvent.Post.class,
                 event -> ClientHooks.clientTickEnd(Minecraft.getInstance()));
+        //? if <26.4 {
         bus.addListener(EventPriority.HIGH, false, RenderGuiEvent.Post.class,
                 event -> ClientHooks.renderHud(event.getGuiGraphics(), event.getPartialTick()));
+        //?} else {
+        bus.addListener(EventPriority.HIGH, false, RenderGuiEvent.Post.class,
+                event -> ClientHooks.renderHud(event.getGuiGraphics(), event.getGuiGraphics().deltaTracker()));
+        //?}
         bus.addListener(EventPriority.HIGH, false, ClientPlayerNetworkEvent.LoggingIn.class,
                 event -> ClientHooks.playerJoin(event.getPlayer()));
         bus.addListener(EventPriority.HIGH, false, ClientPlayerNetworkEvent.LoggingOut.class,
@@ -169,6 +174,7 @@ final class NeoForgeClientLoader implements ClientLoader {
         });
         bus.addListener(EventPriority.HIGH, false, ScreenEvent.Init.Post.class,
                 event -> ClientHooks.screenInitPost(widgets(event)));
+        //? if <26.4 {
         bus.addListener(EventPriority.HIGH, false, ScreenEvent.Render.Pre.class, event -> {
             if (ClientHooks.screenRenderPre(event.getScreen(), event.getGuiGraphics(), event.getMouseX(),
                     event.getMouseY()).isFalse()) {
@@ -178,6 +184,20 @@ final class NeoForgeClientLoader implements ClientLoader {
         bus.addListener(EventPriority.HIGH, false, ScreenEvent.Render.Post.class,
                 event -> ClientHooks.screenRenderPost(event.getScreen(), event.getGuiGraphics(), event.getMouseX(),
                         event.getMouseY()));
+        //?} else {
+        // From 26.4 the screen events carry the extractor, which holds the mouse
+        bus.addListener(EventPriority.HIGH, false, ScreenEvent.Render.Pre.class, event -> {
+            var graphics = event.getGuiGraphics();
+            if (ClientHooks.screenRenderPre(event.getScreen(), graphics, graphics.mouseX(), graphics.mouseY())
+                    .isFalse()) {
+                event.setCanceled(true);
+            }
+        });
+        bus.addListener(EventPriority.HIGH, false, ScreenEvent.Render.Post.class, event -> {
+            var graphics = event.getGuiGraphics();
+            ClientHooks.screenRenderPost(event.getScreen(), graphics, graphics.mouseX(), graphics.mouseY());
+        });
+        //?}
         bus.addListener(EventPriority.HIGH, false, ScreenEvent.MouseScrolled.Pre.class, event -> {
             if (ClientHooks.screenMouseScrolledPre(Minecraft.getInstance(), event.getScreen(), event.getMouseX(),
                     event.getMouseY(), event.getScrollDeltaX(), event.getScrollDeltaY()).isFalse()) {

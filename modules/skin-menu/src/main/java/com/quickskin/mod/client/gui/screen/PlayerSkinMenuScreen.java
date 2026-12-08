@@ -918,7 +918,14 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
 //? if <26.1 {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
 //?} else {
+    //? if <26.4 {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    //?} else {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+    //?}
 //?}
         // While a skin's menu is open nothing else lights up under the mouse: a click elsewhere
         // only closes the menu. The menu itself still follows the mouse.
@@ -978,7 +985,11 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
         // Pop pose
         graphics.pose().popMatrix();
 //?} else {
+        //? if <26.4 {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        //?} else {
+        super.extractRenderState(graphics);
+        //?}
 
         // Pop pose
         graphics.pose().popMatrix();
@@ -1010,8 +1021,16 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
             int controlMouseY = control == skinContextMenu ? menuMouseY : mouseY;
 //? if <26.1 {
             control.render(graphics, controlMouseX, controlMouseY, partialTick);
-//?} else {
+//?} else if <26.4 {
             control.extractRenderState(graphics, controlMouseX, controlMouseY, partialTick);
+//?} else {
+            // From 26.4 a widget reads the mouse from the extractor: with a skin's menu open the
+            // other controls are drawn as if the mouse were away
+            if (control == skinContextMenu || controlMouseX != -10_000) {
+                control.extractRenderState(graphics);
+            } else {
+                graphics.extractWithoutMouse(() -> control.extractRenderState(graphics));
+            }
 //?}
         }
 
@@ -1803,8 +1822,8 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
         }
         com.quickskin.mod.client.gui.widget.PlayerWidget widget =
                 playerPreviewPanel != null ? playerPreviewPanel.getPlayerWidget() : null;
-        nameTagButton.visible = widget != null && playerPreviewPanel.isModelShown() && this.minecraft != null;
-        if (!nameTagButton.visible) {
+        GuiCompat.setVisible(nameTagButton, widget != null && playerPreviewPanel.isModelShown() && this.minecraft != null);
+        if (!GuiCompat.isVisible(nameTagButton)) {
             return;
         }
         String fullName = LocalNicknameService.shownName();
@@ -2014,7 +2033,14 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
     }
 
     @Override
+    //? if <26.4 {
     public void extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    //?} else {
+    public void extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        float partialTick = guiGraphics.partialTicks();
+    //?}
         // Disable the default dark background overlay - we render our own custom background
     }
 
@@ -2554,7 +2580,7 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
     private void playClick() {
         if (minecraft != null) {
             minecraft.getSoundManager().play(
-                    net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.0f));
+                    GuiCompat.uiClickSound(0.25f));
         }
     }
 
@@ -3181,9 +3207,7 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
                 // Play success sound
                 if (minecraft != null) {
                     minecraft.getSoundManager().play(
-                            net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
-                                    SoundEvents.UI_BUTTON_CLICK.value(), 1.0f
-                            )
+                            GuiCompat.uiClickSound(0.25f)
                     );
                 }
 
@@ -3340,9 +3364,7 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
                         // Play success sound
                         if (minecraft != null) {
                             minecraft.getSoundManager().play(
-                                    net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
-                                            SoundEvents.UI_BUTTON_CLICK.value(), 1.0f
-                                    )
+                                    GuiCompat.uiClickSound(0.25f)
                             );
                         }
                     } else {
@@ -3435,7 +3457,7 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
         rebuildWidgets();
         if (minecraft != null) {
             minecraft.getSoundManager().play(
-                    net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.0f));
+                    GuiCompat.uiClickSound(0.25f));
         }
     }
 
@@ -3472,7 +3494,7 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
 
         // Play click sound
         minecraft.getSoundManager().play(
-                net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.0f)
+                GuiCompat.uiClickSound(0.25f)
         );
     }
 }

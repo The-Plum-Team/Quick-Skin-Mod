@@ -35,8 +35,11 @@ public abstract class ImmersiveHudMixin {
 //?} else if <26.1 {
     @Inject(method = "render(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/client/DeltaTracker;)V",
             at = @At("HEAD"), cancellable = true, require = 0, expect = 1, allow = 1)
-//?} else {
+//?} else if <26.4 {
     @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V",
+            at = @At("HEAD"), cancellable = true, require = 0, expect = 1, allow = 1)
+//?} else {
+    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
             at = @At("HEAD"), cancellable = true, require = 0, expect = 1, allow = 1)
 //?}
     private void quickskin$noHudInImmersiveView(CallbackInfo callback) {

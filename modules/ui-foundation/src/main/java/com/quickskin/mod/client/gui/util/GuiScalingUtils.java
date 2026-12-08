@@ -1,9 +1,9 @@
 package com.quickskin.mod.client.gui.util;
 
+import com.quickskin.mod.common.util.Clamp;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
-import net.minecraft.util.Mth;
 
 /**
  * Utility class for handling GUI scaling and positioning across different resolutions
@@ -38,7 +38,7 @@ public class GuiScalingUtils {
             default -> 1.5f; // Auto or larger
         };
 
-        return Mth.clamp(baseScale * multiplier, 0.5f, 2.0f);
+        return Clamp.clamp(baseScale * multiplier, 0.5f, 2.0f);
     }
 
     /**

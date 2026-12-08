@@ -38,7 +38,14 @@ public class ImportTileButton extends Button {
         //? if <26.1 {
     protected void renderContents(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
         //?} else {
+    //? if <26.4 {
     protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    //?} else {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTicks = graphics.partialTicks();
+    //?}
         //?}
     //?}
         ImportZone.draw(graphics, Minecraft.getInstance().font, this.getX(), this.getY(), this.width, this.height,

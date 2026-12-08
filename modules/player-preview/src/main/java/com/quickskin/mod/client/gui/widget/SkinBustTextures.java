@@ -11,12 +11,11 @@ import com.quickskin.mod.common.util.SafeImageReader;
 import com.quickskin.mod.common.util.SkinBustRasterizer;
 import com.quickskin.mod.config.ClientConfig;
 import com.quickskin.mod.platform.MinecraftCompat;
-import com.quickskin.mod.platform.MinecraftTextureUploads;
 import com.quickskin.mod.platform.QuickSkinInfo;
+import com.quickskin.mod.platform.QuickSkinTexture;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 //? if <1.21.11 {
 import net.minecraft.resources.ResourceLocation;
 //?} else {
@@ -222,7 +221,7 @@ public final class SkinBustTextures {
         int[] face = face(skin);
         if (face == null) {
             // Not loaded yet, or a texture without pixels: remembered only once it is loaded
-            if (Minecraft.getInstance().getTextureManager().getTexture(skin) instanceof DynamicTexture) {
+            if (QuickSkinTexture.isRegistered(skin)) {
                 Slot failed = new Slot();
                 failed.failed = true;
                 SLOTS.put(key, failed);
@@ -344,10 +343,10 @@ public final class SkinBustTextures {
     //?} else {
     private static int @Nullable [] face(Identifier skin) {
     //?}
-        if (!(Minecraft.getInstance().getTextureManager().getTexture(skin) instanceof DynamicTexture dynamic)) {
+        NativeImage image = QuickSkinTexture.pixelsOf(skin);
+        if (image == null) {
             return null;
         }
-        NativeImage image = dynamic.getPixels();
         if (image == null || image.getWidth() < 64 || image.getWidth() % 64 != 0
                 || image.getHeight() < image.getWidth() / 2) {
             return null;
@@ -388,7 +387,7 @@ public final class SkinBustTextures {
         Identifier location = null;
     //?}
         NativeImage image = new NativeImage(width, height, true);
-        DynamicTexture texture = null;
+        QuickSkinTexture texture = null;
         try {
             for (int y = 0; y < height; y++) {
                 for (int x = 0; x < width; x++) {
@@ -398,7 +397,7 @@ public final class SkinBustTextures {
                     MinecraftCompat.INSTANCE.setPixel(image, x, y, abgr);
                 }
             }
-            texture = MinecraftTextureUploads.create(() -> "quickskin_bust_" + key, image);
+            texture = QuickSkinTexture.create(() -> "quickskin_bust_" + key, image);
             String path = "bust/" + key.toLowerCase(Locale.ROOT);
             //? if <1.21 {
             location = new ResourceLocation(QuickSkinInfo.MOD_ID, path);
@@ -407,7 +406,7 @@ public final class SkinBustTextures {
             //?} else {
             location = Identifier.fromNamespaceAndPath(QuickSkinInfo.MOD_ID, path);
             //?}
-            Minecraft.getInstance().getTextureManager().register(location, texture);
+            texture.register(location);
             return location;
         } catch (RuntimeException e) {
             QuickSkinInfo.LOGGER.debug("Unable to upload the list bust {}", key, e);
@@ -428,7 +427,7 @@ public final class SkinBustTextures {
             iterator.remove();
             slot.removed = true;
             if (slot.location != null) {
-                Minecraft.getInstance().getTextureManager().release(slot.location);
+                QuickSkinTexture.release(slot.location);
             }
         }
     }

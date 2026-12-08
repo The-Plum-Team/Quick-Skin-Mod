@@ -28,8 +28,8 @@ class CpmPreviewKeepsAskingPolicyTest(unittest.TestCase):
         start = panel.index("private void syncCpmModelPreview()")
         end = panel.index("public boolean isModelShown()", start)
         sync = panel[start:end]
-        self.assertIn("playerWidget.visible = cpmModelFile != null;", sync)
-        self.assertNotIn("playerWidget.visible = modelShown", sync)
+        self.assertIn("GuiCompat.setVisible(playerWidget, cpmModelFile != null);", sync)
+        self.assertNotIn("GuiCompat.setVisible(playerWidget, modelShown", sync)
         self.assertIn("modelShown = cpmModelFile != null && (drawsSincePick < 2 || playerWidget.isCpmModelDrawn()", sync)
 
     def test_a_model_just_picked_is_not_an_icon_before_it_was_asked_for(self) -> None:
@@ -46,8 +46,9 @@ class CpmPreviewKeepsAskingPolicyTest(unittest.TestCase):
         # panel instead.
         panel = code("client/gui/panel/PlayerPreviewPanel.java")
         self.assertIn("if (inWorld || cpmIconLocation == null || modelShown) {", panel)
-        self.assertIn("return playerWidget != null && playerWidget.visible && modelShown;", panel)
+        self.assertIn("return playerWidget != null && GuiCompat.isVisible(playerWidget) && modelShown;", panel)
         screen = code("client/gui/screen/PlayerSkinMenuScreen.java")
+        self.assertNotIn("isVisible(playerWidget)", screen)
         self.assertNotIn("widget.visible", screen)
         self.assertEqual(4, screen.count("playerPreviewPanel.isModelShown()"))
 

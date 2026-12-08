@@ -1,7 +1,7 @@
 package com.quickskin.mod.mixin.immersive;
 
 import org.spongepowered.asm.mixin.Mixin;
-//? if >=1.21.6 {
+//? if >=1.21.6 && <26.4 {
 import com.quickskin.mod.client.immersive.ModernAperture;
 import com.quickskin.mod.client.immersive.ApertureSectionDraw;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayerGroup;
@@ -13,7 +13,11 @@ import com.mojang.blaze3d.systems.RenderPass;
 import org.spongepowered.asm.mixin.injection.Redirect;
 //?} else {
 import com.mojang.renderpearl.api.commands.RenderPass;
+//? if <26.4 {
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+//?} else {
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+//?}
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import org.spongepowered.asm.mixin.injection.ModifyArgs;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
@@ -46,7 +50,7 @@ public abstract class ImmersiveTerrainChunksMixin {
             pass.close();
         }
     }
-    //?} else if >=26.3 {
+    //?} else if >=26.3 && <26.4 {
     @org.spongepowered.asm.mixin.injection.Inject(method = "renderGroup", at = @At("RETURN"), require = 0, expect = 1)
     private void quickskin$drawSections(ChunkSectionLayerGroup group, RenderPass pass,
             com.mojang.renderpearl.api.textures.GpuSampler sampler, com.mojang.renderpearl.api.textures.GpuTextureView atlas,

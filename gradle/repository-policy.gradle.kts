@@ -23,6 +23,11 @@ repositories.withType<MavenArtifactRepository>().configureEach {
             // Mojang's 1.21.x library metadata declares a patched macOS classifier that is not
             // published by LWJGL on Maven Central. Keep the exception module-scoped.
             includeModule("org.lwjgl", "lwjgl-freetype")
+            // From 26.4 Mojang ships its own patched builds of LWJGL, JNA and lz4-java, published
+            // only here and marked by a "-mojang" version; the upstream releases stay on Central.
+            includeVersionByRegex("org\\.lwjgl", "lwjgl(-[a-z]+)?", ".+-mojang(-.+)?")
+            includeVersionByRegex("net\\.java\\.dev\\.jna", "jna(-platform)?", ".+-mojang")
+            includeVersionByRegex("at\\.yawk\\.lz4", "lz4-java", ".+-mojang")
         }
         repositoryHost == "maven.minecraftforge.net" -> content {
             includeGroupByRegex("net\\.minecraftforge(\\..*)?")

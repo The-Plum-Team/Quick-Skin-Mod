@@ -1,5 +1,7 @@
 package com.quickskin.mod.client.gui.screen;
 
+import com.quickskin.mod.client.gui.GuiCompat;
+import com.quickskin.mod.common.util.Clamp;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.quickskin.mod.platform.MinecraftCompat;
 import com.quickskin.mod.platform.MinecraftGifDecoder;
@@ -12,13 +14,11 @@ import com.quickskin.mod.platform.QuickSkinInfo;
 //? if <26.1 {
 import com.quickskin.mod.client.gui.util.BackgroundRenderer;
 //?} else {
-import com.quickskin.mod.client.gui.GuiCompat;
 //?}
 import com.quickskin.mod.client.gui.util.CapeEditorSources;
 import com.quickskin.mod.client.gui.util.CapeImportProcessor;
 import com.quickskin.mod.client.gui.util.CapeImportWorkflow;
 //? if <1.20.2 {
-import com.quickskin.mod.client.gui.GuiCompat;
 //?} else if <26.1 {
 //?} else {
 import com.quickskin.mod.client.gui.util.BackgroundRenderer;
@@ -36,7 +36,6 @@ import com.quickskin.mod.client.services.PlayerAppearanceService;
 //? if <1.20.2 {
 //?} else if <1.21.11 {
 //?} else if <26.1 {
-import com.quickskin.mod.client.gui.GuiCompat;
 //?} else {
 //?}
 import com.quickskin.mod.common.data.AssetMetadata;
@@ -76,7 +75,6 @@ import net.minecraft.resources.ResourceLocation;
 //?} else {
 import net.minecraft.resources.Identifier;
 //?}
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
@@ -387,10 +385,10 @@ public class PlayerCapeMenuScreen extends Screen implements com.quickskin.mod.cl
         int bottomY = this.height - MARGIN - CONTROL_HEIGHT;
         this.bottomButtonY = bottomY;
 
-        this.stageWidth = Mth.clamp(Math.round(this.width * PREVIEW_WIDTH_SHARE), MIN_PREVIEW_WIDTH, MAX_PREVIEW_WIDTH);
+        this.stageWidth = Clamp.clamp(Math.round(this.width * PREVIEW_WIDTH_SHARE), MIN_PREVIEW_WIDTH, MAX_PREVIEW_WIDTH);
         this.stageX = this.width - MARGIN - this.stageWidth;
 
-        this.capeDisplaySize = Mth.clamp(Math.round(this.height * CAPE_SIZE_SHARE), MIN_CAPE_SIZE, MAX_CAPE_SIZE);
+        this.capeDisplaySize = Clamp.clamp(Math.round(this.height * CAPE_SIZE_SHARE), MIN_CAPE_SIZE, MAX_CAPE_SIZE);
         this.capeWidth = Math.round(this.capeDisplaySize * 10 / 16f);
         // Wide enough for the import tile's words too, with ImportZone's margins, in every language
         int importText = Math.max(
@@ -468,7 +466,7 @@ public class PlayerCapeMenuScreen extends Screen implements com.quickskin.mod.cl
         int trackWidth = plateWidth - SPEED_ICON_ROOM - speedPercentRoom();
         this.animationSpeedSlider = this.addRenderableWidget(new SpeedSlider(
                 trackX, bottomY + 3, trackWidth, CONTROL_HEIGHT - 6));
-        this.animationSpeedSlider.visible = false;
+        GuiCompat.setVisible(this.animationSpeedSlider, false);
         this.animationSpeedSlider.active = false;
 
         // The player, as large as the space right of the list allows, centred in it
@@ -791,7 +789,7 @@ public class PlayerCapeMenuScreen extends Screen implements com.quickskin.mod.cl
         buildShelf();
         updateGridDimensions();
         // Keep the capes on screen where they were: the Favourites section above them grew or shrank
-        this.targetScrollOffset = Mth.clamp(this.targetScrollOffset + this.shelf.contentHeight() - before, 0, this.maxScroll);
+        this.targetScrollOffset = Clamp.clamp(this.targetScrollOffset + this.shelf.contentHeight() - before, 0, this.maxScroll);
         this.scrollOffset = this.targetScrollOffset;
     }
 
@@ -900,8 +898,8 @@ public class PlayerCapeMenuScreen extends Screen implements com.quickskin.mod.cl
         this.contextMenu.close();
         buildShelf();
         updateGridDimensions();
-        this.targetScrollOffset = Mth.clamp(this.targetScrollOffset, 0, this.maxScroll);
-        this.scrollOffset = Mth.clamp(this.scrollOffset, 0, this.maxScroll);
+        this.targetScrollOffset = Clamp.clamp(this.targetScrollOffset, 0, this.maxScroll);
+        this.scrollOffset = Clamp.clamp(this.scrollOffset, 0, this.maxScroll);
         updateTabButtons();
         updateStage();
         updateSpeedSliderVisibility();
@@ -1040,7 +1038,7 @@ public class PlayerCapeMenuScreen extends Screen implements com.quickskin.mod.cl
             this.animationSpeedSlider.loadSpeedForCurrentCape();
         }
 
-        this.animationSpeedSlider.visible = show;
+        GuiCompat.setVisible(this.animationSpeedSlider, show);
         this.animationSpeedSlider.active = show;
     }
 
@@ -1522,7 +1520,14 @@ public class PlayerCapeMenuScreen extends Screen implements com.quickskin.mod.cl
 //? if <26.1 {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
 //?} else {
+    //? if <26.4 {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    //?} else {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+    //?}
 //?}
         // Render the animated star background
         this.renderBackgroundEffects(graphics, partialTick);
@@ -1553,7 +1558,11 @@ public class PlayerCapeMenuScreen extends Screen implements com.quickskin.mod.cl
         // Push pose (1.21.11: Matrix3x2fStack uses pushMatrix/popMatrix, no Z translate in 2D)
         graphics.pose().pushMatrix();
 //?} else {
+        //? if <26.4 {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        //?} else {
+        super.extractRenderState(graphics);
+        //?}
 
         // Push pose (1.21.11: Matrix3x2fStack uses pushMatrix/popMatrix, no Z translate in 2D)
         graphics.pose().pushMatrix();
@@ -2365,9 +2374,7 @@ public class PlayerCapeMenuScreen extends Screen implements com.quickskin.mod.cl
 
     private void playClick(float volume) {
         if (minecraft != null && minecraft.getSoundManager() != null) {
-            minecraft.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
-                    net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), 1.0f, volume
-            ));
+            minecraft.getSoundManager().play(GuiCompat.uiClickSound(volume));
         }
     }
 
@@ -2448,7 +2455,7 @@ public class PlayerCapeMenuScreen extends Screen implements com.quickskin.mod.cl
         double scrollableTrackHeight = this.gridHeight - scrollbarThumbHeight();
         if (scrollableTrackHeight > 0) {
             double scrollRatio = (mouseY - this.gridY - this.scrollbarClickOffset) / scrollableTrackHeight;
-            this.targetScrollOffset = Mth.clamp(scrollRatio * this.maxScroll, 0, this.maxScroll);
+            this.targetScrollOffset = Clamp.clamp(scrollRatio * this.maxScroll, 0, this.maxScroll);
         }
     }
 
@@ -2466,7 +2473,7 @@ public class PlayerCapeMenuScreen extends Screen implements com.quickskin.mod.cl
     }
 
     private int scrollbarThumbHeight() {
-        return Mth.clamp((int) ((float) (this.gridHeight * this.gridHeight) / (float) this.totalContentHeight),
+        return Clamp.clamp((int) ((float) (this.gridHeight * this.gridHeight) / (float) this.totalContentHeight),
                 24, this.gridHeight - 8);
     }
 
@@ -2530,12 +2537,12 @@ public class PlayerCapeMenuScreen extends Screen implements com.quickskin.mod.cl
         if (!isMouseOverGrid((int) mouseX, (int) mouseY) && super.mouseScrolled(mouseX, mouseY, delta)) {
             return true;
         }
-        this.targetScrollOffset = Mth.clamp(this.targetScrollOffset - delta * scrollSpeed, 0.0D, this.maxScroll);
+        this.targetScrollOffset = Clamp.clamp(this.targetScrollOffset - delta * scrollSpeed, 0.0D, this.maxScroll);
 //?} else {
         if (!isMouseOverGrid((int) mouseX, (int) mouseY) && super.mouseScrolled(mouseX, mouseY, deltaX, deltaY)) {
             return true;
         }
-        this.targetScrollOffset = Mth.clamp(this.targetScrollOffset - deltaY * scrollSpeed, 0.0D, this.maxScroll);
+        this.targetScrollOffset = Clamp.clamp(this.targetScrollOffset - deltaY * scrollSpeed, 0.0D, this.maxScroll);
 //?}
         return true;
     }
@@ -2762,7 +2769,14 @@ public class PlayerCapeMenuScreen extends Screen implements com.quickskin.mod.cl
     }
 
     @Override
+    //? if <26.4 {
     public void extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    //?} else {
+    public void extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        float partialTick = guiGraphics.partialTicks();
+    //?}
         // Disable the default dark background overlay - we render our own custom background
 //?}
     }
@@ -2827,7 +2841,7 @@ public class PlayerCapeMenuScreen extends Screen implements com.quickskin.mod.cl
             // Get speed for this specific cape
             String capeId = selectedCape.getCapeId();
             double currentSpeed = ClientConfig.getInstance().getCapeAnimationSpeed(capeId);
-            double clampedSpeed = Mth.clamp(currentSpeed, minSpeed, maxSpeed);
+            double clampedSpeed = Clamp.clamp(currentSpeed, minSpeed, maxSpeed);
 
             // Reverse the quadratic mapping to find the slider position
             // speed = minSpeed + (v^2) * (maxSpeed - minSpeed)
@@ -2855,7 +2869,14 @@ public class PlayerCapeMenuScreen extends Screen implements com.quickskin.mod.cl
         //? if <26.1 {
         public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         //?} else {
+        //? if <26.4 {
         public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        //?} else {
+        public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
+            float partialTick = graphics.partialTicks();
+        //?}
         //?}
             boolean lit = this.isHovered() || this.isFocused();
             int plateX = getX() - SPEED_ICON_ROOM;

@@ -306,8 +306,12 @@ public abstract class ImmersiveScreenMixin {
     private boolean quickskin$aboveMoved;
 
     @Inject(method = "extractRenderStateWithTooltipAndSubtitles", at = @At("HEAD"), require = 0, expect = 1, allow = 1)
+    //? if <26.4 {
     private void quickskin$drawIntoFloatingPicture(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a,
                                                    CallbackInfo callback) {
+    //?} else {
+    private void quickskin$drawIntoFloatingPicture(GuiGraphicsExtractor graphics, CallbackInfo callback) {
+    //?}
         if (ImmersiveMode.captures((Screen) (Object) this)) {
             ImmersiveSurface.begin(() -> quickskin$drawGuiIntoPicture());
         }
@@ -315,11 +319,19 @@ public abstract class ImmersiveScreenMixin {
 
     @Inject(method = "extractRenderStateWithTooltipAndSubtitles",
             at = @At(value = "INVOKE",
+                    //? if <26.4 {
                     target = "Lnet/minecraft/client/gui/screens/Screen;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
+                    //?} else {
+                    target = "Lnet/minecraft/client/gui/screens/Screen;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+                    //?}
                     shift = At.Shift.AFTER),
             require = 0, expect = 1, allow = 1)
+    //? if <26.4 {
     private void quickskin$drawAboveFloatingPicture(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a,
                                                     CallbackInfo callback) {
+    //?} else {
+    private void quickskin$drawAboveFloatingPicture(GuiGraphicsExtractor graphics, CallbackInfo callback) {
+    //?}
         if (!ImmersiveSurface.capturing()) {
             return;
         }
@@ -337,8 +349,12 @@ public abstract class ImmersiveScreenMixin {
     }
 
     @Inject(method = "extractRenderStateWithTooltipAndSubtitles", at = @At("RETURN"), require = 0, expect = 1)
+    //? if <26.4 {
     private void quickskin$floatingPictureDrawn(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a,
                                                 CallbackInfo callback) {
+    //?} else {
+    private void quickskin$floatingPictureDrawn(GuiGraphicsExtractor graphics, CallbackInfo callback) {
+    //?}
         if (this.quickskin$aboveMoved) {
             this.quickskin$aboveMoved = false;
             graphics.pose().popMatrix();

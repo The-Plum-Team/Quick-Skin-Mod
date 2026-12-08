@@ -1,5 +1,6 @@
 package com.quickskin.mod.client.gui.overlay;
 
+import com.quickskin.mod.platform.MouseState;
 import com.quickskin.mod.config.ClientConfig;
 import com.quickskin.mod.client.hooks.ClientHooks;
 import com.quickskin.mod.platform.HookResult;
@@ -40,8 +41,8 @@ public final class HudPreviewIntegration {
                 boolean leftMouseDown = (buttons & SDLMouse.SDL_BUTTON_LMASK) != 0;
                 boolean rightMouseDown = (buttons & SDLMouse.SDL_BUTTON_RMASK) != 0;
                 //?}
-                double mouseX = client.mouseHandler.xpos() * (double)client.getWindow().getGuiScaledWidth() / (double)client.getWindow().getScreenWidth();
-                double mouseY = client.mouseHandler.ypos() * (double)client.getWindow().getGuiScaledHeight() / (double)client.getWindow().getScreenHeight();
+                double mouseX = MouseState.xpos() * (double)client.getWindow().getGuiScaledWidth() / (double)client.getWindow().getScreenWidth();
+                double mouseY = MouseState.ypos() * (double)client.getWindow().getGuiScaledHeight() / (double)client.getWindow().getScreenHeight();
 
                 // Handle Left Click for moving
                 if (leftMouseDown) {

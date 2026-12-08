@@ -1,5 +1,6 @@
 package com.quickskin.mod.client.gui.util;
 
+import com.quickskin.mod.client.gui.GuiCompat;
 import com.quickskin.mod.platform.MinecraftCompat;
 
 //? if <1.21.2 {
@@ -7,10 +8,8 @@ import com.mojang.blaze3d.systems.RenderSystem;
 //?}
 import com.quickskin.mod.client.gui.StarPatternCache;
 //? if <1.21 {
-import com.quickskin.mod.client.gui.GuiCompat;
 //?} else if <1.21.11 {
 //?} else {
-import com.quickskin.mod.client.gui.GuiCompat;
 //?}
 import com.quickskin.mod.client.gui.effect.BlurHandler;
 import com.quickskin.mod.config.ClientConfig;
@@ -33,7 +32,12 @@ import net.minecraft.client.renderer.PanoramaRenderer;
 import net.minecraft.client.renderer.Panorama;
 //?}
 //? if >=1.21.6 {
+//? if <26.4 {
 import net.minecraft.client.renderer.RenderPipelines;
+//?} else {
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
+//?}
 //?} else if >=1.21.2 {
 import net.minecraft.client.renderer.RenderType;
 //?}
@@ -142,8 +146,13 @@ public class BackgroundRenderer {
         //?} else {
         // 3. Vignette overlay — pass ARGB color (black at 75% opacity)
         int vignetteColor = (191 << 24) | 0; // 0xBF000000
+        //? if <26.4 {
         graphics.blit(RenderPipelines.GUI_TEXTURED, VIGNETTE_LOCATION, 0, 0, 0.0f, 0.0f,
             screen.width, screen.height, screen.width, screen.height, vignetteColor);
+        //?} else {
+        graphics.blit(GuiPipeline.TEXTURED, VIGNETTE_LOCATION, 0, 0, 0.0f, 0.0f,
+            screen.width, screen.height, screen.width, screen.height, vignetteColor);
+        //?}
         //?}
     }
 
@@ -243,8 +252,13 @@ public class BackgroundRenderer {
         //?} else {
         // Render with blit passing ARGB color for opacity
         // Use GUI_TEXTURED instead of guiTexturedOverlay for Sodium compatibility
+        //? if <26.4 {
         graphics.blit(RenderPipelines.GUI_TEXTURED, starTexture, 0, 0, (float) offsetX, 0.0f,
             screen.width, screen.height, cacheWidth, cacheHeight, argbColor);
+        //?} else {
+        graphics.blit(GuiPipeline.TEXTURED, starTexture, 0, 0, (float) offsetX, 0.0f,
+            screen.width, screen.height, cacheWidth, cacheHeight, argbColor);
+        //?}
         //?}
     }
 

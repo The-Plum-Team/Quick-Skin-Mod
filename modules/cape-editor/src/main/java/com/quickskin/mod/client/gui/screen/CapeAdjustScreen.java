@@ -1,12 +1,14 @@
 package com.quickskin.mod.client.gui.screen;
 
+import com.quickskin.mod.client.gui.GuiCompat;
+import com.quickskin.mod.platform.QuickSkinTexture;
+import com.quickskin.mod.common.util.Clamp;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.NativeImage;
 //? if <1.21.6 {
 import com.mojang.blaze3d.systems.RenderSystem;
 //?}
 import com.quickskin.mod.platform.QuickSkinInfo;
-import com.quickskin.mod.client.gui.GuiCompat;
 import com.quickskin.mod.client.gui.util.BackgroundRenderer;
 import com.quickskin.mod.client.gui.util.UiText;
 import com.quickskin.mod.client.gui.widget.CapeEditorStyle;
@@ -44,15 +46,12 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.texture.DynamicTexture;
-import com.quickskin.mod.platform.MinecraftTextureUploads;
 import net.minecraft.network.chat.Component;
 //? if <1.21.11 {
 import net.minecraft.resources.ResourceLocation;
 //?} else {
 import net.minecraft.resources.Identifier;
 //?}
-import net.minecraft.util.Mth;
 
 import java.awt.image.BufferedImage;
 import java.util.Locale;
@@ -229,7 +228,7 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
     //?} else {
     private Identifier sourceTextureLocation;
     //?}
-    private DynamicTexture sourceDynTexture;
+    private QuickSkinTexture sourceDynTexture;
 
     // Preview texture (cape back portion)
     //? if <1.21.11 {
@@ -237,7 +236,7 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
     //?} else {
     private Identifier previewTextureLocation;
     //?}
-    private DynamicTexture previewDynTexture;
+    private QuickSkinTexture previewDynTexture;
     private boolean previewDirty = true;
 
     // Every source frame, small, for the timeline track
@@ -362,23 +361,22 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
     protected void init() {
         // Register source image as texture (the frame showing, for animation strips)
         if (sourceTextureLocation != null) {
-            Minecraft.getInstance().getTextureManager().release(sourceTextureLocation);
+            QuickSkinTexture.release(sourceTextureLocation);
         }
         BufferedImage displayFrame = (frameCount > 1)
                 ? sourceImage.getSubimage(0, currentAnimFrame * srcFrameHeight, sourceImage.getWidth(), srcFrameHeight)
                 : sourceImage;
         NativeImage nativeImage = convertToNativeImage(displayFrame);
-        sourceDynTexture = MinecraftTextureUploads.create(() -> "quickskin_cape_adjust_source", nativeImage);
+        sourceDynTexture = QuickSkinTexture.create(() -> "quickskin_cape_adjust_source", nativeImage);
         //? if <1.21.4 {
-        sourceTextureLocation = Minecraft.getInstance().getTextureManager()
-                .register("quickskin/cape_adjust_source", sourceDynTexture);
+        sourceTextureLocation = sourceDynTexture.registerDynamic("quickskin/cape_adjust_source");
         //?} else if <1.21.11 {
         sourceTextureLocation = ResourceLocation.fromNamespaceAndPath(
                 QuickSkinInfo.MOD_ID, "cape_adjust_source");
-        Minecraft.getInstance().getTextureManager().register(sourceTextureLocation, sourceDynTexture);
+        sourceDynTexture.register(sourceTextureLocation);
         //?} else {
         sourceTextureLocation = Identifier.fromNamespaceAndPath(QuickSkinInfo.MOD_ID, "cape_adjust_source");
-        Minecraft.getInstance().getTextureManager().register(sourceTextureLocation, sourceDynTexture);
+        sourceDynTexture.register(sourceTextureLocation);
         //?}
 
         // A resolution larger than the source, or past the animated-cape cap, cannot be chosen: fall
@@ -420,7 +418,7 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
         int footerY = this.height - MARGIN - FOOTER_BUTTON_H;
         int bodyTop = HEADER_H + MARGIN;
         int bodyBottom = footerY - MARGIN;
-        int rightWidth = Mth.clamp(this.width * 3 / 10, RIGHT_MIN_W, RIGHT_MAX_W);
+        int rightWidth = Clamp.clamp(this.width * 3 / 10, RIGHT_MIN_W, RIGHT_MAX_W);
         // In the immersive view the player stands in the world between the canvas and the right
         // panel, which give up that room
         immersiveRoom = com.quickskin.mod.client.immersive.ImmersiveMode.active()
@@ -666,7 +664,7 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
                 message, b -> toggle.accept((CapeGuideChip) b));
         chip.setShown(shown);
         // Under an open picker in the immersive view (updatePickerVisibility)
-        chip.visible = !(immersiveRoom > 0 && pickerOpen && opaqueFill);
+        GuiCompat.setVisible(chip, !(immersiveRoom > 0 && pickerOpen && opaqueFill));
         chip.setTooltip(Tooltip.create(message.copy().append("\n")
                 .append(Component.translatable("quickskin.cape.adjust_guide_tip"))));
         return this.addRenderableWidget(chip);
@@ -788,7 +786,7 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
     private void timelineChanged() {
         animStartTime = 0;
         if (!playing) {
-            showFrame(Mth.clamp(currentAnimFrame, timeline.start(), timeline.end()));
+            showFrame(Clamp.clamp(currentAnimFrame, timeline.start(), timeline.end()));
         }
         updateTimelineControls();
     }
@@ -820,13 +818,13 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
     /** The frame edge nearest {@code mouseX} on the track: 0 is the left end, {@code frameCount} the right. */
     private int edgeAt(double mouseX) {
         int inner = Math.max(1, trackX1 - trackX0 - 2);
-        return Mth.clamp((int) Math.round((mouseX - trackX0 - 1) * frameCount / inner), 0, frameCount);
+        return Clamp.clamp((int) Math.round((mouseX - trackX0 - 1) * frameCount / inner), 0, frameCount);
     }
 
     /** The source frame under {@code mouseX} on the track. */
     private int frameAt(double mouseX) {
         int inner = Math.max(1, trackX1 - trackX0 - 2);
-        return Mth.clamp((int) Math.floor((mouseX - trackX0 - 1) * frameCount / inner), 0, frameCount - 1);
+        return Clamp.clamp((int) Math.floor((mouseX - trackX0 - 1) * frameCount / inner), 0, frameCount - 1);
     }
 
     private boolean isOnTrack(double mouseX, double mouseY) {
@@ -872,7 +870,7 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
                 timeline.setEnd(edgeAt(mouseX) - 1);
                 showFrame(timeline.end());
             }
-            case SCRUB -> showFrame(Mth.clamp(frame, timeline.start(), timeline.end()));
+            case SCRUB -> showFrame(Clamp.clamp(frame, timeline.start(), timeline.end()));
             default -> { }
         }
         updateTimelineControls();
@@ -883,7 +881,7 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
         if (timeline == null || thumbsLocation != null) {
             return;
         }
-        thumbW = Mth.clamp((int) Math.round(THUMB_H * (double) sourceImage.getWidth() / srcFrameHeight), 8, 48);
+        thumbW = Clamp.clamp((int) Math.round(THUMB_H * (double) sourceImage.getWidth() / srcFrameHeight), 8, 48);
         int rows = (frameCount + THUMB_COLUMNS - 1) / THUMB_COLUMNS;
         thumbTexW = thumbW * Math.min(frameCount, THUMB_COLUMNS);
         thumbTexH = THUMB_H * rows;
@@ -898,17 +896,16 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
                     0, i * srcFrameHeight, sourceImage.getWidth(), (i + 1) * srcFrameHeight, null);
         }
         g.dispose();
-        DynamicTexture texture = MinecraftTextureUploads.create(
+        QuickSkinTexture texture = QuickSkinTexture.create(
                 () -> "quickskin_cape_adjust_frames", convertToNativeImage(sheet));
         //? if <1.21.4 {
-        thumbsLocation = Minecraft.getInstance().getTextureManager()
-                .register("quickskin/cape_adjust_frames", texture);
+        thumbsLocation = texture.registerDynamic("quickskin/cape_adjust_frames");
         //?} else if <1.21.11 {
         thumbsLocation = ResourceLocation.fromNamespaceAndPath(QuickSkinInfo.MOD_ID, "cape_adjust_frames");
-        Minecraft.getInstance().getTextureManager().register(thumbsLocation, texture);
+        texture.register(thumbsLocation);
         //?} else {
         thumbsLocation = Identifier.fromNamespaceAndPath(QuickSkinInfo.MOD_ID, "cape_adjust_frames");
-        Minecraft.getInstance().getTextureManager().register(thumbsLocation, texture);
+        texture.register(thumbsLocation);
         //?}
     }
 
@@ -1180,7 +1177,7 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
             // The picker hangs over the guide legend there, whose chips would draw over it
             for (GuiEventListener child : this.children()) {
                 if (child instanceof CapeGuideChip chip) {
-                    chip.visible = !visible;
+                    GuiCompat.setVisible(chip, !visible);
                 }
             }
         }
@@ -1196,7 +1193,7 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
         if (widget == null) {
             return;
         }
-        widget.visible = visible;
+        GuiCompat.setVisible(widget, visible);
         if (!visible) {
             widget.setFocused(false);
             if (this.getFocused() == widget) {
@@ -1295,7 +1292,14 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
         //? if <26.1 {
         public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         //?} else {
+        //? if <26.4 {
         public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        //?} else {
+        public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
+            float partialTick = graphics.partialTicks();
+        //?}
         //?}
             CapeEditorStyle.slider(graphics, getX(), getY(), getWidth(), getHeight(), this.value,
                     this.isHovered() || this.isFocused(), this.active);
@@ -1369,7 +1373,14 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
         //? if <26.1 {
         public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         //?} else {
+        //? if <26.4 {
         public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        //?} else {
+        public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
+            float partialTick = graphics.partialTicks();
+        //?}
         //?}
             CapeEditorStyle.slider(graphics, getX(), getY(), getWidth(), getHeight(), this.value,
                     this.isHovered() || this.isFocused(), this.active);
@@ -1377,7 +1388,7 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
 
         /** Drive the slider exactly as a drag does. Only used by the packaged E2E harness. */
         void dragTo(double position) {
-            this.value = Mth.clamp(position, 0.0, 1.0);
+            this.value = Clamp.clamp(position, 0.0, 1.0);
             applyValue();
             updateMessage();
         }
@@ -1717,7 +1728,14 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
     //? if <26.1 {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
     //?} else {
+    //? if <26.4 {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    //?} else {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+    //?}
     //?}
         // Advance animation frame for multi-frame GIFs
         if (frameCount > 1) {
@@ -1757,7 +1775,11 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
         //? if <26.1 {
         super.render(graphics, mouseX, mouseY, partialTick);
         //?} else {
+        //? if <26.4 {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        //?} else {
+        super.extractRenderState(graphics);
+        //?}
         //?}
     }
 
@@ -2244,21 +2266,20 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
         BufferedImage cape = composeFrame(currentAnimFrame);
 
         if (previewTextureLocation != null) {
-            Minecraft.getInstance().getTextureManager().release(previewTextureLocation);
+            QuickSkinTexture.release(previewTextureLocation);
         }
 
         NativeImage ni = convertToNativeImage(cape);
-        previewDynTexture = MinecraftTextureUploads.create(() -> "quickskin_cape_adjust_preview", ni);
+        previewDynTexture = QuickSkinTexture.create(() -> "quickskin_cape_adjust_preview", ni);
         //? if <1.21.4 {
-        previewTextureLocation = Minecraft.getInstance().getTextureManager()
-                .register("quickskin/cape_adjust_preview", previewDynTexture);
+        previewTextureLocation = previewDynTexture.registerDynamic("quickskin/cape_adjust_preview");
         //?} else if <1.21.11 {
         previewTextureLocation = ResourceLocation.fromNamespaceAndPath(
                 QuickSkinInfo.MOD_ID, "cape_adjust_preview");
-        Minecraft.getInstance().getTextureManager().register(previewTextureLocation, previewDynTexture);
+        previewDynTexture.register(previewTextureLocation);
         //?} else {
         previewTextureLocation = Identifier.fromNamespaceAndPath(QuickSkinInfo.MOD_ID, "cape_adjust_preview");
-        Minecraft.getInstance().getTextureManager().register(previewTextureLocation, previewDynTexture);
+        previewDynTexture.register(previewTextureLocation);
         //?}
     }
 
@@ -2481,15 +2502,15 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
 
         // Clean up textures
         if (sourceTextureLocation != null) {
-            Minecraft.getInstance().getTextureManager().release(sourceTextureLocation);
+            QuickSkinTexture.release(sourceTextureLocation);
             sourceTextureLocation = null;
         }
         if (previewTextureLocation != null) {
-            Minecraft.getInstance().getTextureManager().release(previewTextureLocation);
+            QuickSkinTexture.release(previewTextureLocation);
             previewTextureLocation = null;
         }
         if (thumbsLocation != null) {
-            Minecraft.getInstance().getTextureManager().release(thumbsLocation);
+            QuickSkinTexture.release(thumbsLocation);
             thumbsLocation = null;
         }
 
@@ -2544,7 +2565,14 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
     }
 
     @Override
+    //? if <26.4 {
     public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    //?} else {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        float partialTick = guiGraphics.partialTicks();
+    //?}
         // Disable the default dark background overlay - we render our own custom background
     }
         //?}

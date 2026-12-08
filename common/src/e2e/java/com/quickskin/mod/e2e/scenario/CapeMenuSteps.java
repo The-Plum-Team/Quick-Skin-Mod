@@ -1,5 +1,6 @@
 package com.quickskin.mod.e2e.scenario;
 
+import com.quickskin.mod.client.gui.GuiCompat;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.quickskin.mod.client.compat.CPMCompatIntegration;
 import com.quickskin.mod.client.gui.screen.CapeEntry;
@@ -197,7 +198,7 @@ final class CapeMenuSteps {
                                 + (app == null ? null : app.getCapeId()) + " expected " + gifId);
                     AbstractSliderButton slider = speedSlider(screen);
                     if (slider == null) return Step.Result.fail("animation speed slider missing");
-                    if (!slider.visible)
+                    if (!GuiCompat.isVisible(slider))
                         return Step.Result.fail("speed slider hidden with an animated cape selected");
                     int maxScroll = intField(screen, "maxScroll");
                     if (maxScroll <= 0)
@@ -646,7 +647,7 @@ final class CapeMenuSteps {
                             && isSelected(screen, local.get(0))
                             && FullScenario.isNoCape(ClientConfig.getInstance().activeCapeHash)
                             && FullScenario.wearsNoCape(svc, uuid)
-                            && slider != null && !slider.visible
+                            && slider != null && !GuiCompat.isVisible(slider)
                             && noneHold.incrementAndGet() >= FullScenario.PREVIEW_HOLD_TICKS;
                 })
                 .timeoutTicks(400)
@@ -669,7 +670,7 @@ final class CapeMenuSteps {
                     if (!FullScenario.wearsNoCape(svc, uuid) || svc.getCapeLocation(uuid) != null)
                         return Step.Result.fail("cape service still active after None");
                     AbstractSliderButton slider = speedSlider(screen);
-                    if (slider == null || slider.visible)
+                    if (slider == null || GuiCompat.isVisible(slider))
                         return Step.Result.fail("speed slider still visible after None");
                     int[] tile = noneTile.get();
                     return Step.Result.pass("clicked None tile centre (" + tile[0] + "," + tile[1]
@@ -746,7 +747,7 @@ final class CapeMenuSteps {
                                 hiddenFailure.compareAndSet(null, "hideBuiltInCapesCheckbox missing");
                                 return true;
                             }
-                            if (!checkbox.visible || !settings.children().contains(checkbox)) {
+                            if (!GuiCompat.isVisible(checkbox) || !settings.children().contains(checkbox)) {
                                 hiddenFailure.compareAndSet(null,
                                         "Hide Built-in Capes checkbox is not on the GUI Edit tab");
                                 return true;
@@ -1025,7 +1026,7 @@ final class CapeMenuSteps {
             Minecraft mc, PlayerCapeMenuScreen screen, double speed) {
         AbstractSliderButton slider = speedSlider(screen);
         if (slider == null) return "animation speed slider missing";
-        if (!slider.visible || !slider.active) return "animation speed slider is hidden/inactive";
+        if (!GuiCompat.isVisible(slider) || !slider.active) return "animation speed slider is hidden/inactive";
         double value = sliderValueForSpeed(speed);
         // AbstractSliderButton.setValueFromMouse: (mouseX - (x + 4)) / (width - 8)
         double mouseX = slider.getX() + 4 + value * (slider.getWidth() - 8);

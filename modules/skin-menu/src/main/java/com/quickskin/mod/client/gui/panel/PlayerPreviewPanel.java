@@ -127,7 +127,7 @@ public class PlayerPreviewPanel extends AbstractWidget {
             playerWidget.setLeftOut(inWorld);
         }
         if (rotationArc != null) {
-            rotationArc.visible = !inWorld;
+            GuiCompat.setVisible(rotationArc, !inWorld);
         }
     }
 
@@ -163,7 +163,7 @@ public class PlayerPreviewPanel extends AbstractWidget {
     public void initPoseControl(com.quickskin.mod.client.gui.screen.PlayerSkinMenuScreen screen,
                                 int x, int y, int size, int screenWidth) {
         poseButton = new IconButton(x, y, size, "poses", Component.empty(),
-                button -> setPoseListOpen(poseList != null && !poseList.visible));
+                button -> setPoseListOpen(poseList != null && !GuiCompat.isVisible(poseList)));
         screen.registerForegroundControl(poseButton);
         addPriorityControl(poseButton);
 
@@ -196,7 +196,7 @@ public class PlayerPreviewPanel extends AbstractWidget {
 
     /** Closes the pose list when a click lands outside it and its button. */
     public void closePoseListUnlessOver(double mouseX, double mouseY) {
-        if (poseList == null || !poseList.visible || poseButton == null) {
+        if (poseList == null || !GuiCompat.isVisible(poseList) || poseButton == null) {
             return;
         }
         // The list itself is inactive, so its bounds are checked here rather than by isMouseOver
@@ -221,7 +221,7 @@ public class PlayerPreviewPanel extends AbstractWidget {
         if (poseList == null || poseButton == null) {
             return;
         }
-        poseList.visible = open;
+        GuiCompat.setVisible(poseList, open);
         poseButton.setSelected(open);
         // Its tooltip would cover the list
         poseButton.setTooltip(open ? null
@@ -230,7 +230,7 @@ public class PlayerPreviewPanel extends AbstractWidget {
         java.util.List<String> poses = getAvailableAnimations();
         for (int i = 0; i < poseRows.size(); i++) {
             PoseList.Row row = poseRows.get(i);
-            row.visible = open;
+            GuiCompat.setVisible(row, open);
             row.active = open;
             row.setSelected(poses.get(i).equals(current));
         }
@@ -243,7 +243,7 @@ public class PlayerPreviewPanel extends AbstractWidget {
         String pose = currentPose();
         Component tooltip = Component.translatable("quickskin.preview.pose", poseName(pose));
         poseButton.setMessage(tooltip);
-        if (poseList == null || !poseList.visible) {
+        if (poseList == null || !GuiCompat.isVisible(poseList)) {
             poseButton.setTooltip(net.minecraft.client.gui.components.Tooltip.create(tooltip));
         }
     }
@@ -321,7 +321,7 @@ public class PlayerPreviewPanel extends AbstractWidget {
         cpmModelFile = null;
         modelShown = true;
         playerWidget.setCpmModel(null, false);
-        playerWidget.visible = true;
+        GuiCompat.setVisible(playerWidget, true);
         playerWidget.setSkin(skinLocation);
         applyModelTypeToPreview();
         syncOwnPose();
@@ -412,12 +412,12 @@ public class PlayerPreviewPanel extends AbstractWidget {
         // of its own for a model, and its draw is what asks CPM for the model: CPM may finish
         // building one only after the wait for it ran out, and a widget left undrawn never asked
         // again, so the icon stayed for the rest of the visit.
-        playerWidget.visible = cpmModelFile != null;
+        GuiCompat.setVisible(playerWidget, cpmModelFile != null);
     }
 
     /** Whether the preview shows its model now: false while a CPM model's icon stands in for it. */
     public boolean isModelShown() {
-        return playerWidget != null && playerWidget.visible && modelShown;
+        return playerWidget != null && GuiCompat.isVisible(playerWidget) && modelShown;
     }
 
     private void updateCpmWearingState() {
@@ -431,7 +431,14 @@ public class PlayerPreviewPanel extends AbstractWidget {
     //? if <26.1 {
     protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
     //?} else {
+    //? if <26.4 {
     protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    //?} else {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+    //?}
     //?}
         syncOwnPose();
         if (drawsSincePick < 2) {

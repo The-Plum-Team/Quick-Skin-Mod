@@ -4,7 +4,7 @@ import com.quickskin.mod.client.immersive.ImmersiveMode;
 import com.quickskin.mod.client.immersive.ImmersiveOpening;
 import com.quickskin.mod.client.immersive.ImmersiveShaderPacks;
 import com.quickskin.mod.client.immersive.ModernApertureShader;
-//? if >=1.21.6 {
+//? if >=1.21.6 && <26.4 {
 import com.quickskin.mod.client.immersive.ModernAperture;
 //?}
 import org.lwjgl.opengl.GL;
@@ -33,7 +33,7 @@ public final class ChunkApertureGl {
      * wrap only the shader pack's G-buffer programs.
      */
     public static boolean wrapsSodium(String name) {
-        //? if >=1.21.6 {
+        //? if >=1.21.6 && <26.4 {
         return sodiumTerrain(name);
         //?} else {
         return name.startsWith("iris:") && (sodiumTerrain(name) || legacyPackTerrain(name));
@@ -88,7 +88,7 @@ public final class ChunkApertureGl {
     }
 
     private static ImmersiveOpening current() {
-        //? if >=1.21.6 {
+        //? if >=1.21.6 && <26.4 {
         ImmersiveOpening modern = ModernAperture.opening();
         if (modern != null) return modern;
         //?}
@@ -150,7 +150,7 @@ public final class ChunkApertureGl {
         }
         try (MemoryStack stack = MemoryStack.stackPush()) {
             ByteBuffer data = stack.malloc(96);
-            //? if >=1.21.6 {
+            //? if >=1.21.6 && <26.4 {
             if (opening != legacyOpening) ModernAperture.fillUniforms(data);
             else fillLegacy(data, opening);
             //?} else {

@@ -1,5 +1,6 @@
 package com.quickskin.mod.client.gui.integration;
 
+import com.quickskin.mod.client.gui.GuiCompat;
 import com.quickskin.mod.client.gui.util.DebugOffsetManager;
 import com.quickskin.mod.client.gui.widget.PlayerWidget;
 import com.quickskin.mod.client.services.LocalAssetManager;
@@ -471,7 +472,7 @@ public final class MenuIntegration {
                                 }
                         ).bounds(animToggleX, animToggleY - (i + 1) * 22, animToggleWidth, rotateButtonSize).build();
 
-                        animButton.visible = false;
+                        GuiCompat.setVisible(animButton, false);
                         animButton.active = false;
                         FancyMenuWidgets.setIdentifier(animButton, FancyMenuWidgets.animationButtonId(animName));
                         animationButtons.add(animButton);
@@ -515,7 +516,7 @@ public final class MenuIntegration {
             PlayerWidget widget = playerWidget;
             if (widget != null) {
                 widget.publishLayoutBounds();
-                boolean shown = widget.visible && !FancyMenuWidgets.isHidden(widget);
+                boolean shown = GuiCompat.isVisible(widget) && !FancyMenuWidgets.isHidden(widget);
                 if (shown != previewControlsShown) {
                     applyPreviewControlVisibility(shown);
                 }
@@ -597,7 +598,7 @@ public final class MenuIntegration {
 
     private static void setShown(AbstractWidget widget, boolean shown) {
         if (widget != null) {
-            widget.visible = shown;
+            GuiCompat.setVisible(widget, shown);
             widget.active = shown;
         }
     }
@@ -715,7 +716,7 @@ public final class MenuIntegration {
             animationToggleButton.setMessage(Component.literal(isAnimationDropdownOpen ? "×" : ">"));
         }
         for (Button button : animationButtons) {
-            button.visible = isAnimationDropdownOpen && previewControlsShown;
+            GuiCompat.setVisible(button, isAnimationDropdownOpen && previewControlsShown);
             button.active = isAnimationDropdownOpen && previewControlsShown;
         }
     }

@@ -22,12 +22,11 @@ import com.quickskin.mod.config.SharedLibrary;
 import com.quickskin.mod.networking.NetworkSecurity;
 import com.quickskin.mod.platform.PlatformHelper;
 import com.quickskin.mod.platform.MinecraftCompat;
+import com.quickskin.mod.platform.QuickSkinTexture;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
-import com.quickskin.mod.platform.MinecraftTextureUploads;
 //? if <1.21.11 {
 import net.minecraft.resources.ResourceLocation;
 //?} else {
@@ -1693,7 +1692,7 @@ public class LocalAssetManager {
                 for (Identifier location : registeredTextures.values()) {
 //?}
                     try {
-                        Minecraft.getInstance().getTextureManager().release(location);
+                        QuickSkinTexture.release(location);
                     } catch (RuntimeException ignored) {
                         QuickSkinInfo.LOGGER.debug("Unable to release deleted local texture {}", location, ignored);
                     }
@@ -1938,7 +1937,7 @@ public class LocalAssetManager {
             for (Identifier location : qualityMap.values()) {
 //?}
                 try {
-                    mc.getTextureManager().release(location);
+                    QuickSkinTexture.release(location);
                 } catch (Exception e) {
                     // Failed to release texture
                 }
@@ -1985,7 +1984,7 @@ public class LocalAssetManager {
                 for (Identifier location : qualityMap.values()) {
 //?}
                     try {
-                        mc.getTextureManager().release(location);
+                        QuickSkinTexture.release(location);
                     } catch (Exception e) {
                         // Failed to release texture
                     }
@@ -2038,7 +2037,7 @@ public class LocalAssetManager {
         }
 
         NativeImage nativeImage = null;
-        DynamicTexture dynamicTexture = null;
+        QuickSkinTexture dynamicTexture = null;
 //? if <1.21.11 {
         ResourceLocation location = null;
 //?} else {
@@ -2086,7 +2085,7 @@ public class LocalAssetManager {
             }
 
             // Create dynamic texture
-            dynamicTexture = MinecraftTextureUploads.create(() -> "quickskin_local_" + primary, nativeImage);
+            dynamicTexture = QuickSkinTexture.create(() -> "quickskin_local_" + primary, nativeImage);
 
             // Register with texture manager
 //? if <1.21 {
@@ -2100,7 +2099,7 @@ public class LocalAssetManager {
                     "local/" + primary + "_" + quality.name().toLowerCase(Locale.ROOT)
             );
 
-            Minecraft.getInstance().getTextureManager().register(location, dynamicTexture);
+            dynamicTexture.register(location);
             registered = true;
 
             // Cache transparency info for the first-person arm rendering mixin
@@ -2148,7 +2147,7 @@ public class LocalAssetManager {
             if (!committed) {
                 if (registered && location != null) {
                     try {
-                        Minecraft.getInstance().getTextureManager().release(location);
+                        QuickSkinTexture.release(location);
                     } catch (RuntimeException ignored) {
                         QuickSkinInfo.LOGGER.debug("Unable to release failed local texture {}", location, ignored);
                     }

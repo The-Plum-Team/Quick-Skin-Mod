@@ -158,7 +158,11 @@ class CapeContextMenu extends AbstractWidget {
     //?} else {
     void drawOnTop(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         graphics.nextStratum();
+        //? if <26.4 {
         extractWidgetRenderState(graphics, mouseX, mouseY, 0);
+        //?} else {
+        extractWidgetRenderState(graphics);
+        //?}
     }
     //?}
 
@@ -174,7 +178,14 @@ class CapeContextMenu extends AbstractWidget {
     //? if <26.1 {
     protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
     //?} else {
+    //? if <26.4 {
     protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    //?} else {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTicks = graphics.partialTicks();
+    //?}
     //?}
         if (target == null) {
             return;
@@ -227,7 +238,7 @@ class CapeContextMenu extends AbstractWidget {
             return true;
         }
         CapeEntry cape = target;
-        mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.0f));
+        mc.getSoundManager().play(GuiCompat.uiClickSound(0.25f));
         close();
         switch (items.get(index)) {
             case FAVORITE -> actions.toggleFavorite(cape);

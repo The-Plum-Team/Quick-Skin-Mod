@@ -1,5 +1,6 @@
 package com.quickskin.mod.client.gui.overlay;
 
+import com.quickskin.mod.common.util.Clamp;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.quickskin.mod.client.rendering.LocalLookPreview;
 import com.quickskin.mod.client.rendering.PlayerModelRenderer;
@@ -19,7 +20,6 @@ import net.minecraft.resources.ResourceLocation;
 //?} else {
 import net.minecraft.resources.Identifier;
 //?}
-import net.minecraft.util.Mth;
 
 /**
  * HUD overlay showing a preview of your current skin
@@ -434,7 +434,7 @@ public class SkinPreviewOverlay {
             if (oldPercentage == 0) oldPercentage = 30;
 
             int newPercentage = oldPercentage + (int)Math.round(delta * 5); // 5% per scroll tick
-            newPercentage = Mth.clamp(newPercentage, 1, 100);
+            newPercentage = Clamp.clamp(newPercentage, 1, 100);
 
             if (newPercentage != oldPercentage) {
                 config.sizeModelPreviewPercentageHudOverlay = newPercentage;

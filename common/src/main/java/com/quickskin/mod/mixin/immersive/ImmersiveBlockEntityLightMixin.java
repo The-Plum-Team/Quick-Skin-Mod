@@ -1,7 +1,7 @@
 package com.quickskin.mod.mixin.immersive;
 
 import org.spongepowered.asm.mixin.Mixin;
-//? if >=1.21.6 {
+//? if >=1.21.6 && <26.4 {
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.quickskin.mod.client.immersive.ModernAperture;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
@@ -35,7 +35,7 @@ public abstract class ImmersiveBlockEntityLightMixin {
         }
         renderer.render(block, time, pose, buffers, light, overlay, camera);
     }
-    //?} else if >=1.21.9 {
+    //?} else if >=1.21.9 && <26.4 {
     @ModifyArgs(method = "submit", at = @At(value = "INVOKE",
             //? if <26.1 {
             target = "Lnet/minecraft/client/renderer/blockentity/BlockEntityRenderer;submit(Lnet/minecraft/client/renderer/blockentity/state/BlockEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/CameraRenderState;)V"),

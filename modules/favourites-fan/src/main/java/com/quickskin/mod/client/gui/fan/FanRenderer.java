@@ -1,12 +1,13 @@
 package com.quickskin.mod.client.gui.fan;
 
+import com.quickskin.mod.client.gui.GuiCompat;
+
 //? if <1.21.2 {
 import com.mojang.blaze3d.systems.RenderSystem;
 //?}
 //? if <1.21.6 {
 import com.mojang.math.Axis;
 //?}
-import com.quickskin.mod.client.gui.GuiCompat;
 import com.quickskin.mod.client.gui.widget.SkinBustTextures;
 import com.quickskin.mod.client.gui.util.UiText;
 import com.quickskin.mod.client.services.LocalAssetManager;
@@ -24,7 +25,12 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 //?}
 //? if >=1.21.6 {
+//? if <26.4 {
 import net.minecraft.client.renderer.RenderPipelines;
+//?} else {
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
+//?}
 //?} else if >=1.21.2 {
 import net.minecraft.client.renderer.RenderType;
 //?}
@@ -339,8 +345,13 @@ final class FanRenderer {
         graphics.blit(RenderType::guiTextured, texture, x, y, 0.0f, 0.0f, width, height,
                 textureWidth, textureHeight, textureWidth, textureHeight, color);
             //?} else {
+        //? if <26.4 {
         graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0.0f, 0.0f, width, height,
                 textureWidth, textureHeight, textureWidth, textureHeight, color);
+        //?} else {
+        graphics.blit(GuiPipeline.TEXTURED, texture, x, y, 0.0f, 0.0f, width, height,
+                textureWidth, textureHeight, textureWidth, textureHeight, color);
+        //?}
             //?}
         //?}
     }

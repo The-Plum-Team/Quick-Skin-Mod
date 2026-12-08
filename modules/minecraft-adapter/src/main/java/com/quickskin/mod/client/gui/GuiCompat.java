@@ -62,12 +62,45 @@ public final class GuiCompat {
     private GuiCompat() {
     }
 
+    /** The button click sound at this volume; 26.4 takes the sound as a holder. */
+    public static net.minecraft.client.resources.sounds.SimpleSoundInstance uiClickSound(float volume) {
+        //? if <26.4 {
+        return net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
+                net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), 1.0f, volume);
+        //?} else {
+        return net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
+                net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.0f, volume);
+        //?}
+    }
+
+    /** Whether a widget is shown; 26.4 made the field protected behind {@code isVisible()}. */
+    public static boolean isVisible(net.minecraft.client.gui.components.AbstractWidget widget) {
+        //? if <26.4 {
+        return widget.visible;
+        //?} else {
+        return widget.isVisible();
+        //?}
+    }
+
+    /** Shows or hides a widget; 26.4 made the field protected behind {@code setVisible()}. */
+    public static void setVisible(net.minecraft.client.gui.components.AbstractWidget widget, boolean visible) {
+        //? if <26.4 {
+        widget.visible = visible;
+        //?} else {
+        widget.setVisible(visible);
+        //?}
+    }
+
     //? if <26.1 {
     public static void renderParent(Screen parent, GuiGraphics graphics, float partialTick) {
         parent.render(graphics, -1, -1, partialTick);
-    //?} else {
+    //?} else if <26.4 {
     public static void extractParent(Screen parent, GuiGraphicsExtractor graphics, float partialTick) {
         parent.extractRenderState(graphics, -1, -1, partialTick);
+    //?} else {
+    public static void extractParent(Screen parent, GuiGraphicsExtractor graphics, float partialTick) {
+        // From 26.4 the extractor carries the mouse: the parent is drawn as if it were absent
+        graphics.extractWithoutMouse(() -> parent.extractRenderState(graphics));
     //?}
     }
 
@@ -229,8 +262,10 @@ public final class GuiCompat {
         );
             //? if <26.3 {
         graphics.tooltip(font, components, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null);
-            //?} else {
+            //?} else if <26.4 {
         graphics.tooltip(font, components, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
+            //?} else {
+        graphics.tooltip(font, components, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 0);
             //?}
         //?}
     //?}
@@ -262,8 +297,10 @@ public final class GuiCompat {
                 .collect(Collectors.toList());
             //? if <26.3 {
         graphics.tooltip(font, components, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null);
-            //?} else {
+            //?} else if <26.4 {
         graphics.tooltip(font, components, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
+            //?} else {
+        graphics.tooltip(font, components, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 0);
             //?}
         //?}
     //?}
