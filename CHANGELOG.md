@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.0.4 (2026-12-09)
+
+### Added
+
+- **Minecraft 26.4**
+> Quick Skin now has builds for Minecraft 26.4, for Fabric and for NeoForge (its first beta, 26.4.0.0-beta). In the immersive skin menu the camera comes closer to you when a wall is behind it, instead of looking through the wall as it does on 26.3; everything else works as on 26.3.
+
 ## 5.0.3 (2026-12-07)
 
 ### Added
