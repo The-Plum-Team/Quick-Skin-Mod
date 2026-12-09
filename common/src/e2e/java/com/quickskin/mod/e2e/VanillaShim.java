@@ -2011,11 +2011,20 @@ public final class VanillaShim {
         if (sdlKeyPress != null) {
             try {
                 Class<?> eventType = sdlKeyPress.getParameterTypes()[2];
-                Constructor<?> constructor =
-                        eventType.getDeclaredConstructor(int.class, int.class, int.class);
-                constructor.setAccessible(true);
-                Object event = constructor.newInstance(
-                        keyCode, sdlKeycode(keyCode, modifiers), modifiers);
+                Object event;
+                try {
+                    Constructor<?> constructor =
+                            eventType.getDeclaredConstructor(int.class, int.class, int.class);
+                    constructor.setAccessible(true);
+                    event = constructor.newInstance(keyCode, sdlKeycode(keyCode, modifiers), modifiers);
+                } catch (NoSuchMethodException repeatFlag) {
+                    // 26.4 added whether the press is a repeat; a dispatched press never is
+                    Constructor<?> constructor = eventType.getDeclaredConstructor(
+                            int.class, int.class, int.class, boolean.class);
+                    constructor.setAccessible(true);
+                    event = constructor.newInstance(
+                            keyCode, sdlKeycode(keyCode, modifiers), modifiers, false);
+                }
                 sdlKeyPress.setAccessible(true);
                 long window = windowHandle(mc);
                 sdlKeyPress.invoke(handler, window, GLFW_PRESS, event);
