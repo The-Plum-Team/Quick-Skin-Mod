@@ -1,12 +1,12 @@
 package com.quickskin.mod.client.gui.widget;
 
+import com.quickskin.mod.client.gui.GuiCompat;
 import com.quickskin.mod.client.gui.util.UiText;
 //? if <1.21.6 {
 import com.mojang.blaze3d.systems.RenderSystem;
 //?} else {
 import com.quickskin.mod.client.services.LocalAssetManager;
 //?}
-import com.quickskin.mod.client.gui.GuiCompat;
 //? if <26.2 {
 import com.quickskin.mod.client.services.LocalAssetManager;
 //?}
@@ -592,17 +592,13 @@ public class SkinEntry {
             return true;
         }
         if (this.isFavoriteHovered) {
-            mc.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
-                net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), 1.0f, 0.25f
-            ));
+            mc.getSoundManager().play(GuiCompat.uiClickSound(0.25f));
             parentList.toggleFavorite(this);
             return true;
         }
 
         // Select this skin
-        mc.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
-            net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), 1.0f, 0.25f
-        ));
+        mc.getSoundManager().play(GuiCompat.uiClickSound(0.25f));
         parentList.setSelected(this);
         parentList.onSkinSelected(this);
         return true;

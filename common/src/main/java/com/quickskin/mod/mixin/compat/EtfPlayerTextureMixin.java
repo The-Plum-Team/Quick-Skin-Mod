@@ -3,9 +3,8 @@ package com.quickskin.mod.mixin.compat;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.quickskin.mod.client.services.PlayerAppearanceService;
 import com.quickskin.mod.platform.QuickSkinInfo;
+import com.quickskin.mod.platform.QuickSkinTexture;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.AbstractTexture;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 //? if <1.21.11 {
 import net.minecraft.resources.ResourceLocation;
 //?} else {
@@ -22,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * Hands Entity Texture Features the pixels of a Quick Skin skin.
  *
  * <p>ETF decodes its player skin features (emissive and enchanted pixels, blinking, nose, jacket)
- * from the Mojang skin file or profile. A Quick Skin skin is a registered {@code DynamicTexture}
+ * from the Mojang skin file or profile. A Quick Skin skin is a registered {@code QuickSkinTexture}
  * in the {@code quickskin} namespace, so that loader fails or reads the Mojang skin instead.
  * {@code checkTexture(true)} is ETF's own entry for pixels that are already loaded.</p>
  */
@@ -63,9 +62,7 @@ public abstract class EtfPlayerTextureMixin {
                 return;
             }
             Minecraft minecraft = Minecraft.getInstance();
-            AbstractTexture texture = minecraft.getTextureManager().getTexture(this.normalVanillaSkinIdentifier);
-            if (!(texture instanceof DynamicTexture dynamicTexture)) return;
-            NativeImage pixels = dynamicTexture.getPixels();
+            NativeImage pixels = QuickSkinTexture.pixelsOf(this.normalVanillaSkinIdentifier);
             if (pixels == null) return;
             // ETF reads its markers at fixed 64x64 coordinates, so a larger skin cannot carry them.
             // It gets a blank image rather than ETF's own loader, which on 1.21.4 to 1.21.8 decodes

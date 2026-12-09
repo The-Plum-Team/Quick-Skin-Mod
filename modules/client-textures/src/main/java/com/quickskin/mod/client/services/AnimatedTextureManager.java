@@ -11,11 +11,10 @@ import com.quickskin.mod.config.ClientConfig;
 import com.quickskin.mod.networking.NetworkSecurity;
 import com.quickskin.mod.networking.TextureTransferLimits;
 import com.quickskin.mod.platform.MinecraftCompat;
+import com.quickskin.mod.platform.QuickSkinTexture;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
-import com.quickskin.mod.platform.MinecraftTextureUploads;
 //? if <1.21.11 {
 import net.minecraft.resources.ResourceLocation;
 //?} else {
@@ -76,7 +75,7 @@ public class AnimatedTextureManager {
         final long startTime;
 
         private final NativeImage atlasPixels;      // Full atlas in RAM (native memory, NOT on GPU)
-        private final DynamicTexture frameTexture;  // Single GPU texture (wraps framePixels)
+        private final QuickSkinTexture frameTexture;  // Single GPU texture (wraps framePixels)
         private final int frameWidth;
         private final int frameHeight;
         private int currentFrame = 0;
@@ -99,7 +98,7 @@ public class AnimatedTextureManager {
 
             // Build the native/GPU resource transactionally so constructor failure cannot leak it.
             NativeImage framePixels = new NativeImage(frameWidth, frameHeight, false);
-            DynamicTexture createdTexture = null;
+            QuickSkinTexture createdTexture = null;
             //? if <1.21.11 {
             ResourceLocation createdLocation = null;
             //?} else {
@@ -108,27 +107,24 @@ public class AnimatedTextureManager {
             boolean registered = false;
             try {
                 copyFrameTo(framePixels, 0);
-                createdTexture = MinecraftTextureUploads.create(() -> "quickskin_anim_" + animationId, framePixels);
+                createdTexture = QuickSkinTexture.create(() -> "quickskin_anim_" + animationId, framePixels);
 
                 String texturePath = "animated/"
                         + animationId.replaceAll("[^a-zA-Z0-9/._-]", "_");
                 //? if <1.21.4 {
-                createdLocation = Minecraft.getInstance().getTextureManager()
-                        .register("quickskin/" + texturePath, createdTexture);
+                createdLocation = createdTexture.registerDynamic("quickskin/" + texturePath);
                 //?} else if <1.21.11 {
                 createdLocation = ResourceLocation.fromNamespaceAndPath(QuickSkinInfo.MOD_ID, texturePath);
-                Minecraft.getInstance().getTextureManager().register(
-                        createdLocation, createdTexture);
+                createdTexture.register(createdLocation);
                 //?} else {
                 createdLocation = Identifier.fromNamespaceAndPath(QuickSkinInfo.MOD_ID, texturePath);
-                Minecraft.getInstance().getTextureManager().register(
-                        createdLocation, createdTexture);
+                createdTexture.register(createdLocation);
                 //?}
                 registered = true;
             } catch (RuntimeException | LinkageError error) {
                 if (registered && createdLocation != null) {
                     try {
-                        Minecraft.getInstance().getTextureManager().release(createdLocation);
+                        QuickSkinTexture.release(createdLocation);
                     } catch (RuntimeException ignored) {
                         if (createdTexture != null) createdTexture.close();
                     }
@@ -204,7 +200,7 @@ public class AnimatedTextureManager {
             try {
                 // release() closes the DynamicTexture, freeing framePixels + its GL texture.
                 try {
-                    Minecraft.getInstance().getTextureManager().release(frameTextureLocation);
+                    QuickSkinTexture.release(frameTextureLocation);
                 } catch (RuntimeException | LinkageError releaseError) {
                     try {
                         frameTexture.close();
@@ -230,7 +226,7 @@ public class AnimatedTextureManager {
         final Identifier frameTextureLocation;
         //?}
         final int pixels;
-        private final DynamicTexture frameTexture;
+        private final QuickSkinTexture frameTexture;
 
         //? if <1.21.11 {
         StaticFrameState(String animationId, ResourceLocation atlasLocation,
@@ -241,7 +237,7 @@ public class AnimatedTextureManager {
             this.originalAtlasLocation = atlasLocation;
             this.pixels = Math.multiplyExact(
                     firstFramePixels.getWidth(), firstFramePixels.getHeight());
-            DynamicTexture createdTexture = null;
+            QuickSkinTexture createdTexture = null;
             //? if <1.21.11 {
             ResourceLocation createdLocation = null;
             //?} else {
@@ -249,26 +245,23 @@ public class AnimatedTextureManager {
             //?}
             boolean registered = false;
             try {
-                createdTexture = MinecraftTextureUploads.create(() -> "quickskin_static_anim_" + animationId, firstFramePixels);
+                createdTexture = QuickSkinTexture.create(() -> "quickskin_static_anim_" + animationId, firstFramePixels);
                 String texturePath = "animated_static/"
                         + animationId.replaceAll("[^a-zA-Z0-9/._-]", "_");
                 //? if <1.21.4 {
-                createdLocation = Minecraft.getInstance().getTextureManager()
-                        .register("quickskin/" + texturePath, createdTexture);
+                createdLocation = createdTexture.registerDynamic("quickskin/" + texturePath);
                 //?} else if <1.21.11 {
                 createdLocation = ResourceLocation.fromNamespaceAndPath(QuickSkinInfo.MOD_ID, texturePath);
-                Minecraft.getInstance().getTextureManager().register(
-                        createdLocation, createdTexture);
+                createdTexture.register(createdLocation);
                 //?} else {
                 createdLocation = Identifier.fromNamespaceAndPath(QuickSkinInfo.MOD_ID, texturePath);
-                Minecraft.getInstance().getTextureManager().register(
-                        createdLocation, createdTexture);
+                createdTexture.register(createdLocation);
                 //?}
                 registered = true;
             } catch (RuntimeException | LinkageError error) {
                 if (registered && createdLocation != null) {
                     try {
-                        Minecraft.getInstance().getTextureManager().release(createdLocation);
+                        QuickSkinTexture.release(createdLocation);
                     } catch (RuntimeException ignored) {
                         if (createdTexture != null) createdTexture.close();
                     }
@@ -285,7 +278,7 @@ public class AnimatedTextureManager {
 
         void cleanup() {
             try {
-                Minecraft.getInstance().getTextureManager().release(frameTextureLocation);
+                QuickSkinTexture.release(frameTextureLocation);
             } catch (RuntimeException | LinkageError releaseError) {
                 try {
                     frameTexture.close();

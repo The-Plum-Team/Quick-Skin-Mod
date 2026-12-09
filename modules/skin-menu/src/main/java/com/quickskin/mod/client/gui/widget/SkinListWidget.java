@@ -420,7 +420,14 @@ public class SkinListWidget extends AbstractWidget {
     //? if <26.1 {
     protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
     //?} else {
+    //? if <26.4 {
     protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    //?} else {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTicks = graphics.partialTicks();
+    //?}
     //?}
         setScrollAmount(scrollAmount); // the content may have shrunk since the last frame
         hoveredEntry = null;

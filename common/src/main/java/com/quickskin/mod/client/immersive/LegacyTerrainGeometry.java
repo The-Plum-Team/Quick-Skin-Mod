@@ -1,5 +1,7 @@
 package com.quickskin.mod.client.immersive;
 
+import com.quickskin.mod.common.util.Clamp;
+
 //? if <1.21.6 {
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -149,7 +151,7 @@ final class LegacyTerrainGeometry {
         if (level == null || opening.floor() >= 0) return;
         double feet = camera.y + opening.floor();
         int row = Mth.floor(feet - 0.0001);
-        double reach = feet - row < 0.9999 ? Mth.clamp((camera.y - feet) / Math.max(0.001, camera.y - row - 1), 1, 3) : 1;
+        double reach = feet - row < 0.9999 ? Clamp.clamp((camera.y - feet) / Math.max(0.001, camera.y - row - 1), 1, 3) : 1;
         var corners = corners(opening);
         Vec3 min = Vec3.ZERO, max = Vec3.ZERO;
         for (Vec3 corner : corners) {
@@ -296,8 +298,8 @@ final class LegacyTerrainGeometry {
                         float b = (float)(face.getAxis() == Direction.Axis.Y ? p.z : p.y);
                         var uv = material.uv();
                         emit(out,poses.last(),(float)(base.x+p.x),(float)(base.y+p.y),(float)(base.z+p.z),
-                                Mth.clamp(uv.m00()*a+uv.m10()*b+uv.m20(),material.sprite.getU0(),material.sprite.getU1()),
-                                Mth.clamp(uv.m01()*a+uv.m11()*b+uv.m21(),material.sprite.getV0(),material.sprite.getV1()),rgb,light,face);
+                                Clamp.clamp(uv.m00()*a+uv.m10()*b+uv.m20(),material.sprite.getU0(),material.sprite.getU1()),
+                                Clamp.clamp(uv.m01()*a+uv.m11()*b+uv.m21(),material.sprite.getV0(),material.sprite.getV1()),rgb,light,face);
                     }
                 }
                 queued = true;

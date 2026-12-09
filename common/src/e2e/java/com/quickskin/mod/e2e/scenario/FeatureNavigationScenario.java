@@ -1,5 +1,6 @@
 package com.quickskin.mod.e2e.scenario;
 
+import com.quickskin.mod.client.gui.GuiCompat;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.quickskin.mod.client.gui.screen.PlayerCapeMenuScreen;
 import com.quickskin.mod.client.gui.screen.PlayerSkinMenuScreen;
@@ -75,7 +76,7 @@ public final class FeatureNavigationScenario implements Scenario {
         boolean essential = com.quickskin.mod.client.compat.EssentialCompatIntegration.isAvailable();
         return screen.children().stream()
                 .filter(Button.class::isInstance).map(Button.class::cast)
-                .filter(button -> button.visible
+                .filter(button -> GuiCompat.isVisible(button)
                         && (label.equals(button.getMessage().getString())
                         || essential && button instanceof com.quickskin.mod.client.gui.widget.IconActionButton))
                 .toList();
@@ -379,7 +380,7 @@ public final class FeatureNavigationScenario implements Scenario {
                         boolean essential = com.quickskin.mod.client.compat.EssentialCompatIntegration.isAvailable();
                         List<Button> buttons = current.children().stream()
                                 .filter(Button.class::isInstance).map(Button.class::cast)
-                                .filter(button -> button.visible && button.active
+                                .filter(button -> GuiCompat.isVisible(button) && button.active
                                         && (label.equals(button.getMessage().getString())
                                         || essential && button instanceof
                                                 com.quickskin.mod.client.gui.widget.IconActionButton)).toList();

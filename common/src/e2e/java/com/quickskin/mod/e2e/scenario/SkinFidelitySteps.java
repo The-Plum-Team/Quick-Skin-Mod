@@ -1,5 +1,6 @@
 package com.quickskin.mod.e2e.scenario;
 
+import com.quickskin.mod.platform.QuickSkinTexture;
 import com.quickskin.mod.client.compat.CPMCompatIntegration;
 import com.quickskin.mod.client.gui.panel.SkinListPanel;
 import com.quickskin.mod.client.gui.screen.PlayerSkinMenuScreen;
@@ -29,8 +30,6 @@ import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Checkbox;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.texture.AbstractTexture;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 
 import java.awt.image.BufferedImage;
 import java.lang.reflect.Field;
@@ -885,44 +884,37 @@ final class SkinFidelitySteps {
     }
 
     /**
-     * The registered texture behind a location, looked up by name so this file never spells the
-     * location type that moves across versions. {@code TextureManager.getTexture(location)} is
-     * {@code method_4619} on Fabric's intermediary runtime and {@code m_118506_} on Forge SRG.
+     * The pixels of the Quick Skin texture registered at a location, or null when there is none.
+     * Quick Skin's own {@code QuickSkinTexture.pixelsOf} is looked up by name (a Quick Skin class
+     * is never remapped), so this file never spells the location type that moves across versions,
+     * and 26.4, which replaced the game's {@code DynamicTexture}, reads the same pixels.
      */
-    static AbstractTexture registeredTexture(Minecraft mc, Object location) {
-        if (location == null || mc == null) return null;
+    static NativeImage registeredPixels(Object location) {
+        if (location == null) return null;
         try {
-            Object manager = mc.getTextureManager();
-            if (manager == null) return null;
-            for (Method m : manager.getClass().getMethods()) {
-                if ((m.getName().equals("getTexture") || m.getName().equals("method_4619")
-                        || m.getName().equals("m_118506_"))
-                        && m.getParameterCount() == 1
+            for (Method m : com.quickskin.mod.platform.QuickSkinTexture.class.getMethods()) {
+                if (m.getName().equals("pixelsOf") && m.getParameterCount() == 1
                         && m.getParameterTypes()[0].isInstance(location)) {
-                    m.setAccessible(true);
-                    Object texture = m.invoke(manager, location);
-                    return texture instanceof AbstractTexture t ? t : null;
+                    return (NativeImage) m.invoke(null, location);
                 }
             }
-            E2ELog.warn("TextureManager.getTexture(location) not found");
+            E2ELog.warn("QuickSkinTexture.pixelsOf(location) not found");
             return null;
         } catch (Throwable t) {
-            E2ELog.warn("registeredTexture: " + t);
+            E2ELog.warn("registeredPixels: " + t);
             return null;
         }
     }
 
     /**
-     * Dimensions of the registered {@link DynamicTexture}. Returns a printable fact, a
+     * Dimensions of the registered {@code DynamicTexture}. Returns a printable fact, a
      * {@code "!"}-prefixed failure when the texture is reachable but not 128x128, or {@code null}
      * when the texture API is not reachable in this runtime.
      */
     static String registeredTextureDimensions(Minecraft mc, Object location) {
         try {
             if (location == null) return null;
-            AbstractTexture texture = registeredTexture(mc, location);
-            if (!(texture instanceof DynamicTexture dynamic)) return null;
-            NativeImage pixels = dynamic.getPixels();
+            NativeImage pixels = registeredPixels(location);
             if (pixels == null) return null;
             int w = pixels.getWidth();
             int h = pixels.getHeight();
@@ -937,16 +929,14 @@ final class SkinFidelitySteps {
     }
 
     /**
-     * Alpha of one pixel in the registered {@link DynamicTexture}. Returns a printable fact, a
+     * Alpha of one pixel in the registered {@code DynamicTexture}. Returns a printable fact, a
      * {@code "!"}-prefixed failure when the GPU-side pixel is still translucent, or {@code null}
      * when the texture API is not reachable in this runtime.
      */
     static String registeredWindowPixel(Minecraft mc, Object location, int x, int y) {
         try {
             if (location == null) return null;
-            AbstractTexture texture = registeredTexture(mc, location);
-            if (!(texture instanceof DynamicTexture dynamic)) return null;
-            NativeImage pixels = dynamic.getPixels();
+            NativeImage pixels = registeredPixels(location);
             if (pixels == null || x >= pixels.getWidth() || y >= pixels.getHeight()) return null;
             // The accessor is renamed per era and its channel order is not stable across those
             // renames, so compare the packed value: opaque black is 0xFF000000 in every order.

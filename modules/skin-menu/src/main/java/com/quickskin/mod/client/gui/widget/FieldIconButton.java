@@ -1,5 +1,6 @@
 package com.quickskin.mod.client.gui.widget;
 
+import com.quickskin.mod.platform.MouseState;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -36,11 +37,18 @@ public class FieldIconButton extends IconButton {
         //? if <26.1 {
     protected void renderContents(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
         //?} else {
+    //? if <26.4 {
     protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    //?} else {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTicks = graphics.partialTicks();
+    //?}
         //?}
     //?}
         boolean hovered = this.active && this.isHovered();
-        boolean pressed = hovered && Minecraft.getInstance().mouseHandler.isLeftPressed();
+        boolean pressed = hovered && MouseState.isLeftPressed();
         int border = !this.active ? SearchField.BORDER_DISABLED
                 : pressed ? SearchField.BORDER_FOCUSED
                 : hovered ? SearchField.BORDER_HOVER : SearchField.BORDER;

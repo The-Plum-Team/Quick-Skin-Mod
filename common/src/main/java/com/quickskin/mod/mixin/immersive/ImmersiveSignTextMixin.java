@@ -1,7 +1,7 @@
 package com.quickskin.mod.mixin.immersive;
 
 import org.spongepowered.asm.mixin.Mixin;
-//? if >=1.21.9 {
+//? if >=1.21.9 && <26.4 {
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.quickskin.mod.client.immersive.ModernAperture;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 @Mixin(net.minecraft.client.renderer.GameRenderer.class)
 //?}
 public abstract class ImmersiveSignTextMixin {
-    //? if >=1.21.9 {
+    //? if >=1.21.9 && <26.4 {
     /** Glowing ink replaces the sign's light with full brightness immediately before submitting the letters. */
     @ModifyArgs(method = "submitSignText", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitText(Lcom/mojang/blaze3d/vertex/PoseStack;FFLnet/minecraft/util/FormattedCharSequence;ZLnet/minecraft/client/gui/Font$DisplayMode;IIII)V"),

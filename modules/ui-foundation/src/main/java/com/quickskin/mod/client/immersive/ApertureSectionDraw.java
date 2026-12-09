@@ -1,6 +1,6 @@
 package com.quickskin.mod.client.immersive;
 
-//? if >=1.21.6 {
+//? if >=1.21.6 && <26.4 {
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 //? if <26.3 {
@@ -25,7 +25,11 @@ import com.mojang.renderpearl.api.pipeline.BindGroupLayout;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+//? if <26.4 {
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+//?} else {
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+//?}
 import com.mojang.renderpearl.api.pipeline.UniformType;
 //?}
 //? if >=26.2 {
@@ -45,7 +49,7 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 /** Draws the floor with depth and the cut's opaque colour with the floor's original depth. */
 public final class ApertureSectionDraw {
     private ApertureSectionDraw() {}
-//? if >=1.21.6 {
+//? if >=1.21.6 && <26.4 {
     private static RenderPipeline floors, caps;
     private static GpuBuffer groundBuffer, sectionBuffer;
     private static boolean drawn;

@@ -25,8 +25,13 @@ public final class WireFraming {
             @Override
             public T decode(RegistryFriendlyByteBuf buffer) {
                 byte[] body = ByteBufCodecs.BYTE_ARRAY.decode(buffer);
+                //? if <26.4 {
                 RegistryFriendlyByteBuf inner = new RegistryFriendlyByteBuf(
                         Unpooled.wrappedBuffer(body), buffer.registryAccess());
+                //?} else {
+                RegistryFriendlyByteBuf inner = new RegistryFriendlyByteBuf(
+                        Unpooled.wrappedBuffer(body), buffer.registries(), buffer.ids());
+                //?}
                 try {
                     return codec.decode(inner);
                 } finally {
@@ -36,8 +41,13 @@ public final class WireFraming {
 
             @Override
             public void encode(RegistryFriendlyByteBuf buffer, T value) {
+                //? if <26.4 {
                 RegistryFriendlyByteBuf inner = new RegistryFriendlyByteBuf(
                         Unpooled.buffer(), buffer.registryAccess());
+                //?} else {
+                RegistryFriendlyByteBuf inner = new RegistryFriendlyByteBuf(
+                        Unpooled.buffer(), buffer.registries(), buffer.ids());
+                //?}
                 try {
                     codec.encode(inner, value);
                     ByteBufCodecs.BYTE_ARRAY.encode(buffer, ByteBufUtil.getBytes(inner));

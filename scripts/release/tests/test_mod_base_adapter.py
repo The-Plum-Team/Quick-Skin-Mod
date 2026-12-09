@@ -67,8 +67,10 @@ from selection import RoleSelection, ScenarioSelection, project_contract, select
 REPOSITORY = "The-Plum-Team/Quick-Skin-Mod"
 FAMILY = "mod-compatibility"
 KEY = "mc1.20.1"
-NEWEST = "mc26.3"
 MATRIX = ROOT / "release" / "release-matrix.json"
+# The newest matrix target, from the matrix itself: a support change needs no edit here
+NEWEST = "mc" + max((row["artifact_version"] for row in json.loads(MATRIX.read_bytes())["artifacts"]),
+                    key=lambda version: tuple(map(int, version.split("."))))
 SOURCE_WORKFLOW = ".github/workflows/on-demand-e2e.yml"
 PRODUCER_WORKFLOW = ".github/workflows/mod-compatibility-review.yml"
 PAGES_REF = f"{REPOSITORY}/.github/workflows/pages.yml@refs/heads/master"
@@ -234,7 +236,7 @@ class TargetsHookTest(Scratch):
         matrix = json.loads(MATRIX.read_bytes())
         versions = sorted({row["artifact_version"] for row in matrix["artifacts"]},
                           key=lambda version: tuple(map(int, version.split("."))), reverse=True)
-        self.assertEqual(20, len(targets))
+        self.assertEqual(len(versions), len(targets))
         self.assertEqual([f"mc{version}" for version in versions], [target["key"] for target in targets])
         self.assertEqual(NEWEST, targets[0]["key"])
         self.assertEqual([f"Minecraft {version}" for version in versions], [target["label"] for target in targets])
@@ -832,9 +834,11 @@ class FamilyValidateTest(Scratch):
                                  canonical_json(image["pixel"]))
                 self.assertIsInstance(pair[side]["source"]["pixel"]["dark_fraction"], float)
 
-    def test_the_newest_key_projects_its_single_lane_and_its_not_applicable_rows(self) -> None:
-        native = self.native(coverage=HEAD, key=NEWEST)
-        result, output = self.hook(self.handoff(native, commit=HEAD, key=NEWEST), HEAD, key=NEWEST)
+    def test_a_no_remap_key_projects_its_single_lane_and_its_not_applicable_rows(self) -> None:
+        # 26.3 is the newest key whose optional mods (Architectury, ReplayMod) the lock pins
+        key = "mc26.3"
+        native = self.native(coverage=HEAD, key=key)
+        result, output = self.hook(self.handoff(native, commit=HEAD, key=key), HEAD, key=key)
         self.assertEqual("available", result["status"])
         projection = json.loads((output / "paired.json").read_bytes())
         self.assertEqual([("fabric-26.3", "architectury"), ("fabric-26.3", "replaymod")],

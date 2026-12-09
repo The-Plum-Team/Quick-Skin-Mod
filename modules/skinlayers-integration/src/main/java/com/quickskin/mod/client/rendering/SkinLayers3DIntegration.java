@@ -2,6 +2,7 @@ package com.quickskin.mod.client.rendering;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import com.quickskin.mod.platform.QuickSkinInfo;
+import com.quickskin.mod.platform.QuickSkinTexture;
 import com.quickskin.mod.client.services.LocalAssetManager;
 import com.quickskin.mod.common.data.TextureQuality;
 //? if <26.2 {
@@ -31,8 +32,6 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 //?}
-import net.minecraft.client.renderer.texture.AbstractTexture;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 //? if <1.21.11 {
 import net.minecraft.resources.ResourceLocation;
 //?} else {
@@ -1174,14 +1173,12 @@ public final class SkinLayers3DIntegration {
         } catch (Exception | LinkageError ignored) {
         }
         try {
-            AbstractTexture texture = Minecraft.getInstance()
-                    .getTextureManager().getTexture(skinLocation);
-            if (texture instanceof DynamicTexture dynamicTexture) {
-                NativeImage pixels = dynamicTexture.getPixels();
-                if (pixels != null) {
-                    return new SkinPixels(pixels, false);
-                }
+            NativeImage pixels = QuickSkinTexture.pixelsOf(skinLocation);
+            if (pixels != null) {
+                return new SkinPixels(pixels, false);
             }
+            // A texture backed by a file (a downloaded skin) is read from that file
+            Object texture = Minecraft.getInstance().getTextureManager().getTexture(skinLocation);
             File backingFile = findTextureBackingFile(texture);
             if (backingFile != null && backingFile.isFile()) {
                 try (FileInputStream stream = new FileInputStream(backingFile)) {

@@ -1,5 +1,6 @@
 package com.quickskin.mod.e2e.scenario;
 
+import com.quickskin.mod.client.gui.GuiCompat;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.quickskin.mod.client.compat.CPMCompatIntegration;
 import com.quickskin.mod.client.compat.CpmModelPreview;
@@ -910,7 +911,7 @@ interface ModCompatibilityFeature {
                 E2ELog.info("3D preview readiness: screen="
                         + (current == null ? "<none>" : current.getClass().getName())
                         + ", texture=" + expectedLocation
-                        + ", widget=" + (widget == null ? "<missing>" : widget.visible)
+                        + ", widget=" + (widget == null ? "<missing>" : GuiCompat.isVisible(widget))
                         + ", widgetTexture=" + widgetTexture
                         + ", localTexture=" + localTextureDimensions(expectedLocation)
                         + ", guiScale=" + VanillaShim.guiScale(minecraft)
@@ -918,7 +919,7 @@ interface ModCompatibilityFeature {
                         + ", mesh=" + meshReady + ", rendered=" + renderReady);
             }
             if (!screenReady || expectedLocation == null || !scaleReady
-                    || widget == null || !widget.visible
+                    || widget == null || !GuiCompat.isVisible(widget)
                     || !expectedLocation.equals(widgetTexture)
                     || !meshReady || !renderReady) {
                 return false;
@@ -1697,7 +1698,7 @@ interface ModCompatibilityFeature {
             if (widget == null) {
                 return "pause screen does not hold exactly one Quick Skin PlayerWidget";
             }
-            if (FancyMenuWidgets.isHidden(widget) || !widget.visible || !widget.active) {
+            if (FancyMenuWidgets.isHidden(widget) || !GuiCompat.isVisible(widget) || !widget.active) {
                 return "pause preview is hidden or inactive";
             }
             if (widget.getX() != PAUSE_BOX_X || widget.getY() != PAUSE_BOX_Y
@@ -1725,15 +1726,15 @@ interface ModCompatibilityFeature {
         private String controlsProblem(Screen screen, boolean previewShown, boolean expectToggle) {
             Button changeSkin = changeSkinButton(screen);
             if (changeSkin == null) return "Change Skin button is missing";
-            if (!changeSkin.visible || !changeSkin.active || FancyMenuWidgets.isHidden(changeSkin)) {
+            if (!GuiCompat.isVisible(changeSkin) || !changeSkin.active || FancyMenuWidgets.isHidden(changeSkin)) {
                 return "Change Skin button is not visible and active";
             }
             Object rotate = menuControl("rotateButton");
             if (!(rotate instanceof AbstractWidget rotateButton) || !screen.children().contains(rotate)) {
                 return "rotate button is missing";
             }
-            if (rotateButton.visible != previewShown || rotateButton.active != previewShown) {
-                return "rotate button visible=" + rotateButton.visible + " active="
+            if (GuiCompat.isVisible(rotateButton) != previewShown || rotateButton.active != previewShown) {
+                return "rotate button visible=" + GuiCompat.isVisible(rotateButton) + " active="
                         + rotateButton.active + ", expected " + previewShown;
             }
             if (!expectToggle) return null;
@@ -1741,8 +1742,8 @@ interface ModCompatibilityFeature {
             if (!(toggle instanceof AbstractWidget toggleButton) || !screen.children().contains(toggle)) {
                 return "animation toggle is missing";
             }
-            if (toggleButton.visible != previewShown || toggleButton.active != previewShown) {
-                return "animation toggle visible=" + toggleButton.visible + " active="
+            if (GuiCompat.isVisible(toggleButton) != previewShown || toggleButton.active != previewShown) {
+                return "animation toggle visible=" + GuiCompat.isVisible(toggleButton) + " active="
                         + toggleButton.active + ", expected " + previewShown;
             }
             return null;

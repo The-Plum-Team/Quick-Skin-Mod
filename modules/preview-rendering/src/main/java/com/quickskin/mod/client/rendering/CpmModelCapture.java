@@ -7,6 +7,7 @@ import com.quickskin.mod.client.compat.CpmModelPreview;
 import com.quickskin.mod.common.util.ModelMesh;
 import com.quickskin.mod.platform.MinecraftCompat;
 import com.quickskin.mod.platform.QuickSkinInfo;
+import com.quickskin.mod.platform.QuickSkinTexture;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -33,7 +34,6 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 //?}
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 
 import java.nio.file.Path;
@@ -376,10 +376,10 @@ public final class CpmModelCapture {
     //?} else {
     private static void readTexture(Identifier texture, int[][] pixels, int[] size) {
     //?}
-        if (!(Minecraft.getInstance().getTextureManager().getTexture(texture) instanceof DynamicTexture dynamic)) {
+        NativeImage image = QuickSkinTexture.pixelsOf(texture);
+        if (image == null) {
             return;
         }
-        NativeImage image = dynamic.getPixels();
         if (image == null || image.getWidth() < 1 || image.getHeight() < 1) {
             return;
         }

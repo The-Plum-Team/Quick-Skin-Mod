@@ -1,6 +1,8 @@
 package com.quickskin.mod.client.immersive;
 
-//? if >=1.21.6 {
+import com.quickskin.mod.common.util.Clamp;
+
+//? if >=1.21.6 && <26.4 {
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 //? if <26.1 {
@@ -31,7 +33,7 @@ import java.util.List;
 /** Meshes only the surfaces the chunk mesher could not know the camera would uncover. */
 final class ApertureSections {
     private ApertureSections() {}
-//? if >=1.21.6 {
+//? if >=1.21.6 && <26.4 {
     private static final RandomSource random = RandomSource.create();
     private static final int STRIDE = 24;
     private static final int[][] EDGES = {{0,1},{2,3},{4,5},{6,7},{0,2},{1,3},{4,6},{5,7},{0,4},{1,5},{2,6},{3,7}};
@@ -54,8 +56,8 @@ final class ApertureSections {
             float u = m.uv.m00() * a + m.uv.m10() * b + m.uv.m20();
             float v = m.uv.m01() * a + m.uv.m11() * b + m.uv.m21();
             vertices.putFloat((float)p.x).putFloat((float)p.y).putFloat((float)p.z)
-                    .putFloat(Mth.clamp(u, m.sprite.getU0(), m.sprite.getU1()))
-                    .putFloat(Mth.clamp(v, m.sprite.getV0(), m.sprite.getV1()))
+                    .putFloat(Clamp.clamp(u, m.sprite.getU0(), m.sprite.getU1()))
+                    .putFloat(Clamp.clamp(v, m.sprite.getV0(), m.sprite.getV1()))
                     .put((byte)(m.rgb >>> 16)).put((byte)(m.rgb >>> 8)).put((byte)m.rgb).put((byte)kind);
         }
 

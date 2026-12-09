@@ -1,13 +1,15 @@
 package com.quickskin.mod.mixin.compat;
 
+//? if <26.4 {
 import com.mojang.authlib.GameProfile;
 import com.quickskin.mod.client.compat.JourneyMapPlayerFaces;
 import net.minecraft.client.renderer.texture.DynamicTexture;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+//?}
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
 
 /**
  * Gives JourneyMap's player head icons the Quick Skin skin a player wears.
@@ -17,10 +19,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * (see {@link JourneyMapPlayerFaces}). JourneyMap's classes are not obfuscated, so the target is
  * named by string and nothing here is remapped; without a Quick Skin skin JourneyMap keeps its
  * own face.</p>
+ *
+ * <p>Minecraft 26.4 removed {@code DynamicTexture}, which {@code getFace} returns, and no JourneyMap
+ * build exists for it yet: from 26.4 the class is empty until one does.</p>
  */
 @Pseudo
 @Mixin(targets = "journeymap.client.texture.IgnSkin", remap = false)
 public abstract class JourneyMapIgnSkinMixin {
+//? if <26.4 {
 
     @Inject(
             method = "getFace",
@@ -44,4 +50,5 @@ public abstract class JourneyMapIgnSkinMixin {
             cir.setReturnValue(face);
         }
     }
+//?}
 }

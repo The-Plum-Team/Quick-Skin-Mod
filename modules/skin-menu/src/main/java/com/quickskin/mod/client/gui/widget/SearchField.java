@@ -87,7 +87,14 @@ public class SearchField extends EditBox {
     //? if <26.1 {
     public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
     //?} else {
+    //? if <26.4 {
     public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    //?} else {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+    //?}
     //?}
         if (!isVisible()) {
             return;
@@ -114,7 +121,11 @@ public class SearchField extends EditBox {
 //? if <26.1 {
         super.renderWidget(graphics, mouseX, mouseY - shift, partialTick);
 //?} else {
+        //? if <26.4 {
         super.extractWidgetRenderState(graphics, mouseX, mouseY - shift, partialTick);
+        //?} else {
+        super.extractWidgetRenderState(graphics);
+        //?}
 //?}
 //? if <1.21.6 {
         graphics.pose().popPose();

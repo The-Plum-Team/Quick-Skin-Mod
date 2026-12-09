@@ -1,5 +1,6 @@
 package com.quickskin.mod.e2e.scenario;
 
+import com.quickskin.mod.client.gui.GuiCompat;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.quickskin.mod.client.gui.screen.CapeAdjustScreen;
 import com.quickskin.mod.client.gui.screen.CapeEntry;
@@ -191,7 +192,7 @@ final class CapeEditorSteps {
             Object slider = FullScenario.adjustScreenObject(s, sliderNames[i]);
             if (!(slider instanceof AbstractWidget widget))
                 return Step.Result.fail(sliderNames[i] + " was not built");
-            if (!widget.visible) return Step.Result.fail(sliderNames[i] + " is not visible");
+            if (!GuiCompat.isVisible(widget)) return Step.Result.fail(sliderNames[i] + " is not visible");
             String label = widget.getMessage().getString();
             if (!sliderLabels[i].equals(label))
                 return Step.Result.fail(sliderNames[i] + " reads '" + label
@@ -199,7 +200,7 @@ final class CapeEditorSteps {
             labels.add(label);
         }
         EditBox hex = (EditBox) FullScenario.adjustScreenObject(s, "hexField");
-        if (hex == null || !hex.visible) return Step.Result.fail("hex field is not visible");
+        if (hex == null || !GuiCompat.isVisible(hex)) return Step.Result.fail("hex field is not visible");
         String expectedHex = CapeOpaqueFill.toHex(FullScenario.OPAQUE_FILL_RGB);
         if (!expectedHex.equalsIgnoreCase(hex.getValue()))
             return Step.Result.fail("hex field reads '" + hex.getValue()

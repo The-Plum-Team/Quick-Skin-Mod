@@ -123,9 +123,13 @@ final class FabricClientLoader implements ClientLoader {
         ClientTickEvents.END_CLIENT_TICK.register(ClientHooks::clientTickEnd);
         //? if <26.1 {
         HudRenderCallback.EVENT.register(ClientHooks::renderHud);
-        //?} else {
+        //?} else if <26.4 {
         // After the game's own HUD, where the callback of earlier versions ran
         HudElementRegistry.addLast(id("quickskin", "hud_hooks"), ClientHooks::renderHud);
+        //?} else {
+        // From 26.4 a HUD element reads the frame's time from the extractor
+        HudElementRegistry.addLast(id("quickskin", "hud_hooks"),
+                graphics -> ClientHooks.renderHud(graphics, graphics.deltaTracker()));
         //?}
         // Fabric API keeps a screen's own events only until it is initialised again, so they are
         // set each time. The widgets are not added here: see ScreenHooksMixin
@@ -135,11 +139,16 @@ final class FabricClientLoader implements ClientLoader {
                     ClientHooks.screenRenderPre(shown, graphics, mouseX, mouseY));
             ScreenEvents.afterRender(screen).register((shown, graphics, mouseX, mouseY, tickDelta) ->
                     ClientHooks.screenRenderPost(shown, graphics, mouseX, mouseY));
-            //?} else {
+            //?} else if <26.4 {
             ScreenEvents.beforeExtract(screen).register((shown, graphics, mouseX, mouseY, tickDelta) ->
                     ClientHooks.screenRenderPre(shown, graphics, mouseX, mouseY));
             ScreenEvents.afterExtract(screen).register((shown, graphics, mouseX, mouseY, tickDelta) ->
                     ClientHooks.screenRenderPost(shown, graphics, mouseX, mouseY));
+            //?} else {
+            ScreenEvents.beforeExtract(screen).register((shown, graphics) ->
+                    ClientHooks.screenRenderPre(shown, graphics, graphics.mouseX(), graphics.mouseY()));
+            ScreenEvents.afterExtract(screen).register((shown, graphics) ->
+                    ClientHooks.screenRenderPost(shown, graphics, graphics.mouseX(), graphics.mouseY()));
             //?}
             // Before the screen handles the key, as Architectury's hook was; either interruption keeps
             // the key from the screen, as it always has on this loader

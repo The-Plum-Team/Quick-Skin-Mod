@@ -262,6 +262,13 @@ class DependencySecurityPolicyTest(unittest.TestCase):
         self.assertIsNotNone(stonecutter_declaration)
         assert stonecutter_declaration is not None
         stonecutter_version = stonecutter_declaration.group(1)
+        loom_declaration = re.search(
+            r'id\("dev[.]architectury[.]loom"\) version "([^"]+)"',
+            (ROOT / "stonecutter.gradle.kts").read_text(encoding="utf-8"),
+        )
+        self.assertIsNotNone(loom_declaration)
+        assert loom_declaration is not None
+        loom_version = loom_declaration.group(1)
 
         expected = {
             ("net.fabricmc", "fabric-loader", properties["fabric_loader_version_1_20_1"]),
@@ -278,7 +285,7 @@ class DependencySecurityPolicyTest(unittest.TestCase):
             ),
             ("com.twelvemonkeys.imageio", "imageio-webp", "3.15.3"),
             ("org.junit.jupiter", "junit-jupiter", "5.13.4"),
-            ("dev.architectury", "architectury-loom", "1.17.480"),
+            ("dev.architectury", "architectury-loom", loom_version),
             ("dev.kikugie", "stonecutter", stonecutter_version),
             ("com.gradleup.shadow", "shadow-gradle-plugin", "8.3.11"),
             ("org.gradle.toolchains", "foojay-resolver", "1.0.0"),

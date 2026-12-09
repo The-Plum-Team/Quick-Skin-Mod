@@ -221,7 +221,11 @@ public final class MobileFilePickerScreen extends Screen {
     //?}
     //? if >=26.1 {
     @Override
+    //? if <26.4 {
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {}
+    //?} else {
+    public void extractBackground(GuiGraphicsExtractor graphics) {}
+    //?}
 
     @Override
     protected void extractBlurredBackground(GuiGraphicsExtractor graphics) {}
@@ -231,7 +235,14 @@ public final class MobileFilePickerScreen extends Screen {
     //? if <26.1 {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
     //?} else {
+    //? if <26.4 {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    //?} else {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTicks = graphics.partialTicks();
+    //?}
     //?}
         graphics.fill(0, 0, width, height, 0xFF101018);
         graphics.fill(panelX, panelY, panelX + panelWidth, panelY + panelHeight, 0xFF202028);
@@ -254,7 +265,11 @@ public final class MobileFilePickerScreen extends Screen {
                 width / 2, panelY + panelHeight - 58, 0xFFFFFFFF);
         graphics.centeredText(font, visibleStatus,
                 width / 2, panelY + panelHeight - 39, ACCESS_HINT_COLOR);
+        //? if <26.4 {
         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+        //?} else {
+        super.extractRenderState(graphics);
+        //?}
         //?}
     }
 }

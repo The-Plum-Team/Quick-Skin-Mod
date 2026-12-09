@@ -1,5 +1,6 @@
 package com.quickskin.mod.client.gui.panel;
 
+import com.quickskin.mod.client.gui.GuiCompat;
 import com.quickskin.mod.client.gui.widget.ChoiceBubble;
 import com.quickskin.mod.client.gui.widget.ConfirmButton;
 import com.quickskin.mod.client.gui.widget.IconButton;
@@ -186,10 +187,10 @@ public class ActionButtonsPanel extends AbstractWidget {
     private void setWebsitesOpen(boolean open) {
         websitesOpen = open;
         websitesButton.setSelected(open);
-        websitesBubble.visible = open;
-        normalWebsiteButton.visible = open;
+        GuiCompat.setVisible(websitesBubble, open);
+        GuiCompat.setVisible(normalWebsiteButton, open);
         normalWebsiteButton.active = open;
-        hdWebsiteButton.visible = open;
+        GuiCompat.setVisible(hdWebsiteButton, open);
         hdWebsiteButton.active = open;
     }
 
@@ -292,7 +293,14 @@ public class ActionButtonsPanel extends AbstractWidget {
     //? if <26.1 {
     protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
     //?} else {
+    //? if <26.4 {
     protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    //?} else {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+    //?}
     //?}
         // This panel doesn't render anything itself - child widgets handle rendering
     }

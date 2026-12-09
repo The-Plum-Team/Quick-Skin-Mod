@@ -34,7 +34,12 @@ final class FanSounds {
     }
 
     static void play(SoundEvent sound, float volume) {
+        //? if <26.4 {
         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, 1.0f, volume));
+        //?} else {
+        Minecraft.getInstance().getSoundManager().play(
+                SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(sound), 1.0f, volume));
+        //?}
     }
 
     private static SoundEvent event(String name) {

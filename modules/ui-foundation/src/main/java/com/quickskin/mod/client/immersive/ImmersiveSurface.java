@@ -66,7 +66,12 @@ import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.gui.render.state.GuiElementRenderState;
 import net.minecraft.client.gui.render.state.GuiRenderState;
+//? if <26.4 {
 import net.minecraft.client.renderer.RenderPipelines;
+//?} else {
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
+//?}
 import org.jetbrains.annotations.Nullable;
 //?} else if <26.1 {
 import com.mojang.blaze3d.pipeline.RenderPipeline;
@@ -81,7 +86,12 @@ import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.gui.render.state.GuiElementRenderState;
 import net.minecraft.client.gui.render.state.GuiRenderState;
+//? if <26.4 {
 import net.minecraft.client.renderer.RenderPipelines;
+//?} else {
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
+//?}
 import org.jetbrains.annotations.Nullable;
 //?} else {
 import com.mojang.blaze3d.pipeline.RenderTarget;
@@ -93,7 +103,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
+//? if <26.4 {
 import net.minecraft.client.renderer.RenderPipelines;
+//?} else {
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
+//?}
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import net.minecraft.client.renderer.state.gui.GuiRenderState;
 import org.jetbrains.annotations.Nullable;
@@ -107,7 +122,11 @@ import com.mojang.blaze3d.textures.FilterMode;
 import org.joml.Vector4f;
     //?} else {
 import com.mojang.renderpearl.api.GpuFormat;
+//? if <26.4 {
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+//?} else {
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+//?}
 import com.mojang.renderpearl.api.textures.FilterMode;
 import org.joml.Vector4f;
     //?}
@@ -783,10 +802,17 @@ public final class ImmersiveSurface {
             }
         }
 
+        //? if <26.4 {
         @Override
         public RenderPipeline pipeline() {
             return RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA;
         }
+        //?} else {
+        @Override
+        public GuiPipeline pipeline() {
+            return GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA;
+        }
+        //?}
 
         @Override
         @Nullable
@@ -910,10 +936,17 @@ public final class ImmersiveSurface {
             }
         }
 
+        //? if <26.4 {
         @Override
         public RenderPipeline pipeline() {
             return RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA;
         }
+        //?} else {
+        @Override
+        public GuiPipeline pipeline() {
+            return GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA;
+        }
+        //?}
 
         @Override
         @Nullable
@@ -1054,10 +1087,17 @@ public final class ImmersiveSurface {
             }
         }
 
+        //? if <26.4 {
         @Override
         public RenderPipeline pipeline() {
             return RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA;
         }
+        //?} else {
+        @Override
+        public GuiPipeline pipeline() {
+            return GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA;
+        }
+        //?}
 
         @Override
         @Nullable

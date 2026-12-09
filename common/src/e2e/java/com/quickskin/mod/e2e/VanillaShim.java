@@ -1644,7 +1644,7 @@ public final class VanillaShim {
             onMove.setAccessible(true);
             if (onMove == sdlMove) {
                 onMove.invoke(handler, windowHandle(mc), px, py,
-                        px - mc.mouseHandler.xpos(), py - mc.mouseHandler.ypos());
+                        px - com.quickskin.mod.platform.MouseState.xpos(), py - com.quickskin.mod.platform.MouseState.ypos());
             } else {
                 onMove.invoke(handler, windowHandle(mc), px, py);
             }
@@ -1729,13 +1729,13 @@ public final class VanillaShim {
 
     public static int guiMouseX(Minecraft mc) {
         var window = mc.getWindow();
-        return (int) (mc.mouseHandler.xpos() * (double) window.getGuiScaledWidth()
+        return (int) (com.quickskin.mod.platform.MouseState.xpos() * (double) window.getGuiScaledWidth()
                 / (double) window.getScreenWidth());
     }
 
     public static int guiMouseY(Minecraft mc) {
         var window = mc.getWindow();
-        return (int) (mc.mouseHandler.ypos() * (double) window.getGuiScaledHeight()
+        return (int) (com.quickskin.mod.platform.MouseState.ypos() * (double) window.getGuiScaledHeight()
                 / (double) window.getScreenHeight());
     }
 
@@ -1780,8 +1780,8 @@ public final class VanillaShim {
             int gy = guiMouseY(mc);
             if (gx != targetX || gy != targetY) {
                 return "mouse is at gui (" + gx + "," + gy + ") expected (" + targetX + ","
-                        + targetY + "); handler=(" + mc.mouseHandler.xpos() + ","
-                        + mc.mouseHandler.ypos() + ") wanted (" + px + "," + py + ")";
+                        + targetY + "); handler=(" + com.quickskin.mod.platform.MouseState.xpos() + ","
+                        + com.quickskin.mod.platform.MouseState.ypos() + ") wanted (" + px + "," + py + ")";
             }
             return null;
         } catch (Throwable t) {
@@ -2011,11 +2011,20 @@ public final class VanillaShim {
         if (sdlKeyPress != null) {
             try {
                 Class<?> eventType = sdlKeyPress.getParameterTypes()[2];
-                Constructor<?> constructor =
-                        eventType.getDeclaredConstructor(int.class, int.class, int.class);
-                constructor.setAccessible(true);
-                Object event = constructor.newInstance(
-                        keyCode, sdlKeycode(keyCode, modifiers), modifiers);
+                Object event;
+                try {
+                    Constructor<?> constructor =
+                            eventType.getDeclaredConstructor(int.class, int.class, int.class);
+                    constructor.setAccessible(true);
+                    event = constructor.newInstance(keyCode, sdlKeycode(keyCode, modifiers), modifiers);
+                } catch (NoSuchMethodException repeatFlag) {
+                    // 26.4 added whether the press is a repeat; a dispatched press never is
+                    Constructor<?> constructor = eventType.getDeclaredConstructor(
+                            int.class, int.class, int.class, boolean.class);
+                    constructor.setAccessible(true);
+                    event = constructor.newInstance(
+                            keyCode, sdlKeycode(keyCode, modifiers), modifiers, false);
+                }
                 sdlKeyPress.setAccessible(true);
                 long window = windowHandle(mc);
                 sdlKeyPress.invoke(handler, window, GLFW_PRESS, event);

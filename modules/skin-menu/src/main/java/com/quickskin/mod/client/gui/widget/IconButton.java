@@ -1,9 +1,10 @@
 package com.quickskin.mod.client.gui.widget;
 
+import com.quickskin.mod.client.gui.GuiCompat;
+
 //? if <1.21.2 {
 import com.mojang.blaze3d.systems.RenderSystem;
 //?}
-import com.quickskin.mod.client.gui.GuiCompat;
 import com.quickskin.mod.platform.QuickSkinInfo;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -13,7 +14,12 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 //?}
 //? if >=1.21.6 {
+//? if <26.4 {
 import net.minecraft.client.renderer.RenderPipelines;
+//?} else {
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
+//?}
 //?} else if >=1.21.2 {
 import net.minecraft.client.renderer.RenderType;
 //?}
@@ -127,7 +133,11 @@ public class IconButton extends ConfirmButton {
         java.util.List<Component> lines = new java.util.ArrayList<>();
         int width = 0;
         for (FormattedText line : font.getSplitter().splitLines(leftTooltip, wrap, Style.EMPTY)) {
+            //? if <26.4 {
             lines.add(Component.literal(line.getString()));
+            //?} else {
+            lines.add(Component.literal(line.getString(FormattedText.DEFAULT_MAX_ITERATION)));
+            //?}
             width = Math.max(width, font.width(line));
         }
         // Minecraft draws a tooltip's text 12 pixels right of the point it is given
@@ -183,8 +193,13 @@ public class IconButton extends ConfirmButton {
         graphics.blit(RenderType::guiTextured, icon, x, y, 0.0f, 0.0f, textureWidth, textureHeight,
                 TEXTURE_WIDTH, TEXTURE_HEIGHT, TEXTURE_WIDTH, TEXTURE_HEIGHT, color);
             //?} else {
+        //? if <26.4 {
         graphics.blit(RenderPipelines.GUI_TEXTURED, icon, x, y, 0.0f, 0.0f, textureWidth, textureHeight,
                 TEXTURE_WIDTH, TEXTURE_HEIGHT, TEXTURE_WIDTH, TEXTURE_HEIGHT, color);
+        //?} else {
+        graphics.blit(GuiPipeline.TEXTURED, icon, x, y, 0.0f, 0.0f, textureWidth, textureHeight,
+                TEXTURE_WIDTH, TEXTURE_HEIGHT, TEXTURE_WIDTH, TEXTURE_HEIGHT, color);
+        //?}
             //?}
         //?}
     }

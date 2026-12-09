@@ -192,7 +192,14 @@ public class SkinContextMenu extends AbstractWidget {
     //? if <26.1 {
     protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
     //?} else {
+    //? if <26.4 {
     protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    //?} else {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTicks = graphics.partialTicks();
+    //?}
     //?}
         if (target == null) {
             return;
@@ -297,7 +304,7 @@ public class SkinContextMenu extends AbstractWidget {
     }
 
     private void playClick() {
-        mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.0f));
+        mc.getSoundManager().play(GuiCompat.uiClickSound(0.25f));
     }
 
     @Override

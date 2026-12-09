@@ -1,9 +1,10 @@
 package com.quickskin.mod.client.gui.widget;
 
+import com.quickskin.mod.client.gui.GuiCompat;
+
 //? if <1.21.2 {
 import com.mojang.blaze3d.systems.RenderSystem;
 //?}
-import com.quickskin.mod.client.gui.GuiCompat;
 import com.quickskin.mod.platform.QuickSkinInfo;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -15,7 +16,12 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 //? if >=1.21.6 {
+//? if <26.4 {
 import net.minecraft.client.renderer.RenderPipelines;
+//?} else {
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
+//?}
 //?} else if >=1.21.2 {
 import net.minecraft.client.renderer.RenderType;
 //?}
@@ -201,7 +207,14 @@ public class RotationArcWidget extends AbstractWidget {
     //? if <26.1 {
     protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
     //?} else {
+    //? if <26.4 {
     protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    //?} else {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+    //?}
     //?}
         // Drawn by renderRing before the model; nothing goes on top of it
     }
@@ -234,8 +247,13 @@ public class RotationArcWidget extends AbstractWidget {
         graphics.blit(RenderType::guiTextured, texture, x, y, 0.0f, 0.0f, width, height,
                 TEXTURE_WIDTH, TEXTURE_HEIGHT, TEXTURE_WIDTH, TEXTURE_HEIGHT, color);
             //?} else {
+        //? if <26.4 {
         graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0.0f, 0.0f, width, height,
                 TEXTURE_WIDTH, TEXTURE_HEIGHT, TEXTURE_WIDTH, TEXTURE_HEIGHT, color);
+        //?} else {
+        graphics.blit(GuiPipeline.TEXTURED, texture, x, y, 0.0f, 0.0f, width, height,
+                TEXTURE_WIDTH, TEXTURE_HEIGHT, TEXTURE_WIDTH, TEXTURE_HEIGHT, color);
+        //?}
             //?}
         //?}
     }

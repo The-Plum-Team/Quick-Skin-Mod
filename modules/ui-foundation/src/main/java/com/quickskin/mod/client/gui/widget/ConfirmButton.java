@@ -1,5 +1,6 @@
 package com.quickskin.mod.client.gui.widget;
 
+import com.quickskin.mod.platform.MouseState;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.quickskin.mod.platform.QuickSkinInfo;
 import net.fabricmc.api.EnvType;
@@ -185,7 +186,14 @@ public class ConfirmButton extends Button {
         //? if <26.1 {
     protected void renderContents(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
         //?} else {
+    //? if <26.4 {
     protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    //?} else {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTicks = graphics.partialTicks();
+    //?}
         //?}
     //?}
         int x = this.getX();
@@ -277,7 +285,7 @@ public class ConfirmButton extends Button {
     }
 
     private static boolean isLeftMouseDown() {
-        return Minecraft.getInstance().mouseHandler.isLeftPressed();
+        return MouseState.isLeftPressed();
     }
 
     @Override

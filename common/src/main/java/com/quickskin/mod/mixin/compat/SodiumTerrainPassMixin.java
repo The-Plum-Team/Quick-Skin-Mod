@@ -2,7 +2,7 @@ package com.quickskin.mod.mixin.compat;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
-//? if >=26.2 {
+//? if >=26.2 && <26.4 {
 import com.quickskin.mod.client.immersive.ModernAperture;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
@@ -10,7 +10,11 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderPass;
 //?} else {
+//? if <26.4 {
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+//?} else {
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+//?}
 import com.mojang.renderpearl.api.commands.RenderPass;
 //?}
 //?}
@@ -18,7 +22,7 @@ import com.mojang.renderpearl.api.commands.RenderPass;
 @Pseudo
 @Mixin(targets = "net.caffeinemc.mods.sodium.client.render.chunk.DefaultChunkRenderer", remap = false)
 public abstract class SodiumTerrainPassMixin {
-    //? if >=26.2 {
+    //? if >=26.2 && <26.4 {
     //? if <26.3 {
     @ModifyArg(method = "render", index = 0, at = @At(value = "INVOKE",
             target = "Lcom/mojang/blaze3d/systems/RenderPass;setPipeline(Lcom/mojang/blaze3d/pipeline/RenderPipeline;)V"),

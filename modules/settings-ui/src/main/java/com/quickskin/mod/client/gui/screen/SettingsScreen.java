@@ -433,7 +433,14 @@ public class SettingsScreen extends Screen {
             //? if <26.1 {
             public void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
             //?} else {
+            //? if <26.4 {
             public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+            //?} else {
+            public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
+                int mouseX = guiGraphics.mouseX();
+                int mouseY = guiGraphics.mouseY();
+                float partialTick = guiGraphics.partialTicks();
+            //?}
             //?}
                 this.setMessage(keybindLabelText(key, prefix));
                 drawRowLabel(guiGraphics, this.getMessage().getString(), this.getX(), this.getWidth(),
@@ -551,7 +558,14 @@ public class SettingsScreen extends Screen {
             //? if <26.1 {
             public void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
             //?} else {
+            //? if <26.4 {
             public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+            //?} else {
+            public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
+                int mouseX = guiGraphics.mouseX();
+                int mouseY = guiGraphics.mouseY();
+                float partialTick = guiGraphics.partialTicks();
+            //?}
             //?}
                 drawRowLabel(guiGraphics, this.getMessage().getString(), this.getX(), this.getWidth(),
                         this.getY() + this.height / 2, controlActive.getAsBoolean() ? ROW_TEXT : ROW_TEXT_DISABLED);
@@ -641,7 +655,14 @@ public class SettingsScreen extends Screen {
     //? if <26.1 {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
     //?} else {
+    //? if <26.4 {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    //?} else {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+    //?}
         // Render parent screen in background
     //?}
         if (this.parent != null) {
@@ -701,7 +722,11 @@ public class SettingsScreen extends Screen {
         //? if <26.1 {
         super.render(graphics, mouseX, mouseY, partialTick);
         //?} else {
+        //? if <26.4 {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        //?} else {
+        super.extractRenderState(graphics);
+        //?}
         //?}
         labels.forEach(Checkbox::setMessage);
 
@@ -964,7 +989,14 @@ public class SettingsScreen extends Screen {
     }
 
     @Override
+    //? if <26.4 {
     public void extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    //?} else {
+    public void extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        float partialTick = guiGraphics.partialTicks();
+    //?}
         // Disable the default background (panorama) - we render the parent screen's background manually
     }
 

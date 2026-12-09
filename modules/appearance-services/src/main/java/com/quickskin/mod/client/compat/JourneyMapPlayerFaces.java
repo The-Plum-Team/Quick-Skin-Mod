@@ -4,13 +4,14 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.quickskin.mod.client.services.PlayerAppearanceService;
 import com.quickskin.mod.platform.MinecraftCompat;
-import com.quickskin.mod.platform.MinecraftTextureUploads;
+import com.quickskin.mod.platform.QuickSkinTexture;
 import com.quickskin.mod.platform.QuickSkinInfo;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.AbstractTexture;
+//? if <26.4 {
 import net.minecraft.client.renderer.texture.DynamicTexture;
+//?}
 //? if <1.21.11 {
 import net.minecraft.resources.ResourceLocation;
 //?} else {
@@ -50,12 +51,14 @@ public final class JourneyMapPlayerFaces {
     private JourneyMapPlayerFaces() {
     }
 
+    //? if <26.4 {
     /** The face JourneyMap should draw for this player, or {@code null} to keep JourneyMap's own. */
     @Nullable
     public static DynamicTexture face(@Nullable UUID playerId) {
         Face face = currentFace(playerId);
-        return face != null ? face.texture : null;
+        return face != null ? face.texture.dynamicTexture() : null;
     }
+    //?}
 
     /** Where {@link #face} is registered, for JourneyMap paths that draw by texture id. */
     @Nullable
@@ -103,11 +106,11 @@ public final class JourneyMapPlayerFaces {
             return cached;
         }
         // A skin that has not finished loading yet keeps JourneyMap's own face until it has.
-        AbstractTexture skinTexture = Minecraft.getInstance().getTextureManager().getTexture(skin);
-        if (!(skinTexture instanceof DynamicTexture dynamicTexture) || dynamicTexture.getPixels() == null) {
+        NativeImage skinPixels = QuickSkinTexture.pixelsOf(skin);
+        if (skinPixels == null) {
             return null;
         }
-        Face face = createFace(playerId, skin, dynamicTexture.getPixels());
+        Face face = createFace(playerId, skin, skinPixels);
         if (face == null) {
             return null;
         }
@@ -131,7 +134,7 @@ public final class JourneyMapPlayerFaces {
                 MinecraftCompat.INSTANCE.setPixel(faceImage, x, y, pixels[y * FACE_SIZE + x]);
             }
         }
-        DynamicTexture texture = MinecraftTextureUploads.create(() -> "quickskin_journeymap_face", faceImage);
+        QuickSkinTexture texture = QuickSkinTexture.create(() -> "quickskin_journeymap_face", faceImage);
         String path = "journeymap_face/" + playerId.toString().toLowerCase(Locale.ROOT);
         //? if <1.21.11 {
             //? if <1.21 {
@@ -142,7 +145,7 @@ public final class JourneyMapPlayerFaces {
         //?} else {
         Identifier location = Identifier.fromNamespaceAndPath(QuickSkinInfo.MOD_ID, path);
         //?}
-        Minecraft.getInstance().getTextureManager().register(location, texture);
+        texture.register(location);
         return new Face(skin, texture, location);
     }
 
@@ -155,7 +158,7 @@ public final class JourneyMapPlayerFaces {
     }
 
     private static void release(Face face) {
-        Minecraft.getInstance().getTextureManager().release(face.location);
+        QuickSkinTexture.release(face.location);
     }
 
     /**
@@ -210,7 +213,7 @@ public final class JourneyMapPlayerFaces {
 
     private record Face(
             Object skin,
-            DynamicTexture texture,
+            QuickSkinTexture texture,
             //? if <1.21.11 {
             ResourceLocation location
             //?} else {

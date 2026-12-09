@@ -13,11 +13,10 @@ import com.quickskin.mod.networking.NetworkSecurity;
 import com.quickskin.mod.networking.TextureRequestCoordinator;
 import com.quickskin.mod.networking.TextureTransferLimits;
 import com.quickskin.mod.platform.PlatformHelper;
+import com.quickskin.mod.platform.QuickSkinTexture;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
-import com.quickskin.mod.platform.MinecraftTextureUploads;
 //? if <1.21.11 {
 import net.minecraft.resources.ResourceLocation;
 //?} else {
@@ -346,7 +345,7 @@ public class NetworkTextureCache {
         NativeImage nativeImage = null;
         BufferedImage earsImage = null;
         Boolean hasTransparency = null;
-        DynamicTexture dynamicTexture = null;
+        QuickSkinTexture dynamicTexture = null;
         //? if <1.21.11 {
         ResourceLocation location = null;
         //?} else {
@@ -365,7 +364,7 @@ public class NetworkTextureCache {
             }
 
             // Create dynamic texture
-            dynamicTexture = MinecraftTextureUploads.create(() -> "quickskin_network_" + hash, nativeImage);
+            dynamicTexture = QuickSkinTexture.create(() -> "quickskin_network_" + hash, nativeImage);
 
             // Register with texture manager
             //? if <1.21.11 {
@@ -381,7 +380,7 @@ public class NetworkTextureCache {
                     "network/" + textureType + "/" + hash
             );
 
-            Minecraft.getInstance().getTextureManager().register(location, dynamicTexture);
+            dynamicTexture.register(location);
             registered = true;
 
             // Parse Ears features from original unprocessed data (preserving alpha for Alfalfa)
@@ -413,7 +412,7 @@ public class NetworkTextureCache {
             if (!committed) {
                 if (registered && location != null) {
                     try {
-                        Minecraft.getInstance().getTextureManager().release(location);
+                        QuickSkinTexture.release(location);
                     } catch (RuntimeException cleanupError) {
                         LOGGER.debug("Unable to release failed network texture {}", location, cleanupError);
                     }
@@ -596,7 +595,7 @@ public class NetworkTextureCache {
         for (Identifier location : textureRegistry.values()) {
         //?}
             try {
-                Minecraft.getInstance().getTextureManager().release(location);
+                QuickSkinTexture.release(location);
             } catch (Exception e) {
                 LOGGER.debug("Unable to release network texture {}", location, e);
             }
@@ -727,7 +726,7 @@ public class NetworkTextureCache {
         if (oldLocation != null) {
             com.quickskin.mod.client.compat.EarsCompatIntegration.clearFeatures(oldLocation);
             try {
-                Minecraft.getInstance().getTextureManager().release(oldLocation);
+                QuickSkinTexture.release(oldLocation);
             } catch (RuntimeException error) {
                 LOGGER.debug("Unable to release reprocessed skin texture {}", oldLocation, error);
             }
@@ -789,7 +788,7 @@ public class NetworkTextureCache {
         if (location != null) {
             com.quickskin.mod.client.compat.EarsCompatIntegration.clearFeatures(location);
             try {
-                Minecraft.getInstance().getTextureManager().release(location);
+                QuickSkinTexture.release(location);
             } catch (Exception e) {
                 LOGGER.debug("Unable to release evicted network texture {}", location, e);
             }

@@ -431,6 +431,7 @@
         "asset-catalog",
         "configuration",
         "cpm-integration",
+        "minecraft-adapter",
         "platform-api"
       ],
       "runtime_only": [],
@@ -477,6 +478,7 @@
         "client-foundation",
         "client-textures",
         "configuration",
+        "content-core",
         "cpm-integration",
         "image-core",
         "minecraft-adapter",
@@ -496,6 +498,7 @@
       "implementation": [
         "client-foundation",
         "configuration",
+        "content-core",
         "minecraft-adapter",
         "platform-api"
       ],
@@ -559,6 +562,7 @@
         "appearance-data",
         "asset-catalog",
         "configuration",
+        "content-core",
         "image-core",
         "minecraft-adapter",
         "platform-api",
@@ -762,9 +766,11 @@
       "implementation": [
         "appearance-data",
         "asset-catalog",
+        "client-hooks",
         "configuration",
-        "preview-rendering",
-        "client-hooks"
+        "content-core",
+        "minecraft-adapter",
+        "preview-rendering"
       ],
       "runtime_only": [],
       "libraries": {}

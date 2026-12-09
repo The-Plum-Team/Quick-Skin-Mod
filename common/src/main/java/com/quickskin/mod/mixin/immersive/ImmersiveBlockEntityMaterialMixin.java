@@ -1,7 +1,7 @@
 package com.quickskin.mod.mixin.immersive;
 
 import org.spongepowered.asm.mixin.Mixin;
-//? if >=1.21.6 {
+//? if >=1.21.6 && <26.4 {
 import com.quickskin.mod.client.immersive.ModernAperture;
 import org.spongepowered.asm.mixin.injection.At;
 //? if <26.3 {
@@ -10,7 +10,11 @@ import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderPass;
 //?} else {
 import com.mojang.renderpearl.api.commands.RenderPass;
+//? if <26.4 {
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+//?} else {
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+//?}
 import net.minecraft.client.renderer.StagedVertexBuffer;
 import org.spongepowered.asm.mixin.injection.ModifyArgs;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
@@ -39,7 +43,7 @@ public abstract class ImmersiveBlockEntityMaterialMixin {
         pass.setPipeline(material);
         if (material != original) ModernAperture.bind(pass);
     }
-    //?} else if >=26.3 {
+    //?} else if >=26.3 && <26.4 {
     @ModifyArgs(method = "draw", at = @At(value = "INVOKE",
             target = "Lcom/mojang/blaze3d/systems/RenderSystem;getCompiledPipeline(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;"),
             require = 0, expect = 1, allow = 1)

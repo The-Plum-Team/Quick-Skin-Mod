@@ -1,12 +1,12 @@
 package com.quickskin.mod.client.gui.screen;
 
+import com.quickskin.mod.client.gui.GuiCompat;
 import com.quickskin.mod.client.gui.util.UiText;
 //? if <1.21.5 {
 import com.mojang.blaze3d.systems.RenderSystem;
 //?}
 import com.quickskin.mod.client.gui.util.DialogFrame;
 import com.quickskin.mod.client.gui.util.MenuGuiScale;
-import com.quickskin.mod.client.gui.GuiCompat;
 import com.quickskin.mod.client.gui.effect.BlurHandler;
 import com.quickskin.mod.client.gui.widget.ConfirmButton;
 import net.fabricmc.api.EnvType;
@@ -125,7 +125,14 @@ public class DeletionConfirmScreen extends Screen {
     //? if <26.1 {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
     //?} else {
+    //? if <26.4 {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    //?} else {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTicks = graphics.partialTicks();
+    //?}
     //?}
         // Render parent screen in background
         if (this.parent != null) {
@@ -170,7 +177,11 @@ public class DeletionConfirmScreen extends Screen {
         //? if <26.1 {
         super.render(graphics, mouseX, mouseY, partialTicks);
         //?} else {
+        //? if <26.4 {
         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+        //?} else {
+        super.extractRenderState(graphics);
+        //?}
         //?}
     }
 
@@ -312,7 +323,14 @@ public class DeletionConfirmScreen extends Screen {
     //? if >=26.1 {
 
     @Override
+    //? if <26.4 {
     public void extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    //?} else {
+    public void extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        float partialTick = guiGraphics.partialTicks();
+    //?}
         // Disable the default background (panorama) - we render the parent screen's background manually
     }
 

@@ -1,5 +1,6 @@
 package com.quickskin.mod.e2e.scenario;
 
+import com.quickskin.mod.client.gui.GuiCompat;
 import com.quickskin.mod.client.gui.panel.SkinListPanel;
 import com.quickskin.mod.client.gui.screen.DeletionConfirmScreen;
 import com.quickskin.mod.client.gui.screen.PlayerSkinMenuScreen;
@@ -695,7 +696,7 @@ final class CatalogSteps {
                                     + " as the only entry: " + describeEntries(list));
                         }
                         Object tile = FullScenario.screenField(screen, "importTile");
-                        if (!(tile instanceof Button importTile) || !importTile.visible) {
+                        if (!(tile instanceof Button importTile) || !GuiCompat.isVisible(importTile)) {
                             return Step.Result.fail("the skin column's import tile is not built");
                         }
                         // The tile closes the skin column, below the grid however few skins it holds.

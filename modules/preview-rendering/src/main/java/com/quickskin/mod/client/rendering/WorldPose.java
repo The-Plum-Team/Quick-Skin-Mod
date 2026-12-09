@@ -1,5 +1,6 @@
 package com.quickskin.mod.client.rendering;
 
+import com.quickskin.mod.common.util.Clamp;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.quickskin.mod.client.compat.CPMCompatIntegration;
@@ -447,7 +448,7 @@ public final class WorldPose {
         preview.advancePoseMoves(binding.nanos);
 
         // The body faces the camera's resting place, whatever way it stood, and spins with the move
-        float turn = Mth.wrapDegrees(binding.faceYaw - bodyYaw) * Mth.clamp(binding.facing, 0.0f, 1.0f)
+        float turn = Mth.wrapDegrees(binding.faceYaw - bodyYaw) * Clamp.clamp(binding.facing, 0.0f, 1.0f)
                 + swap.get(SkinSwapAnimation.Whole.TURN);
         rotate(poseStack, Axis.YP.rotationDegrees(turn));
 
@@ -881,7 +882,7 @@ public final class WorldPose {
             // The game's own lift of the cape (CapeLayer), without the parts that only raise it
             float lag = (float) (Mth.lerp(partialTick, player.yCloakO, player.yCloak)
                     - Mth.lerp(partialTick, player.yo, player.getY())) * 10.0f;
-            float lift = Mth.clamp(lag, -6.0f, 32.0f) + Mth.sin(Mth.lerp(partialTick, player.walkDistO, player.walkDist) * 6.0f)
+            float lift = Clamp.clamp(lag, -6.0f, 32.0f) + Mth.sin(Mth.lerp(partialTick, player.walkDistO, player.walkDist) * 6.0f)
                     * 32.0f * Mth.lerp(partialTick, player.oBob, player.bob);
             rest += Math.min(0.0f, lift);
         }
@@ -928,7 +929,7 @@ public final class WorldPose {
             // The game's own lift of the cape (CapeLayer), without the parts that only raise it
             float lag = (float) (Mth.lerp(partialTick, player.yCloakO, player.yCloak)
                     - Mth.lerp(partialTick, player.yo, player.getY())) * 10.0f;
-            float lift = Mth.clamp(lag, -6.0f, 32.0f) + Mth.sin(Mth.lerp(partialTick, player.walkDistO, player.walkDist) * 6.0f)
+            float lift = Clamp.clamp(lag, -6.0f, 32.0f) + Mth.sin(Mth.lerp(partialTick, player.walkDistO, player.walkDist) * 6.0f)
                     * 32.0f * Mth.lerp(partialTick, player.oBob, player.bob);
             rest += Math.min(0.0f, lift);
         }

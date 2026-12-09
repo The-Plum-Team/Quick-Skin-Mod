@@ -1,6 +1,6 @@
 package com.quickskin.mod.client.immersive;
 
-//? if >=1.21.6 {
+//? if >=1.21.6 && <26.4 {
 import com.mojang.blaze3d.systems.RenderSystem;
 //? if <26.3 {
 import com.mojang.blaze3d.buffers.GpuBuffer;
@@ -14,7 +14,11 @@ import com.mojang.blaze3d.pipeline.BindGroupLayout;
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.pipeline.BindGroupLayout;
+//? if <26.4 {
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+//?} else {
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+//?}
 import com.mojang.renderpearl.api.pipeline.ShaderType;
 import com.mojang.renderpearl.api.pipeline.UniformType;
 //?}
@@ -41,7 +45,7 @@ import java.util.Map;
 public final class ModernAperture {
     private ModernAperture() {}
 
-//? if >=1.21.6 {
+//? if >=1.21.6 && <26.4 {
     private static final Map<RenderPipeline, RenderPipeline> variants = new IdentityHashMap<>();
     private static final Map<RenderPipeline, RenderPipeline> blockMaterials = new IdentityHashMap<>();
     private static final int UNIFORM_BYTES = 96;

@@ -31,7 +31,14 @@ public class RotateButton extends Button {
         renderDefaultSprite(pGuiGraphics);
         Font pFont = net.minecraft.client.Minecraft.getInstance().font;
         //?} else {
+    //? if <26.4 {
     protected void extractContents(GuiGraphicsExtractor pGuiGraphics, int mouseX, int mouseY, float partialTick) {
+    //?} else {
+    protected void extractContents(GuiGraphicsExtractor pGuiGraphics) {
+        int mouseX = pGuiGraphics.mouseX();
+        int mouseY = pGuiGraphics.mouseY();
+        float partialTick = pGuiGraphics.partialTicks();
+    //?}
         extractDefaultSprite(pGuiGraphics);
         Font pFont = net.minecraft.client.Minecraft.getInstance().font;
         //?}

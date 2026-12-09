@@ -147,7 +147,14 @@ public class NicknameScreen extends Screen {
     //? if <26.1 {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
     //?} else {
+    //? if <26.4 {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    //?} else {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTicks = graphics.partialTicks();
+    //?}
     //?}
         if (this.parent != null) {
             BlurHandler.renderParent(this.parent, graphics, partialTicks);
@@ -180,7 +187,11 @@ public class NicknameScreen extends Screen {
         //? if <26.1 {
         super.render(graphics, mouseX, mouseY, partialTicks);
         //?} else {
+        //? if <26.4 {
         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+        //?} else {
+        super.extractRenderState(graphics);
+        //?}
         //?}
     }
 
@@ -253,7 +264,14 @@ public class NicknameScreen extends Screen {
     //? if >=26.1 {
 
     @Override
+    //? if <26.4 {
     public void extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    //?} else {
+    public void extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        float partialTick = guiGraphics.partialTicks();
+    //?}
         // Disable the default background (panorama) - we render the parent screen's background manually
     }
 

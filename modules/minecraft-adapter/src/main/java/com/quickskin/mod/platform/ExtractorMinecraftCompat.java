@@ -6,7 +6,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.model.player.PlayerModel;
+//? if <26.4 {
 import net.minecraft.client.renderer.RenderPipelines;
+//?} else {
+import net.minecraft.client.gui.GuiPipeline;
+//?}
 import net.minecraft.resources.Identifier;
 
 import java.lang.reflect.Field;
@@ -67,7 +71,11 @@ public final class ExtractorMinecraftCompat implements MinecraftCompat {
             int textureWidth,
             int textureHeight
     ) {
+        //? if <26.4 {
         graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, width, height, textureWidth, textureHeight);
+        //?} else {
+        graphics.blit(GuiPipeline.TEXTURED, texture, x, y, u, v, width, height, textureWidth, textureHeight);
+        //?}
     }
 
     @Override
@@ -85,10 +93,17 @@ public final class ExtractorMinecraftCompat implements MinecraftCompat {
             int textureWidth,
             int textureHeight
     ) {
+        //? if <26.4 {
         graphics.blit(
                 RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, width, height,
                 regionWidth, regionHeight, textureWidth, textureHeight
         );
+        //?} else {
+        graphics.blit(
+                GuiPipeline.TEXTURED, texture, x, y, u, v, width, height,
+                regionWidth, regionHeight, textureWidth, textureHeight
+        );
+        //?}
     }
 
     private static void initializeCloakField() {

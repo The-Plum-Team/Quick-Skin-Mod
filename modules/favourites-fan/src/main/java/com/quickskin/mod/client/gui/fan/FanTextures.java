@@ -2,12 +2,11 @@ package com.quickskin.mod.client.gui.fan;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import com.quickskin.mod.platform.MinecraftCompat;
-import com.quickskin.mod.platform.MinecraftTextureUploads;
 import com.quickskin.mod.platform.QuickSkinInfo;
+import com.quickskin.mod.platform.QuickSkinTexture;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 //? if <1.21.11 {
 import net.minecraft.resources.ResourceLocation;
 //?} else {
@@ -75,12 +74,12 @@ final class FanTextures {
 
     private static void release(String key) {
         var location = TEXTURES.remove(key);
-        if (location != null) Minecraft.getInstance().getTextureManager().release(location);
+        if (location != null) QuickSkinTexture.release(location);
     }
 
     static void reset() {
         for (var location : TEXTURES.values()) {
-            if (location != null) Minecraft.getInstance().getTextureManager().release(location);
+            if (location != null) QuickSkinTexture.release(location);
         }
         TEXTURES.clear();
         cardSize = "";
@@ -95,7 +94,7 @@ final class FanTextures {
         while (iterator.hasNext()) {
             var entry = iterator.next();
             if (!entry.getKey().equals("backdrop")) {
-                if (entry.getValue() != null) Minecraft.getInstance().getTextureManager().release(entry.getValue());
+                if (entry.getValue() != null) QuickSkinTexture.release(entry.getValue());
                 iterator.remove();
             }
         }
@@ -168,7 +167,7 @@ final class FanTextures {
         Identifier location;
     //?}
         NativeImage image = new NativeImage(width, height, true);
-        DynamicTexture texture = null;
+        QuickSkinTexture texture = null;
         try {
             for (int y = 0; y < height; y++) {
                 for (int x = 0; x < width; x++) {
@@ -178,7 +177,7 @@ final class FanTextures {
                     MinecraftCompat.INSTANCE.setPixel(image, x, y, abgr);
                 }
             }
-            texture = MinecraftTextureUploads.create(() -> "quickskin_fan_" + key, image);
+            texture = QuickSkinTexture.create(() -> "quickskin_fan_" + key, image);
             String path = "fan/" + key;
             //? if <1.21 {
             location = new ResourceLocation(QuickSkinInfo.MOD_ID, path);
@@ -187,7 +186,7 @@ final class FanTextures {
             //?} else {
             location = Identifier.fromNamespaceAndPath(QuickSkinInfo.MOD_ID, path);
             //?}
-            Minecraft.getInstance().getTextureManager().register(location, texture);
+            texture.register(location);
             return location;
         } catch (RuntimeException e) {
             QuickSkinInfo.LOGGER.debug("Unable to make the favourites fan's texture {}", key, e);

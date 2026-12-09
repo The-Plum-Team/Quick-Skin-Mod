@@ -16,7 +16,11 @@ import com.quickskin.mod.server.data.SkinPoolFolder;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+//? if <26.4 {
 import net.minecraft.commands.SharedSuggestionProvider;
+//?} else {
+import net.minecraft.commands.suggestions.SuggestionContext;
+//?}
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -61,21 +65,28 @@ public final class QuickSkinCommands {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher,
                                 CommandBuildContext context, Commands.CommandSelection selection) {
         dispatcher.register(Commands.literal("quickskin")
+                //? if <26.4 {
                 .requires(QuickSkinCommands::isAdmin)
+                //?} else {
+                // 26.4 accepts only its own permission checks here (any other predicate stops the
+                // server from loading); this one is the same permission level 2 as isAdmin
+                .requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
+                        net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
+                //?}
                 .then(nicknameCommands(false))
                 .then(skinCommands(false)
                         .then(Commands.literal("pool")
                                 .then(Commands.literal("list")
                                         .executes(c -> listPool(c.getSource())))
                                 .then(Commands.literal("add")
-                                        .then(Commands.argument("name", StringArgumentType.word())
+                                        .then(Commands.argument("name", word())
                                                 .then(Commands.argument("from", EntityArgument.player())
                                                         .executes(c -> addToPool(c.getSource(),
                                                                 StringArgumentType.getString(c, "name"),
                                                                 EntityArgument.getPlayer(c, "from"))))))
                                 .then(Commands.literal("remove")
-                                        .then(Commands.argument("skin", StringArgumentType.word())
-                                                .suggests(QuickSkinCommands::suggestPoolSkins)
+                                        .then(Commands.argument("skin", word())
+                                                .suggests(poolSkinSuggestions())
                                                 .executes(c -> removeFromPool(c.getSource(),
                                                         StringArgumentType.getString(c, "skin")))))
                                 .then(Commands.literal("reload")
@@ -93,7 +104,7 @@ public final class QuickSkinCommands {
         return Commands.literal("nickname")
                 .then(Commands.literal("set")
                         .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("nickname", StringArgumentType.greedyString())
+                                .then(Commands.argument("nickname", greedyString())
                                         .executes(c -> setNickname(source(c, silent),
                                                 EntityArgument.getPlayer(c, "player"),
                                                 StringArgumentType.getString(c, "nickname"), silent)))))
@@ -120,8 +131,8 @@ public final class QuickSkinCommands {
         return Commands.literal("skin")
                 .then(Commands.literal("set")
                         .then(Commands.argument("players", EntityArgument.players())
-                                .then(Commands.argument("skin", StringArgumentType.word())
-                                        .suggests(QuickSkinCommands::suggestPoolSkins)
+                                .then(Commands.argument("skin", word())
+                                        .suggests(poolSkinSuggestions())
                                         .executes(c -> setSkin(source(c, silent), players(c),
                                                 StringArgumentType.getString(c, "skin"))))))
                 .then(Commands.literal("copy")
@@ -145,6 +156,24 @@ public final class QuickSkinCommands {
      * The command's source; a silent one tells nobody what the command did, as vanilla runs a
      * function's commands. The result count still reaches a command block's comparator.
      */
+    // 26.4 accepts only Minecraft's own argument types (Fabric refuses a bare Brigadier one while
+    // the world loads); Minecraft's wrap the same Brigadier parsers, read with getString as before
+    private static com.mojang.brigadier.arguments.ArgumentType<String> word() {
+        //? if <26.4 {
+        return StringArgumentType.word();
+        //?} else {
+        return net.minecraft.commands.arguments.StringArgument.word();
+        //?}
+    }
+
+    private static com.mojang.brigadier.arguments.ArgumentType<String> greedyString() {
+        //? if <26.4 {
+        return StringArgumentType.greedyString();
+        //?} else {
+        return net.minecraft.commands.arguments.StringArgument.greedyString();
+        //?}
+    }
+
     private static CommandSourceStack source(CommandContext<CommandSourceStack> context, boolean silent) {
         return silent ? context.getSource().withSuppressedOutput() : context.getSource();
     }
@@ -287,11 +316,26 @@ public final class QuickSkinCommands {
 
     // ----- Skins -----
 
+    // 26.4 accepts only its own suggestion types; a server-only one is answered here as before
+    private static com.mojang.brigadier.suggestion.SuggestionProvider<CommandSourceStack> poolSkinSuggestions() {
+        //? if <26.4 {
+        return QuickSkinCommands::suggestPoolSkins;
+        //?} else {
+        net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion suggestion =
+                (server, context, builder) -> suggestPoolSkins(null, builder);
+        return suggestion.toBrigadier();
+        //?}
+    }
+
     private static CompletableFuture<Suggestions> suggestPoolSkins(
             CommandContext<CommandSourceStack> context, SuggestionsBuilder builder) {
         List<String> names = new ArrayList<>();
         for (PoolSkinEntry skin : ServerSkinAssignmentStore.getInstance().pool()) names.add(skin.name());
+        //? if <26.4 {
         return SharedSuggestionProvider.suggest(names, builder);
+        //?} else {
+        return SuggestionContext.suggest(names, builder);
+        //?}
     }
 
     private static int setSkin(CommandSourceStack source, Collection<ServerPlayer> players, String name) {
