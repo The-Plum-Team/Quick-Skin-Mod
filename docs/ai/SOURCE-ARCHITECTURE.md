@@ -240,7 +240,8 @@ Source-inspection policies resolve Java classes through `scripts/architecture/so
 and the module registry, including explicitly selected legacy replacements.
 
 Each shared-source release tag `mc<minecraft>-v<mod_version>` names exactly one matrix target.
-mod-base's shared release (`mod-base-release.yml`) publishes every target's tag from one tested
+mod-base's shared release (`mod-base-release.yml`) publishes every target's tag (or only those its
+`targets` input names) from one tested
 generation of `master`'s head, each GitHub Release holding only its target's lanes; the tag is
 created when its release is published. Complete build bundles remain non-publishable; target views
 retain the authoritative full matrix hash. See `docs/architecture/RELEASING-FROM-SHARED-SOURCE.md`.
