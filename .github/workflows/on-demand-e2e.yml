@@ -783,7 +783,7 @@ jobs:
       - name: Upload stable public evidence for this Minecraft target
         id: handoff
         if: steps.identity.outputs.publish == 'true'
-        uses: The-Plum-Team/mod-base/actions/prepare-evidence@be9487dddc34dba7e4457003dac13d77fefd6359 # v1.8.5
+        uses: The-Plum-Team/mod-base/actions/prepare-evidence@8ec04b9a80d1d14182828e8c22c5eb5dc9dab111 # v1.8.6
         with:
           e2e-root: e2e-out
           key: ${{ matrix.bundle_key }}
@@ -820,7 +820,7 @@ jobs:
     # default-branch Pages workflow, which re-authenticates every handoff from scratch.
     steps:
       - name: Dispatch the exact producer run to the protected Pages publisher
-        uses: The-Plum-Team/mod-base/actions/notify-pages@be9487dddc34dba7e4457003dac13d77fefd6359 # v1.8.5
+        uses: The-Plum-Team/mod-base/actions/notify-pages@8ec04b9a80d1d14182828e8c22c5eb5dc9dab111 # v1.8.6
         with:
           operation: deploy
           run-id: ${{ github.run_id }}

@@ -13,7 +13,8 @@ Release-matrix schema 3 keeps one immutable identity per target. The complete ar
 the non-publishable identity `build-v<mod_version>`; each matrix target is published as
 `mc<minecraft>-v<mod_version>` (`scripts/release/release_identity.py --target <minecraft>` derives
 it), one GitHub Release per target holding that target's Fabric and Forge or NeoForge JARs and its
-SBOM. One dispatch publishes every target of the version. Modrinth version numbers are
+SBOM. One dispatch publishes every target of the version, or only the targets its `targets` input
+names (see below). Modrinth version numbers are
 `<tag>-<loader>` (`mc1.21.10-v4.0.1-neoforge`), within Modrinth's 32 characters. See
 [the shared-source command guide](docs/architecture/RELEASING-FROM-SHARED-SOURCE.md) for local
 build and stage commands.
@@ -35,6 +36,11 @@ build and stage commands.
 
    The plan job authenticates the head's tested generation, derives every tag, file name and
    marketplace text, and seals the exact files. It holds no credential and publishes nothing.
+
+   When a version changes only some targets (a new Minecraft version), release only those: add
+   `-f targets="26.4"` (Minecraft versions separated by spaces or commas) to this rehearsal and to
+   the publication below. The other targets get no tag, release or marketplace file of that
+   version.
 
 ## Publish
 

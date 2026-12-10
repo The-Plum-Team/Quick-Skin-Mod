@@ -2084,7 +2084,7 @@ jobs:
       # upload-window contract (site/mod-base.json families[].producer.step).
       - name: Upload the mod-base family handoff
         id: handoff
-        uses: The-Plum-Team/mod-base/actions/publish-family@be9487dddc34dba7e4457003dac13d77fefd6359 # v1.8.5
+        uses: The-Plum-Team/mod-base/actions/publish-family@8ec04b9a80d1d14182828e8c22c5eb5dc9dab111 # v1.8.6
         with:
           family: mod-compatibility
           key: ${{ steps.collect.outputs.bundle_key }}
@@ -2105,7 +2105,7 @@ jobs:
     # family handoff by id and digest before any validation.
     steps:
       - name: Dispatch the exact family handoff to the protected Pages publisher
-        uses: The-Plum-Team/mod-base/actions/notify-pages@be9487dddc34dba7e4457003dac13d77fefd6359 # v1.8.5
+        uses: The-Plum-Team/mod-base/actions/notify-pages@8ec04b9a80d1d14182828e8c22c5eb5dc9dab111 # v1.8.6
         with:
           operation: family
           run-id: ${{ github.run_id }}

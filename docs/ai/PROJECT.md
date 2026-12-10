@@ -66,7 +66,8 @@ The matrix names `master` as the shared source branch. `scripts/release/release_
 derives a non-publishable `build-v<mod_version>` identity for the complete schema-3 bundle;
 `--target <minecraft>` derives that target's independent `mc<minecraft>-v<mod_version>` identity.
 mod-base's shared release (`mod-base-release.yml`, data in `scripts/ci/mod-base-release.json`)
-publishes every target's identity at once from the tested generation of the live `master` head,
+publishes every target's identity at once (or only the targets its `targets` input names) from the
+tested generation of the live `master` head,
 after one protected `release` environment approval; see `RELEASING.md`. Historical
 schema-2 snapshots retain their original branch/tag validation contract.
 
