@@ -655,8 +655,9 @@ Quick Skin's sources below own the scenarios, the adapter and the review semanti
   kit's own copy. It keeps response bytes isolated on stdout and retries only classified
   rate-limit, transport, and server failures with bounded run-skewed backoff; provenance and exact
   identity checks remain in each caller.
-- `scripts/ci/gradle_cache_policy.py` is the fail-closed writer policy for Gradle state. It permits
-  writes only from protected `master`; release branches and packaged E2E remain read-only.
+- `scripts/ci/gradle_cache_policy.py` controls native Gradle cache writes. The pinned kit owns
+  shared Build's protected target seeds, keyed by `seeds.gradle` in `scripts/ci/mod-base-build.json`.
+  Both write only from protected `master` ([writer policy](../../DEPENDENCY-SECURITY.md#actions-cache-writers)).
 - `scripts/ci/prune_actions_caches.py` owns bounded cache hygiene. It discovers branches, active
   runs, exact successful Build jobs, and caches from paginated GitHub APIs. It revalidates each
   immutable cache before deleting by exact ID. Absent-branch caches are disposable; on a live

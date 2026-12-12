@@ -258,6 +258,35 @@ class BuildConfigTests(unittest.TestCase):
         self.assertEqual(data["bundle"]["path"], "build/release")
         self.assertEqual(data["runtime"], {"system_profile": "xvfb-mesa"})
 
+    def test_gradle_seeds_follow_dependencies_and_target_across_source_changes(self) -> None:
+        from mod_base.build_ci.config import seed_key_files
+        from mod_base.build_ci.seeds import seed_key
+
+        config = config_document()
+        paths = ("gradle/repository-policy.gradle.kts", "gradle/verification-metadata.xml",
+                 "gradle/wrapper/gradle-wrapper.properties", adapter.INVENTORY_PATH)
+        self.assertEqual(seed_key_files(config, "gradle"), paths)
+        self.assertIsNone(seed_key_files(config, "runtime"))
+        targets = adapter.targets(native_mod())
+        with tempfile.TemporaryDirectory() as directory:
+            protected = Path(directory)
+            for relative in paths:
+                path = protected / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(git_bytes(ROOT / relative))
+            keys = [seed_key(protected, config, "gradle", target) for target in targets]
+            self.assertNotIn(None, keys)
+            self.assertEqual(len(set(keys)), len(targets))
+            (protected / "Feature.java").write_text("class Feature {}", encoding="utf-8")
+            self.assertEqual(seed_key(protected, config, "gradle", targets[0]), keys[0])
+            for relative in paths:
+                with self.subTest(changed=relative):
+                    path = protected / relative
+                    original = path.read_bytes()
+                    path.write_bytes(original + b"\n")
+                    self.assertNotEqual(seed_key(protected, config, "gradle", targets[0]), keys[0])
+                    path.write_bytes(original)
+
     def test_listed_hashes_are_the_files(self) -> None:
         stale = [item["path"] for item in config_document()["adapter"]["files"]
                  if hashlib.sha256(git_bytes(ROOT / item["path"])).hexdigest() != item["sha256"]]

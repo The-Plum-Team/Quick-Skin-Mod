@@ -13,6 +13,9 @@ on:
 
 permissions: {}
 
+# A reused bundle may come from the original PR. Enforce restore-only access for the entire job graph.
+cache-mode: read
+
 concurrency:
   group: mod-compatibility-${{ github.event.client_payload.target_sha || github.run_id }}-${{ github.event.client_payload.review_artifact_name }}
   cancel-in-progress: false
