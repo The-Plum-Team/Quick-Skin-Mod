@@ -1,6 +1,6 @@
 {
   "coverage_sha": "439bcd53d7cbb175552d752a3b1f63791a615674",
-  "observed_at": "2026-12-12T20:21:56Z",
+  "observed_at": "2026-12-12T23:58:58Z",
   "repository": "The-Plum-Team/Quick-Skin-Mod",
   "schema_version": 1,
   "targets": [
@@ -97,10 +97,10 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "success",
           "id": 49021668216,
           "sha": "439bcd53d7cbb175552d752a3b1f63791a615674",
-          "status": "queued",
+          "status": "completed",
           "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49021668216/attempts/1"
         },
         "jobs": [
@@ -247,10 +247,10 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "success",
           "id": 49021668216,
           "sha": "439bcd53d7cbb175552d752a3b1f63791a615674",
-          "status": "queued",
+          "status": "completed",
           "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49021668216/attempts/1"
         },
         "jobs": [
@@ -397,10 +397,10 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "success",
           "id": 49021668216,
           "sha": "439bcd53d7cbb175552d752a3b1f63791a615674",
-          "status": "queued",
+          "status": "completed",
           "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49021668216/attempts/1"
         },
         "jobs": [
@@ -547,10 +547,10 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "success",
           "id": 49021668216,
           "sha": "439bcd53d7cbb175552d752a3b1f63791a615674",
-          "status": "queued",
+          "status": "completed",
           "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49021668216/attempts/1"
         },
         "jobs": [
@@ -697,10 +697,10 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "success",
           "id": 49021668216,
           "sha": "439bcd53d7cbb175552d752a3b1f63791a615674",
-          "status": "queued",
+          "status": "completed",
           "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49021668216/attempts/1"
         },
         "jobs": [
@@ -847,10 +847,10 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "success",
           "id": 49021668216,
           "sha": "439bcd53d7cbb175552d752a3b1f63791a615674",
-          "status": "queued",
+          "status": "completed",
           "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49021668216/attempts/1"
         },
         "jobs": [
@@ -997,10 +997,10 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "success",
           "id": 49021668216,
           "sha": "439bcd53d7cbb175552d752a3b1f63791a615674",
-          "status": "queued",
+          "status": "completed",
           "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49021668216/attempts/1"
         },
         "jobs": [
@@ -1147,10 +1147,10 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "success",
           "id": 49021668216,
           "sha": "439bcd53d7cbb175552d752a3b1f63791a615674",
-          "status": "queued",
+          "status": "completed",
           "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49021668216/attempts/1"
         },
         "jobs": [
@@ -1297,10 +1297,10 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "success",
           "id": 49021668216,
           "sha": "439bcd53d7cbb175552d752a3b1f63791a615674",
-          "status": "queued",
+          "status": "completed",
           "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49021668216/attempts/1"
         },
         "jobs": [
@@ -1447,10 +1447,10 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "success",
           "id": 49021668216,
           "sha": "439bcd53d7cbb175552d752a3b1f63791a615674",
-          "status": "queued",
+          "status": "completed",
           "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49021668216/attempts/1"
         },
         "jobs": [
@@ -1597,10 +1597,10 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "success",
           "id": 49021668216,
           "sha": "439bcd53d7cbb175552d752a3b1f63791a615674",
-          "status": "queued",
+          "status": "completed",
           "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49021668216/attempts/1"
         },
         "jobs": [
@@ -1747,10 +1747,10 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "success",
           "id": 49021668216,
           "sha": "439bcd53d7cbb175552d752a3b1f63791a615674",
-          "status": "queued",
+          "status": "completed",
           "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49021668216/attempts/1"
         },
         "jobs": [
@@ -1897,10 +1897,10 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "success",
           "id": 49021668216,
           "sha": "439bcd53d7cbb175552d752a3b1f63791a615674",
-          "status": "queued",
+          "status": "completed",
           "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49021668216/attempts/1"
         },
         "jobs": [
@@ -2047,10 +2047,10 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "success",
           "id": 49021668216,
           "sha": "439bcd53d7cbb175552d752a3b1f63791a615674",
-          "status": "queued",
+          "status": "completed",
           "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49021668216/attempts/1"
         },
         "jobs": [
@@ -2197,10 +2197,10 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "success",
           "id": 49021668216,
           "sha": "439bcd53d7cbb175552d752a3b1f63791a615674",
-          "status": "queued",
+          "status": "completed",
           "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49021668216/attempts/1"
         },
         "jobs": [
@@ -2347,10 +2347,10 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "success",
           "id": 49021668216,
           "sha": "439bcd53d7cbb175552d752a3b1f63791a615674",
-          "status": "queued",
+          "status": "completed",
           "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49021668216/attempts/1"
         },
         "jobs": [
@@ -2497,10 +2497,10 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "success",
           "id": 49021668216,
           "sha": "439bcd53d7cbb175552d752a3b1f63791a615674",
-          "status": "queued",
+          "status": "completed",
           "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49021668216/attempts/1"
         },
         "jobs": [
@@ -2647,10 +2647,10 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "success",
           "id": 49021668216,
           "sha": "439bcd53d7cbb175552d752a3b1f63791a615674",
-          "status": "queued",
+          "status": "completed",
           "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49021668216/attempts/1"
         },
         "jobs": [
@@ -2797,10 +2797,10 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "success",
           "id": 49021668216,
           "sha": "439bcd53d7cbb175552d752a3b1f63791a615674",
-          "status": "queued",
+          "status": "completed",
           "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49021668216/attempts/1"
         },
         "jobs": [
@@ -2946,10 +2946,10 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "success",
           "id": 49021668216,
           "sha": "439bcd53d7cbb175552d752a3b1f63791a615674",
-          "status": "queued",
+          "status": "completed",
           "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49021668216/attempts/1"
         },
         "jobs": [
@@ -3088,10 +3088,10 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "success",
           "id": 49021668216,
           "sha": "439bcd53d7cbb175552d752a3b1f63791a615674",
-          "status": "queued",
+          "status": "completed",
           "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49021668216/attempts/1"
         },
         "jobs": [
