@@ -47,9 +47,11 @@ checksum change, never by relaxing the mode: see
   leaves the mirror out of both places, so every group resolves from its upstream repositories.
 - Google's mirror of Maven Central (`https://maven-central.storage-download.googleapis.com/maven2/`)
   follows every `mavenCentral()` declaration, in `settings.gradle.kts` and in every project, under
-  Central's content filter, so a transient 404 from Central to one runner falls through to the same
-  path there. Verification checksums name artifacts, not repositories: every file it serves is
-  checked exactly as one from Central, and it needs no metadata of its own.
+  Central's content filter. A 404 from Central falls through to the mirror. A 429 stops resolution
+  before that fallback, so the project repository policy excludes only
+  `org.openjdk.nashorn:nashorn-core:15.4` from direct Central requests. A cold NeoForge build
+  can fetch it from the team mirror or Google's mirror. Both its POM and JAR must still match
+  the reviewed SHA-256 values in `gradle/verification-metadata.xml`.
 - `gradle/verification-metadata.xml` verifies both artifacts and Maven/Gradle metadata with
   SHA-256. It covers settings and build plugins plus the resolvable common, test, Fabric, Forge,
   NeoForge, Minecraft, mappings, transform, runtime, native, and E2E classpaths of every target in

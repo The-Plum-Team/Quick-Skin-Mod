@@ -497,6 +497,25 @@ class DependencySecurityPolicyTest(unittest.TestCase):
                     notation.findall((ROOT / name).read_text(encoding="utf-8")), []
                 )
 
+    def test_cold_neoforge_build_routes_only_pinned_nashorn_away_from_direct_central(self) -> None:
+        policy = (ROOT / "gradle/repository-policy.gradle.kts").read_text(encoding="utf-8")
+        self.assertIn(
+            'if (repositoryHost == "repo.maven.apache.org") {\n'
+            '                excludeVersion("org.openjdk.nashorn", "nashorn-core", "15.4")\n'
+            '            }',
+            policy,
+        )
+        neoforge = (ROOT / "neoforge/build.gradle.kts").read_text(encoding="utf-8")
+        self.assertIn('maven("https://maven-central.storage-download.googleapis.com/maven2/")', neoforge)
+        root, ns = _verification_tree()
+        paths = root.findall(
+            ".//v:component[@group='org.openjdk.nashorn'][@name='nashorn-core'][@version='15.4']/v:artifact",
+            ns,
+        )
+        self.assertTrue({"nashorn-core-15.4.jar", "nashorn-core-15.4.pom"} <= {
+            item.attrib["name"] for item in paths if item.find("v:sha256", ns) is not None
+        })
+
     def test_maven_mirror_has_an_emergency_switch(self) -> None:
         mirror_url = 'maven("https://maven.quickskin.net/")'
         guard = 'if (plumMirrorSwitch != "false") {'

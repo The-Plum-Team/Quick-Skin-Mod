@@ -47,6 +47,11 @@ repositories.withType<MavenArtifactRepository>().configureEach {
         // Central's filter.
         repositoryHost == "repo.maven.apache.org" ||
             (repositoryHost == "maven-central.storage-download.googleapis.com" && url.path == "/maven2/") -> content {
+            // A 429 on the Nashorn POM stops Gradle before it reaches Google's Central mirror.
+            // On a cold NeoForge build let the mirror serve this verified version directly.
+            if (repositoryHost == "repo.maven.apache.org") {
+                excludeVersion("org.openjdk.nashorn", "nashorn-core", "15.4")
+            }
             excludeGroupByRegex("dev\\.architectury(\\..*)?")
             excludeGroupByRegex("net\\.fabricmc(\\..*)?")
             excludeGroupByRegex("com\\.mojang(\\..*)?")
