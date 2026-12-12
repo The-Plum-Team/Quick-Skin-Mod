@@ -56,6 +56,8 @@ public final class ClientFeatureBindings {
         // Name tags show the nicknames the connected server announced
         NicknameDisplay.bindClientNicknames(
                 com.quickskin.mod.common.data.PlayerNicknameRepository.getInstance()::nickname);
+        // A resource pack's player animations leave the immersive menu's poses alone
+        EntityModelFeaturesPoses.register();
         installed = true;
     }
 
