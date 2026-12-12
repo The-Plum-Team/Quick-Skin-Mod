@@ -299,6 +299,29 @@ public final class WorldPose {
         return !RemoteImmersivePoses.getInstance().isEmpty();
     }
 
+    /**
+     * Whether {@code entity} plays a pose now: the local player during the immersive view
+     * {@code session}, or another player the server says plays one, as {@link #bind} would bind
+     * their draw, but asking nothing of the draw and changing nothing. Another mod that animates
+     * the player's model itself asks this so it leaves the pose alone.
+     */
+    public static boolean playsAPose(int session, @Nullable Object entity) {
+        if (!(entity instanceof LivingEntity living)) {
+            return false;
+        }
+        Minecraft minecraft = Minecraft.getInstance();
+        if (living == minecraft.player) {
+            return playingPreview(session) != null && standsForAPose(living);
+        }
+        if (!(living instanceof Player) || minecraft.player == null || !posesOthers()) {
+            return false;
+        }
+        UUID playerId = living.getUUID();
+        return RemoteImmersivePoses.getInstance().pose(playerId, living.level()) != null
+                && !living.isInvisibleTo(minecraft.player) && standsForAPose(living)
+                && !CPMCompatIntegration.isWearingCpmModel(playerId);
+    }
+
     /** The session ended: other players' poses are forgotten. */
     public static void clearOthers() {
         REMOTE.clear();

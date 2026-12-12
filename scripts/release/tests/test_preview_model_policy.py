@@ -55,5 +55,34 @@ class PreviewModelPolicyTest(unittest.TestCase):
         self.assertIn('slimRoot.getChild("cloak")', self.renderer)
 
 
+class ImmersivePoseAnimationPolicyTest(unittest.TestCase):
+    """A pack's player animations sit out exactly the draws of a player who plays an immersive pose.
+
+    Entity Model Features animates the model after ``setupAnim``, over the menu's pose; its public
+    pause API keeps the pack's model and leaves the pose alone.
+    """
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.poses = strip_java_comments(
+            java_source("runtime/EntityModelFeaturesPoses.java", repository=ROOT).read_text(encoding="utf-8")
+        )
+        cls.bindings = strip_java_comments(
+            java_source("runtime/ClientFeatureBindings.java", repository=ROOT).read_text(encoding="utf-8")
+        )
+
+    def test_only_the_pause_condition_is_registered(self) -> None:
+        self.assertIn('"traben.entity_model_features.EMFAnimationApi"', self.poses)
+        self.assertIn('getMethod("registerPauseCondition", Function.class)', self.poses)
+        self.assertNotIn("registerVanillaModelCondition", self.poses)
+        self.assertNotIn("lockEntityToVanillaModel", self.poses)
+        # EMF is optional: no compile-time reference to it
+        self.assertNotIn("import traben", self.poses)
+
+    def test_the_condition_is_the_pose_itself(self) -> None:
+        self.assertIn("WorldPose.playsAPose(session, entity)", self.poses)
+        self.assertIn("EntityModelFeaturesPoses.register();", self.bindings)
+
+
 if __name__ == "__main__":
     unittest.main()

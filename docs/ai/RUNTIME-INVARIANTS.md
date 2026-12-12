@@ -588,6 +588,15 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   draw to the walk cycle, so two previews turned to different rotations in one frame, as the pause
   menu's and the HUD's are once one is rotated, made the walking player shake. The pack's
   animations stay on in these previews; never pause them or force the vanilla model there.
+- A player who plays an immersive pose is the one exception: Entity Model Features plays a pack's
+  animations right before the model is drawn, after `ImmersivePlayerModelMixin` set the menu's
+  pose, so with Fresh Animations' Player Extension the pose buttons changed nothing. Quick Skin
+  registers one condition with EMF's public pause API (`EntityModelFeaturesPoses`, by reflection
+  from `ClientFeatureBindings`, nothing when EMF or the method is absent), which pauses the pack's
+  animations, never its model, exactly while `WorldPose.playsAPose` holds for that entity: the
+  local player during the immersive view, or another player the server says plays a pose and this
+  client draws posed. It asks nothing of the draw going on and changes no state, and the pack
+  animates the player again as soon as the pose ends. Never force the vanilla model there.
 - From Minecraft 1.21.2 onward, the vanilla outer skin parts are children of their matching body
   parts. Preserve their baked local poses; copying the parent pose onto a child applies the pivot
   twice and detaches both the flat outer layers and the 3D Skin Layers geometry in offline previews.
