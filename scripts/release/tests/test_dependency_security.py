@@ -497,24 +497,55 @@ class DependencySecurityPolicyTest(unittest.TestCase):
                     notation.findall((ROOT / name).read_text(encoding="utf-8")), []
                 )
 
-    def test_cold_neoforge_build_routes_only_pinned_nashorn_away_from_direct_central(self) -> None:
+    def test_minecraft_projects_try_the_mirrors_before_direct_central(self) -> None:
         policy = (ROOT / "gradle/repository-policy.gradle.kts").read_text(encoding="utf-8")
-        self.assertIn(
-            'if (repositoryHost == "repo.maven.apache.org") {\n'
-            '                excludeVersion("org.openjdk.nashorn", "nashorn-core", "15.4")\n'
-            '            }',
-            policy,
+        start = policy.index('apply(from = rootProject.file("gradle/maven-mirror.gradle.kts"))')
+        guard = policy.index('if (repositories.findByName("PlumMavenMirror") != null) {', start)
+        order = policy[guard:policy.index("\n}", guard)]
+        # Plugins also register Central. Reorder all direct entries with their filters intact.
+        for required in (
+            'repositories.getByName("GoogleMavenCentralMirror")',
+            "repositories.withType<MavenArtifactRepository>().filter",
+            'it.url.host == "repo.maven.apache.org"',
+            "for (repository in listOf(googleMirror) + directCentral)",
+        ):
+            self.assertIn(required, order)
+        self.assertLess(
+            order.index("repositories.remove(repository)"),
+            order.index("repositories.add(repository)"),
         )
-        neoforge = (ROOT / "neoforge/build.gradle.kts").read_text(encoding="utf-8")
-        self.assertIn('maven("https://maven-central.storage-download.googleapis.com/maven2/")', neoforge)
+
+        apply_policy = 'apply(from = rootProject.file("gradle/repository-policy.gradle.kts"))'
+        for relative in (
+            "common/build.gradle.kts",
+            "fabric/build.gradle.kts",
+            "forge/build.gradle.kts",
+            "neoforge/build.gradle.kts",
+            "gradle/minecraft-module-framework.gradle.kts",
+        ):
+            with self.subTest(script=relative):
+                script = (ROOT / relative).read_text(encoding="utf-8")
+                mirror = script.index('name = "GoogleMavenCentralMirror"')
+                self.assertLess(mirror, script.index(apply_policy))
+
+    def test_dependencies_affected_by_cold_cache_rate_limits_have_reviewed_hashes(self) -> None:
         root, ns = _verification_tree()
-        paths = root.findall(
-            ".//v:component[@group='org.openjdk.nashorn'][@name='nashorn-core'][@version='15.4']/v:artifact",
-            ns,
-        )
-        self.assertTrue({"nashorn-core-15.4.jar", "nashorn-core-15.4.pom"} <= {
-            item.attrib["name"] for item in paths if item.find("v:sha256", ns) is not None
-        })
+        for group, module, version, metadata in (
+            ("org.openjdk.nashorn", "nashorn-core", "15.4", "pom"),
+            ("cpw.mods", "modlauncher", "11.0.2", "module"),
+            ("commons-io", "commons-io", "2.22.0", "pom"),
+        ):
+            for extension in ("jar", metadata):
+                artifact = f"{module}-{version}.{extension}"
+                with self.subTest(artifact=artifact):
+                    checksum = root.find(
+                        f".//v:component[@group='{group}'][@name='{module}'][@version='{version}']"
+                        f"/v:artifact[@name='{artifact}']/v:sha256",
+                        ns,
+                    )
+                    self.assertIsNotNone(checksum)
+                    assert checksum is not None
+                    self.assertRegex(checksum.get("value", ""), SHA256)
 
     def test_maven_mirror_has_an_emergency_switch(self) -> None:
         mirror_url = 'maven("https://maven.quickskin.net/")'

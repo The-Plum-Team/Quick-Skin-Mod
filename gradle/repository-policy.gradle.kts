@@ -47,11 +47,6 @@ repositories.withType<MavenArtifactRepository>().configureEach {
         // Central's filter.
         repositoryHost == "repo.maven.apache.org" ||
             (repositoryHost == "maven-central.storage-download.googleapis.com" && url.path == "/maven2/") -> content {
-            // A 429 on the Nashorn POM stops Gradle before it reaches Google's Central mirror.
-            // On a cold NeoForge build let the mirror serve this verified version directly.
-            if (repositoryHost == "repo.maven.apache.org") {
-                excludeVersion("org.openjdk.nashorn", "nashorn-core", "15.4")
-            }
             excludeGroupByRegex("dev\\.architectury(\\..*)?")
             excludeGroupByRegex("net\\.fabricmc(\\..*)?")
             excludeGroupByRegex("com\\.mojang(\\..*)?")
@@ -98,6 +93,20 @@ configurations.matching { it.name == "architecturyTransformerClasspath" }.config
 }
 
 apply(from = rootProject.file("gradle/maven-mirror.gradle.kts"))
+
+// A 429 stops Gradle before a fallback can run. When mirrors are enabled, keep the loader
+// repositories ahead of Google's mirror and direct Central last. Loom and Architectury add
+// Central entries of their own, so moving only the build script's entry would still hit it.
+if (repositories.findByName("PlumMavenMirror") != null) {
+    val googleMirror = repositories.getByName("GoogleMavenCentralMirror")
+    val directCentral = repositories.withType<MavenArtifactRepository>().filter {
+        it.url.host == "repo.maven.apache.org"
+    }
+    for (repository in listOf(googleMirror) + directCentral) {
+        repositories.remove(repository)
+        repositories.add(repository)
+    }
+}
 
 // Loom takes LWJGL from Maven Central alone: it declares a repository named MavenCentralLWJGL there
 // and makes it the only one that may serve org.lwjgl, which shuts the mirror out

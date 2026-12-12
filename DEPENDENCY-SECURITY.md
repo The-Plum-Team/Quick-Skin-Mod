@@ -46,12 +46,13 @@ checksum change, never by relaxing the mode: see
   `ORG_GRADLE_PROJECT_plum.mavenMirror=false` in the environment) is the emergency switch: it
   leaves the mirror out of both places, so every group resolves from its upstream repositories.
 - Google's mirror of Maven Central (`https://maven-central.storage-download.googleapis.com/maven2/`)
-  follows every `mavenCentral()` declaration, in `settings.gradle.kts` and in every project, under
-  Central's content filter. A 404 from Central falls through to the mirror. A 429 stops resolution
-  before that fallback, so the project repository policy excludes only
-  `org.openjdk.nashorn:nashorn-core:15.4` from direct Central requests. A cold NeoForge build
-  can fetch it from the team mirror or Google's mirror. Both its POM and JAR must still match
-  the reviewed SHA-256 values in `gradle/verification-metadata.xml`.
+  uses Central's content filter. A 404 allows Gradle to try the next repository. A 429 can stop
+  resolution before that fallback. When the team mirror is enabled, the shared Minecraft project
+  policy puts direct Central (including plugin-added entries) after the loader repositories
+  and Google's mirror. This lets NeoForge serve ModLauncher and Google serve Nashorn and Commons
+  IO, including when a second module requests the same library. With the team mirror disabled,
+  in settings and in standalone Java modules, Google's mirror still follows Central. Strict
+  SHA-256 verification applies on every route.
 - `gradle/verification-metadata.xml` verifies both artifacts and Maven/Gradle metadata with
   SHA-256. It covers settings and build plugins plus the resolvable common, test, Fabric, Forge,
   NeoForge, Minecraft, mappings, transform, runtime, native, and E2E classpaths of every target in
