@@ -46,10 +46,13 @@ checksum change, never by relaxing the mode: see
   `ORG_GRADLE_PROJECT_plum.mavenMirror=false` in the environment) is the emergency switch: it
   leaves the mirror out of both places, so every group resolves from its upstream repositories.
 - Google's mirror of Maven Central (`https://maven-central.storage-download.googleapis.com/maven2/`)
-  follows every `mavenCentral()` declaration, in `settings.gradle.kts` and in every project, under
-  Central's content filter, so a transient 404 from Central to one runner falls through to the same
-  path there. Verification checksums name artifacts, not repositories: every file it serves is
-  checked exactly as one from Central, and it needs no metadata of its own.
+  uses Central's content filter. A 404 allows Gradle to try the next repository. A 429 can stop
+  resolution before that fallback. When the team mirror is enabled, the shared Minecraft project
+  policy puts direct Central (including plugin-added entries) after the loader repositories
+  and Google's mirror. This lets NeoForge serve ModLauncher and Google serve Nashorn and Commons
+  IO, including when a second module requests the same library. With the team mirror disabled,
+  in settings and in standalone Java modules, Google's mirror still follows Central. Strict
+  SHA-256 verification applies on every route.
 - `gradle/verification-metadata.xml` verifies both artifacts and Maven/Gradle metadata with
   SHA-256. It covers settings and build plugins plus the resolvable common, test, Fabric, Forge,
   NeoForge, Minecraft, mappings, transform, runtime, native, and E2E classpaths of every target in
@@ -90,21 +93,35 @@ Keeping every save out of such a job stops the workflow from writing; only runni
 separate unprivileged account, as the mod-base kit's fenced Build does, would take the capability
 away from them.
 
-- Gradle home is written only by the native Build's target jobs (`build-matrix.yml`, called by
+- Shared Build enables `seeds.gradle` in `scripts/ci/mod-base-build.json`. The pinned kit's
+  `build.yml` runs for `mod-base-build.yml` and for the protected rebuild in
+  `mod-base-packaged-e2e.yml`. A target restores only its exact `mb-seed-v1-gradle-…` key.
+  The kit derives it from the protected repository policy, verification metadata, wrapper
+  properties and release matrix, plus the target, runner and seed format. Feature edits and
+  mod version bumps alone keep the key. A miss falls back to a clean Gradle home.
+  Only a successful protected `master` push or dispatch target with a miss can save, after
+  upload and worker lockdown. The kit copies only `caches/` and `wrapper/` from the worker's
+  private Gradle home. A PR can read a private copy and never exports one. Keep strict
+  verification enabled and recheck [the kit's writer requirements](https://github.com/The-Plum-Team/mod-base/blob/v1.8.6/docs/OPERATIONS.md#protected-seeds)
+  when changing workflows. The optional-mod workflow enforces read-only cache access and the
+  historical port workflows disable cache access at the service.
+- The separate native Gradle home is written by the native Build's target jobs (`build-matrix.yml`, called by
   `build-gate.yml` with `cache-writer: true`), and `scripts/ci/gradle_cache_policy.py` admits only
   a `push` or `workflow_dispatch` on protected `master`. Those jobs check out `github.sha`, compile
   it from source and launch nothing downloaded. Every other context restores read-only: pull
   requests (whose writes GitHub would scope to the pull request's own ref anyway), release
   branches and Packaged E2E's own compile, which does not pass `cache-writer`. The shared release
   compiles nothing.
-- The installed Forge/NeoForge server (`runtime-store-v1|…`) is the other written family. The
+- The installed Forge/NeoForge server (`runtime-store-v1|…`) keeps its own writer policy. The
   packaged-runtime action saves it only when its job passes `runtime-store-writer: "true"` and
   `scripts/ci/runtime_store_cache_policy.py` approves the run: a `workflow_dispatch` on protected
   `master`. Packaged E2E is the declared writer; it launches a bundle its own run built from
   `master` (a `master` dispatch of Packaged E2E takes the push Build of the same SHA, never a pull
   request's). The optional-mod wave is a `repository_dispatch` that launches
   the original pull request's JARs whenever the merge reused that pull request, so it restores
-  read-only.
+  read-only. Shared `seeds.runtime` stays off. Its lane export also permits pushes and copies the
+  whole Gradle cache roots, while [ADR 0008](docs/architecture/decisions/0008-transport-the-installed-loader-server-between-jobs.md)
+  limits runtime transport to immutable server data under the exact recipe digest.
 - `scripts/ci/tests/test_workflow_security.py` holds every workflow to this rule: the set of jobs
   that can save a cache equals its reviewed list of trusted writers, and no job that launches a
   downloaded bundle or checks out a ref other than `github.sha` can save one.

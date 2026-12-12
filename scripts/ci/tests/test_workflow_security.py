@@ -101,6 +101,12 @@ def upload_artifact_steps() -> list[tuple[str, str, str]]:
 # every later run of the repository, so a job that launches bytes built anywhere else (a pull
 # request's JARs, a candidate checkout, another run's artifact) must restore read-only.
 TRUSTED_CACHE_WRITERS = {
+    ("mod-base-build.yml", "shared"): (
+        "the pinned Build exports a Gradle seed only after a protected target build"
+    ),
+    ("mod-base-packaged-e2e.yml", "rebuild"): (
+        "the same protected Build when a push or dispatch has no existing Build"
+    ),
     ("on-demand-e2e.yml", "e2e"): (
         "a master dispatch launches the bundle of this exact SHA's push Build or of its own compile"
     ),
@@ -154,6 +160,12 @@ def cache_save_reasons(
     """
 
     reasons = [action for action in CACHE_SAVING_ACTIONS if f"uses: {action}" in block]
+    # Managed workflows live in the pinned kit, outside the local workflow_call traversal below.
+    for callee, kind in (("build", "gradle"), ("packaged-e2e", "runtime")):
+        if f"uses: The-Plum-Team/mod-base/.github/workflows/{callee}.yml@" in block:
+            config = json.loads((ROOT / "scripts/ci/mod-base-build.json").read_text(encoding="utf-8"))
+            if kind in config.get("seeds", {}):
+                reasons.append(f"mod-base {kind} seed")
     if "gradle/actions/setup-gradle@" in block and not re.search(
         r"(?m)^\s+cache-(?:disabled|read-only): true$", block
     ):
@@ -551,6 +563,31 @@ class WorkflowSecurityTest(unittest.TestCase):
                     # A job that executes downloaded or unprotected bytes holds the job's cache
                     # scope; it must never save into it.
                     self.assertFalse(foreign and saves, (foreign, saves))
+
+    def test_default_branch_jobs_with_candidate_code_have_no_cache_write_override(self) -> None:
+        for path in workflow_paths():
+            text = path.read_text(encoding="utf-8")
+            with self.subTest(workflow=path.name):
+                # No explicit override of GitHub's read-only default for pull_request_target.
+                for mode in re.findall(r"(?m)^[ \t]*cache-mode:[ \t]*([^#\n]+)", text):
+                    self.assertIn(mode.strip(), ("none", "read"))
+        for name, mode in (("mod-compatibility-e2e.yml", "read"),
+                           ("handle-version-port-result.yml", "none"),
+                           ("sync-version-branches.yml", "none")):
+            self.assertRegex((WORKFLOWS / name).read_text(encoding="utf-8"), rf"(?m)^cache-mode: {mode}$")
+
+    def test_only_the_guarded_build_callers_can_request_a_gradle_seed(self) -> None:
+        # The kit owns the export guard. Our callers must identify a PR or rule it out entirely.
+        for name, job in (("mod-base-build.yml", "shared"), ("mod-base-packaged-e2e.yml", "rebuild")):
+            text = (WORKFLOWS / name).read_text(encoding="utf-8")
+            self.assertEqual(workflow_triggers(text), {"push", "workflow_dispatch", "pull_request_target"})
+            block = job_block(name, job)
+            self.assertEqual(cache_save_reasons(block), ["mod-base gradle seed"])
+            self.assertIn("kit-sha: ${{ needs.guard.outputs.kit-sha }}", block)
+            if job == "shared":
+                self.assertIn("pr-number: ${{ format('{0}', github.event.pull_request.number) }}", block)
+            else:
+                self.assertIn("github.event_name != 'pull_request_target'", block)
 
     def test_trusted_cache_writers_launch_only_their_own_master_built_bundle(self) -> None:
         if str(ROOT / "scripts" / "ci") not in sys.path:

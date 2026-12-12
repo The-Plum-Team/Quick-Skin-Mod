@@ -25,6 +25,9 @@ permissions:
   contents: read
   pull-requests: read
 
+# A historical port may execute candidate code on the default branch's cache scope.
+cache-mode: none
+
 concurrency:
   group: sync-version-branches
   cancel-in-progress: false

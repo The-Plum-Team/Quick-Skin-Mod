@@ -96,6 +96,24 @@
     "path": "e2e/scenario-contract.json"
   },
   "schema_version": 1,
+  "seeds": {
+    "gradle": {
+      "key_files": [
+        {
+          "path": "gradle/repository-policy.gradle.kts"
+        },
+        {
+          "path": "gradle/verification-metadata.xml"
+        },
+        {
+          "path": "gradle/wrapper/gradle-wrapper.properties"
+        },
+        {
+          "path": "release/release-matrix.json"
+        }
+      ]
+    }
+  },
   "timeouts": {
     "policy_seconds": 2700,
     "runtime_seconds": 5400,

@@ -167,6 +167,13 @@ deltas.
   variables. Add a cache save only to a job in the reviewed writer list of
   `scripts/ci/tests/test_workflow_security.py`, never to a `repository_dispatch` job such as the
   optional-mod wave.
+- Shared Build restores the protected `seeds.gradle` of `scripts/ci/mod-base-build.json` per target.
+  Keep ordinary source files out of the key. Before changing writers or enabling another seed,
+  recheck the [writer policy](../../DEPENDENCY-SECURITY.md#actions-cache-writers) and the pinned
+  kit's `docs/OPERATIONS.md` section on protected seeds. A config PR still runs under the old
+  policy. Check the first protected Build after merge for exports and the next PR for exact hits
+  with export and save skipped. Removing `seeds` disables the feature and is required before
+  rolling back below mod-base v1.2.0.
 - Historical schema-2 port/anchor certificates remain available only for historical recovery;
   schema 3 retires automatic version ports. Never reuse a partial feature proof as either a
   complete shared baseline or a historical full-anchor certificate.

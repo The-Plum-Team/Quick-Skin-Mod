@@ -161,11 +161,11 @@ the repository.
   workflows remain protective.
   Without a proven successful replacement it preserves the whole family. It discovers live
   branches directly and must never infer a supported-version inventory.
-- Build gate owns Gradle cache writes, and only a trusted push or manual Build run on protected
-  `master` may write. Release branches restore their last known branch cache read-only; pull
-  requests, ephemeral branches and Packaged E2E are also read-only, and the shared release builds
-  nothing. This bounds immutable generations without making the release-branch inventory another
-  cache-policy input.
+- Only Build target jobs on a trusted push or dispatch on protected `master` write Gradle caches.
+  Shared Build (including a protected rebuild requested by shared Packaged E2E) uses exact
+  per-target seeds. Native Build uses `setup-gradle` separately. Release branches, pull requests,
+  runtime lanes and native Packaged E2E compilation read Gradle caches only. The shared release
+  builds nothing.
 - Only a job that builds and runs exclusively protected-`master` code may write an Actions cache
   ([dependency security](../../DEPENDENCY-SECURITY.md#actions-cache-writers)).
 - Packaged runtime owns the second cache family, the installed Forge/NeoForge server, keyed by its

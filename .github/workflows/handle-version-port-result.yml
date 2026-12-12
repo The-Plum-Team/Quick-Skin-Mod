@@ -11,6 +11,9 @@ on:
 permissions:
   contents: read
 
+# A historical port may execute candidate code on the default branch's cache scope.
+cache-mode: none
+
 concurrency:
   group: version-port-result-${{ github.event.client_payload.head_branch }}
   cancel-in-progress: false
