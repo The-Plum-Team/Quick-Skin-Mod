@@ -118,14 +118,17 @@ your fork, and do not run Gradle concurrently in multiple worktrees.
 ## 3. Give an AI enough context
 
 Coding agents should discover `AGENTS.md` automatically, but import behavior differs between tools.
-Make the requirement explicit. A good starter prompt is:
+For Codex, Claude and other assistants, start with
+[Fast feedback for bug fixes](docs/ai/WORKFLOW.md#fast-feedback-for-bug-fixes).
+If imports are not expanded automatically, make the requirement explicit in the starter prompt.
 
 ```text
 Open AGENTS.md and read every @-imported Markdown file completely, then read CONTRIBUTING.md and
 the focused documentation relevant to this task. Inspect git status, the active release matrix,
 canonical sources, and every active overlay before editing. Explain the intended
 branch/version/loader scope, make the smallest coherent change, preserve unrelated work, do not
-edit generated output, and run proportional checks. Do not commit, push, open a PR, weaken tests,
+edit generated output, and run proportional checks. For bugs, follow the fast feedback section
+of docs/ai/WORKFLOW.md and my reporting preference. Do not commit, push, open a PR, weaken tests,
 or change the support matrix unless I ask. If another release branch must be inspected or edited,
 use a separate ephemeral worktree and never repurpose an existing checkout.
 

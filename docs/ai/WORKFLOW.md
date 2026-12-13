@@ -2,6 +2,59 @@
 
 This file is part of the repository-wide instruction set imported by `AGENTS.md`.
 
+## Fast feedback for bug fixes
+
+Aim for a first useful result in **3–5 minutes** when the environment is ready. This is a
+target, never a reason to skip checks.
+
+1. **Reproduce the failure.** Record the revision, Minecraft version, loader, settings
+   and expected result. Try the failing action on the unchanged build. Vary one condition for
+   a control. Repeat both on the fix with the same inputs. Add a regression test where practical.
+2. **Choose by impact.** Start with the reported combination and the smallest test that can
+   catch the bug. Check [the matrix](../../release/release-matrix.json), active overlays and
+   [module dependencies, consumers and bindings](../../architecture/modules.json). Cover each
+   distinct affected path with a representative version and loader. Widen coverage across API
+   boundaries and shared changes. Unknown impact, selection policy changes or missing baseline
+   evidence require the full profile.
+3. **Iterate locally.** Repeat the focused check after edits. Overlap independent work such as
+   log inspection and test setup when resources allow. Isolate writable workspaces, game
+   profiles, displays and ports. Keep Gradle serial on each machine, even across checkouts.
+   Run targets in parallel only on isolated CI runners. Avoid repeating full CI on every edit.
+4. **Report the functional result as soon as it is known**, before full CI finishes. Give
+   elapsed time, before/after evidence, control, tested combinations and gaps. If blocked,
+   explain what remains unverified. Link pending checks separately. If the user wants only
+   the final result, save this evidence for that reply. Continue verification either way.
+5. **Follow the [verification rules](#verification).** For an authorised PR, a draft defers
+   full CI while iterating. Mark it ready for review when appropriate. Verify all required checks
+   on the exact head, including `Build and verify` and `Packaged E2E gate`, before merging. Run
+   the required release checks before publishing. Report local success, CI, merge and release
+   separately. Merge or publish only when explicitly asked.
+
+### Example with armour and shaders
+
+In a test world with armour hiding enabled, equip a full set and open the immersive skin
+menu. With shaders active, click a piece on the character, hover over the item at the feet
+and click it. Check that the piece disappears, previews on hover and returns while the
+other slots stay unchanged. Repeat with the pack off. Include slow frames if timing matters.
+A projection test alone cannot verify these clicks.
+
+From the repository root, choose the relevant command. These examples use Fabric 1.21.1.
+On Windows use `.\gradlew.bat` in place of `./gradlew`.
+
+```bash
+# Check the projection math.
+./gradlew --no-daemon --no-parallel --dependency-verification=strict -PquickskinTarget=1.21.1 :preview-rendering:1.21.1:test --tests '*PreviewEquipmentProjectionTest'
+# Build the matching production jar for the in-game check.
+./gradlew --no-daemon --no-parallel --dependency-verification=strict -PquickskinTarget=1.21.1 :fabric:1.21.1:remapJar
+# Preview runtime coverage for one changed path.
+python e2e/selection.py --changed-path modules/preview-rendering/src/main/java/com/quickskin/mod/client/rendering/WorldArmor.java --output build/armour-selection.json
+```
+
+Adapt the target, test filter and matrix `gradle_task` to the bug. Supply every changed path
+with repeated `--changed-path` flags. Respect a `full` result. This local preview plans coverage
+from the paths you supply. It neither runs the game nor authorises narrower CI.
+See [local packaged testing](../../e2e/README.md#local-setup) for prerequisites and execution.
+
 ## Editing workflow
 
 The generic editing, worktree, commit, pull-request, workflow-security and AI-credential rules live
