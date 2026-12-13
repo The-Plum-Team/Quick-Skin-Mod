@@ -385,6 +385,8 @@ safe AI prompting, source ownership, tests, commits, updates, and the pull-reque
 
 Bug reports and feature ideas are just as useful, so open an issue if something is broken. Coding
 agents begin at [AGENTS.md](AGENTS.md), the import-only manifest for the focused AI instructions.
+For a bug fix, [test the failing action and a control first](docs/ai/WORKFLOW.md#fast-feedback-for-bug-fixes)
+and share the result before full CI finishes unless the user wants only a final reply.
 
 ## License
 
