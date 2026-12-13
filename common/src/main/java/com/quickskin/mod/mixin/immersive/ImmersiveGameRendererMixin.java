@@ -49,6 +49,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.quickskin.mod.client.immersive.ImmersiveSurface;
     //?}
 //?}
+import com.quickskin.mod.client.rendering.WorldArmor;
 import net.minecraft.client.renderer.GameRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 
@@ -78,6 +79,7 @@ public abstract class ImmersiveGameRendererMixin {
                                                CallbackInfo callback) {
         // The game took this time at the start of the frame, before its ticks: the view goes by it
         ImmersiveMode.beginFrame(partialTick, nanoTime);
+        WorldArmor.beginFrame();
         // The floating screen moves under a still mouse while the camera travels
         ImmersiveMouseAccessor mouse = (ImmersiveMouseAccessor) Minecraft.getInstance().mouseHandler;
         double[] cursor = ImmersiveMode.cursor(mouse.quickskin$activeButton() != -1);
@@ -101,6 +103,7 @@ public abstract class ImmersiveGameRendererMixin {
         // The frame's start time was taken before the ticks (ImmersiveMinecraftMixin); the partial
         // tick is the one the camera is placed with (renderLevel asks for it the same way)
         ImmersiveMode.beginFrame(deltaTracker.getGameTimeDeltaPartialTick(true));
+        WorldArmor.beginFrame();
         // The floating screen moves under a still mouse while the camera travels
         ImmersiveMouseAccessor mouse = (ImmersiveMouseAccessor) Minecraft.getInstance().mouseHandler;
         double[] cursor = ImmersiveMode.cursor(mouse.quickskin$activeButton() != -1);
@@ -125,6 +128,7 @@ public abstract class ImmersiveGameRendererMixin {
         // The frame's start time was taken before the ticks (ImmersiveMinecraftMixin); the partial
         // tick is the one the camera is placed with (renderLevel asks for it the same way)
         ImmersiveMode.beginFrame(deltaTracker.getGameTimeDeltaPartialTick(true));
+        WorldArmor.beginFrame();
         // The floating screen moves under a still mouse while the camera travels
         ImmersiveMouseAccessor mouse = (ImmersiveMouseAccessor) Minecraft.getInstance().mouseHandler;
         double[] cursor = ImmersiveMode.cursor(mouse.quickskin$activeButton() != -1);
@@ -148,6 +152,7 @@ public abstract class ImmersiveGameRendererMixin {
         ImmersiveSurface.frameStarts(((ImmersiveGameRendererAccessor) (Object) this).quickskin$guiRenderState());
         // The view goes by the time ImmersiveMinecraftMixin took at the start of the frame
         ImmersiveMode.beginFrame(deltaTracker.getGameTimeDeltaPartialTick(true));
+        WorldArmor.beginFrame();
         // The floating screen moves under a still mouse while the camera travels
         ImmersiveMouseAccessor mouse = (ImmersiveMouseAccessor) Minecraft.getInstance().mouseHandler;
         double[] cursor = ImmersiveMode.cursor(mouse.quickskin$activeButton() != -1);
@@ -172,6 +177,7 @@ public abstract class ImmersiveGameRendererMixin {
         ImmersiveSurface.newFrame(((ImmersiveGameRendererAccessor) this).quickskin$guiRenderState());
         // The view goes by the time the frame started, which ImmersiveMinecraftMixin took before the ticks
         ImmersiveMode.beginFrame(deltaTracker.getGameTimeDeltaPartialTick(true));
+        WorldArmor.beginFrame();
         // The floating screen moves under a still mouse while the camera travels
         ImmersiveMouseAccessor mouse = (ImmersiveMouseAccessor) Minecraft.getInstance().mouseHandler;
         double[] cursor = ImmersiveMode.cursor(mouse.quickskin$activeButton() != null);
@@ -208,6 +214,7 @@ public abstract class ImmersiveGameRendererMixin {
     @Unique
     private static void quickskin$beginFrame(DeltaTracker deltaTracker) {
         ImmersiveMode.beginFrame(deltaTracker.getGameTimeDeltaPartialTick(true));
+        WorldArmor.beginFrame();
         // The floating screen moves under a still mouse while the camera travels
         ImmersiveMouseAccessor mouse = (ImmersiveMouseAccessor) Minecraft.getInstance().mouseHandler;
         double[] cursor = ImmersiveMode.cursor(mouse.quickskin$activeButton() != null);

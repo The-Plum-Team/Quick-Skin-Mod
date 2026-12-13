@@ -270,11 +270,11 @@ Mojang skins, a CPM model stays the look of whoever wears one, and capes are not
 
 In a world, the skin menu's and the pause menu's model wear what you wear and hold: armour,
 elytra, a worn head, the items in your hands and the accessories of Curios, Trinkets or
-Accessories, such as Artifacts' gloves. Hovering a piece of armour on the skin menu's
-model turns it into a see-through ghost, so you see your skin as hiding it would show it (a hidden
-piece appears as the same ghost), as long as nothing stands in front of it, as your chest does of an
-elytra; click it to hide it from everyone, and click it again to show it. Each piece (helmet,
-chestplate or elytra, leggings and boots) hides on its own, and the choice is kept per account.
+Accessories, such as Artifacts' gloves. In the skin menu, point at a visible piece on your
+character to highlight it. Click it to hide it from everyone. The hidden piece appears as an
+item at your feet in the menu. Hover over the item to see a translucent preview on your character,
+then click the item to show the piece again. You can hide the helmet, chestplate or elytra,
+leggings and boots independently. Quick Skin remembers your choices per account.
 On Minecraft versions before 1.21.2 a Curios accessory works the same way: clicking it flips Curios' own
 visibility toggle, the eye in its inventory. A hidden piece is still worn and protects as usual: the server leaves it out of the
 equipment it sends other players, so nobody sees it, players without Quick Skin included, and you

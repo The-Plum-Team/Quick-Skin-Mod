@@ -287,7 +287,7 @@ public abstract class ImmersiveWorldViewMixin {
             index = 5, require = 0, expect = 1, allow = 1)
     private Matrix4f quickskin$worldProjection(Matrix4f projection) {
         com.quickskin.mod.client.immersive.ModernAperture.prepare(projection, null);
-        if (ImmersiveMode.running()) {
+        if (ImmersiveMode.tracksArmor()) {
             WorldArmor.worldProjection(projection);
         }
         return projection;
@@ -350,7 +350,7 @@ public abstract class ImmersiveWorldViewMixin {
                                                  Matrix4f projection, Matrix4f culling, GpuBufferSlice fog,
                                                  Vector4f fogColor, boolean skyFog) {
         com.quickskin.mod.client.immersive.ModernAperture.prepare(projection, view);
-        if (ImmersiveMode.posesPlayer()) {
+        if (ImmersiveMode.tracksArmor()) {
             WorldArmor.levelMatrices(view, projection);
         }
         return projection;
@@ -426,7 +426,7 @@ public abstract class ImmersiveWorldViewMixin {
         //? if <26.4 {
         com.quickskin.mod.client.immersive.ModernAperture.prepare(projection, null);
         //?}
-        if (ImmersiveMode.posesPlayer()) {
+        if (ImmersiveMode.tracksArmor()) {
             WorldArmor.levelProjection(projection);
         }
         return projection;

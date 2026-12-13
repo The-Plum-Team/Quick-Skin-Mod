@@ -53,7 +53,7 @@ public abstract class ImmersiveArmorPlayerMixin {
     private void quickskin$keepArmourBeforeHooks(AbstractClientPlayer player, float entityYaw, float partialTick,
                                                  PoseStack poseStack, MultiBufferSource buffers, int packedLight,
                                                  CallbackInfo callback) {
-        WorldArmor.beforePlayer(ImmersiveMode.posesPlayer() && ImmersiveMode.active(), player);
+        WorldArmor.beforePlayer(ImmersiveMode.tracksArmor(), player);
     }
 //?} else if <1.21.2 {
     @Inject(method = "render(Lnet/minecraft/client/player/AbstractClientPlayer;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
@@ -61,7 +61,7 @@ public abstract class ImmersiveArmorPlayerMixin {
     private void quickskin$keepArmourBeforeHooks(AbstractClientPlayer player, float entityYaw, float partialTick,
                                                  PoseStack poseStack, MultiBufferSource buffers, int packedLight,
                                                  CallbackInfo callback) {
-        WorldArmor.beforePlayer(ImmersiveMode.posesPlayer() && ImmersiveMode.active(), player);
+        WorldArmor.beforePlayer(ImmersiveMode.tracksArmor(), player);
     }
 //?} else if <1.21.6 {
 //?} else if <1.21.9 {
