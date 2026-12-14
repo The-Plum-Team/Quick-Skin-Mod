@@ -272,7 +272,8 @@ In a world, open the chestplate button beside the model. Choose a slot to see co
 from your inventory and hotbar. Scroll or use the arrows, then click an item to try it on.
 Click it again or right-click the slot to restore its usual appearance. Confirm saves the look
 for this launcher account. Escape discards the preview. With Curios, numbered accessory slots
-join the same picker. Items need a renderer to appear on the model.
+join the same picker. The list includes accessories with a Curios renderer and elytra with
+Elytra Slot. Cosmetic wings do not grant flight.
 
 Only you see these substitutions. They never equip or move items, grant their attributes or
 change what the server sends other players. The preferred inventory position is checked first,

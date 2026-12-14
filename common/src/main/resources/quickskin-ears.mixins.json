@@ -25,6 +25,7 @@
     "SatinScreenBlurMixin",
     "CosmeticArmorRenderMixin",
     "WardrobeCuriosMixin",
+    "WardrobeWingsMixin",
     "CpmRenderDepthMixin",
     "CpmSubmitCollectorMixin",
     "RealCameraTextureIdMixin",

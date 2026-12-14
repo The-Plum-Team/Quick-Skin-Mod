@@ -54,6 +54,10 @@ public class EarsMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (mixinNamed(mixinClassName, "WardrobeWingsMixin")) {
+            return classFileExists("top/theillusivec4/curios/api/CuriosApi.class")
+                    && classFileExists(targetClassName.replace('.', '/') + ".class");
+        }
         if (mixinNamed(mixinClassName, "WardrobeCuriosMixin")) {
             return classFileExists(targetClassName.replace('.', '/') + ".class");
         }

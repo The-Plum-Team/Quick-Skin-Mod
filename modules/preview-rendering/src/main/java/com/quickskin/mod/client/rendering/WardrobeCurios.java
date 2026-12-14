@@ -17,6 +17,8 @@ import java.util.WeakHashMap;
 public final class WardrobeCurios {
     private static final String API = "top.theillusivec4.curios.api.";
     private static final Methods METHODS = resolve();
+    private static final boolean ELYTRA_SLOT = WardrobeCurios.class.getClassLoader().getResource(
+            "com/illusivesoulworks/elytraslot/client/ElytraSlotLayer.class") != null;
 
     // Rendering reads every slot of every nearby player. Index only our own handlers once per tick.
     private static WeakReference<LivingEntity> owner = new WeakReference<>(null);
@@ -28,7 +30,8 @@ public final class WardrobeCurios {
     private WardrobeCurios() {}
 
     private record Methods(Method inventory, Method slots, Method types, Method icon, Method visible,
-                           Method stacks, Method cosmetics, Method size, Method read, Method valid) {}
+                           Method stacks, Method cosmetics, Method size, Method read, Method valid,
+                           Method renderer) {}
 
     private static Methods resolve() {
         try {
@@ -37,11 +40,13 @@ public final class WardrobeCurios {
             Class<?> handler = Class.forName(API + "type.inventory.ICurioStacksHandler");
             Class<?> items = Class.forName(API + "type.inventory.IDynamicStackHandler");
             Class<?> type = Class.forName(API + "type.ISlotType");
+            Class<?> registry = Class.forName(API + "client.CuriosRendererRegistry");
             return new Methods(api.getMethod("getCuriosInventory", LivingEntity.class), inv.getMethod("getCurios"),
                     api.getMethod("getPlayerSlots", Level.class), type.getMethod("getIcon"),
                     handler.getMethod("isVisible"), handler.getMethod("getStacks"),
                     handler.getMethod("getCosmeticStacks"), items.getMethod("getSlots"),
-                    items.getMethod("getStackInSlot", int.class), items.getMethod("isItemValid", int.class, ItemStack.class));
+                    items.getMethod("getStackInSlot", int.class), items.getMethod("isItemValid", int.class, ItemStack.class),
+                    registry.getMethod("getRenderer", net.minecraft.world.item.Item.class));
         } catch (ReflectiveOperationException | LinkageError missing) {
             return null;
         }
@@ -54,7 +59,9 @@ public final class WardrobeCurios {
 
         public boolean accepts(ItemStack stack) {
             try {
-                return !stack.isEmpty() && (boolean) METHODS.valid.invoke(stacks, index, stack);
+                if (stack.isEmpty() || !(boolean) METHODS.valid.invoke(stacks, index, stack)) return false;
+                if (ELYTRA_SLOT && stack.is(net.minecraft.world.item.Items.ELYTRA)) return true;
+                return ((Optional<?>) METHODS.renderer.invoke(null, stack.getItem())).isPresent();
             } catch (ReflectiveOperationException | RuntimeException | LinkageError ignored) {
                 return false;
             }
@@ -107,7 +114,22 @@ public final class WardrobeCurios {
         }
     }
 
-    /** Only substitute a read from this client's own cosmetic handler during rendering. */
+    //? if <1.21.2 {
+    /** Supplies a cosmetic pair of wings to Elytra Slot's client-only render callback. */
+    public static ItemStack wings(LivingEntity entity) {
+        var player = Minecraft.getInstance().player;
+        if (player == null || player != entity || !CosmeticWardrobe.hasAccessories()) return ItemStack.EMPTY;
+        for (Slot slot : slots()) {
+            int index = CosmeticWardrobe.find(player, slot.key());
+            if (index < 0) continue;
+            ItemStack stack = player.getInventory().getItem(index);
+            if (stack.is(net.minecraft.world.item.Items.ELYTRA) && slot.accepts(stack)) return stack.copy();
+        }
+        return ItemStack.EMPTY;
+    }
+    //?}
+
+    /** Only substitute reads of local handlers made by a render layer. */
     public static ItemStack display(Object handler, int index) {
         ItemStack original = read(handler, index);
         if (METHODS == null || !CosmeticWardrobe.hasAccessories()) return original;
@@ -120,8 +142,9 @@ public final class WardrobeCurios {
                 LOCAL.clear();
                 for (var entry : inventory().entrySet()) {
                     Object stacks = METHODS.stacks.invoke(entry.getValue());
-                    LOCAL.put(METHODS.cosmetics.invoke(entry.getValue()),
-                            new Binding((String) entry.getKey(), new WeakReference<>(stacks)));
+                    Binding binding = new Binding((String) entry.getKey(), new WeakReference<>(stacks));
+                    LOCAL.put(METHODS.cosmetics.invoke(entry.getValue()), binding);
+                    if (ELYTRA_SLOT) LOCAL.put(stacks, binding);
                 }
             }
             Binding local = LOCAL.get(handler);
