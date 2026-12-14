@@ -1,6 +1,6 @@
 {
   "coverage_sha": "1bd39f3d83d616a43dd31467aee0da6294506283",
-  "observed_at": "2026-12-14T20:43:07Z",
+  "observed_at": "2026-12-14T20:43:45Z",
   "repository": "The-Plum-Team/Quick-Skin-Mod",
   "schema_version": 1,
   "targets": [
@@ -80,7 +80,14 @@
         "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "e2e": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 49377717639,
+          "sha": "151756ff8596beca6b56bde3414b5ff32817970a",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/attempts/1"
+        },
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -88,12 +95,55 @@
           "fabric-26_4--26_4--pr-behavior - contract scenarios",
           "neoforge-26_4--26_4--pr-behavior - contract scenarios"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": null,
+          "id": 49387954298,
+          "sha": "1bd39f3d83d616a43dd31467aee0da6294506283",
+          "status": "queued",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49387954298/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 151967568499,
+            "name": "Classify packaged runtime impact",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967568499"
+          },
+          {
+            "conclusion": "success",
+            "id": 151967628897,
+            "name": "Resolve the exact source Build bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967628897"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974406139,
+            "name": "Build immutable E2E input bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974406139"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809885,
+            "name": "fabric-26_4--26_4--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809885"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974810767,
+            "name": "neoforge-26_4--26_4--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974810767"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "java": [
         25
@@ -180,7 +230,14 @@
         "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "e2e": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 49377717639,
+          "sha": "151756ff8596beca6b56bde3414b5ff32817970a",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/attempts/1"
+        },
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -188,12 +245,55 @@
           "fabric-26_3--26_3--pr-behavior - contract scenarios",
           "neoforge-26_3--26_3--pr-behavior - contract scenarios"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": null,
+          "id": 49387954298,
+          "sha": "1bd39f3d83d616a43dd31467aee0da6294506283",
+          "status": "queued",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49387954298/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 151967568499,
+            "name": "Classify packaged runtime impact",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967568499"
+          },
+          {
+            "conclusion": "success",
+            "id": 151967628897,
+            "name": "Resolve the exact source Build bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967628897"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974406139,
+            "name": "Build immutable E2E input bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974406139"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809991,
+            "name": "neoforge-26_3--26_3--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809991"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974810108,
+            "name": "fabric-26_3--26_3--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974810108"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "java": [
         25
@@ -280,7 +380,14 @@
         "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "e2e": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 49377717639,
+          "sha": "151756ff8596beca6b56bde3414b5ff32817970a",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/attempts/1"
+        },
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -288,12 +395,55 @@
           "fabric-26_2--26_2--pr-behavior - contract scenarios",
           "neoforge-26_2--26_2--pr-behavior - contract scenarios"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": null,
+          "id": 49387954298,
+          "sha": "1bd39f3d83d616a43dd31467aee0da6294506283",
+          "status": "queued",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49387954298/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 151967568499,
+            "name": "Classify packaged runtime impact",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967568499"
+          },
+          {
+            "conclusion": "success",
+            "id": 151967628897,
+            "name": "Resolve the exact source Build bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967628897"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974406139,
+            "name": "Build immutable E2E input bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974406139"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809798,
+            "name": "fabric-26_2--26_2--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809798"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974810161,
+            "name": "neoforge-26_2--26_2--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974810161"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "java": [
         25
@@ -380,7 +530,14 @@
         "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "e2e": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 49377717639,
+          "sha": "151756ff8596beca6b56bde3414b5ff32817970a",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/attempts/1"
+        },
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -388,12 +545,55 @@
           "fabric-26_1_2--26_1_2--pr-behavior - contract scenarios",
           "neoforge-26_1_2--26_1_2--pr-behavior - contract scenarios"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": null,
+          "id": 49387954298,
+          "sha": "1bd39f3d83d616a43dd31467aee0da6294506283",
+          "status": "queued",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49387954298/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 151967568499,
+            "name": "Classify packaged runtime impact",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967568499"
+          },
+          {
+            "conclusion": "success",
+            "id": 151967628897,
+            "name": "Resolve the exact source Build bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967628897"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974406139,
+            "name": "Build immutable E2E input bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974406139"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809778,
+            "name": "neoforge-26_1_2--26_1_2--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809778"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809843,
+            "name": "fabric-26_1_2--26_1_2--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809843"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "java": [
         25
@@ -480,7 +680,14 @@
         "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "e2e": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 49377717639,
+          "sha": "151756ff8596beca6b56bde3414b5ff32817970a",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/attempts/1"
+        },
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -488,12 +695,55 @@
           "fabric-26_1_1--26_1_1--pr-behavior - contract scenarios",
           "neoforge-26_1_1--26_1_1--pr-behavior - contract scenarios"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": null,
+          "id": 49387954298,
+          "sha": "1bd39f3d83d616a43dd31467aee0da6294506283",
+          "status": "queued",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49387954298/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 151967568499,
+            "name": "Classify packaged runtime impact",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967568499"
+          },
+          {
+            "conclusion": "success",
+            "id": 151967628897,
+            "name": "Resolve the exact source Build bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967628897"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974406139,
+            "name": "Build immutable E2E input bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974406139"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809911,
+            "name": "neoforge-26_1_1--26_1_1--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809911"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809920,
+            "name": "fabric-26_1_1--26_1_1--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809920"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "java": [
         25
@@ -580,7 +830,14 @@
         "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "e2e": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 49377717639,
+          "sha": "151756ff8596beca6b56bde3414b5ff32817970a",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/attempts/1"
+        },
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -588,12 +845,55 @@
           "fabric-26_1--26_1--pr-behavior - contract scenarios",
           "neoforge-26_1--26_1--pr-behavior - contract scenarios"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": null,
+          "id": 49387954298,
+          "sha": "1bd39f3d83d616a43dd31467aee0da6294506283",
+          "status": "queued",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49387954298/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 151967568499,
+            "name": "Classify packaged runtime impact",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967568499"
+          },
+          {
+            "conclusion": "success",
+            "id": 151967628897,
+            "name": "Resolve the exact source Build bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967628897"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974406139,
+            "name": "Build immutable E2E input bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974406139"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809926,
+            "name": "fabric-26_1--26_1--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809926"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809969,
+            "name": "neoforge-26_1--26_1--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809969"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "java": [
         25
@@ -680,7 +980,14 @@
         "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "e2e": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 49377717639,
+          "sha": "151756ff8596beca6b56bde3414b5ff32817970a",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/attempts/1"
+        },
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -688,12 +995,55 @@
           "fabric-1_21_11--1_21_11--pr-behavior - contract scenarios",
           "neoforge-1_21_11--1_21_11--pr-behavior - contract scenarios"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": null,
+          "id": 49387954298,
+          "sha": "1bd39f3d83d616a43dd31467aee0da6294506283",
+          "status": "queued",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49387954298/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 151967568499,
+            "name": "Classify packaged runtime impact",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967568499"
+          },
+          {
+            "conclusion": "success",
+            "id": 151967628897,
+            "name": "Resolve the exact source Build bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967628897"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974406139,
+            "name": "Build immutable E2E input bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974406139"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809850,
+            "name": "fabric-1_21_11--1_21_11--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809850"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809861,
+            "name": "neoforge-1_21_11--1_21_11--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809861"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "java": [
         21
@@ -780,7 +1130,14 @@
         "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "e2e": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 49377717639,
+          "sha": "151756ff8596beca6b56bde3414b5ff32817970a",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/attempts/1"
+        },
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -788,12 +1145,55 @@
           "fabric-1_21_10--1_21_10--pr-behavior - contract scenarios",
           "neoforge-1_21_10--1_21_10--pr-behavior - contract scenarios"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": null,
+          "id": 49387954298,
+          "sha": "1bd39f3d83d616a43dd31467aee0da6294506283",
+          "status": "queued",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49387954298/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 151967568499,
+            "name": "Classify packaged runtime impact",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967568499"
+          },
+          {
+            "conclusion": "success",
+            "id": 151967628897,
+            "name": "Resolve the exact source Build bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967628897"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974406139,
+            "name": "Build immutable E2E input bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974406139"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809853,
+            "name": "fabric-1_21_10--1_21_10--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809853"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809907,
+            "name": "neoforge-1_21_10--1_21_10--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809907"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "java": [
         21
@@ -880,7 +1280,14 @@
         "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "e2e": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 49377717639,
+          "sha": "151756ff8596beca6b56bde3414b5ff32817970a",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/attempts/1"
+        },
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -888,12 +1295,55 @@
           "fabric-1_21_9--1_21_9--pr-behavior - contract scenarios",
           "neoforge-1_21_9--1_21_9--pr-behavior - contract scenarios"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": null,
+          "id": 49387954298,
+          "sha": "1bd39f3d83d616a43dd31467aee0da6294506283",
+          "status": "queued",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49387954298/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 151967568499,
+            "name": "Classify packaged runtime impact",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967568499"
+          },
+          {
+            "conclusion": "success",
+            "id": 151967628897,
+            "name": "Resolve the exact source Build bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967628897"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974406139,
+            "name": "Build immutable E2E input bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974406139"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809782,
+            "name": "neoforge-1_21_9--1_21_9--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809782"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809844,
+            "name": "fabric-1_21_9--1_21_9--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809844"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "java": [
         21
@@ -980,7 +1430,14 @@
         "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "e2e": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 49377717639,
+          "sha": "151756ff8596beca6b56bde3414b5ff32817970a",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/attempts/1"
+        },
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -988,12 +1445,55 @@
           "fabric-1_21_8--1_21_8--pr-behavior - contract scenarios",
           "neoforge-1_21_8--1_21_8--pr-behavior - contract scenarios"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": null,
+          "id": 49387954298,
+          "sha": "1bd39f3d83d616a43dd31467aee0da6294506283",
+          "status": "queued",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49387954298/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 151967568499,
+            "name": "Classify packaged runtime impact",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967568499"
+          },
+          {
+            "conclusion": "success",
+            "id": 151967628897,
+            "name": "Resolve the exact source Build bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967628897"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974406139,
+            "name": "Build immutable E2E input bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974406139"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809892,
+            "name": "neoforge-1_21_8--1_21_8--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809892"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809947,
+            "name": "fabric-1_21_8--1_21_8--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809947"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "java": [
         21
@@ -1080,7 +1580,14 @@
         "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "e2e": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 49377717639,
+          "sha": "151756ff8596beca6b56bde3414b5ff32817970a",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/attempts/1"
+        },
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -1088,12 +1595,55 @@
           "fabric-1_21_7--1_21_7--pr-behavior - contract scenarios",
           "neoforge-1_21_7--1_21_7--pr-behavior - contract scenarios"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": null,
+          "id": 49387954298,
+          "sha": "1bd39f3d83d616a43dd31467aee0da6294506283",
+          "status": "queued",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49387954298/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 151967568499,
+            "name": "Classify packaged runtime impact",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967568499"
+          },
+          {
+            "conclusion": "success",
+            "id": 151967628897,
+            "name": "Resolve the exact source Build bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967628897"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974406139,
+            "name": "Build immutable E2E input bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974406139"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809511,
+            "name": "fabric-1_21_7--1_21_7--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809511"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974810082,
+            "name": "neoforge-1_21_7--1_21_7--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974810082"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "java": [
         21
@@ -1180,7 +1730,14 @@
         "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "e2e": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 49377717639,
+          "sha": "151756ff8596beca6b56bde3414b5ff32817970a",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/attempts/1"
+        },
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -1188,12 +1745,55 @@
           "fabric-1_21_6--1_21_6--pr-behavior - contract scenarios",
           "neoforge-1_21_6--1_21_6--pr-behavior - contract scenarios"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": null,
+          "id": 49387954298,
+          "sha": "1bd39f3d83d616a43dd31467aee0da6294506283",
+          "status": "queued",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49387954298/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 151967568499,
+            "name": "Classify packaged runtime impact",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967568499"
+          },
+          {
+            "conclusion": "success",
+            "id": 151967628897,
+            "name": "Resolve the exact source Build bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967628897"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974406139,
+            "name": "Build immutable E2E input bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974406139"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809819,
+            "name": "fabric-1_21_6--1_21_6--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809819"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809832,
+            "name": "neoforge-1_21_6--1_21_6--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809832"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "java": [
         21
@@ -1280,7 +1880,14 @@
         "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "e2e": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 49377717639,
+          "sha": "151756ff8596beca6b56bde3414b5ff32817970a",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/attempts/1"
+        },
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -1288,12 +1895,55 @@
           "fabric-1_21_5--1_21_5--pr-behavior - contract scenarios",
           "neoforge-1_21_5--1_21_5--pr-behavior - contract scenarios"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": null,
+          "id": 49387954298,
+          "sha": "1bd39f3d83d616a43dd31467aee0da6294506283",
+          "status": "queued",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49387954298/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 151967568499,
+            "name": "Classify packaged runtime impact",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967568499"
+          },
+          {
+            "conclusion": "success",
+            "id": 151967628897,
+            "name": "Resolve the exact source Build bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967628897"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974406139,
+            "name": "Build immutable E2E input bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974406139"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809743,
+            "name": "neoforge-1_21_5--1_21_5--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809743"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809786,
+            "name": "fabric-1_21_5--1_21_5--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809786"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "java": [
         21
@@ -1380,7 +2030,14 @@
         "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "e2e": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 49377717639,
+          "sha": "151756ff8596beca6b56bde3414b5ff32817970a",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/attempts/1"
+        },
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -1388,12 +2045,55 @@
           "fabric-1_21_4--1_21_4--pr-behavior - contract scenarios",
           "neoforge-1_21_4--1_21_4--pr-behavior - contract scenarios"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": null,
+          "id": 49387954298,
+          "sha": "1bd39f3d83d616a43dd31467aee0da6294506283",
+          "status": "queued",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49387954298/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 151967568499,
+            "name": "Classify packaged runtime impact",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967568499"
+          },
+          {
+            "conclusion": "success",
+            "id": 151967628897,
+            "name": "Resolve the exact source Build bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967628897"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974406139,
+            "name": "Build immutable E2E input bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974406139"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809533,
+            "name": "fabric-1_21_4--1_21_4--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809533"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809831,
+            "name": "neoforge-1_21_4--1_21_4--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809831"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "java": [
         21
@@ -1480,7 +2180,14 @@
         "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "e2e": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 49377717639,
+          "sha": "151756ff8596beca6b56bde3414b5ff32817970a",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/attempts/1"
+        },
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -1488,12 +2195,55 @@
           "fabric-1_21_3--1_21_3--pr-behavior - contract scenarios",
           "neoforge-1_21_3--1_21_3--pr-behavior - contract scenarios"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": null,
+          "id": 49387954298,
+          "sha": "1bd39f3d83d616a43dd31467aee0da6294506283",
+          "status": "queued",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49387954298/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 151967568499,
+            "name": "Classify packaged runtime impact",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967568499"
+          },
+          {
+            "conclusion": "success",
+            "id": 151967628897,
+            "name": "Resolve the exact source Build bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967628897"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974406139,
+            "name": "Build immutable E2E input bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974406139"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809445,
+            "name": "neoforge-1_21_3--1_21_3--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809445"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809497,
+            "name": "fabric-1_21_3--1_21_3--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809497"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "java": [
         21
@@ -1580,7 +2330,14 @@
         "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "e2e": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 49377717639,
+          "sha": "151756ff8596beca6b56bde3414b5ff32817970a",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/attempts/1"
+        },
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -1588,12 +2345,55 @@
           "fabric-1_21_2--1_21_2--pr-behavior - contract scenarios",
           "neoforge-1_21_2--1_21_2--pr-behavior - contract scenarios"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": null,
+          "id": 49387954298,
+          "sha": "1bd39f3d83d616a43dd31467aee0da6294506283",
+          "status": "queued",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49387954298/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 151967568499,
+            "name": "Classify packaged runtime impact",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967568499"
+          },
+          {
+            "conclusion": "success",
+            "id": 151967628897,
+            "name": "Resolve the exact source Build bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967628897"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974406139,
+            "name": "Build immutable E2E input bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974406139"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809345,
+            "name": "neoforge-1_21_2--1_21_2--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809345"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809605,
+            "name": "fabric-1_21_2--1_21_2--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809605"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "java": [
         21
@@ -1680,7 +2480,14 @@
         "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "e2e": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 49377717639,
+          "sha": "151756ff8596beca6b56bde3414b5ff32817970a",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/attempts/1"
+        },
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -1688,12 +2495,55 @@
           "fabric-1_21_1--1_21_1--pr-behavior - contract scenarios",
           "neoforge-1_21_1--1_21_1--pr-behavior - contract scenarios"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": null,
+          "id": 49387954298,
+          "sha": "1bd39f3d83d616a43dd31467aee0da6294506283",
+          "status": "queued",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49387954298/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 151967568499,
+            "name": "Classify packaged runtime impact",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967568499"
+          },
+          {
+            "conclusion": "success",
+            "id": 151967628897,
+            "name": "Resolve the exact source Build bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967628897"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974406139,
+            "name": "Build immutable E2E input bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974406139"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809406,
+            "name": "neoforge-1_21_1--1_21_1--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809406"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809457,
+            "name": "fabric-1_21_1--1_21_1--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809457"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "java": [
         21
@@ -1780,7 +2630,14 @@
         "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "e2e": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 49377717639,
+          "sha": "151756ff8596beca6b56bde3414b5ff32817970a",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/attempts/1"
+        },
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -1788,12 +2645,55 @@
           "fabric-1_21--1_21--pr-behavior - contract scenarios",
           "neoforge-1_21--1_21--pr-behavior - contract scenarios"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": null,
+          "id": 49387954298,
+          "sha": "1bd39f3d83d616a43dd31467aee0da6294506283",
+          "status": "queued",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49387954298/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 151967568499,
+            "name": "Classify packaged runtime impact",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967568499"
+          },
+          {
+            "conclusion": "success",
+            "id": 151967628897,
+            "name": "Resolve the exact source Build bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967628897"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974406139,
+            "name": "Build immutable E2E input bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974406139"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809404,
+            "name": "fabric-1_21--1_21--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809404"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809405,
+            "name": "neoforge-1_21--1_21--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809405"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "java": [
         21
@@ -1880,7 +2780,14 @@
         "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "e2e": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 49377717639,
+          "sha": "151756ff8596beca6b56bde3414b5ff32817970a",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/attempts/1"
+        },
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -1888,12 +2795,55 @@
           "fabric-1_20_6--1_20_6--pr-behavior - contract scenarios",
           "neoforge-1_20_6--1_20_6--pr-behavior - contract scenarios"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": null,
+          "id": 49387954298,
+          "sha": "1bd39f3d83d616a43dd31467aee0da6294506283",
+          "status": "queued",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49387954298/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 151967568499,
+            "name": "Classify packaged runtime impact",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967568499"
+          },
+          {
+            "conclusion": "success",
+            "id": 151967628897,
+            "name": "Resolve the exact source Build bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967628897"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974406139,
+            "name": "Build immutable E2E input bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974406139"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809450,
+            "name": "fabric-1_20_6--1_20_6--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809450"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809451,
+            "name": "neoforge-1_20_6--1_20_6--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809451"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "java": [
         21
@@ -1980,19 +2930,62 @@
         "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "e2e": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 49377717639,
+          "sha": "151756ff8596beca6b56bde3414b5ff32817970a",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/attempts/1"
+        },
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
           "Build immutable E2E input bundle",
           "fabric-1_20_4--1_20_4--pr-behavior - contract scenarios"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": null,
+          "id": 49387954298,
+          "sha": "1bd39f3d83d616a43dd31467aee0da6294506283",
+          "status": "queued",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49387954298/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 151967568499,
+            "name": "Classify packaged runtime impact",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967568499"
+          },
+          {
+            "conclusion": "success",
+            "id": 151967628897,
+            "name": "Resolve the exact source Build bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967628897"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974406139,
+            "name": "Build immutable E2E input bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974406139"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809448,
+            "name": "fabric-1_20_4--1_20_4--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809448"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "java": [
         17
@@ -2078,7 +3071,14 @@
         "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "e2e": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 49377717639,
+          "sha": "151756ff8596beca6b56bde3414b5ff32817970a",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/attempts/1"
+        },
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -2086,12 +3086,55 @@
           "fabric-1_20_1--1_20_1--pr-behavior - contract scenarios",
           "forge-1_20_1--1_20_1--pr-behavior - contract scenarios"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": null,
+          "id": 49387954298,
+          "sha": "1bd39f3d83d616a43dd31467aee0da6294506283",
+          "status": "queued",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49387954298/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 151967568499,
+            "name": "Classify packaged runtime impact",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967568499"
+          },
+          {
+            "conclusion": "success",
+            "id": 151967628897,
+            "name": "Resolve the exact source Build bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151967628897"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974406139,
+            "name": "Build immutable E2E input bundle",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974406139"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809331,
+            "name": "fabric-1_20_1--1_20_1--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809331"
+          },
+          {
+            "conclusion": "success",
+            "id": 151974809652,
+            "name": "forge-1_20_1--1_20_1--pr-behavior - contract scenarios",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/49377717639/job/151974809652"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "29ed34c0ab8d0fe00cf8a848efe303178110c772"
       },
       "java": [
         17
