@@ -40,6 +40,9 @@ public abstract class ImmersiveTerrainShaderMixin {
             Map<?, ?> includes,
             //?}
             ImmutableMap.Builder<?, ?> output) {
+        //? if >=26.3 && <26.4 {
+        if (com.quickskin.mod.client.immersive.ModernAperture.IMMERSIVE_VFX) return;
+        //?}
         String path = file.toString();
         if (path.equals("quickskin:shaders/core/aperture_section_gl.fsh")
                 || path.equals("quickskin:shaders/core/aperture_section_gpu.fsh")) {

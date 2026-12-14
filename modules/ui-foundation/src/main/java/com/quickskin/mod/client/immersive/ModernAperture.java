@@ -45,6 +45,29 @@ import java.util.Map;
 public final class ModernAperture {
     private ModernAperture() {}
 
+    //? if >=26.3 && <26.4 {
+    // ImmersiveVFX rewrites terrain main and replaces the terrain passes. It cannot
+    // compose the aperture variants. Keep variants empty so prepare() leaves the
+    // collision-aware camera enabled. Resource lookup avoids loading renderer classes.
+    public static final boolean IMMERSIVE_VFX = ModernAperture.class.getClassLoader()
+            .getResource("immersivevfx.mixins.json") != null;
+    private static int preparedSession = -1;
+
+    // VFX 2.4 may first request its shadow fallback halfway through drawing our player.
+    // Uploads there are illegal. Let VFX allocate its own buffers before the pass instead.
+    private static void preparePlayerShadow() {
+        if (!ImmersiveMode.running() || preparedSession == ImmersiveMode.session()) return;
+        preparedSession = ImmersiveMode.session();
+        try {
+            Class<?> shadows = Class.forName("com.shinyflvres.immersivevfx.client.VfxShadows");
+            var prepare = shadows.getDeclaredMethod("ensureFallback");
+            if (prepare.trySetAccessible()) prepare.invoke(shadows.getMethod("get").invoke(null));
+        } catch (ReflectiveOperationException | LinkageError | RuntimeException unavailable) {
+            com.quickskin.mod.platform.QuickSkinInfo.LOGGER.debug("ImmersiveVFX shadow preparation unavailable", unavailable);
+        }
+    }
+    //?}
+
 //? if >=1.21.6 && <26.4 {
     private static final Map<RenderPipeline, RenderPipeline> variants = new IdentityHashMap<>();
     private static final Map<RenderPipeline, RenderPipeline> blockMaterials = new IdentityHashMap<>();
@@ -57,6 +80,9 @@ public final class ModernAperture {
     private static boolean hasBlockEntities;
 
     public static void register(RenderPipeline original, RenderPipeline.Builder settings) {
+        //? if >=26.3 {
+        if (IMMERSIVE_VFX) return;
+        //?}
         if (original.getLocation().getNamespace().equals("quickskin")) return;
         //? if <26.3 {
         var fragment = original.getFragmentShader();
@@ -146,6 +172,12 @@ public final class ModernAperture {
     }
 
     public static void prepare(Matrix4f projection, Matrix4f view) {
+        //? if >=26.3 {
+        if (IMMERSIVE_VFX) {
+            preparePlayerShadow();
+            return;
+        }
+        //?}
         if (ImmersiveMode.posesPlayer() && ImmersiveShaderPacks.shadows()) return;
         opening = null;
         hasBlockEntities = false;
