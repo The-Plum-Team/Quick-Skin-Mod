@@ -1,5 +1,6 @@
 package com.quickskin.mod.client.gui.panel;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.quickskin.mod.client.gui.GuiCompat;
 import com.quickskin.mod.client.gui.widget.IconButton;
 import com.quickskin.mod.client.rendering.CosmeticWardrobe;
@@ -116,7 +117,7 @@ public final class WardrobePanel {
         var player = Minecraft.getInstance().player;
         if (!open || layout == null || player == null) return false;
         if (layout.list(x, y)) {
-            if (button != 0 || selected < 0) return true;
+            if (button != InputConstants.MOUSE_BUTTON_LEFT || selected < 0) return true;
             if (y < layout.top() + 13) scrollBy(-1);
             else if (y >= layout.top() + 123) scrollBy(1);
             else {
@@ -134,14 +135,14 @@ public final class WardrobePanel {
         if (!layout.slots(x, y)) return false;
         int hit = layout.hit(x, y);
         if (hit >= 0) {
-            if (button == 1) CosmeticWardrobe.choose(key(hit), -1);
-            if (button == 0) {
+            if (button == InputConstants.MOUSE_BUTTON_RIGHT) CosmeticWardrobe.choose(key(hit), -1);
+            if (button == InputConstants.MOUSE_BUTTON_LEFT) {
                 selected = hit == selected ? -1 : hit;
                 offset = 0;
                 refresh(player);
                 if (selected >= 0) scrollBy(candidates.indexOf(CosmeticWardrobe.find(player, key(selected))) - 2);
             }
-        } else if (button == 0 && layout.pages() > 1 && y >= layout.y() + layout.height() - 16) {
+        } else if (button == InputConstants.MOUSE_BUTTON_LEFT && layout.pages() > 1 && y >= layout.y() + layout.height() - 16) {
             if (x >= layout.grid() + 84) turn(1);
             else if (x >= layout.grid() + 51 && x < layout.grid() + 67) turn(-1);
         }
