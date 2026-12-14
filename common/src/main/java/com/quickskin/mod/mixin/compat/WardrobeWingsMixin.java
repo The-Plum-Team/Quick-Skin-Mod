@@ -23,7 +23,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 //?}
 public abstract class WardrobeWingsMixin {
     //? if <1.21.2 {
-    @ModifyArg(method = "getElytraRender", index = 1, remap = false, require = 0,
+    @ModifyArg(method = "getElytraRender", index = 1, remap = false, require = 0, expect = 1, allow = 1,
             at = @At(value = "INVOKE", target = "Lcom/illusivesoulworks/elytraslot/platform/services/IElytraPlatform;processSlots(Lnet/minecraft/world/entity/LivingEntity;Ljava/util/function/BiFunction;)V"))
     private static BiFunction<ItemStack, Boolean, Boolean> quickskin$previewWings(
             LivingEntity entity, BiFunction<ItemStack, Boolean, Boolean> render) {
@@ -36,7 +36,7 @@ public abstract class WardrobeWingsMixin {
     //?} else {
     @Redirect(method = "lambda$elytraRenderState$0",
             at = @At(value = "INVOKE", target = "Ltop/theillusivec4/curios/api/type/inventory/IDynamicStackHandler;getStackInSlot(I)Lnet/minecraft/world/item/ItemStack;"),
-            remap = false, require = 0)
+            remap = false, require = 0, expect = 1, allow = 1)
     private static ItemStack quickskin$previewWings(@Coerce Object handler, int index) {
         return WardrobeCurios.display(handler, index);
     }

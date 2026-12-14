@@ -39,7 +39,8 @@ public abstract class LocalElytraLayerMixin {
                                                    float limbSwingAmount, float partialTick, float ageInTicks,
                                                    float netHeadYaw, float headPitch) {
         if (WorldLook.dressesWithWings(entity)) return worn;
-        return PlayerModelRenderer.hidesOwnPiece(entity, EquipmentSlot.CHEST) ? ItemStack.EMPTY : CosmeticWardrobe.display(entity, EquipmentSlot.CHEST, worn);
+        worn = CosmeticWardrobe.display(entity, EquipmentSlot.CHEST, worn);
+        return PlayerModelRenderer.hidesOwnPiece(entity, EquipmentSlot.CHEST) ? ItemStack.EMPTY : worn;
     }
 //?}
 }

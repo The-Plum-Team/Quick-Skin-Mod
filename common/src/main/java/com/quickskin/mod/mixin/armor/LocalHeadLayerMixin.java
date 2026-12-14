@@ -30,7 +30,8 @@ public abstract class LocalHeadLayerMixin {
                                                  int light, LivingEntity entity, float limbSwing,
                                                  float limbSwingAmount, float partialTick, float ageInTicks,
                                                  float netHeadYaw, float headPitch) {
-        return PlayerModelRenderer.hidesOwnPiece(entity, EquipmentSlot.HEAD) ? ItemStack.EMPTY : CosmeticWardrobe.display(entity, EquipmentSlot.HEAD, worn);
+        worn = CosmeticWardrobe.display(entity, EquipmentSlot.HEAD, worn);
+        return PlayerModelRenderer.hidesOwnPiece(entity, EquipmentSlot.HEAD) ? ItemStack.EMPTY : worn;
     }
 //?}
 }

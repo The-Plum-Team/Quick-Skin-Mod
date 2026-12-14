@@ -183,6 +183,8 @@ OPTIONAL_MIXINS = {
     "main:com/quickskin/mod/mixin/compat/JourneyMapTextureCacheMixin.java",
     "main:com/quickskin/mod/mixin/compat/JourneyMapImmersiveMinimapMixin.java",
     "main:com/quickskin/mod/mixin/compat/CosmeticArmorRenderMixin.java",
+    "main:com/quickskin/mod/mixin/compat/WardrobeCuriosMixin.java",
+    "main:com/quickskin/mod/mixin/compat/WardrobeWingsMixin.java",
     "overlay:com/quickskin/mod/mixin/MixinSkinManager.java",
     "overlay:com/quickskin/mod/mixin/compat/ReplayModCompatMixin.java",
 }

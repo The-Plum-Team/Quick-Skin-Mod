@@ -22,7 +22,7 @@ public abstract class WardrobeCuriosMixin {
     @Redirect(method = "lambda$registerRenderStateModifiers$0",
     //?}
             at = @At(value = "INVOKE", ordinal = 0, target = "Ltop/theillusivec4/curios/api/type/inventory/IDynamicStackHandler;getStackInSlot(I)Lnet/minecraft/world/item/ItemStack;"),
-            remap = false, require = 0)
+            remap = false, require = 0, expect = 1, allow = 1)
     //? if <1.21.2 {
     private ItemStack quickskin$cosmetic(@Coerce Object handler, int index) {
     //?} else {

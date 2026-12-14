@@ -32,7 +32,8 @@ public abstract class LocalArmorLayerMixin {
     private ItemStack quickskin$wearNoHiddenPiece(ItemStack worn, PoseStack poseStack, MultiBufferSource buffers,
                                                   LivingEntity entity, EquipmentSlot slot, int light,
                                                   HumanoidModel<?> model) {
-        return PlayerModelRenderer.hidesOwnPiece(entity, slot) ? ItemStack.EMPTY : CosmeticWardrobe.display(entity, slot, worn);
+        worn = CosmeticWardrobe.display(entity, slot, worn);
+        return PlayerModelRenderer.hidesOwnPiece(entity, slot) ? ItemStack.EMPTY : worn;
     }
 
     @ModifyVariable(method = "renderArmorPiece(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;ILnet/minecraft/client/model/HumanoidModel;FFFFFF)V",
@@ -43,7 +44,8 @@ public abstract class LocalArmorLayerMixin {
                                                                float limbSwing, float limbSwingAmount,
                                                                float partialTick, float ageInTicks,
                                                                float netHeadYaw, float headPitch) {
-        return PlayerModelRenderer.hidesOwnPiece(entity, slot) ? ItemStack.EMPTY : CosmeticWardrobe.display(entity, slot, worn);
+        worn = CosmeticWardrobe.display(entity, slot, worn);
+        return PlayerModelRenderer.hidesOwnPiece(entity, slot) ? ItemStack.EMPTY : worn;
     }
 //?}
 }
