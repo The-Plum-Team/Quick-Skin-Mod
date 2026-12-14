@@ -307,7 +307,7 @@ public class HDTextureProcessor {
     }
 
     /**
-     * Remove transparency from image, replace with white
+     * Force body opacity without changing overlays or facial animation data.
      * Preserves 3D overlay layers (they should always be transparent)
      */
     public static BufferedImage removeTransparency(BufferedImage image) {
@@ -322,9 +322,12 @@ public class HDTextureProcessor {
                 int argb = image.getRGB(x, y);
                 int alpha = (argb >> 24) & 0xFF;
 
-                // Check if this pixel is part of a 3D overlay layer
-                // Overlay layers should always preserve transparency
-                if (isOverlayLayerPixel(x / scale, y / scale)) {
+                // The two unused corners beside the head's top and bottom store eye sprites
+                // for Just Expressions. Filling their empty pixels paints black over the face.
+                int u = x / scale;
+                int v = y / scale;
+                boolean headPadding = v < 8 && (u < 8 || (u >= 24 && u < 32));
+                if (headPadding || isOverlayLayerPixel(u, v)) {
                     opaque.setRGB(x, y, argb); // Keep original (with transparency)
                 } else if (alpha == 0) {
                     // Make fully transparent pixels black

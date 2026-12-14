@@ -368,7 +368,8 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   greyscale image with alpha is read from its raster (`RawArgbImages`), since `getRGB` would
   brighten its grey. Non-animated cape imports and the catalog scan read greyscale PNGs the same way. Transparency
   flattening forces opacity only on vanilla's own opaque regions, (0,0)-(32,16), (0,16)-(64,32)
-  and (16,48)-(48,64), so data that other mods store in unused texels, such as a CPM model
+  and (16,48)-(48,64), except for the unused head corners (0,0)-(8,8) and (24,0)-(32,8)
+  at skin scale. Just Expressions samples these as eye sprites. Preserve their alpha so data that other mods store in unused texels, such as a CPM model
   embedded in the skin, survives import with every alpha and colour byte intact.
 - Resolve content-addressed paths through the containment helpers. Reject invalid content IDs,
   symbolic-link targets, and paths outside the configured root.
@@ -668,7 +669,7 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
 - A held mouse button in the immersive view stays on the panel it started on, even outside its
   edges and when opening or closing a context menu moves the panel to a different list index.
   If the panel disappears or the screen changes, the cursor picks a surface again on release.
-- The immersive orbit keeps its distance near walls on every supported target. The aperture
+- The immersive orbit keeps its distance near walls when the terrain aperture is available. The aperture
   uses the same camera geometry, support height, core radius and breathing dither falloff
   across renderers. Only foreground terrain between the camera and the player is eligible.
   Minecraft 26.4 replaced the render backend the aperture draws through (pipelines, render
@@ -676,6 +677,14 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   `ApertureSections` and their terrain, block entity, sign and Sodium hooks stop at 26.3, and on
   26.4 the camera comes closer to the player instead of opening the wall (`ImmersiveMode`'s
   room clamp, as when no aperture is enabled).
+- On 26.3 with ImmersiveVFX (#2242), leave the terrain shader source and pipelines alone.
+  Its lighting code needs the position variable in the original vertex main. A second main
+  loses that scope and can turn the terrain black even before opening the menu. Use the
+  room clamp with up to 120 degrees of vertical field of view. Prepare the optional VFX
+  shadow fallback before the render pass, once per immersive session. When testing with
+  ImmersiveVFX 2.4.0, check terrain at spawn, open the menu facing a wall, then close it.
+  Verify the avatar stays visible, terrain returns intact, and no pipelines fail or player
+  shadows get disabled. Repeat on Fabric with and without Sodium and on NeoForge.
 - Through 1.21.5 the renderer uses two world passes. When the near plane cuts into
   solid terrain, the renderer draws the intersected models' interior faces with the block's
   textures and biome tint. The light at the player keeps those faces legible. A circular opening

@@ -209,6 +209,9 @@ ACCESSOR_ONLY_MIXINS: set[str] = {
 # CPM changed the call made by playerRenderPre. Both optional injection points are kept so one
 # source supports both eras, which means neither alternative can truthfully declare expect=1.
 ALTERNATIVE_HOOKS = {
+    # ETF either takes a skipSkinLoad flag or loads a LoadedSkin asynchronously.
+    ("main:com/quickskin/mod/mixin/compat/EtfPlayerTextureMixin.java", "quickskin$readQuickSkinPixels"),
+    ("main:com/quickskin/mod/mixin/compat/EtfPlayerTextureMixin.java", "quickskin$loadQuickSkinPixels"),
     # Before 1.21.2 vanilla and Forge draw an armour piece through the six-argument overload and
     # NeoForge through one that adds the animation values; each loader calls exactly one of them.
     (
