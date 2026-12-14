@@ -237,7 +237,7 @@ public final class CuriosPreview {
                 int slots = (int) curios.slots.invoke(stacks);
                 for (int i = 0; i < slots; i++) {
                     boolean shown = renders.size() > i && Boolean.TRUE.equals(renders.get(i));
-                    ItemStack stack = (ItemStack) curios.stackInSlot.invoke(cosmetics, i);
+                    ItemStack stack = WardrobeCurios.display(cosmetics, i);
                     boolean cosmetic = !stack.isEmpty();
                     if (!cosmetic) {
                         stack = (ItemStack) curios.stackInSlot.invoke(stacks, i);

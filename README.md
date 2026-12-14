@@ -266,6 +266,20 @@ skin otherwise. The pool holds up to 64 skins. Players without Quick Skin keep s
 Mojang skins, a CPM model stays the look of whoever wears one, and capes are not changed. See
 [ADR 0016](docs/architecture/decisions/0016-assign-skins-over-players-own-appearances.md).
 
+### Cosmetic wardrobe
+
+In a world, open the chestplate button beside the model. Choose a slot to see compatible items
+from your inventory and hotbar. Scroll or use the arrows, then click an item to try it on.
+Click it again or right-click the slot to restore its usual appearance. Confirm saves the look
+for this launcher account. Escape discards the preview. With Curios, numbered accessory slots
+join the same picker. The list includes accessories with a Curios renderer and elytra with
+Elytra Slot. Cosmetic wings do not grant flight.
+
+Only you see these substitutions. They never equip or move items, grant their attributes or
+change what the server sends other players. The preferred inventory position is checked first,
+then another copy of that item type. When you carry none, your normal equipment shows again.
+The separate controls below still govern hiding armour from everyone.
+
 ### Hidden armour
 
 In a world, the skin menu's and the pause menu's model wear what you wear and hold: armour,

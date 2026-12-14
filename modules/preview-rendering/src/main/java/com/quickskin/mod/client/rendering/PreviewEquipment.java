@@ -479,7 +479,8 @@ public final class PreviewEquipment {
         }
 //? if <1.21.2 {
         boolean wings = (com.quickskin.mod.client.services.LocalHiddenArmor.inEffect() & 4) == 0
-                && CosmeticArmorPreview.wearing(player, () -> player.getItemBySlot(EquipmentSlot.CHEST).is(Items.ELYTRA));
+                && CosmeticArmorPreview.wearing(player, () -> CosmeticWardrobe.display(player, EquipmentSlot.CHEST,
+                        player.getItemBySlot(EquipmentSlot.CHEST)).is(Items.ELYTRA));
         return new Worn(renderer, player, wings, PlayerModelRenderer.previewSit(playerData));
 //?} else {
         // The state takes the equipment as it is now, Cosmetic Armor Reworked's included
