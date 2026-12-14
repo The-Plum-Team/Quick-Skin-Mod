@@ -368,7 +368,8 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   greyscale image with alpha is read from its raster (`RawArgbImages`), since `getRGB` would
   brighten its grey. Non-animated cape imports and the catalog scan read greyscale PNGs the same way. Transparency
   flattening forces opacity only on vanilla's own opaque regions, (0,0)-(32,16), (0,16)-(64,32)
-  and (16,48)-(48,64), so data that other mods store in unused texels, such as a CPM model
+  and (16,48)-(48,64), except for the unused head corners (0,0)-(8,8) and (24,0)-(32,8)
+  at skin scale. Just Expressions samples these as eye sprites. Preserve their alpha so data that other mods store in unused texels, such as a CPM model
   embedded in the skin, survives import with every alpha and colour byte intact.
 - Resolve content-addressed paths through the containment helpers. Reject invalid content IDs,
   symbolic-link targets, and paths outside the configured root.

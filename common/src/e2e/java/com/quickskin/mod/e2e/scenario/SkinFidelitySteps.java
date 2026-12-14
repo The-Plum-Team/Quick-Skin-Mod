@@ -777,6 +777,8 @@ final class SkinFidelitySteps {
         int scale = Math.max(1, img.getWidth() / 64);
         for (int y = 0; y < img.getHeight(); y++) {
             for (int x = 0; x < img.getWidth(); x++) {
+                // Exclude the two unused head corners, never the head faces themselves.
+                if (y < 8 * scale && (x < 8 * scale || x >= 24 * scale && x < 32 * scale)) continue;
                 if (isOverlayLayerPixel(x, y, scale)) continue;
                 int argb = img.getRGB(x, y);
                 if (alpha(argb) != 255) return pixelFact(x, y, argb);
