@@ -4,6 +4,7 @@ import net.minecraft.client.renderer.entity.layers.CustomHeadLayer;
 //? if <1.21.2 {
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.quickskin.mod.client.rendering.PlayerModelRenderer;
+import com.quickskin.mod.client.rendering.CosmeticWardrobe;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -29,7 +30,7 @@ public abstract class LocalHeadLayerMixin {
                                                  int light, LivingEntity entity, float limbSwing,
                                                  float limbSwingAmount, float partialTick, float ageInTicks,
                                                  float netHeadYaw, float headPitch) {
-        return PlayerModelRenderer.hidesOwnPiece(entity, EquipmentSlot.HEAD) ? ItemStack.EMPTY : worn;
+        return PlayerModelRenderer.hidesOwnPiece(entity, EquipmentSlot.HEAD) ? ItemStack.EMPTY : CosmeticWardrobe.display(entity, EquipmentSlot.HEAD, worn);
     }
 //?}
 }

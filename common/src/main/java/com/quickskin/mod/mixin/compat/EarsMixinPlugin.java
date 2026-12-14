@@ -54,6 +54,9 @@ public class EarsMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (mixinNamed(mixinClassName, "WardrobeCuriosMixin")) {
+            return classFileExists(targetClassName.replace('.', '/') + ".class");
+        }
         // Use resource lookup instead of Class.forName() to avoid loading the class
         // (which would transitively load AbstractClientPlayer before mixins can transform it)
         // TaCZ's target is @Pseudo, but resource-gated like the Ears targets below: an ungated @Pseudo

@@ -931,10 +931,23 @@ public class PlayerModelRenderer {
      */
     public static void hideOwnArmor(Object entity,
             net.minecraft.client.renderer.entity.state.EntityRenderState state) {
-        if (entity == null || entity != Minecraft.getInstance().player || PreviewEquipment.isCapturing()) {
-            return;
+        if (entity == null || entity != Minecraft.getInstance().player) return;
+        if (state instanceof net.minecraft.client.renderer.entity.state.HumanoidRenderState body) {
+            ItemStack helmet = CosmeticWardrobe.display(entity, EquipmentSlot.HEAD, ItemStack.EMPTY);
+            if (!helmet.isEmpty()) blankPieces(state, 8);
+//? if <1.21.4 {
+            if (!helmet.isEmpty()) body.headItem = helmet;
+            body.chestItem = CosmeticWardrobe.display(entity, EquipmentSlot.CHEST, body.chestItem);
+            body.legsItem = CosmeticWardrobe.display(entity, EquipmentSlot.LEGS, body.legsItem);
+            body.feetItem = CosmeticWardrobe.display(entity, EquipmentSlot.FEET, body.feetItem);
+//?} else {
+            if (!helmet.isEmpty()) body.headEquipment = helmet;
+            body.chestEquipment = CosmeticWardrobe.display(entity, EquipmentSlot.CHEST, body.chestEquipment);
+            body.legsEquipment = CosmeticWardrobe.display(entity, EquipmentSlot.LEGS, body.legsEquipment);
+            body.feetEquipment = CosmeticWardrobe.display(entity, EquipmentSlot.FEET, body.feetEquipment);
+//?}
         }
-        blankPieces(state, ownHiddenPieces());
+        if (!PreviewEquipment.isCapturing()) blankPieces(state, ownHiddenPieces());
     }
 
     /** Leaves the armour pieces {@code pieces} names ({@code HiddenArmor} bits) out of a render state. */

@@ -1035,6 +1035,7 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
         }
 
         if (actionButtonsPanel != null) {
+            actionButtonsPanel.wardrobe().draw(graphics, font, width, height, mouseX, mouseY);
             int tooltipMouseX = mouseX;
             int tooltipMouseY = mouseY;
             com.quickskin.mod.client.immersive.ImmersiveMode.above(this,
@@ -1510,7 +1511,8 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
         };
         // The worn piece, not Cosmetic Armor Reworked's swap left over from its last draw
         com.quickskin.mod.client.rendering.CosmeticArmorPreview.showWorn(this.minecraft.player);
-        return this.minecraft.player.getItemBySlot(slot);
+        return com.quickskin.mod.client.rendering.CosmeticWardrobe.display(this.minecraft.player, slot,
+                this.minecraft.player.getItemBySlot(slot));
     }
 
     /**
@@ -1953,6 +1955,7 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
 
     @Override
     public void removed() {
+        com.quickskin.mod.client.rendering.CosmeticWardrobe.finish(false);
         BackgroundRenderer.cleanup();
         com.quickskin.mod.client.rendering.PreviewEquipment.forgetPreview();
         WorldArmor.clear();
@@ -2079,9 +2082,13 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
     @Override
 //? if <1.20.2 {
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (actionButtonsPanel != null && (skinContextMenu == null || !skinContextMenu.isOpen())
+                && actionButtonsPanel.wardrobe().click(mouseX, mouseY, button)) return true;
         if (clickForegroundControls(button, control -> control.mouseClicked(mouseX, mouseY, button))) return true;
 //?} else if <1.21.9 {
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (actionButtonsPanel != null && (skinContextMenu == null || !skinContextMenu.isOpen())
+                && actionButtonsPanel.wardrobe().click(mouseX, mouseY, button)) return true;
         if (clickForegroundControls(button, control -> control.mouseClicked(mouseX, mouseY, button))) return true;
         // Give PlayerWidget input priority for its customization feature
         if (playerPreviewPanel != null) {
@@ -2100,6 +2107,8 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
         double mouseX = event.x();
         double mouseY = event.y();
         int button = event.buttonInfo().button();
+        if (actionButtonsPanel != null && (skinContextMenu == null || !skinContextMenu.isOpen())
+                && actionButtonsPanel.wardrobe().click(mouseX, mouseY, button)) return true;
         if (clickForegroundControls(button, control -> control.mouseClicked(event, focused))) return true;
         // Give PlayerWidget input priority for its customization feature
         if (playerPreviewPanel != null) {
@@ -2118,6 +2127,8 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
         double mouseX = GuiCompat.mouseX(event);
         double mouseY = GuiCompat.mouseY(event);
         int button = GuiCompat.mouseButton(event);
+        if (actionButtonsPanel != null && (skinContextMenu == null || !skinContextMenu.isOpen())
+                && actionButtonsPanel.wardrobe().click(mouseX, mouseY, button)) return true;
         if (clickForegroundControls(button, control -> control.mouseClicked(event, focused))) return true;
         // Give PlayerWidget input priority for its customization feature
         if (playerPreviewPanel != null) {
@@ -2285,12 +2296,19 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
         }
 //? if <1.20.2 {
         return super.mouseReleased(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double deltaY) {
+        if (actionButtonsPanel != null && actionButtonsPanel.wardrobe().scroll(mouseX, mouseY, deltaY)) return true;
+        return super.mouseScrolled(mouseX, mouseY, deltaY);
 //?} else if <1.21.9 {
         return super.mouseReleased(mouseX, mouseY, button);
     }
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double deltaX, double deltaY) {
+        if (actionButtonsPanel != null && actionButtonsPanel.wardrobe().scroll(mouseX, mouseY, deltaY)) return true;
         // Give PlayerWidget input priority for its customization feature
         if (playerPreviewPanel != null) {
             PlayerWidget widget = playerPreviewPanel.getPlayerWidget();
@@ -2305,6 +2323,7 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double deltaX, double deltaY) {
+        if (actionButtonsPanel != null && actionButtonsPanel.wardrobe().scroll(mouseX, mouseY, deltaY)) return true;
         // Give PlayerWidget input priority for its customization feature
         if (playerPreviewPanel != null) {
             PlayerWidget widget = playerPreviewPanel.getPlayerWidget();
@@ -2656,6 +2675,7 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
      * skin chosen during the cooldown), and closes the menu.
      */
     private void confirmSelection() {
+        com.quickskin.mod.client.rendering.CosmeticWardrobe.finish(true);
         applySelection();
         onClose();
     }

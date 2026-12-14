@@ -14,6 +14,7 @@
     "TaczPreviewAnimationMixin",
     "SatinScreenBlurMixin",
     "CosmeticArmorRenderMixin",
+    "WardrobeCuriosMixin",
     "CpmRenderDepthMixin",
     "CpmSubmitCollectorMixin",
     "RealCameraTextureIdMixin",

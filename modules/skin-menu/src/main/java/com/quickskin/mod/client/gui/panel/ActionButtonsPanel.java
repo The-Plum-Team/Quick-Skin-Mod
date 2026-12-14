@@ -18,7 +18,7 @@ import net.minecraft.network.chat.Component;
 /**
  * The buttons that float around the player model, and Confirm below it.
  *
- * <p>Body width and Upload to Mojang sit at shoulder height, Skin websites and Cape at the waist,
+ * <p>Body width and Cape sit at shoulder height, Skin websites and Wardrobe at the waist,
  * left and right of the model, as square icon buttons in Confirm's style at the inner end of their
  * rows; the left ones open their tooltips to the left, away from the model. Skin websites opens a bubble to its left, pointing at it, with a Normal and an HD button
  * stacked inside, and stays highlighted while the bubble is open. This panel draws nothing; it only
@@ -58,7 +58,10 @@ public class ActionButtonsPanel extends AbstractWidget {
     private Button hdWebsiteButton;
     private IconButton capeButton;
     private IconButton uploadButton;
-    private IconButton comingSoonButton;
+    private IconButton wardrobeButton;
+    private WardrobePanel wardrobe;
+
+    public WardrobePanel wardrobe() { return wardrobe; }
     private Button confirmButton;
     private boolean websitesOpen;
 
@@ -106,11 +109,11 @@ public class ActionButtonsPanel extends AbstractWidget {
         screen.registerForegroundControl(bodyWidthButton);
 
         uploadButton = new IconButton(
-            layout.rightX(), layout.shoulderY(), ICON_BUTTON_SIZE, "upload_skin",
+            iconX, layout.bottomY(), ICON_BUTTON_SIZE, "upload_skin",
             Component.translatable("quickskin.button.upload_skin"),
             button -> callbacks.onUpload().run()
         );
-        uploadButton.setTooltip(Tooltip.create(Component.translatable("quickskin.screen.upload.title")));
+        uploadButton.setTooltipOnLeft(Component.translatable("quickskin.screen.upload.title"));
         screen.registerForegroundControl(uploadButton);
 
         websitesButton = new IconButton(
@@ -157,22 +160,22 @@ public class ActionButtonsPanel extends AbstractWidget {
         screen.registerForegroundControl(hdWebsiteButton);
 
         capeButton = new IconButton(
-            layout.rightX() + rightBulge, layout.waistY(), ICON_BUTTON_SIZE, "cape",
+            layout.rightX(), layout.shoulderY(), ICON_BUTTON_SIZE, "cape",
             Component.translatable("quickskin.button.cape"),
             button -> callbacks.onCape().run()
         );
         capeButton.setTooltip(Tooltip.create(Component.translatable("quickskin.button.cape")));
         screen.registerForegroundControl(capeButton);
 
-        // A feature still to come: greyed out, it only names itself
-        comingSoonButton = new IconButton(
-            iconX, layout.bottomY(), ICON_BUTTON_SIZE, "coming_soon",
-            Component.translatable("quickskin.button.coming_soon"),
-            button -> { }
+        wardrobeButton = new IconButton(
+            layout.rightX() + rightBulge, layout.waistY(), ICON_BUTTON_SIZE, "vestuario",
+            Component.translatable("quickskin.button.wardrobe"),
+            button -> wardrobe.toggle()
         );
-        comingSoonButton.active = false;
-        comingSoonButton.setTooltipOnLeft(Component.translatable("quickskin.button.coming_soon"));
-        screen.registerForegroundControl(comingSoonButton);
+        wardrobe = new WardrobePanel(wardrobeButton);
+        wardrobeButton.active = net.minecraft.client.Minecraft.getInstance().player != null;
+        wardrobeButton.setTooltip(Tooltip.create(wardrobeButton.getMessage()));
+        screen.registerForegroundControl(wardrobeButton);
 
         confirmButton = new ConfirmButton(
             layout.confirmX(), layout.confirmY(), layout.confirmWidth(), layout.confirmHeight(),
@@ -223,7 +226,7 @@ public class ActionButtonsPanel extends AbstractWidget {
         if (!websitesOpen) {
             websitesButton.renderTooltipOnLeft(graphics, font, mouseX, mouseY);
         }
-        comingSoonButton.renderTooltipOnLeft(graphics, font, mouseX, mouseY);
+        uploadButton.renderTooltipOnLeft(graphics, font, mouseX, mouseY);
     }
 
     /** Whether the previewed skin can be uploaded to the player's Mojang account. */
@@ -252,7 +255,7 @@ public class ActionButtonsPanel extends AbstractWidget {
     /** Every button this panel places, for keeping the model from taking their clicks. */
     public java.util.List<Button> buttons() {
         return java.util.List.of(bodyWidthButton, uploadButton, websitesButton,
-                normalWebsiteButton, hdWebsiteButton, capeButton, comingSoonButton, confirmButton);
+                normalWebsiteButton, hdWebsiteButton, capeButton, wardrobeButton, confirmButton);
     }
 
     /** How far the right column's middle button stands out, within the room its column has. */
