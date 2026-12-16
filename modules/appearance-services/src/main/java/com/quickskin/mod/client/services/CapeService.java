@@ -151,6 +151,17 @@ public class CapeService implements ICapeService {
         return capeLocation;
     }
 
+    public static boolean available(KnownCapes cape) {
+        return cape.available(candidate -> Minecraft.getInstance().getResourceManager()
+                .getResource(candidate.getTextureLocation()).isPresent());
+    }
+
+    @Nullable
+    public static KnownCapes findAvailable(String id) {
+        KnownCapes cape = KnownCapes.getById(id);
+        return cape != null && available(cape) ? cape : null;
+    }
+
     @Override
     @Nullable
     //? if <1.21.11 {
@@ -159,7 +170,7 @@ public class CapeService implements ICapeService {
     public Identifier loadKnownCape(String capeId) {
     //?}
         // Look up the cape in the KnownCapes enum
-        KnownCapes cape = KnownCapes.getById(capeId);
+        KnownCapes cape = findAvailable(capeId);
 
         if (cape != null && !cape.isNoCape()) {
             if (cape.isAnimated()) {

@@ -664,7 +664,8 @@ public class PlayerCapeMenuScreen extends Screen implements com.quickskin.mod.cl
             for (KnownCapes.Category category : KnownCapes.Category.values()) {
                 List<CapeEntry> capes = new ArrayList<>();
                 for (KnownCapes knownCape : KnownCapes.values()) {
-                    if (knownCape.category() == category) {
+                    if (knownCape.category() == category
+                            && com.quickskin.mod.client.services.CapeService.available(knownCape)) {
                         capes.add(CapeEntry.fromKnown(knownCape));
                     }
                 }
