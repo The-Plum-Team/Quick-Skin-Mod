@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="211" height="24" viewBox="0 0 211 24" role="img" aria-label="Build: Failed; covered commit 776d654be336231f193802937d7b810aaa273709; observed 2026-12-14T23:00:40Z">
-  <title>Build: Failed; covered commit 776d654be336231f193802937d7b810aaa273709; observed 2026-12-14T23:00:40Z</title>
-  <rect width="211" height="24" rx="4" fill="#cf222e"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="218" height="24" viewBox="0 0 218 24" role="img" aria-label="Build: Running; covered commit e86aed017f5dbee23a5074cc5451b7499f6052e5; observed 2026-12-16T22:58:31Z">
+  <title>Build: Running; covered commit e86aed017f5dbee23a5074cc5451b7499f6052e5; observed 2026-12-16T22:58:31Z</title>
+  <rect width="218" height="24" rx="4" fill="#0969da"/>
   <path d="M4 0H48V24H4Q0 24 0 20V4Q0 0 4 0" fill="#24292f"/>
   <g fill="#fff" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11">
     <text x="24" y="16">Build</text>
-    <text x="129.5" y="16">Failed · 776d654be336</text>
+    <text x="133" y="16">Running · e86aed017f5d</text>
   </g>
 </svg>
