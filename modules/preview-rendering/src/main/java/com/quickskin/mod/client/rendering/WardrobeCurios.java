@@ -30,7 +30,7 @@ public final class WardrobeCurios {
     private WardrobeCurios() {}
 
     private record Methods(Method inventory, Method slots, Method types, Method icon, Method visible,
-                           Method stacks, Method cosmetics, Method size, Method read, Method valid,
+                           Method stacks, Method cosmetics, Method hasCosmetic, Method size, Method read, Method valid,
                            Method renderer) {}
 
     private static Methods resolve() {
@@ -44,7 +44,7 @@ public final class WardrobeCurios {
             return new Methods(api.getMethod("getCuriosInventory", LivingEntity.class), inv.getMethod("getCurios"),
                     api.getMethod("getPlayerSlots", Level.class), type.getMethod("getIcon"),
                     handler.getMethod("isVisible"), handler.getMethod("getStacks"),
-                    handler.getMethod("getCosmeticStacks"), items.getMethod("getSlots"),
+                    handler.getMethod("getCosmeticStacks"), handler.getMethod("hasCosmetic"), items.getMethod("getSlots"),
                     items.getMethod("getStackInSlot", int.class), items.getMethod("isItemValid", int.class, ItemStack.class),
                     registry.getMethod("getRenderer", net.minecraft.world.item.Item.class));
         } catch (ReflectiveOperationException | LinkageError missing) {
@@ -65,6 +65,10 @@ public final class WardrobeCurios {
             } catch (ReflectiveOperationException | RuntimeException | LinkageError ignored) {
                 return false;
             }
+        }
+
+        public ItemStack stored() {
+            return read(cosmetics, index);
         }
 
         public ItemStack visible() {
@@ -91,6 +95,7 @@ public final class WardrobeCurios {
                 Object handler = entry.getValue();
                 Object type = types.get(entry.getKey());
                 if (type == null || !(boolean) METHODS.visible.invoke(handler)) continue;
+                if (CosmeticWardrobe.physical() && !(boolean) METHODS.hasCosmetic.invoke(handler)) continue;
                 Object stacks = METHODS.stacks.invoke(handler);
                 Object cosmetics = METHODS.cosmetics.invoke(handler);
                 Object icon = METHODS.icon.invoke(type);

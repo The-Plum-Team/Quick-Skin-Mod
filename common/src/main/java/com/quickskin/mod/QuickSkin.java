@@ -32,6 +32,7 @@ public class QuickSkin {
 
         // Register networking (server-side receivers).
         NetworkTransport.INSTANCE.init();
+        com.quickskin.mod.networking.WardrobeNetwork.register();
 
         // Register common events against the process-owned server runtime.
         CommonEvents.init(SERVER_RUNTIME);

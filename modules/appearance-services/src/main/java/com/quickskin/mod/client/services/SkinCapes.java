@@ -137,7 +137,7 @@ public final class SkinCapes {
             return metadata != null && metadata.isCape();
         }
         if (capeId.startsWith("known:")) {
-            KnownCapes cape = KnownCapes.getById(capeId.substring("known:".length()));
+            KnownCapes cape = CapeService.findAvailable(capeId.substring("known:".length()));
             return cape != null && !cape.isNoCape();
         }
         return false;

@@ -43,6 +43,10 @@ public class QuickSkinClient {
 
         // Register client networking (S2C receivers).
         NetworkTransport.INSTANCE.initClient();
+        com.quickskin.mod.networking.WardrobeNetwork.registerClient(
+                com.quickskin.mod.client.rendering.CosmeticWardrobe::receive);
+        com.quickskin.mod.client.rendering.CosmeticWardrobe.install(
+                com.quickskin.mod.networking.WardrobeNetwork::request);
 
         // Register client events and keybinds after all their dependencies are available.
         ClientEvents.init(RUNTIME);

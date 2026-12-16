@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Client-side render substitutions only. The inventory, attributes and packets always stay real. */
+/** A server-backed wardrobe, with a visual-only draft on servers without wardrobe support. */
 public final class CosmeticWardrobe {
     private static net.minecraft.client.User lastUser;
     private static String accountKey;
@@ -20,6 +20,47 @@ public final class CosmeticWardrobe {
     private static Map<String, Choice> draft;
 
     private CosmeticWardrobe() {}
+
+    public interface Transfer {
+        boolean request(String key, int index, String expected);
+    }
+
+    private static Transfer transfer;
+    private static Player owner;
+    private static ItemStack[] pieces;
+    private static int retry;
+
+    public static void install(Transfer sender) {
+        transfer = sender;
+    }
+
+    public static void tick() {
+        var player = Minecraft.getInstance().player;
+        if (owner != player) {
+            owner = player;
+            pieces = null;
+            retry = 0;
+            finish(false);
+        }
+        if (player != null && pieces == null && transfer != null && retry-- <= 0) {
+            retry = 60;
+            transfer.request("", -1, "");
+        }
+    }
+
+    public static void receive(ItemStack[] items) {
+        if (owner != null && owner == Minecraft.getInstance().player) pieces = items;
+    }
+
+    public static boolean physical() {
+        return pieces != null && owner != null && owner == Minecraft.getInstance().player;
+    }
+
+    public static ItemStack stored(EquipmentSlot slot) {
+        if (!physical()) return ItemStack.EMPTY;
+        ItemStack own = pieces[slot.getIndex()];
+        return own.isEmpty() ? CosmeticArmorPreview.cosmeticStack(owner, 1 << slot.getIndex()) : own;
+    }
 
     private static String account() {
         var user = Minecraft.getInstance().getUser();
@@ -31,6 +72,7 @@ public final class CosmeticWardrobe {
     }
 
     private static Map<String, Choice> choices() {
+        if (physical()) return Map.of();
         String key = account();
         return key != null && key.equals(editing) ? draft : ClientConfig.getInstance().accountWardrobe.get(key);
     }
@@ -44,11 +86,16 @@ public final class CosmeticWardrobe {
         return choices().containsKey(key);
     }
 
-    /** Passing -1 removes a substitution. Only Confirm writes to the account. */
+    /** A physical transfer is immediate. Only a client-only substitution needs Confirm. */
     public static void choose(String key, int index) {
         var player = Minecraft.getInstance().player;
         String id = account();
         if (id == null || player == null || index >= 36) return;
+        if (physical()) {
+            ItemStack item = index < 0 ? ItemStack.EMPTY : player.getInventory().getItem(index);
+            if (index < 0 || !item.isEmpty()) transfer.request(key, index, index < 0 ? "" : itemId(item));
+            return;
+        }
         if (!id.equals(editing)) {
             draft = new LinkedHashMap<>(choices());
             editing = id;
@@ -101,9 +148,15 @@ public final class CosmeticWardrobe {
     }
 
     public static ItemStack display(Object entity, EquipmentSlot slot, ItemStack worn) {
+        if (slot != EquipmentSlot.HEAD && slot != EquipmentSlot.CHEST
+                && slot != EquipmentSlot.LEGS && slot != EquipmentSlot.FEET) return worn;
         var player = Minecraft.getInstance().player;
         if (player == null || entity != player || PlayerModelRenderer.suppressesPreviewEquipment(entity, slot)) {
             return worn;
+        }
+        if (physical()) {
+            ItemStack item = pieces[slot.getIndex()];
+            return !item.isEmpty() && fits(player, slot, item) ? item.copy() : worn;
         }
         int index = find(player, slot.getName());
         if (index < 0) return worn;
