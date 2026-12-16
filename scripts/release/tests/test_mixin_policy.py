@@ -43,6 +43,7 @@ def policy_id(path: Path) -> str:
 
 
 CRITICAL_MIXINS = {
+    "main:com/quickskin/mod/mixin/WardrobeStorageMixin.java",
     "main:com/quickskin/mod/mixin/CapeLayerMixin.java",
     "main:com/quickskin/mod/mixin/ItemInHandRendererMixin.java",
     "main:com/quickskin/mod/mixin/MixinAbstractClientPlayer.java",

@@ -62,6 +62,7 @@
     "menu.MenuToastsMixin"
   ],
   "mixins": [
+    "WardrobeStorageMixin",
     "ChunkMapAccessor",
     "nickname.PlayerDisplayNameMixin",
     "nickname.PlayerListJoinMessageMixin",

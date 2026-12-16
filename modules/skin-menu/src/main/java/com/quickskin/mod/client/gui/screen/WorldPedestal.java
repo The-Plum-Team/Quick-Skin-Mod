@@ -105,7 +105,9 @@ final class WorldPedestal {
             float scale = item.piece == hovered ? hoverScale : 1.0f;
             float[] middle = toWorld(item.x, item.y - size * PedestalDrops.LIFT - bob, item.z);
             boolean dark = covered.test(item.piece);
-            ItemStack badge = dark && !item.dropping() ? badges.apply(item.piece) : ItemStack.EMPTY;
+            // The hovered badge is drawn with the menu tooltip so terrain cannot clip it.
+            ItemStack badge = dark && item.piece != hovered && !item.dropping()
+                    ? badges.apply(item.piece) : ItemStack.EMPTY;
             laid.add(new WorldArmor.Drop(stack, middle[0], middle[1], middle[2], size * scale / pixelsPerBlock,
                     facing + spin, dark && item.piece != hovered, badge, size * badgeShare / pixelsPerBlock));
         }

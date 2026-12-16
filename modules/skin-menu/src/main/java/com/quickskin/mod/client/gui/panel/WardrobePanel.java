@@ -42,6 +42,10 @@ public final class WardrobePanel {
         this.anchor = anchor;
     }
 
+    public void close() {
+        if (open) toggle();
+    }
+
     void toggle() {
         open = !open;
         anchor.setSelected(open);
@@ -70,6 +74,9 @@ public final class WardrobePanel {
     }
 
     private ItemStack visible(Player player, int slot) {
+        if (CosmeticWardrobe.physical()) {
+            return slot >= 4 ? extra.get(slot - 4).stored() : CosmeticWardrobe.stored(ARMOR[slot]);
+        }
         if (slot >= 4) return extra.get(slot - 4).visible();
         EquipmentSlot part = ARMOR[slot];
         return CosmeticWardrobe.display(player, part, player.getItemBySlot(part));
@@ -132,7 +139,10 @@ public final class WardrobePanel {
             }
             return true;
         }
-        if (!layout.slots(x, y)) return false;
+        if (!layout.slots(x, y)) {
+            if (!anchor.isMouseOver(x, y)) close();
+            return false;
+        }
         int hit = layout.hit(x, y);
         if (hit >= 0) {
             if (button == InputConstants.MOUSE_BUTTON_RIGHT) CosmeticWardrobe.choose(key(hit), -1);
@@ -142,9 +152,9 @@ public final class WardrobePanel {
                 refresh(player);
                 if (selected >= 0) scrollBy(candidates.indexOf(CosmeticWardrobe.find(player, key(selected))) - 2);
             }
-        } else if (button == InputConstants.MOUSE_BUTTON_LEFT && layout.pages() > 1 && y >= layout.y() + layout.height() - 16) {
-            if (x >= layout.grid() + 84) turn(1);
-            else if (x >= layout.grid() + 51 && x < layout.grid() + 67) turn(-1);
+        } else if (button == InputConstants.MOUSE_BUTTON_LEFT && layout.pages() > 1 && y >= layout.footerTop()) {
+            if (Math.abs(x - layout.nextX()) <= 7) turn(1);
+            else if (Math.abs(x - layout.previousX()) <= 7) turn(-1);
         }
         return true;
     }
@@ -172,7 +182,8 @@ public final class WardrobePanel {
             int x = l.x(i);
             int y = l.center(i);
             if (id >= l.count()) continue;
-            boolean chosen = CosmeticWardrobe.selected(key(id));
+            boolean chosen = CosmeticWardrobe.physical() ? !visible(player, id).isEmpty()
+                    : CosmeticWardrobe.selected(key(id));
             g.fill(x - 11, y - 11, x + 11, y + 11, selected == id ? GOLD : hover == id ? WHITE : 0xff16161a);
             g.fill(x - 10, y - 10, x + 10, y + 10, selected == id ? 0xff645639 : 0xff393a40);
             ItemStack worn = visible(player, id);
@@ -186,14 +197,14 @@ public final class WardrobePanel {
             }
         }
         if (!extra.isEmpty()) {
-            int y = l.y() + l.height() - 12;
+            int y = l.footerTextY(font.lineHeight);
             String title = selected < 0 ? "" : name(selected).getString();
+            label(g, font, font.plainSubstrByWidth(title, l.titleWidth()), l.titleX(), y, GOLD);
             if (l.pages() > 1) {
-                label(g, font, font.plainSubstrByWidth(title, 44), l.grid() + 27, y, GOLD);
-                label(g, font, "<", l.grid() + 59, y, page > 0 ? WHITE : 0xff888888);
-                label(g, font, (page + 1) + "/" + l.pages(), l.grid() + 75, y, WHITE);
-                label(g, font, ">", l.grid() + 92, y, page + 1 < l.pages() ? WHITE : 0xff888888);
-            } else label(g, font, font.plainSubstrByWidth(title, 92), l.grid() + 50, y, GOLD);
+                label(g, font, "<", l.previousX(), y, page > 0 ? WHITE : 0xff888888);
+                label(g, font, (page + 1) + "/" + l.pages(), (l.previousX() + l.nextX()) / 2, y, WHITE);
+                label(g, font, ">", l.nextX(), y, page + 1 < l.pages() ? WHITE : 0xff888888);
+            }
         }
         if (selected >= 0) {
             frame(g, l.left(), l.top(), 26, 136);

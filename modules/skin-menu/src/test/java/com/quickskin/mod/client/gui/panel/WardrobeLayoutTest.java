@@ -21,6 +21,23 @@ class WardrobeLayoutTest {
     }
 
     @Test
+    void footerCentersTextBetweenSlotsAndFrameAndReservesSpaceForPaging() {
+        for (int count : new int[]{5, 12, 20, 21, 41}) {
+            var layout = WardrobeLayout.at(410, 186, 640, 360, count, 0, true);
+            int afterSlots = layout.center((layout.rows() - 1) * 4) + 11;
+            int beforeFrame = layout.y() + layout.height() - 2;
+            int textY = layout.footerTextY(9);
+            assertEquals(textY - afterSlots, beforeFrame - textY - 9);
+            assertEquals(layout.grid() + 4, layout.titleX() - layout.titleWidth() / 2);
+            if (count <= 20) assertEquals(layout.grid() + layout.width() / 2, layout.titleX());
+            else {
+                assertTrue(layout.titleWidth() >= 53); // Chestplate in the default font
+                assertTrue(layout.titleX() + layout.titleWidth() / 2 < layout.previousX() - 3);
+            }
+        }
+    }
+
+    @Test
     void everyMergedSlotHasOneHitTargetEvenOnAPartialLastPage() {
         for (int count : new int[]{4, 5, 20, 21, 39, 40, 41, 101}) {
             for (int i = 0; i < count; i++) {

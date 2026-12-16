@@ -21,6 +21,17 @@ record WardrobeLayout(int left, int top, int grid, int columns, int rows, int pa
     int first() { return page * 20; }
     int itemY(int row) { return top + 24 + row * 22; }
 
+    int footerTop() { return center((rows - 1) * columns) + 11; }
+    int footerTextY(int lineHeight) {
+        int bottom = y() + height() - 2; // Inside the frame.
+        return footerTop() + (bottom - footerTop() - lineHeight) / 2;
+    }
+
+    int previousX() { return grid + 63; }
+    int nextX() { return grid + width() - 8; }
+    int titleWidth() { return pages() > 1 ? previousX() - grid - 9 : width() - 8; }
+    int titleX() { return grid + 4 + titleWidth() / 2; }
+
     boolean list(double x, double y) {
         return left != grid && x >= left && x < left + 26 && y >= top && y < top + 136;
     }

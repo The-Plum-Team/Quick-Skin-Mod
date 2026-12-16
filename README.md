@@ -97,6 +97,9 @@ certify those images. Version-branch synchronization is retired under the shared
 - Import PNG, WebP, and JPEG skins, including HD skins up to 2048x1024.
 - Import static capes from PNG, JPEG, and WebP images and animated capes from GIFs, with
   server-configurable change cooldowns.
+- Snow Golem appears under New when an active resource pack provides
+  `assets/quickskin/textures/capes/snow_golem.png`. Each client needs the texture.
+  This entry is separate from Snowman.
 - Choose automatic, classic, or slim player models.
 - Preview appearances in an interactive 3D player widget.
 - Open the immersive skin and cape menus in a world to see and turn your character where
@@ -266,19 +269,31 @@ skin otherwise. The pool holds up to 64 skins. Players without Quick Skin keep s
 Mojang skins, a CPM model stays the look of whoever wears one, and capes are not changed. See
 [ADR 0016](docs/architecture/decisions/0016-assign-skins-over-players-own-appearances.md).
 
+### Outer skin layers
+
+Click the framed face at the bottom right of the skin menu. Each row toggles one
+outer layer, including separate controls for each sleeve and trouser leg. Escape closes
+the list. Each change saves immediately to Minecraft's skin customization settings
+and applies across skins.
+Equipping armour leaves these settings alone.
+
 ### Cosmetic wardrobe
 
-In a world, open the chestplate button beside the model. Choose a slot to see compatible items
-from your inventory and hotbar. Scroll or use the arrows, then click an item to try it on.
-Click it again or right-click the slot to restore its usual appearance. Confirm saves the look
-for this launcher account. Escape discards the preview. With Curios, numbered accessory slots
-join the same picker. The list includes accessories with a Curios renderer and elytra with
-Elytra Slot. Cosmetic wings do not grant flight.
+In a world, click the chestplate beside the model. Choose a slot, then click a compatible
+item from your inventory or hotbar. On a server with wardrobe support the item moves immediately.
+Your equipped armour keeps its protection. Replacing a cosmetic piece returns the old one.
+Right-click the slot to take the piece back. If your inventory is full, make room first.
+Closing the menu does not undo inventory transfers.
 
-Only you see these substitutions. They never equip or move items, grant their attributes or
-change what the server sends other players. The preferred inventory position is checked first,
-then another copy of that item type. When you carry none, your normal equipment shows again.
-The separate controls below still govern hiding armour from everyone.
+Quick Skin stores four personal cosmetic slots with your player in that world. They survive
+respawn and only change how you see yourself. Cosmetic Armor Reworked takes over those slots
+when installed. Empty any previous Quick Skin slots first. Curios adds its enabled cosmetic
+slots to the same picker. Both integrations use the other mod's storage and synchronization.
+Take your items out before removing the mod that stores them.
+
+On older servers without wardrobe support, you can still preview items locally. Confirm saves
+the appearance for the launcher account and Escape discards the preview. Items stay in your
+inventory in this mode. Cosmetic wings do not grant flight.
 
 ### Hidden armour
 

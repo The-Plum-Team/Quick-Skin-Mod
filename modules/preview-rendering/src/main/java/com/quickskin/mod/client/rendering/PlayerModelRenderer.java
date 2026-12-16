@@ -16,6 +16,7 @@ import com.quickskin.mod.platform.CapeRenderTypes;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.player.PlayerModelPart;
 //? if <26.1 {
 import net.minecraft.client.gui.GuiGraphics;
 //?} else {
@@ -1782,6 +1783,13 @@ public class PlayerModelRenderer {
 
         // Setup model pose with idle animation
         setupModelPoseWithAnimation(model, playerData, mouseX, mouseY, followMouse, x, y, mc);
+        // The standalone preview has no player entity to supply vanilla's skin part flags.
+        model.hat.visible = mc.options.isModelPartEnabled(PlayerModelPart.HAT);
+        model.jacket.visible = mc.options.isModelPartEnabled(PlayerModelPart.JACKET);
+        model.leftSleeve.visible = mc.options.isModelPartEnabled(PlayerModelPart.LEFT_SLEEVE);
+        model.rightSleeve.visible = mc.options.isModelPartEnabled(PlayerModelPart.RIGHT_SLEEVE);
+        model.leftPants.visible = mc.options.isModelPartEnabled(PlayerModelPart.LEFT_PANTS_LEG);
+        model.rightPants.visible = mc.options.isModelPartEnabled(PlayerModelPart.RIGHT_PANTS_LEG);
 //? if <1.21.6 {
         // Where the model lands on screen, for the skin menu's armour outline (ADR 0017)
         if (playerData.isEquipmentVisible()) {
