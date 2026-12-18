@@ -1,8 +1,8 @@
 # CI status snapshots
 
 Repository: [The-Plum-Team/Quick-Skin-Mod](https://github.com/The-Plum-Team/Quick-Skin-Mod).
-Covered commit: `e86aed017f5dbee23a5074cc5451b7499f6052e5`.
-Observed: 2026-12-17T00:53:39Z (UTC).
+Covered commit: `d99ea3ec88d392df69727e0cb92ed1cfbb6e019b`.
+Observed: 2026-12-18T19:03:25Z (UTC).
 
 Each row summarizes target jobs and shared prerequisites. Open a target for the separate overall workflow result and original execution provenance. Snapshots update on CI transitions; caching may delay displayed badges. A badge is a status summary, not an acceptance certificate.
 
