@@ -168,8 +168,6 @@ import java.util.List;
  */
 @Environment(EnvType.CLIENT)
 public final class WorldArmor {
-    /** How long a draw of the player is taken for the current one, and how long the drops wait for the menu. */
-    private static final long FRESH_NANOS = 250_000_000L;
     /**
      * How far above and below the feet, in blocks, the ground under a lying item is looked for: a
      * block beside the player carries the item on its top, a slab or a step down lets it settle a
@@ -191,12 +189,8 @@ public final class WorldArmor {
     }
 
     private static List<Drop> drops = List.of();
-    private static int dropsSession = -1;
-    private static long dropsNanos;
-
-    /** The session, and when, the player was last drawn posed for the menu. */
-    private static int placedSession = -1;
-    private static long placedNanos;
+    private static final WorldArmorFrame DROPS = new WorldArmorFrame();
+    private static final WorldArmorFrame PLACEMENT = new WorldArmorFrame();
     /** The feet's space (blocks along the world's axes) to the camera's, and back. */
     private static final Matrix4f FEET_TO_CAMERA = new Matrix4f();
     private static final Matrix4f CAMERA_TO_FEET = new Matrix4f();
@@ -329,21 +323,26 @@ public final class WorldArmor {
     private WorldArmor() {
     }
 
+    /** Called once per game frame, before either the world or the menu draws. */
+    public static void beginFrame() {
+        PLACEMENT.beginFrame();
+        DROPS.beginFrame();
+    }
+
     /**
      * Lays the items the skin menu shows on the ground round the player out for the next draws of
      * the immersive view {@code session}. The menu says so every frame; when it stops, they go.
      */
     public static void show(int session, List<Drop> laid) {
         drops = List.copyOf(laid);
-        dropsSession = session;
-        dropsNanos = System.nanoTime();
+        DROPS.remember(session);
     }
 
     /** Forgets the items, where the player was drawn and the draw going on, as the menu closes. */
     public static void clear() {
         drops = List.of();
-        dropsSession = -1;
-        placedSession = -1;
+        DROPS.clear();
+        PLACEMENT.clear();
 //? if <1.20.2 {
         placedCopy = null;
         armourBefore = null;
@@ -377,7 +376,7 @@ public final class WorldArmor {
 
     /** Whether the player was drawn for the menu of the immersive view {@code session} just now. */
     public static boolean placed(int session) {
-        return !failed && placedSession == session && System.nanoTime() - placedNanos < FRESH_NANOS;
+        return !failed && PLACEMENT.available(session);
     }
 
     /**
@@ -632,8 +631,7 @@ public final class WorldArmor {
             placedCopy = copy;
             MODEL_TO_CAMERA.set(poseStack.last().pose());
             PreviewEquipment.rememberWorld(copy, MODEL_TO_CAMERA, CAMERA_TO_GUI, slim, covered);
-            placedSession = session;
-            placedNanos = System.nanoTime();
+            PLACEMENT.remember(session);
         } catch (RuntimeException | LinkageError error) {
             fail(error);
         }
@@ -681,7 +679,7 @@ public final class WorldArmor {
         drawing = null;
         drawingEntity = null;
         List<Drop> laid = drops;
-        if (laid.isEmpty() || dropsSession != session || System.nanoTime() - dropsNanos > FRESH_NANOS) {
+        if (laid.isEmpty() || !DROPS.available(session)) {
             return;
         }
         try {
@@ -868,8 +866,7 @@ public final class WorldArmor {
             placedCopy = copy;
             MODEL_TO_CAMERA.set(RenderSystem.getModelViewMatrix()).mul(poseStack.last().pose());
             PreviewEquipment.rememberWorld(copy, MODEL_TO_CAMERA, CAMERA_TO_GUI, slim, covered);
-            placedSession = session;
-            placedNanos = System.nanoTime();
+            PLACEMENT.remember(session);
         } catch (RuntimeException | LinkageError error) {
             fail(error);
         }
@@ -916,7 +913,7 @@ public final class WorldArmor {
         drawing = null;
         drawingEntity = null;
         List<Drop> laid = drops;
-        if (laid.isEmpty() || dropsSession != session || System.nanoTime() - dropsNanos > FRESH_NANOS) {
+        if (laid.isEmpty() || !DROPS.available(session)) {
             return;
         }
         try {
@@ -1100,8 +1097,7 @@ public final class WorldArmor {
             placedCopy = copy;
             MODEL_TO_CAMERA.set(RenderSystem.getModelViewMatrix()).mul(poseStack.last().pose());
             PreviewEquipment.rememberWorld(copy, MODEL_TO_CAMERA, CAMERA_TO_GUI, slim, 0);
-            placedSession = session;
-            placedNanos = System.nanoTime();
+            PLACEMENT.remember(session);
         } catch (RuntimeException | LinkageError error) {
             fail(error);
         }
@@ -1209,7 +1205,7 @@ public final class WorldArmor {
         drawing = null;
         drawingEntity = null;
         List<Drop> laid = drops;
-        if (laid.isEmpty() || dropsSession != session || System.nanoTime() - dropsNanos > FRESH_NANOS) {
+        if (laid.isEmpty() || !DROPS.available(session)) {
             return;
         }
         try {
@@ -1364,8 +1360,7 @@ public final class WorldArmor {
             placedCopy = copy;
             MODEL_TO_CAMERA.set(RenderSystem.getModelViewMatrix()).mul(poseStack.last().pose());
             PreviewEquipment.rememberWorld(copy, MODEL_TO_CAMERA, CAMERA_TO_GUI, slim, 0);
-            placedSession = session;
-            placedNanos = System.nanoTime();
+            PLACEMENT.remember(session);
         } catch (RuntimeException | LinkageError error) {
             fail(error);
         }
@@ -1414,7 +1409,7 @@ public final class WorldArmor {
         drawing = null;
         drawingEntity = null;
         List<Drop> laid = drops;
-        if (laid.isEmpty() || dropsSession != session || System.nanoTime() - dropsNanos > FRESH_NANOS) {
+        if (laid.isEmpty() || !DROPS.available(session)) {
             return;
         }
         try {
@@ -1561,8 +1556,7 @@ public final class WorldArmor {
             placedCopy = copy;
             MODEL_TO_CAMERA.set(VIEW).mul(poseStack.last().pose());
             PreviewEquipment.rememberWorld(copy, MODEL_TO_CAMERA, CAMERA_TO_GUI, slim, 0);
-            placedSession = session;
-            placedNanos = System.nanoTime();
+            PLACEMENT.remember(session);
         } catch (RuntimeException | LinkageError error) {
             fail(error);
         }
@@ -1609,7 +1603,7 @@ public final class WorldArmor {
         }
         drawing = null;
         List<Drop> laid = drops;
-        if (laid.isEmpty() || dropsSession != session || System.nanoTime() - dropsNanos > FRESH_NANOS) {
+        if (laid.isEmpty() || !DROPS.available(session)) {
             return;
         }
         try {
@@ -1763,8 +1757,7 @@ public final class WorldArmor {
             placedCopy = copy;
             MODEL_TO_CAMERA.set(VIEW).mul(poseStack.last().pose());
             PreviewEquipment.rememberWorld(copy, MODEL_TO_CAMERA, CAMERA_TO_GUI, slim, 0);
-            placedSession = session;
-            placedNanos = System.nanoTime();
+            PLACEMENT.remember(session);
         } catch (RuntimeException | LinkageError error) {
             fail(error);
         }
@@ -1811,7 +1804,7 @@ public final class WorldArmor {
         }
         drawing = null;
         List<Drop> laid = drops;
-        if (laid.isEmpty() || dropsSession != session || System.nanoTime() - dropsNanos > FRESH_NANOS) {
+        if (laid.isEmpty() || !DROPS.available(session)) {
             return;
         }
         try {

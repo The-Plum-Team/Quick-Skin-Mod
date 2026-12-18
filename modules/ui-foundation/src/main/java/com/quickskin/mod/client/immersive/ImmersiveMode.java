@@ -15,6 +15,7 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 import java.util.List;
+import java.util.function.BooleanSupplier;
 
 /**
  * The immersive view of Quick Skin's screens inside a world: the camera leaves the player's eyes,
@@ -227,6 +228,19 @@ public final class ImmersiveMode {
     /** Whether the world is being drawn now during a view, which is when the player plays the menu's pose. */
     public static boolean posesPlayer() {
         return running && worldPass;
+    }
+
+    /**
+     * Only the visible world draw can place armour under the mouse. Iris can submit the player
+     * again from the light's point of view after the main draw. Keep posing that shadow, but
+     * never replace the camera's placement with it or draw the menu's ghost and items there.
+     */
+    public static boolean tracksArmor() {
+        return tracksArmor(active(), worldPass, ImmersiveShaderPacks::shadows);
+    }
+
+    static boolean tracksArmor(boolean menuOpen, boolean drawingWorld, BooleanSupplier shadowPass) {
+        return menuOpen && drawingWorld && !shadowPass.getAsBoolean();
     }
 
     /** Whether {@code screen} is drawn into the floating picture this frame. */

@@ -1,5 +1,38 @@
 # Changelog
 
+## 5.1.0 (2026-12-18)
+
+### Added
+
+- **Cosmetic wardrobe**
+> Wear a gold chestplate for looks while keeping the protection of your iron one. Click the chestplate button in the skin menu, pick a slot and choose a matching item from your inventory or hotbar. Cosmetic elytra do not grant flight.
+
+- **Four extra armour slots**
+> In singleplayer and on servers with wardrobe support, Quick Skin saves your cosmetic pieces with your character, even through respawns. Only you see changes made with Quick Skin's own slots. Choosing an item moves it immediately and returns the previous piece. Right-click a slot to take its item back. Closing the menu does not undo a transfer.
+
+- **Cosmetic Armor Reworked and Curios**
+> The wardrobe uses Cosmetic Armor Reworked's armour slots when installed. Enabled Curios cosmetic slots appear alongside them, numbered when you have more than one of the same kind. Each mod handles its own storage and syncing. Empty your slots before removing the mod that stores them.
+
+- **Local previews on older servers**
+> On servers without wardrobe support, items stay in your inventory. Confirm saves the look for your account and Esc discards the preview.
+
+- **Individual skin layers**
+> Hat poking through a helmet? Open the bottom-right button in the skin menu to hide just the hat. You can also toggle the jacket, each sleeve and each trouser leg separately. Minecraft saves your choices immediately and keeps them when you change skins.
+
+- **Snow Golem cape support**
+> Snow Golem appears under New when an active resource pack supplies `assets/quickskin/textures/capes/snow_golem.png`. Each player needs the texture to see it. Snowman remains a separate cape.
+
+### Changed
+
+- Spaced the menu buttons evenly on both sides of the player. The wardrobe now centres slot names alongside the page controls and keeps the cosmetic item badge visible when you hover over a hidden piece.
+
+### Fixes
+
+- **Armour clicks with shaders.** In the immersive skin menu, click armour on your character to hide it and click the item at your feet to bring it back. Both clicks now work with shaders enabled, even at low frame rates.
+- **Fresh Animations: Player Extension.** The pose you choose in the immersive menu now takes priority until it ends. The pack's animations then resume. Requires a version of Entity Model Features that supports pausing animations.
+- **Just Expressions.** Fixed the black rectangle over the eyes when skin opacity is enforced. Blinking and facial expressions are preserved, including when Entity Texture Features loads skins asynchronously.
+- **ImmersiveVFX.** Fixed disappearing terrain on Minecraft 26.3 with Fabric and NeoForge, including when opening the menu next to a wall.
+
 ## 5.0.4 (2026-12-09)
 
 ### Added

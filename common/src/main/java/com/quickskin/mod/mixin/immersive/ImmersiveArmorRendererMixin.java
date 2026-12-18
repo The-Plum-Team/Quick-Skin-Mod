@@ -87,7 +87,7 @@ public abstract class ImmersiveArmorRendererMixin {
     private void quickskin$armorDrawStarts(LivingEntity entity, float entityYaw, float partialTick, PoseStack poseStack,
                                            MultiBufferSource buffers, int packedLight, CallbackInfo callback) {
         // Only while the menu is open: the camera's way back after it closed points at nothing
-        WorldArmor.beginDraw(ImmersiveMode.posesPlayer() && ImmersiveMode.active(), entity, entity, partialTick,
+        WorldArmor.beginDraw(ImmersiveMode.tracksArmor(), entity, entity, partialTick,
                 poseStack);
     }
 
@@ -121,7 +121,7 @@ public abstract class ImmersiveArmorRendererMixin {
     private void quickskin$armorDrawStarts(LivingEntity entity, float entityYaw, float partialTick, PoseStack poseStack,
                                            MultiBufferSource buffers, int packedLight, CallbackInfo callback) {
         // Only while the menu is open: the camera's way back after it closed points at nothing
-        WorldArmor.beginDraw(ImmersiveMode.posesPlayer() && ImmersiveMode.active(), entity, entity, partialTick,
+        WorldArmor.beginDraw(ImmersiveMode.tracksArmor(), entity, entity, partialTick,
                 poseStack);
     }
 
@@ -157,7 +157,7 @@ public abstract class ImmersiveArmorRendererMixin {
     private void quickskin$armorDrawStarts(LivingEntityRenderState state, PoseStack poseStack, MultiBufferSource buffers,
                                            int packedLight, CallbackInfo callback) {
         // Only while the menu is open: the camera's way back after it closed points at nothing
-        WorldArmor.beginDraw(ImmersiveMode.posesPlayer() && ImmersiveMode.active(), state, poseStack);
+        WorldArmor.beginDraw(ImmersiveMode.tracksArmor(), state, poseStack);
     }
 
     @Inject(method = "render(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
@@ -199,7 +199,7 @@ public abstract class ImmersiveArmorRendererMixin {
         Minecraft minecraft = Minecraft.getInstance();
         boolean local = state instanceof PlayerRenderState player && minecraft.player != null
                 && player.id == minecraft.player.getId();
-        WorldArmor.beginDraw(local && ImmersiveMode.posesPlayer() && ImmersiveMode.active(), state,
+        WorldArmor.beginDraw(local && ImmersiveMode.tracksArmor(), state,
                 local ? minecraft.player : null, poseStack);
     }
 
@@ -253,7 +253,7 @@ public abstract class ImmersiveArmorRendererMixin {
                                            SubmitNodeCollector collector, CameraRenderState camera,
                                            CallbackInfo callback) {
         // Only while the menu is open: the camera's way back after it closed points at nothing
-        WorldArmor.beginDraw(ImmersiveMode.posesPlayer() && ImmersiveMode.active(), state, poseStack);
+        WorldArmor.beginDraw(ImmersiveMode.tracksArmor(), state, poseStack);
     }
 
     @Inject(method = "submit(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/CameraRenderState;)V",
@@ -292,7 +292,7 @@ public abstract class ImmersiveArmorRendererMixin {
                                            SubmitNodeCollector collector, CameraRenderState camera,
                                            CallbackInfo callback) {
         // Only while the menu is open: the camera's way back after it closed points at nothing
-        WorldArmor.beginDraw(ImmersiveMode.posesPlayer() && ImmersiveMode.active(), state, poseStack, camera);
+        WorldArmor.beginDraw(ImmersiveMode.tracksArmor(), state, poseStack, camera);
     }
 
     @Inject(method = "submit(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V",

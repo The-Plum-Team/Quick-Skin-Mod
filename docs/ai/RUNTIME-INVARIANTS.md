@@ -1041,7 +1041,12 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   a step down), and level with the feet when there is none (flying, an edge), since deeper ground
   would lay them below the view or under Confirm, or where the search starts inside a wall, and are
   drawn as items at the end of the player's own draw (submitted to its collection from 1.21.9). Only
-  the draws while the menu is open count; closing forgets every one. On 1.20.1 and 1.21.1 what
+  draws from the visible camera while the menu is open count. Iris and Oculus also draw the
+  player for shadow maps, sometimes after the visible draw. Keep the player's pose there, but exclude
+  that pass from armour placement, ghost and floor items (`ImmersiveMode.tracksArmor`). Advance
+  `WorldArmor.beginFrame` once per game frame. The player's placement and the floor layout each
+  last through the next frame, in the same session, so either the world or the GUI can run first
+  even on slow frames. Closing the menu clears both immediately. On 1.20.1 and 1.21.1 what
   another mod takes off between `PlayerRenderer.render` and the living draw
   (`ImmersiveArmorPlayerMixin`, Forge's or NeoForge's `RenderPlayerEvent.Pre`) counts as covered, as
   on the model; from 1.21.2 no piece does (other mods change what a player shows while its render
