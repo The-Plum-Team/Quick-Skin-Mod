@@ -1,5 +1,6 @@
 package com.quickskin.mod.client.gui.panel;
 
+import com.quickskin.mod.client.rendering.CosmeticWardrobe;
 import com.quickskin.mod.client.gui.GuiCompat;
 import com.quickskin.mod.client.gui.widget.ChoiceBubble;
 import com.quickskin.mod.client.gui.widget.ConfirmButton;
@@ -18,11 +19,8 @@ import net.minecraft.network.chat.Component;
 /**
  * The buttons that float around the player model, and Confirm below it.
  *
- * <p>Body width and Upload to Mojang sit at shoulder height, Skin websites and Cape at the waist,
- * left and right of the model, as square icon buttons in Confirm's style at the inner end of their
- * rows; the left ones open their tooltips to the left, away from the model. Skin websites opens a bubble to its left, pointing at it, with a Normal and an HD button
- * stacked inside, and stays highlighted while the bubble is open. This panel draws nothing; it only
- * places the buttons.
+ * <p>Four paired rows flank the model. The two middle rows curve outwards.
+ * The left column opens its tooltips and website choices away from the player.
  */
 public class ActionButtonsPanel extends AbstractWidget {
 
@@ -43,11 +41,11 @@ public class ActionButtonsPanel extends AbstractWidget {
     /** The middle row of an icon button's face, above its lip, where the bubble points. */
     private static final int ICON_FACE_MIDDLE = 11;
     /**
-     * How far the middle button of each side stands out from the model, so the columns curve
+     * How far the two middle buttons on each side stand out from the model, so the columns curve
      * around it in a shallow arc instead of standing as straight rows; less where the column has
      * no room for it.
      */
-    public static final int ARC_BULGE = 10;
+    public static final int ARC_BULGE = 14;
     /** The website bubble stays at least this far from the screen's left edge. */
     private static final int BUBBLE_SCREEN_MARGIN = 2;
 
@@ -59,6 +57,13 @@ public class ActionButtonsPanel extends AbstractWidget {
     private IconButton capeButton;
     private IconButton uploadButton;
     private IconButton comingSoonButton;
+    private IconButton wardrobeButton;
+    private WardrobePanel wardrobe;
+    private SkinLayersPanel skinLayers;
+
+    public SkinLayersPanel skinLayers() { return skinLayers; }
+
+    public WardrobePanel wardrobe() { return wardrobe; }
     private Button confirmButton;
     private boolean websitesOpen;
 
@@ -75,16 +80,20 @@ public class ActionButtonsPanel extends AbstractWidget {
     ) {}
 
     /**
-     * Where the buttons go: the left and right column x, their three rows and the floating
+     * Where the buttons go: the left and right column x, their four rows and the floating
      * buttons' width, then Confirm's top-left corner and size. Confirm is larger than the other
      * buttons: it is the menu's main action.
      */
-    public record Layout(int leftX, int rightX, int shoulderY, int waistY, int bottomY, int buttonWidth,
-                         int confirmX, int confirmY, int confirmWidth, int confirmHeight) {}
+    public record Layout(int leftX, int rightX, int topY, int rowStep, int buttonWidth,
+                         int confirmX, int confirmY, int confirmWidth, int confirmHeight) {
+        int secondY() { return topY + rowStep; }
+        public int thirdY() { return topY + 2 * rowStep; }
+        int bottomY() { return topY + 3 * rowStep; }
+    }
 
     public ActionButtonsPanel(Layout layout) {
-        super(layout.leftX(), layout.shoulderY(), layout.rightX() + layout.buttonWidth() - layout.leftX(),
-                layout.confirmY() + layout.confirmHeight() - layout.shoulderY(), Component.empty());
+        super(layout.leftX(), layout.topY(), layout.rightX() + layout.buttonWidth() - layout.leftX(),
+                layout.confirmY() + layout.confirmHeight() - layout.topY(), Component.empty());
     }
 
     /**
@@ -93,28 +102,28 @@ public class ActionButtonsPanel extends AbstractWidget {
     public void init(com.quickskin.mod.client.gui.screen.PlayerSkinMenuScreen screen, Layout layout,
                      ActionCallbacks callbacks) {
         int iconX = layout.leftX() + layout.buttonWidth() - ICON_BUTTON_SIZE;
-        // The middle row stands out as far on both sides. The website bubble opens beside the
+        // The middle rows stand out as far on both sides. The website bubble opens beside the
         // left one and may then cover the skin column's edge; it only has to stay on screen
         int leftBulge = Math.max(0, Math.min(ARC_BULGE,
                 iconX - bubbleReach(screen.getFont())));
         int rightBulge = rightBulge(layout);
         int websitesX = iconX - leftBulge;
         bodyWidthButton = new IconButton(
-            iconX, layout.shoulderY(), ICON_BUTTON_SIZE, "body_wide", Component.empty(),
+            iconX, layout.topY(), ICON_BUTTON_SIZE, "body_wide", Component.empty(),
             button -> callbacks.onBodyWidth().run()
         );
         screen.registerForegroundControl(bodyWidthButton);
 
         uploadButton = new IconButton(
-            layout.rightX(), layout.shoulderY(), ICON_BUTTON_SIZE, "upload_skin",
+            websitesX, layout.thirdY(), ICON_BUTTON_SIZE, "upload_skin",
             Component.translatable("quickskin.button.upload_skin"),
             button -> callbacks.onUpload().run()
         );
-        uploadButton.setTooltip(Tooltip.create(Component.translatable("quickskin.screen.upload.title")));
+        uploadButton.setTooltipOnLeft(Component.translatable("quickskin.screen.upload.title"));
         screen.registerForegroundControl(uploadButton);
 
         websitesButton = new IconButton(
-            websitesX, layout.waistY(), ICON_BUTTON_SIZE, "skin_websites",
+            websitesX, layout.secondY(), ICON_BUTTON_SIZE, "skin_websites",
             Component.translatable("quickskin.button.skin_websites"),
             button -> setWebsitesOpen(!websitesOpen)
         );
@@ -126,7 +135,7 @@ public class ActionButtonsPanel extends AbstractWidget {
         int choiceWidth = choiceWidth(screen.getFont());
         int bubbleWidth = bubbleWidth(choiceWidth);
         int bubbleHeight = 2 * choiceHeight + SPACING + 2 * BUBBLE_PADDING;
-        int pointerY = layout.waistY() + ICON_FACE_MIDDLE;
+        int pointerY = layout.secondY() + ICON_FACE_MIDDLE;
         int bubbleX = websitesX - POINTER_GAP - bubbleWidth;
         int bubbleY = pointerY - bubbleHeight / 2 + 1;
         websitesBubble = new ChoiceBubble(bubbleX, bubbleY, bubbleWidth, bubbleHeight, pointerY);
@@ -157,22 +166,35 @@ public class ActionButtonsPanel extends AbstractWidget {
         screen.registerForegroundControl(hdWebsiteButton);
 
         capeButton = new IconButton(
-            layout.rightX() + rightBulge, layout.waistY(), ICON_BUTTON_SIZE, "cape",
+            layout.rightX(), layout.topY(), ICON_BUTTON_SIZE, "cape",
             Component.translatable("quickskin.button.cape"),
             button -> callbacks.onCape().run()
         );
         capeButton.setTooltip(Tooltip.create(Component.translatable("quickskin.button.cape")));
         screen.registerForegroundControl(capeButton);
 
-        // A feature still to come: greyed out, it only names itself
-        comingSoonButton = new IconButton(
-            iconX, layout.bottomY(), ICON_BUTTON_SIZE, "coming_soon",
-            Component.translatable("quickskin.button.coming_soon"),
-            button -> { }
-        );
+        Component soon = Component.translatable("quickskin.button.coming_soon");
+        comingSoonButton = new IconButton(iconX, layout.bottomY(), ICON_BUTTON_SIZE, "coming_soon",
+                soon, button -> { });
         comingSoonButton.active = false;
-        comingSoonButton.setTooltipOnLeft(Component.translatable("quickskin.button.coming_soon"));
+        comingSoonButton.setTooltipOnLeft(soon);
         screen.registerForegroundControl(comingSoonButton);
+
+        wardrobeButton = new IconButton(
+            layout.rightX() + rightBulge, layout.secondY(), ICON_BUTTON_SIZE, "vestuario",
+            Component.translatable(CosmeticWardrobe.physical() ? "quickskin.button.wardrobe_slots" : "quickskin.button.wardrobe"),
+            button -> {
+                skinLayers.close();
+                wardrobe.toggle();
+            }
+        );
+        wardrobe = new WardrobePanel(wardrobeButton);
+        wardrobeButton.active = net.minecraft.client.Minecraft.getInstance().player != null;
+        wardrobeButton.setTooltip(Tooltip.create(wardrobeButton.getMessage()));
+        screen.registerForegroundControl(wardrobeButton);
+
+        skinLayers = new SkinLayersPanel(layout.rightX(), layout.bottomY(), wardrobe::close);
+        screen.registerForegroundControl(skinLayers.button());
 
         confirmButton = new ConfirmButton(
             layout.confirmX(), layout.confirmY(), layout.confirmWidth(), layout.confirmHeight(),
@@ -223,6 +245,7 @@ public class ActionButtonsPanel extends AbstractWidget {
         if (!websitesOpen) {
             websitesButton.renderTooltipOnLeft(graphics, font, mouseX, mouseY);
         }
+        uploadButton.renderTooltipOnLeft(graphics, font, mouseX, mouseY);
         comingSoonButton.renderTooltipOnLeft(graphics, font, mouseX, mouseY);
     }
 
@@ -251,11 +274,11 @@ public class ActionButtonsPanel extends AbstractWidget {
 
     /** Every button this panel places, for keeping the model from taking their clicks. */
     public java.util.List<Button> buttons() {
-        return java.util.List.of(bodyWidthButton, uploadButton, websitesButton,
-                normalWebsiteButton, hdWebsiteButton, capeButton, comingSoonButton, confirmButton);
+        return java.util.List.of(bodyWidthButton, uploadButton, websitesButton, comingSoonButton,
+                normalWebsiteButton, hdWebsiteButton, capeButton, skinLayers.button(), wardrobeButton, confirmButton);
     }
 
-    /** How far the right column's middle button stands out, within the room its column has. */
+    /** How far the right column's middle buttons stand out, within the room its column has. */
     public static int rightBulge(Layout layout) {
         return Math.max(0, Math.min(ARC_BULGE, layout.buttonWidth() - ICON_BUTTON_SIZE));
     }

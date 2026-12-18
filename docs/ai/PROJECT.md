@@ -4,6 +4,10 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
 documents listed there are the source of truth for coding agents working anywhere below the
 repository root.
 
+**Fixing a bug?** Follow [Fast feedback for bug fixes](WORKFLOW.md#fast-feedback-for-bug-fixes).
+Reproduce the failing action and a control first. Share the result without waiting for full CI
+unless the user requested only a final reply.
+
 ## Documentation map
 
 - `AGENTS.md` is the import-only manifest for the complete coding-agent instruction set: the two

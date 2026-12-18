@@ -3,6 +3,7 @@ package com.quickskin.mod.mixin.armor;
 //? if <1.21.2 {
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.quickskin.mod.client.rendering.PlayerModelRenderer;
+import com.quickskin.mod.client.rendering.CosmeticWardrobe;
 import com.quickskin.mod.client.rendering.WorldLook;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.layers.ElytraLayer;
@@ -38,6 +39,7 @@ public abstract class LocalElytraLayerMixin {
                                                    float limbSwingAmount, float partialTick, float ageInTicks,
                                                    float netHeadYaw, float headPitch) {
         if (WorldLook.dressesWithWings(entity)) return worn;
+        worn = CosmeticWardrobe.display(entity, EquipmentSlot.CHEST, worn);
         return PlayerModelRenderer.hidesOwnPiece(entity, EquipmentSlot.CHEST) ? ItemStack.EMPTY : worn;
     }
 //?}

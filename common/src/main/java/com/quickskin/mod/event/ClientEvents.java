@@ -68,6 +68,7 @@ public class ClientEvents {
 
         // Client tick (fires every game tick, ~20 times per second)
         ClientHooks.CLIENT_TICK_END.register(client -> {
+            com.quickskin.mod.client.rendering.CosmeticWardrobe.tick();
             // The session user is not readable from every platform's client entry point, so retry
             // the own-skin bootstrap from the first tick that runs. It disarms itself once started.
             PlayerOwnSkinBootstrap.ensurePlayerOwnSkinExists();

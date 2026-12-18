@@ -123,6 +123,7 @@ public class ClientConfig {
     public AccountSkinPreferences accountSkins = new AccountSkinPreferences(); // Skin selection per launcher account
     public AccountNicknames accountNicknames = new AccountNicknames(); // Cosmetic nickname per launcher account
     public AccountHiddenArmor accountHiddenArmor = new AccountHiddenArmor(); // Armour pieces each launcher account hides
+    public AccountWardrobe accountWardrobe = new AccountWardrobe();
 
     /** False when the file could not be read; such a file is never overwritten. */
     private transient boolean persistable = true;
@@ -528,6 +529,8 @@ public class ClientConfig {
         accountNicknames.normalize();
         if (accountHiddenArmor == null) accountHiddenArmor = new AccountHiddenArmor();
         accountHiddenArmor.normalize();
+        if (accountWardrobe == null) accountWardrobe = new AccountWardrobe();
+        accountWardrobe.normalize();
     }
 
     private static void writeAtomically(Path target, String content) throws IOException {

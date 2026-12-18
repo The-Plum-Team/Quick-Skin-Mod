@@ -15,7 +15,11 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.Coerce;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import java.util.concurrent.CompletableFuture;
 
 /**
  * Hands Entity Texture Features the pixels of a Quick Skin skin.
@@ -42,28 +46,28 @@ public abstract class EtfPlayerTextureMixin {
     private Identifier normalVanillaSkinIdentifier;
     //?}
 
-    @Shadow
-    public abstract void checkTexture(boolean skipSkinLoad);
-
-    @Inject(
-            method = "checkTexture",
+    // Older ETF accepts the decoded image when skipSkinLoad is true. Avoid shadowing
+    // checkTexture(boolean), as newer ETF has only checkTexture() and an async loader.
+    @ModifyVariable(
+            method = "checkTexture(Z)V",
             at = @At("HEAD"),
-            cancellable = true,
+            argsOnly = true,
+            ordinal = 0,
             require = 0,
-            expect = 1,
+            expect = 0,
             allow = 1,
             remap = false
     )
-    private void quickskin$readQuickSkinPixels(boolean skipSkinLoad, CallbackInfo ci) {
-        if (skipSkinLoad) return;
+    private boolean quickskin$readQuickSkinPixels(boolean skipSkinLoad) {
+        if (skipSkinLoad) return true;
         try {
             if (this.normalVanillaSkinIdentifier == null
                     || !QuickSkinInfo.MOD_ID.equals(this.normalVanillaSkinIdentifier.getNamespace())) {
-                return;
+                return false;
             }
             Minecraft minecraft = Minecraft.getInstance();
             NativeImage pixels = QuickSkinTexture.pixelsOf(this.normalVanillaSkinIdentifier);
-            if (pixels == null) return;
+            if (pixels == null) return false;
             // ETF reads its markers at fixed 64x64 coordinates, so a larger skin cannot carry them.
             // It gets a blank image rather than ETF's own loader, which on 1.21.4 to 1.21.8 decodes
             // the account's Mojang skin and would draw that one in place of the Quick Skin skin.
@@ -81,9 +85,41 @@ public abstract class EtfPlayerTextureMixin {
             }
         } catch (RuntimeException | LinkageError e) {
             // Degrade locally: ETF's own loader handles the texture as it does today.
-            return;
+            return false;
         }
-        ci.cancel();
-        this.checkTexture(true);
+        return true;
+    }
+
+    @Inject(
+            method = "loadSkinAsync",
+            at = @At("HEAD"),
+            cancellable = true,
+            require = 0,
+            expect = 0,
+            allow = 1,
+            remap = false
+    )
+    private static void quickskin$loadQuickSkinPixels(@Coerce Object player,
+            //? if <1.21.11 {
+            ResourceLocation location,
+            //?} else {
+            Identifier location,
+            //?}
+            CallbackInfoReturnable<CompletableFuture<?>> cir) {
+        if (location == null || !QuickSkinInfo.MOD_ID.equals(location.getNamespace())) return;
+        NativeImage copy = null;
+        try {
+            NativeImage pixels = QuickSkinTexture.pixelsOf(location);
+            if (pixels == null) return;
+            // ETF owns the result and sets the local skin tool image in its constructor.
+            Class<?> type = Class.forName("traben.entity_texture_features.features.player.ETFPlayerTexture$LoadedSkin");
+            var constructor = type.getConstructor(NativeImage.class, boolean.class);
+            copy = new NativeImage(64, 64, true);
+            if (pixels.getWidth() == 64 && pixels.getHeight() == 64) copy.copyFrom(pixels);
+            cir.setReturnValue(CompletableFuture.completedFuture(constructor.newInstance(copy, false)));
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError incompatible) {
+            if (copy != null) copy.close();
+            // Fall through to ETF when its optional loader contract differs.
+        }
     }
 }

@@ -525,7 +525,12 @@ public final class ImmersiveMode {
                         * (1.0f - (float) Math.exp(-seconds * (switchSeconds >= 0.0f ? 30.0f : 8.0f)));
         depth = restDepth;
         // Nearer than it wants to be, the camera widens its view to keep the player's size
-        float restFov = (float) Math.min(MAX_FOV,
+        float maxFov = MAX_FOV;
+        //? if >=26.3 && <26.4 {
+        // With no terrain cutout a nearby wall can put the head above the menu.
+        if (ModernAperture.IMMERSIVE_VFX) maxFov = 120.0f;
+        //?}
+        float restFov = (float) Math.min(maxFov,
                 Math.toDegrees(2.0 * Math.atan(canvasHeight / (2.0 * pixelsPerBlock * depth))));
         unitsPerPixel = (float) (2.0 * depth * Math.tan(Math.toRadians(restFov) / 2.0) / canvasHeight);
 

@@ -683,7 +683,7 @@ public class SkinEntry {
                     .getTextureLocation(capeId.substring("local_cape:".length()), TextureQuality.FULL);
         }
         com.quickskin.mod.common.data.KnownCapes known =
-                com.quickskin.mod.common.data.KnownCapes.getById(capeId.substring("known:".length()));
+                com.quickskin.mod.client.services.CapeService.findAvailable(capeId.substring("known:".length()));
         if (known == null) {
             return null;
         }

@@ -40,6 +40,7 @@ public enum KnownCapes {
     WARDEN("Warden Cape", "warden", "A custom mod cape", true),
 
     // --- New official capes, newest first ---
+    SNOW_GOLEM("Snow Golem Cape", "snow_golem", "Minecraft Dungeons II, 2026", false),
     AURORA("Aurora Cape", "aurora", "Promotion cape from 2026", false),
     HERO("Hero Cape", "hero", "Minecraft Dungeons II, for Minecraft Dungeons players", false),
     TWISTED("Twisted Cape", "twisted", "Minecraft Dungeons II pre-order bonus", false),
@@ -193,6 +194,11 @@ public enum KnownCapes {
         return textureLocation;
     }
 
+    /** Optional textures can be supplied by an active resource pack. */
+    public boolean available(java.util.function.Predicate<KnownCapes> hasTexture) {
+        return this != SNOW_GOLEM || hasTexture.test(this);
+    }
+
     /**
      * Get a cape by its ID
      */
@@ -225,7 +231,7 @@ public enum KnownCapes {
             return Category.QUICK_SKIN;
         }
         return switch (this) {
-            case AURORA, HERO, TWISTED, BUILDER, CRAFTER, MOONLIGHT_TRAIL, ZOMBIE_HORSE, COPPER -> Category.NEW;
+            case SNOW_GOLEM, AURORA, HERO, TWISTED, BUILDER, CRAFTER, MOONLIGHT_TRAIL, ZOMBIE_HORSE, COPPER -> Category.NEW;
             case MIGRATOR, VANILLA, PAN, COMMON -> Category.EVERYONE;
             case ANNIVERSARY_15TH, FOLLOWERS, CHERRY_BLOSSOM, PURPLE_HEART, PRIDE, MENACE, MOJANG_OFFICE, HOME,
                     YEARN, MCC_15TH_YEAR, FOUNDERS -> Category.EVENTS;

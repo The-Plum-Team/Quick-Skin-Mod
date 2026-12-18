@@ -88,7 +88,19 @@ class CpmEmbeddedSkinImportTest {
     }
 
     @Test
-    void flattenMaskIsVanillaSetNoAlpha() {
+    void emptyExpressionPixelsDoNotBecomeBlackWhenFlattening() {
+        BufferedImage skin = new BufferedImage(64, 64, BufferedImage.TYPE_INT_ARGB);
+        skin.setRGB(5, 7, 0x00abcdef);
+        BufferedImage flat = HDTextureProcessor.removeTransparency(skin);
+        assertEquals(0x00abcdef, flat.getRGB(5, 7));
+        assertEquals(0, flat.getRGB(24, 7));
+        assertEquals(0xff000000, flat.getRGB(8, 7));
+        assertEquals(0xff000000, flat.getRGB(5, 8));
+        assertEquals(0xff000000, flat.getRGB(24, 8));
+    }
+
+    @Test
+    void flattenMaskPreservesExpressionSpritesAndForcesVisibleBaseOpaque() {
         for (int scale : new int[] {1, 2}) {
             int size = 64 * scale;
             BufferedImage translucent = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
@@ -102,11 +114,12 @@ class CpmEmbeddedSkinImportTest {
 
             for (int y = 0; y < size; y++) {
                 for (int x = 0; x < size; x++) {
-                    boolean forcedOpaque = vanillaForcesOpacity(x / scale, y / scale);
+                    boolean expression = y < 8 * scale && (x < 8 * scale || x >= 24 * scale && x < 32 * scale);
+                    boolean forcedOpaque = !expression && vanillaForcesOpacity(x / scale, y / scale);
                     int expected = forcedOpaque ? 0xFF123456 : 0x40123456;
                     if (flattened.getRGB(x, y) != expected) {
                         fail("scale " + scale + " texel (" + x / scale + "," + y / scale + ") must "
-                                + (forcedOpaque ? "become opaque" : "keep its alpha") + " as in vanilla, got "
+                                + (forcedOpaque ? "become opaque" : "keep its alpha") + ", got "
                                 + Integer.toHexString(flattened.getRGB(x, y)));
                     }
                 }
