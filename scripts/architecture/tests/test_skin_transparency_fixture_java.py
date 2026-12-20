@@ -66,10 +66,40 @@ public final class FixtureCanary {
             for (int column = 0; column < 16; column++) alpha(image, overlayU + column, overlayV + row, 0);
         }
     }
+    static void ears(BufferedImage source) {
+        BufferedImage shown = new BufferedImage(64, 64, BufferedImage.TYPE_INT_ARGB);
+        shown.setRGB(0, 0, 64, 64, source.getRGB(0, 0, 64, 64, null, 0, 64), 0, 64);
+        // The plaid fixture has no Ears eraser. Make the actual body faces opaque, keeping
+        // the unused corners that Ears can use as extra texture space transparent.
+        int[][] faces = {{8,0,24,8}, {0,8,32,16}, {4,16,12,20}, {20,16,36,20},
+                {44,16,52,20}, {0,20,56,32}, {20,48,28,52}, {36,48,44,52}, {16,52,48,64}};
+        for (int[] face : faces) for (int y = face[1]; y < face[3]; y++) {
+            for (int x = face[0]; x < face[2]; x++) shown.setRGB(x, y, source.getRGB(x, y) | 0xff000000);
+        }
+        String error = SkinTransparencyFixture.presentationMismatch(source, shown, true);
+        if (error != null) throw new AssertionError(error);
+        if (SkinTransparencyFixture.presentationMismatch(source, source, false) != null)
+            throw new AssertionError("unchanged ordinary skin rejected");
+        if (SkinTransparencyFixture.presentationMismatch(source, shown, false) == null)
+            throw new AssertionError("opaque body accepted without Ears");
+        if (SkinTransparencyFixture.presentationMismatch(source, source, true) == null)
+            throw new AssertionError("translucent body accepted with Ears");
+        // Test a lost RGB value, a translucent sleeve, a filled unused corner and a lost overlay.
+        for (int[] point : new int[][] {{35,24,1}, {53,25,0x80000000}, {0,0,0xff000000}, {41,34,0xff000000}}) {
+            int x = point[0], y = point[1], original = shown.getRGB(x, y);
+            shown.setRGB(x, y, original ^ point[2]);
+            String mismatch = SkinTransparencyFixture.presentationMismatch(source, shown, true);
+            if (mismatch == null || !mismatch.contains("(" + x + "," + y + ")"))
+                throw new AssertionError("Ears pixel corruption not detected at " + x + "," + y);
+            shown.setRGB(x, y, original);
+        }
+    }
+
     public static void main(String[] args) throws Exception {
         BufferedImage image = ImageIO.read(new File(args[0]));
         int[] before = image.getRGB(0, 0, 64, 64, null, 0, 64);
         SkinTransparencyFixture.apply(image);
+        ears(image);
         if (SkinTransparencyFixture.armAlphaMismatch(image) != null) throw new AssertionError("valid arms rejected");
         checkRegisteredAlpha = true;
         arm(image, 40, 16, 40, 32);

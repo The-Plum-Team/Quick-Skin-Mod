@@ -1292,6 +1292,9 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   The equipped route must assert that the profile-Elytra input equals the selected cape location,
   so an asynchronously arriving profile asset cannot turn visual parity into a timing lottery and
   model interpretation cannot replace the deterministic contract.
+- In both cape editor layouts the open fill-colour picker hides the entire guide legend, including
+  the screen-drawn Front entry. The two guide buttons must lose focus while hidden and return with
+  their selection intact when the picker closes. The canvas guides themselves stay unchanged.
 - Cape-removal evidence must begin from a renderer-confirmed custom-cape elytra, activate the real
   Remove Cape control while leaving the elytra equipped, and then hold the same separated-wing pose.
   Require persisted, service, cloak, and profile-elytra inputs to be empty (or the no-cape id a skin
@@ -1304,9 +1307,11 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   the 64x64 layout with mirrored left limbs and a cleared all-black hat; a 128x128 import must keep
   its resolution and its one-pixel checker on the rendered torso; a base-layer transparent window
   and half-transparent sleeves must show through the model, and enabling Disable Skin Transparency
-  through the real settings checkbox must reload the same skin as opaque black. Each assertion
-  decodes the bytes the client registered for that hash rather than the source file, and the block
-  restores the plaid classic skin before any cape checkpoint.
+  through the real settings checkbox must reload the same skin with an opaque black window.
+  In the Ears compatibility run, check both the stored alpha and all 4096 displayed pixels of
+  the ordinary fixtures. Only the body faces become opaque, with the original RGB. Capture the
+  checked, locked setting and verify that closing Settings preserves the player's preference.
+  Every run restores the plaid classic skin before any cape checkpoint.
 - Catalog evidence drives the real rename, sort, own-skin, and delete paths of the skin menu,
   never the service alone. The own-skin row must be pinned first and highlighted purple;
   deleting it while another skin is listed must delete its file and remember it as deleted;
@@ -1368,9 +1373,10 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
 - The `server-policy` scenario is the only place a non-default `quickskin-server.json` exists. Its
   seed comes solely from the contract's `orchestration.server_config`; the orchestrator writes it
   verbatim before the server starts. Evidence must prove the server override reached the client,
-  that the server policy flattens transparency even when the client allows it, that the second
+  that the server policy forces an opaque body even when the client allows transparency, that the second
   skin change stays unacknowledged behind the real cooldown button, and that a cape change during
-  the cooldown is still acknowledged.
+  the cooldown is still acknowledged. The window must be black in the ordinary run. With Ears,
+  require its original colour at full opacity and the unmodified stored skin as well as the override.
 - The `session` scenario proves the vanilla pause menu, inventory paper doll, player-list head,
   and the post-disconnect title preview all consume the saved Quick Skin look, and that the
   client session state is cleared after disconnecting. It must branch on Essential exactly like

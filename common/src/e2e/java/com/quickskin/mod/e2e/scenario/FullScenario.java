@@ -434,9 +434,7 @@ public final class FullScenario implements Scenario {
                         AssetMetadata meta = SkinImporter.importSkin(file);
                         if (meta == null) { E2ELog.warn("transparent importSkin returned null"); return; }
                         transparentSkinHash = meta.hash();
-                        byte[] stored = LocalAssetManager.getInstance()
-                                .loadTexture(transparentSkinHash, TextureQuality.FULL);
-                        transparentSkinStored.set(SafeImageReader.readPng(stored));
+                        transparentSkinStored.set(LocalAssetManager.getInstance().getSourceImage(transparentSkinHash));
                         // "auto" so the stored alpha, not a caller-supplied string, picks the model.
                         svc.applySkin(uuid, "local_skin:" + transparentSkinHash, "auto");
                         E2ELog.info("applied transparent local_skin:" + transparentSkinHash);
@@ -474,6 +472,9 @@ public final class FullScenario implements Scenario {
                         return Step.Result.fail("outer arm column was flattened: alpha=" + armAlpha);
                     if (brimAlpha != 255)
                         return Step.Result.fail("hat brim lost its opacity: alpha=" + brimAlpha);
+                    String mismatch = SkinFidelitySteps.presentationMismatch(
+                            stored, SkinFidelitySteps.decodeFull(transparentSkinHash));
+                    if (mismatch != null) return Step.Result.fail(mismatch);
                     PlayerAppearance app = svc.getAppearance(uuid);
                     String expected = "local_skin:" + transparentSkinHash;
                     if (app == null || !expected.equals(app.getSkinId()))
@@ -483,7 +484,8 @@ public final class FullScenario implements Scenario {
                         return Step.Result.fail("transparent skin location did not resolve");
                     return Step.Result.pass("stored skin keeps a transparent hat overlay and empty"
                             + " arm columns (alpha 0) with an opaque brim, and auto detection"
-                            + " resolved slim");
+                            + " resolved slim" + (SkinFidelitySteps.earsLane()
+                            ? ", Ears displays an opaque body and preserves the brim and clear hat overlay" : ""));
                 }));
 
         // Restore the reference skin so every later checkpoint keeps its established appearance.

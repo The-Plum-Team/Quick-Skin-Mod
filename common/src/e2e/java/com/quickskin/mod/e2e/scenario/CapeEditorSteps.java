@@ -6,6 +6,7 @@ import com.quickskin.mod.client.gui.screen.CapeAdjustScreen;
 import com.quickskin.mod.client.gui.screen.CapeEntry;
 import com.quickskin.mod.client.gui.screen.PlayerCapeMenuScreen;
 import com.quickskin.mod.client.gui.util.CapeImportProcessor;
+import com.quickskin.mod.client.gui.widget.CapeGuideChip;
 import com.quickskin.mod.client.gui.widget.ErrorToast;
 import com.quickskin.mod.client.services.LocalAssetManager;
 import com.quickskin.mod.client.services.PlayerAppearanceService;
@@ -180,6 +181,14 @@ final class CapeEditorSteps {
             return Step.Result.fail("cape adjust not open: " + FullScenario.screenName(mc));
         if (!adjustBoolean(s, "pickerOpen")) return Step.Result.fail("pickerOpen is false");
         if (!adjustBoolean(s, "opaqueFill")) return Step.Result.fail("opaqueFill is false");
+        List<CapeGuideChip> guides = s.children().stream()
+                .filter(CapeGuideChip.class::isInstance).map(CapeGuideChip.class::cast).toList();
+        if (guides.size() != 2) return Step.Result.fail("expected both guide buttons, found " + guides.size());
+        for (CapeGuideChip guide : guides) {
+            if (GuiCompat.isVisible(guide) || guide.isFocused() || s.getFocused() == guide)
+                return Step.Result.fail("guide visible or focused over the colour picker: "
+                        + guide.getMessage().getString());
+        }
         int rgb = adjustInt(s, "opaqueFillRgb");
         if (rgb != FullScenario.OPAQUE_FILL_RGB)
             return Step.Result.fail("opaqueFillRgb=" + Integer.toHexString(rgb)
@@ -234,6 +243,22 @@ final class CapeEditorSteps {
                 TestAssets.TRANSPARENT_WINDOW_Y + 1) != expectedPixel)
             return Step.Result.fail("preview frame does not carry the picked fill colour");
 
+        // Check a round trip with a non-default guide selection, then apply with the picker open.
+        if (!VanillaShim.press(fill) || adjustBoolean(s, "pickerOpen") || GuiCompat.isVisible(hex))
+            return Step.Result.fail("the fill-colour button did not dismiss the picker");
+        if (!guides.stream().allMatch(GuiCompat::isVisible))
+            return Step.Result.fail("closing the colour picker did not restore the guide legend");
+        CapeGuideChip guide = guides.get(0);
+        boolean shown = guide.isShown();
+        if (!VanillaShim.press(guide) || guide.isShown() == shown)
+            return Step.Result.fail("the restored guide button did not toggle");
+        s.setFocused(guide);
+        if (s.getFocused() != guide) return Step.Result.fail("the restored guide button could not take focus");
+        if (!VanillaShim.press(fill) || !adjustBoolean(s, "pickerOpen") || !GuiCompat.isVisible(hex)
+                || guides.stream().anyMatch(GuiCompat::isVisible) || guide.isShown() == shown
+                || guide.isFocused() || s.getFocused() == guide || !expectedHex.equalsIgnoreCase(hex.getValue()))
+            return Step.Result.fail("reopening the picker lost the colour or left the guide active");
+
         // Leave through the real Apply button so the picked colour reaches onApply.
         String applyLabel = Component.translatable("quickskin.cape.adjust_apply").getString();
         if (!FullScenario.pressActiveButton(mc, applyLabel))
@@ -248,7 +273,7 @@ final class CapeEditorSteps {
         return Step.Result.pass("picker open with opaque fill " + expectedHex + ": sliders "
                 + labels + ", hex field '" + hex.getValue() + "', fill button '" + fillLabel
                 + "'; composed/preview/applied window pixel = " + Integer.toHexString(expectedPixel)
-                + "; Apply closed the editor");
+                + "; both guide controls hidden while open and restored on dismissal; Apply closed the editor");
     }
 
     // ===== import block =========================================================================
