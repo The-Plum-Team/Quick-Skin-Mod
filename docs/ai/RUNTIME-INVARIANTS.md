@@ -1292,6 +1292,9 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   The equipped route must assert that the profile-Elytra input equals the selected cape location,
   so an asynchronously arriving profile asset cannot turn visual parity into a timing lottery and
   model interpretation cannot replace the deterministic contract.
+- In both cape editor layouts the open fill-colour picker hides the entire guide legend, including
+  the screen-drawn Front entry. The two guide buttons must lose focus while hidden and return with
+  their selection intact when the picker closes. The canvas guides themselves stay unchanged.
 - Cape-removal evidence must begin from a renderer-confirmed custom-cape elytra, activate the real
   Remove Cape control while leaving the elytra equipped, and then hold the same separated-wing pose.
   Require persisted, service, cloak, and profile-elytra inputs to be empty (or the no-cape id a skin
