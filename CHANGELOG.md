@@ -19,6 +19,9 @@
 - **Individual skin layers**
 > Hat poking through a helmet? Open the bottom-right button in the skin menu to hide just the hat. You can also toggle the jacket, each sleeve and each trouser leg separately. Minecraft saves your choices immediately and keeps them when you change skins.
 
+- **Minecraft 26.4.1**
+> Quick Skin now has builds for Minecraft 26.4.1, for Fabric and for NeoForge (beta).
+
 - **Snow Golem cape support**
 > Snow Golem appears under New when an active resource pack supplies `assets/quickskin/textures/capes/snow_golem.png`. Each player needs the texture to see it. Snowman remains a separate cape.
 
