@@ -2,7 +2,9 @@ package com.quickskin.mod.client.rendering;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
 import java.lang.ref.WeakReference;
@@ -31,7 +33,7 @@ public final class WardrobeCurios {
 
     private record Methods(Method inventory, Method slots, Method types, Method icon, Method visible,
                            Method stacks, Method cosmetics, Method hasCosmetic, Method size, Method read, Method valid,
-                           Method renderer) {}
+                           Method renderer, Method renders) {}
 
     private static Methods resolve() {
         try {
@@ -46,7 +48,7 @@ public final class WardrobeCurios {
                     handler.getMethod("isVisible"), handler.getMethod("getStacks"),
                     handler.getMethod("getCosmeticStacks"), handler.getMethod("hasCosmetic"), items.getMethod("getSlots"),
                     items.getMethod("getStackInSlot", int.class), items.getMethod("isItemValid", int.class, ItemStack.class),
-                    registry.getMethod("getRenderer", net.minecraft.world.item.Item.class));
+                    registry.getMethod("getRenderer", net.minecraft.world.item.Item.class), handler.getMethod("getRenders"));
         } catch (ReflectiveOperationException | LinkageError missing) {
             return null;
         }
@@ -60,7 +62,7 @@ public final class WardrobeCurios {
         public boolean accepts(ItemStack stack) {
             try {
                 if (stack.isEmpty() || !(boolean) METHODS.valid.invoke(stacks, index, stack)) return false;
-                if (ELYTRA_SLOT && stack.is(net.minecraft.world.item.Items.ELYTRA)) return true;
+                if (ELYTRA_SLOT && stack.is(Items.ELYTRA)) return true;
                 return ((Optional<?>) METHODS.renderer.invoke(null, stack.getItem())).isPresent();
             } catch (ReflectiveOperationException | RuntimeException | LinkageError ignored) {
                 return false;
@@ -77,8 +79,7 @@ public final class WardrobeCurios {
         }
     }
 
-    private static Map<?, ?> inventory() throws ReflectiveOperationException {
-        var player = Minecraft.getInstance().player;
+    private static Map<?, ?> inventory(LivingEntity player) throws ReflectiveOperationException {
         if (METHODS == null || player == null) return Map.of();
         Object holder = METHODS.inventory.invoke(null, player);
         Optional<?> resolved = holder instanceof Optional<?> optional ? optional
@@ -91,7 +92,7 @@ public final class WardrobeCurios {
         if (METHODS == null) return result;
         try {
             Map<?, ?> types = (Map<?, ?>) METHODS.types.invoke(null, Minecraft.getInstance().level);
-            for (var entry : inventory().entrySet()) {
+            for (var entry : inventory(Minecraft.getInstance().player).entrySet()) {
                 Object handler = entry.getValue();
                 Object type = types.get(entry.getKey());
                 if (type == null || !(boolean) METHODS.visible.invoke(handler)) continue;
@@ -119,18 +120,68 @@ public final class WardrobeCurios {
         }
     }
 
+    // Elytra Slot normally scans equipment only. Curios synchronizes the cosmetic
+    // stack separately, including for other players. Cache hits and misses per
+    // wearer for one tick, without retaining handlers or their owning entity.
+    private record WingSlot(int tick, WeakReference<Object> stacks, int index, WeakReference<ItemStack> item) {}
+    private static final Map<LivingEntity, WingSlot> WINGS = new WeakHashMap<>();
+
+    private static WingSlot findWings(LivingEntity entity) {
+        try {
+            for (var slot : inventory(entity).values()) {
+                if (!(boolean) METHODS.hasCosmetic.invoke(slot) || !(boolean) METHODS.visible.invoke(slot)) continue;
+                var renders = (List<?>) METHODS.renders.invoke(slot);
+                Object cosmetics = METHODS.cosmetics.invoke(slot);
+                int count = Math.min(renders.size(), (int) METHODS.size.invoke(cosmetics));
+                for (int i = 0; i < count; i++) {
+                    if (!Boolean.TRUE.equals(renders.get(i))) continue;
+                    ItemStack stack = read(cosmetics, i);
+                    if (stack.is(Items.ELYTRA)) {
+                        return new WingSlot(entity.tickCount, new WeakReference<>(METHODS.stacks.invoke(slot)),
+                                i, new WeakReference<>(stack));
+                    }
+                }
+            }
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError ignored) {
+            // Let Elytra Slot read equipment normally on incompatible Curios releases.
+        }
+        return new WingSlot(entity.tickCount, null, -1, null);
+    }
+
+    private static ItemStack storedWings(LivingEntity entity, Object handler, int index) {
+        if (METHODS == null || !(entity instanceof Player)) return ItemStack.EMPTY;
+        WingSlot slot = WINGS.get(entity);
+        if (slot == null || slot.tick() != entity.tickCount) {
+            slot = findWings(entity);
+            WINGS.put(entity, slot);
+        }
+        if (slot.index() < 0 || handler != null && (slot.stacks().get() != handler || slot.index() != index)) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack item = slot.item().get();
+        return item != null && item.is(Items.ELYTRA) ? item.copy() : ItemStack.EMPTY;
+    }
+
     //? if <1.21.2 {
     /** Supplies a cosmetic pair of wings to Elytra Slot's client-only render callback. */
     public static ItemStack wings(LivingEntity entity) {
+        if (CosmeticWardrobe.physical()) return storedWings(entity, null, -1);
         var player = Minecraft.getInstance().player;
         if (player == null || player != entity || !CosmeticWardrobe.hasAccessories()) return ItemStack.EMPTY;
         for (Slot slot : slots()) {
             int index = CosmeticWardrobe.find(player, slot.key());
             if (index < 0) continue;
             ItemStack stack = player.getInventory().getItem(index);
-            if (stack.is(net.minecraft.world.item.Items.ELYTRA) && slot.accepts(stack)) return stack.copy();
+            if (stack.is(Items.ELYTRA) && slot.accepts(stack)) return stack.copy();
         }
         return ItemStack.EMPTY;
+    }
+    //?} else {
+    /** Only replace the render read of the corresponding equipment slot. */
+    public static ItemStack displayWings(LivingEntity entity, Object handler, int index) {
+        if (!CosmeticWardrobe.physical()) return display(handler, index);
+        ItemStack wings = storedWings(entity, handler, index);
+        return wings.isEmpty() ? read(handler, index) : wings;
     }
     //?}
 
@@ -145,7 +196,7 @@ public final class WardrobeCurios {
                 owner = new WeakReference<>(player);
                 indexedTick = player.tickCount;
                 LOCAL.clear();
-                for (var entry : inventory().entrySet()) {
+                for (var entry : inventory(player).entrySet()) {
                     Object stacks = METHODS.stacks.invoke(entry.getValue());
                     Binding binding = new Binding((String) entry.getKey(), new WeakReference<>(stacks));
                     LOCAL.put(METHODS.cosmetics.invoke(entry.getValue()), binding);

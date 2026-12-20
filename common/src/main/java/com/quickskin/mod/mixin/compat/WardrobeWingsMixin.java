@@ -1,12 +1,12 @@
 package com.quickskin.mod.mixin.compat;
 
 import com.quickskin.mod.client.rendering.WardrobeCurios;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 //? if <1.21.2 {
-import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import java.util.function.BiFunction;
 //?} else {
@@ -37,8 +37,9 @@ public abstract class WardrobeWingsMixin {
     @Redirect(method = "lambda$elytraRenderState$0",
             at = @At(value = "INVOKE", target = "Ltop/theillusivec4/curios/api/type/inventory/IDynamicStackHandler;getStackInSlot(I)Lnet/minecraft/world/item/ItemStack;"),
             remap = false, require = 0, expect = 1, allow = 1)
-    private static ItemStack quickskin$previewWings(@Coerce Object handler, int index) {
-        return WardrobeCurios.display(handler, index);
+    private static ItemStack quickskin$previewWings(@Coerce Object handler, int index,
+                                                   LivingEntity entity, @Coerce Object renderState) {
+        return WardrobeCurios.displayWings(entity, handler, index);
     }
     //?}
 }

@@ -859,6 +859,26 @@ class MixinPolicyTest(unittest.TestCase):
                             + r"\s*quickskin\$leaveNoCapeToVanilla\([\w$]+\);\s*return;",
                         )
 
+    def test_curios_cosmetic_wings_only_participate_in_elytra_slot_rendering(self) -> None:
+        hook = (CANONICAL_JAVA / "com/quickskin/mod/mixin/compat/WardrobeWingsMixin.java").read_text(
+            encoding="utf-8"
+        )
+        # The platform callback is also used to decide whether the player can fly.
+        # Keep both versions on the client rendering methods and pass the actual wearer.
+        self.assertEqual(
+            re.findall(r'@(?:ModifyArg|Redirect|Inject)\(method = "([^"]+)"', hook),
+            ["getElytraRender", "lambda$elytraRenderState$0"],
+        )
+        self.assertIn("WardrobeCurios.wings(entity)", hook)
+        self.assertIn("WardrobeCurios.displayWings(entity, handler, index)", hook)
+        adapter = (
+            ROOT / "modules/preview-rendering/src/main/java/com/quickskin/mod/client/rendering/WardrobeCurios.java"
+        ).read_text(encoding="utf-8")
+        self.assertIn("inventory(entity).values()", adapter)
+        self.assertIn("METHODS.cosmetics.invoke", adapter)
+        self.assertIn('getMethod("getRenders")', adapter)
+        self.assertNotIn("setStackInSlot", adapter)
+
     def test_ears_five_lookup_selects_every_overload(self) -> None:
         source = (
             CANONICAL_JAVA / "com/quickskin/mod/mixin/compat/EarsFiveMixin.java"
