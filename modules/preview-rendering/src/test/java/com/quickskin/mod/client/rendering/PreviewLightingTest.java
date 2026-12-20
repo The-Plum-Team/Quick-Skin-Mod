@@ -1,6 +1,11 @@
 package com.quickskin.mod.client.rendering;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
 import org.junit.jupiter.api.Test;
+
+import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -15,6 +20,24 @@ class PreviewLightingTest {
     /** What vanilla's inventory light leaves a model's front and sides, which read as dark. */
     private static final float VANILLA_FRONT = 0.82f;
     private static final float VANILLA_SIDE = 0.52f;
+
+    @Test
+    void bothLampsFaceTheModelAfterTheInventoryDepthFlip() throws ReflectiveOperationException {
+        // Exercise the current game's normal matrix. Some releases flip only the position matrix.
+        PoseStack stack = new PoseStack();
+        Matrix4f flip = new Matrix4f().scaling(32, 32, -32);
+        Arrays.stream(PoseStack.class.getMethods())
+                .filter(m -> m.getName().equals("mulPoseMatrix") || m.getName().equals("mulPose"))
+                .filter(m -> m.getParameterCount() == 1 && m.getParameterTypes()[0].isInstance(flip))
+                .findFirst().orElseThrow().invoke(stack, flip);
+        Vector3f front = stack.last().normal().transform(new Vector3f(0, 0, -1)).normalize();
+        for (String name : new String[]{"LAMP_0", "LAMP_1"}) {
+            var field = PreviewLighting.class.getDeclaredField(name);
+            field.setAccessible(true);
+            Vector3f lamp = (Vector3f) field.get(null);
+            assertEquals(PreviewLighting.FRONT, front.dot(lamp), 1.0e-5f, name);
+        }
+    }
 
     @Test
     void theLampsAreDirections() {
