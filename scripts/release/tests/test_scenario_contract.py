@@ -709,6 +709,43 @@ class ScenarioContractTest(unittest.TestCase):
         self.assertEqual(((0.7, 0.42, 1.0, 0.98),), self.contract.review_regions_for(capture.capture_id))
         self.assertEqual("all", capture.review_tier)
 
+    def test_skin_menu_capture_describes_both_action_columns(self) -> None:
+        capture = self.contract.capture_by_id("full.client_a.skin_menu_screen")
+        for detail in (
+            "Username or image URL",
+            "eight square action buttons",
+            "four on each side",
+            "body width, skin websites, upload to Mojang",
+            "disabled lock",
+            "cape, wardrobe, poses and outer skin layers",
+            "two middle buttons",
+        ):
+            with self.subTest(detail=detail):
+                self.assertIn(detail, capture.expectation)
+
+    def test_menu_captures_match_the_visible_controls_and_previews(self) -> None:
+        expected = {
+            "settings_gui_edit_tab": (
+                "six toggles", "Vanilla preview animations", "Show Quick Skin preview with Essential",
+                "HUD position · Bottom right",
+            ),
+            "settings_server_tab": (
+                "Allow HD skins", "Allow HD capes", "Allow animated capes",
+                "Seconds to wait between skin changes", "Only admins can change these settings",
+            ),
+            "cape_tile_tooltip": ("Resolution: 256 × 128 px", "Click to preview"),
+            "stale_skin_fallback": ("lower-right corner", "UUID-selected vanilla default skin"),
+        }
+        for step, details in expected.items():
+            description = self.contract.capture_by_id(f"full.client_a.{step}").expectation
+            for detail in details:
+                with self.subTest(step=step, detail=detail):
+                    self.assertIn(detail, description)
+        for entry in ("open_skin_menu_using_key", "open_skin_menu_using_vanilla_button"):
+            capture = self.contract.capture_by_id(f"feature-navigation.client_a.{entry}")
+            self.assertIn("classic preview", capture.expectation)
+            self.assertNotIn("UUID-selected", capture.expectation)
+
     def test_transparency_evidence_distinguishes_the_ears_run(self) -> None:
         for scenario, step, ordinary, ears in (
             ("full", "base_layer_transparency", "fully transparent rectangular window", "opaque plaid"),
