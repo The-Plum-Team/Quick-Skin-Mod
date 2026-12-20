@@ -4717,7 +4717,7 @@
               "capture": {
                 "title": "Skin menu rebuilt after changing settings",
                 "review_tier": "key",
-                "expectation": "Closing settings after switching on Minecraft's blurred background returns to a new skin menu, drawn over the blurred title panorama instead of stars, with its player preview.",
+                "expectation": "Closing settings after enabling Minecraft's blurred background returns to a rebuilt skin menu. The player preview and controls stay sharp over the blurred in-game world, with sky above grassy terrain. The star field and title panorama must both be absent.",
                 "probes": []
               }
             },

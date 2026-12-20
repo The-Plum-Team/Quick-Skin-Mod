@@ -640,6 +640,11 @@ class ScenarioContractTest(unittest.TestCase):
         )
         self.assertIn("auxiliary side, top and bottom UV faces", aligned_bmo.expectation)
         self.assertIn("dark, subtly starred background", skin_menu.expectation)
+        settings_return = self.contract.capture_by_id(
+            "feature-navigation.client_a.skin_menu_settings_return"
+        )
+        self.assertIn("blurred in-game world", settings_return.expectation)
+        self.assertIn("player preview", settings_return.expectation)
         observer_baseline = self.contract.capture_by_id(
             "propagation.client_b.baseline"
         )
