@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class TitleMenuRowTest {
 
@@ -18,6 +19,37 @@ class TitleMenuRowTest {
 
     private static TitleMenuRow.Box accessibilityAt(int y) {
         return new TitleMenuRow.Box(CENTER + 104, y, 20, 20);
+    }
+
+    @Test
+    void pauseRotationMovesBelowChangeSkinIfTheWardrobeIsInTheWay() {
+        var wardrobe = new TitleMenuRow.Box(424, 170, 20, 20);
+        assertEquals(170, TitleMenuRow.pauseRotationY(424, 194, 20, 4, 360, List.of()));
+        assertEquals(218, TitleMenuRow.pauseRotationY(424, 194, 20, 4, 360, List.of(wardrobe)));
+        assertEquals(146, TitleMenuRow.pauseRotationY(424, 194, 20, 4, 232, List.of(wardrobe)));
+    }
+
+    @Test
+    void largeGuiScaleKeepsTheTitleControlsAndPreviewOnScreen() {
+        // At 1280×720 and scale 3, a full Change Skin button would extend past the edge.
+        var slot = TitleMenuRow.narrowPreview(427, 341, 98, 20, 4);
+        assertTrue(slot.centerX() - slot.maxScale() * 0.6f > 341 + 20);
+        assertTrue(slot.centerX() + slot.maxScale() * 0.6f < 427);
+
+        var left = TitleMenuRow.narrowPreview(320, 288, 98, 20, 4);
+        assertTrue(left.centerX() - left.maxScale() * 0.6f > 0);
+        assertTrue(left.centerX() + left.maxScale() * 0.6f < 60);
+        org.junit.jupiter.api.Assertions.assertNull(TitleMenuRow.narrowPreview(640, 448, 98, 20, 4));
+    }
+
+    @Test
+    void essentialPreviewFitsBetweenTheVanillaButtonsAndBothRailWidths() {
+        for (int[] layout : new int[][] {{640, 466}, {427, 370}}) {
+            var slot = TitleMenuRow.besideEssential(layout[0], layout[1]);
+            float half = slot.maxScale() * 0.6f;
+            assertTrue(slot.centerX() - half > layout[0] / 2 + 100);
+            assertTrue(slot.centerX() + half < layout[1]);
+        }
     }
 
     @Test

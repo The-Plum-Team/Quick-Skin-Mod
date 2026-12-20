@@ -169,6 +169,7 @@ OPTIONAL_MIXINS = {
     "main:com/quickskin/mod/mixin/compat/EarsFiveMixin.java",
     "main:com/quickskin/mod/mixin/compat/EarsLayerRendererMixin.java",
     "main:com/quickskin/mod/mixin/compat/EarsModMixin.java",
+    "main:com/quickskin/mod/mixin/compat/ChromewareEngramMixin.java",
     "main:com/quickskin/mod/mixin/compat/RealCameraTextureIdMixin.java",
     "main:com/quickskin/mod/mixin/compat/IrisTerrainProgramMixin.java",
     "main:com/quickskin/mod/mixin/compat/IrisTerrainShaderMixin.java",
@@ -187,6 +188,9 @@ OPTIONAL_MIXINS = {
     "main:com/quickskin/mod/mixin/compat/WardrobeCuriosMixin.java",
     "main:com/quickskin/mod/mixin/compat/WardrobeWingsMixin.java",
     "overlay:com/quickskin/mod/mixin/MixinSkinManager.java",
+    "overlay:com/quickskin/mod/mixin/PlayerHeadOwnerMixin.java",
+    "overlay:com/quickskin/mod/mixin/PlayerHeadSkinMixin.java",
+    "overlay:com/quickskin/mod/mixin/compat/DistantFriendRendererMixin.java",
     "overlay:com/quickskin/mod/mixin/compat/ReplayModCompatMixin.java",
 }
 
@@ -426,6 +430,8 @@ class MixinPolicyTest(unittest.TestCase):
         ).read_text(encoding="utf-8")
         self.assertIn('"CpmModelDefinitionLoaderMixin"', plugin)
         self.assertIn('"CpmRenderDepthMixin"', plugin)
+        self.assertIn('"ChromewareEngramMixin"', plugin)
+        self.assertIn('"com/chromeware/client/engram/EngramClient.class"', plugin)
         self.assertIn('"RealCameraTextureIdMixin"', plugin)
         self.assertIn('"JourneyMapIgnSkinMixin"', plugin)
         self.assertIn('"JourneyMapTextureCacheMixin"', plugin)
@@ -853,6 +859,26 @@ class MixinPolicyTest(unittest.TestCase):
                             + r"\s*quickskin\$leaveNoCapeToVanilla\([\w$]+\);\s*return;",
                         )
 
+    def test_curios_cosmetic_wings_only_participate_in_elytra_slot_rendering(self) -> None:
+        hook = (CANONICAL_JAVA / "com/quickskin/mod/mixin/compat/WardrobeWingsMixin.java").read_text(
+            encoding="utf-8"
+        )
+        # The platform callback is also used to decide whether the player can fly.
+        # Keep both versions on the client rendering methods and pass the actual wearer.
+        self.assertEqual(
+            re.findall(r'@(?:ModifyArg|Redirect|Inject)\(method = "([^"]+)"', hook),
+            ["getElytraRender", "lambda$elytraRenderState$0"],
+        )
+        self.assertIn("WardrobeCurios.wings(entity)", hook)
+        self.assertIn("WardrobeCurios.displayWings(entity, handler, index)", hook)
+        adapter = (
+            ROOT / "modules/preview-rendering/src/main/java/com/quickskin/mod/client/rendering/WardrobeCurios.java"
+        ).read_text(encoding="utf-8")
+        self.assertIn("inventory(entity).values()", adapter)
+        self.assertIn("METHODS.cosmetics.invoke", adapter)
+        self.assertIn('getMethod("getRenders")', adapter)
+        self.assertNotIn("setStackInSlot", adapter)
+
     def test_ears_five_lookup_selects_every_overload(self) -> None:
         source = (
             CANONICAL_JAVA / "com/quickskin/mod/mixin/compat/EarsFiveMixin.java"
@@ -863,6 +889,71 @@ class MixinPolicyTest(unittest.TestCase):
     def test_packaged_clients_enable_expect_counting(self) -> None:
         runtime = (ROOT / "e2e" / "packaged_runtime.py").read_text(encoding="utf-8")
         self.assertIn('"-Dmixin.debug.countInjections=true"', runtime)
+
+    def test_legacy_heads_and_distant_friends_use_registered_profile_skins(self) -> None:
+        legacy = ROOT / "common/src/legacy1_20_1"
+        renderer = "com/mrbysco/distantfriends/client/renderer/FriendRenderer"
+        plugin = (CANONICAL_JAVA / "com/quickskin/mod/mixin/compat/EarsMixinPlugin.java").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn('mixinNamed(mixinClassName, "DistantFriendRendererMixin")', plugin)
+        self.assertIn(f'classFileExists("{renderer}.class")', plugin)
+        for config, name, package in (
+            ("quickskin-ears.mixins.json", "DistantFriendRendererMixin", "compat/"),
+            ("quickskin.mixins.json", "PlayerHeadSkinMixin", ""),
+        ):
+            with self.subTest(mixin=name):
+                entries = json.loads((legacy / "resources" / config).read_text(encoding="utf-8"))["client"]
+                self.assertIn(name, entries)
+                path = legacy / f"java/com/quickskin/mod/mixin/{package}{name}.java"
+                source = path.read_text(encoding="utf-8")
+                self.assertIn("LegacyProfileSkins.texture(profile)", source)
+                if package:
+                    self.assertIn("@Pseudo", source)
+                    self.assertIn(renderer.replace("/", "."), source)
+                else:
+                    self.assertIn("SkullBlock.Types.PLAYER", source)
+        entries = json.loads((legacy / "resources/quickskin.mixins.json").read_text(encoding="utf-8"))
+        self.assertIn("PlayerHeadOwnerMixin", entries["client"])
+        owner = (legacy / "java/com/quickskin/mod/mixin/PlayerHeadOwnerMixin.java").read_text(encoding="utf-8")
+        self.assertIn('method = "setOwner"', owner)
+        self.assertNotIn("getName()", owner)
+        self.assertNotIn("cancellable = true", owner)
+        renderer_source = (legacy / "java/com/quickskin/mod/mixin/PlayerHeadSkinMixin.java").read_text(encoding="utf-8")
+        self.assertIn("LegacyProfileSkins.texture(supplied) != null", renderer_source)
+        self.assertIn("GameProfile resolved = head.getOwnerProfile()", renderer_source)
+        # Forge 47.4.9 cannot load Mixin's synthetic Args class at renderer registration.
+        self.assertNotIn("@ModifyArgs", renderer_source)
+        helper = legacy / "java/com/quickskin/mod/client/compat/LegacyProfileSkins.java"
+        source = helper.read_text(encoding="utf-8")
+        self.assertIn("profile.getId()", source)
+        self.assertIn("service.getSkinLocation(id)", source)
+        self.assertNotIn("getName()", source)
+        self.assertNotIn("registerTexture", source)
+
+    def test_chromeware_uses_the_body_uuid_on_both_client_paths(self) -> None:
+        # Forge replaces the common mixins and their list. NeoForge has its own entity
+        # mixin but still loads the common optional list.
+        for family in ("legacy1_20_1", "main"):
+            config = ROOT / "common" / "src" / family / "resources" / "quickskin-ears.mixins.json"
+            self.assertIn("ChromewareEngramMixin", json.loads(config.read_text(encoding="utf-8"))["client"])
+        for player in (
+            ROOT / "common/src/legacy1_20_1/java/com/quickskin/mod/mixin/MixinAbstractClientPlayer.java",
+            ROOT / "neoforge/src/main/java/com/quickskin/mod/neoforge/mixin/MixinAbstractClientPlayer.java",
+        ):
+            with self.subTest(player=relative(player)):
+                source = player.read_text(encoding="utf-8")
+                self.assertIn("ChromewareSkins.owner(self.getUUID())", source)
+                self.assertIn("service.getSkinLocation(skinOwner)", source)
+                self.assertIn("service.getModelName(skinOwner)", source)
+                self.assertNotIn("service.getCapeLocation(skinOwner)", source)
+                self.assertNotIn("service.getSeparateElytraLocation(skinOwner)", source)
+        bridge = (CANONICAL_JAVA / "com/quickskin/mod/mixin/compat/ChromewareEngramMixin.java").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("@Pseudo", bridge)
+        self.assertIn("getPlayerInfo(body.getId())", bridge)
+        self.assertNotIn("getName()", bridge)
 
     def test_etf_bridge_is_registered_for_every_target(self) -> None:
         # An overlay config replaces the canonical one, and the plugin rejects unknown mixins, so

@@ -154,7 +154,8 @@ public class PlayerRendererMixin {
 //? if <1.21.6 {
     private void quickskin$markRenderedSkin(
             AbstractClientPlayer player, CallbackInfoReturnable<ResourceLocation> cir) {
-        PlayerAppearanceService.getInstance().markSkinVisible(player.getUUID());
+        PlayerAppearanceService.getInstance().markSkinVisible(
+                com.quickskin.mod.client.compat.ChromewareSkins.owner(player.getUUID()));
 //?} else if <1.21.9 {
     private void quickskin$markRenderedSkin(
             PlayerRenderState renderState, CallbackInfoReturnable<ResourceLocation> cir) {

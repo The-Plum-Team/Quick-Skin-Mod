@@ -31,7 +31,7 @@ import java.util.function.LongSupplier;
  * paced by a server-wide token bucket, a player starts at most one round per interval, a report
  * that arrives during a round re-arms one more round, and a round polls with backoff until the
  * session server reports a different appearance or its attempts are spent. The option is off by
- * default and does nothing on an offline-mode server, where Mojang never signed the profile, or on
+ * default and requires a separate opt-in for offline name lookups. It never runs on
  * a server that authenticates players with another Yggdrasil service, where a profile id need not
  * be the Mojang account with that id. A profile is only touched when its current textures (if
  * any) and the fetched ones carry Mojang's own signature and Mojang reports the connected
@@ -100,6 +100,9 @@ public final class AccountSkinShareService implements AutoCloseable {
      */
     public synchronized String accountSkinVisibility() {
         if (scheduler == null || target == null) return null;
+        if (target.authentication() == Authentication.OFFLINE_BY_NAME && enabled.getAsBoolean()) {
+            return ServerConfig.ACCOUNT_SKIN_SHARED;
+        }
         if (target.authentication() != Authentication.MOJANG) return ServerConfig.ACCOUNT_SKIN_UNAVAILABLE;
         return enabled.getAsBoolean()
                 ? ServerConfig.ACCOUNT_SKIN_SHARED
@@ -116,9 +119,11 @@ public final class AccountSkinShareService implements AutoCloseable {
         if (!enabled.getAsBoolean()) return Admission.DISABLED;
         Authentication authentication = target.authentication();
         if (authentication == Authentication.OFFLINE) return Admission.OFFLINE_MODE;
-        if (authentication != Authentication.MOJANG) return Admission.NOT_MOJANG;
+        boolean byName = authentication == Authentication.OFFLINE_BY_NAME;
+        if (!byName && authentication != Authentication.MOJANG) return Admission.NOT_MOJANG;
         CurrentProfile current = target.current(playerId, session);
-        if (current == null) return Admission.INVALID;
+        if (current == null || byName && (current.name() == null
+                || !current.name().matches("[a-zA-Z0-9_]{1,16}"))) return Admission.INVALID;
         if (current.textures() != null && !signatures.isTrusted(current.textures())) {
             // Mojang always signs the textures of the profiles it authenticates; another signer
             // means another authentication service vouched for this player.
@@ -137,14 +142,14 @@ public final class AccountSkinShareService implements AutoCloseable {
                 return Admission.COALESCED;
             }
             startRoundLocked(job, Math.max(
-                    policy.firstAttemptDelayMillis(),
+                    firstDelay(),
                     job.roundStartedMillis + policy.minimumRoundIntervalMillis() - now));
             return Admission.ACCEPTED;
         }
         if (jobs.size() >= policy.maxTrackedPlayers()) return Admission.CAPACITY;
-        job = new Job(playerId, session);
+        job = new Job(playerId, session, byName ? current.name() : null);
         jobs.put(playerId, job);
-        startRoundLocked(job, policy.firstAttemptDelayMillis());
+        startRoundLocked(job, firstDelay());
         return Admission.ACCEPTED;
     }
 
@@ -179,10 +184,16 @@ public final class AccountSkinShareService implements AutoCloseable {
         target = null;
     }
 
+    private long firstDelay() {
+        return target.pollSeconds() > 0 ? 500L : policy.firstAttemptDelayMillis();
+    }
+
     private void startRoundLocked(Job job, long delayMillis) {
         long delay = Math.max(0L, delayMillis);
         job.state = State.SCHEDULED;
         job.attempts = 0;
+        job.profileId = job.lookupName == null ? job.playerId : null;
+        job.pollSeconds = target.pollSeconds();
         job.rearm = false;
         job.roundStartedMillis = clockMillis.getAsLong() + delay;
         scheduleLocked(job, delay, () -> runAttempt(job));
@@ -220,7 +231,7 @@ public final class AccountSkinShareService implements AutoCloseable {
 
         SessionProfileFetcher.Response response;
         try {
-            response = fetcher.fetch(job.playerId);
+            response = job.profileId == null ? fetcher.lookupName(job.lookupName) : fetcher.fetch(job.profileId);
         } catch (IOException | RuntimeException error) {
             LOGGER.debug("Session server lookup for {} failed", job.playerId, error);
             retry(job, 0L, false);
@@ -230,7 +241,23 @@ public final class AccountSkinShareService implements AutoCloseable {
         if (status == 200) {
             SessionProfile profile;
             try {
-                profile = SessionProfile.parse(response.body(), job.playerId);
+                if (job.profileId == null) {
+                    var account = StrictJson.parseObject(response.body());
+                    String id = StrictJson.string(account, "id");
+                    if (!job.lookupName.equals(StrictJson.string(account, "name"))
+                            || id == null || !id.matches("[0-9a-fA-F]{32}")) {
+                        throw new IllegalArgumentException("Invalid name lookup");
+                    }
+                    synchronized (this) {
+                        if (!isCurrentLocked(job)) return;
+                        job.profileId = UUID.fromString(id.substring(0, 8) + "-" + id.substring(8, 12) + "-"
+                                + id.substring(12, 16) + "-" + id.substring(16, 20) + "-" + id.substring(20));
+                        job.state = State.SCHEDULED;
+                        scheduleLocked(job, 0L, () -> runAttempt(job));
+                    }
+                    return;
+                }
+                profile = SessionProfile.parse(response.body(), job.profileId);
             } catch (IllegalArgumentException error) {
                 LOGGER.warn("Ignoring an invalid session server profile for {}: {}",
                         job.playerId, error.getMessage());
@@ -285,6 +312,11 @@ public final class AccountSkinShareService implements AutoCloseable {
             finish(job, Outcome.SESSION_GONE);
             return;
         }
+        if (job.lookupName != null && (!job.lookupName.equals(current.name())
+                || activeTarget.authentication() != Authentication.OFFLINE_BY_NAME)) {
+            finish(job, Outcome.REJECTED);
+            return;
+        }
         if (!profile.name().equals(current.name())) {
             LOGGER.warn("Not sharing the account skin of {}: Mojang names that profile {}, but the "
                     + "connected player is {}", job.playerId, profile.name(), current.name());
@@ -297,7 +329,7 @@ public final class AccountSkinShareService implements AutoCloseable {
             finish(job, Outcome.REJECTED);
             return;
         }
-        if (profile.appearance().equals(appearanceOf(current.textures(), job.playerId))) {
+        if (profile.appearance().equals(appearanceOf(current.textures(), job.profileId))) {
             retry(job, 0L, true);
             return;
         }
@@ -313,9 +345,16 @@ public final class AccountSkinShareService implements AutoCloseable {
             finish(job, Outcome.SESSION_GONE);
             return;
         }
-        LOGGER.info("Shared the new Mojang account skin of {} with {} player(s) without Quick Skin",
-                job.playerId, refreshed);
-        finish(job, Outcome.APPLIED);
+        if (job.lookupName == null) {
+            LOGGER.info("Shared the new Mojang account skin of {} with {} player(s) without Quick Skin",
+                    job.playerId, refreshed);
+        } else {
+            LOGGER.info("Shared a public skin matched by name for offline session {} with {} observer(s)",
+                    job.playerId, refreshed);
+        }
+        // A first offline response may still be the pre-upload skin. Keep polling against it.
+        if (job.lookupName != null && current.textures() == null) retry(job, 0L, true);
+        else finish(job, Outcome.APPLIED);
     }
 
     private static AccountTextures appearanceOf(SignedTextures textures, UUID playerId) {
@@ -331,7 +370,7 @@ public final class AccountSkinShareService implements AutoCloseable {
         Outcome exhausted = null;
         synchronized (this) {
             if (!isCurrentLocked(job)) return;
-            List<Long> delays = policy.retryDelaysMillis();
+            List<Long> delays = job.pollSeconds > 0 ? earlyRetries(job.pollSeconds) : policy.retryDelaysMillis();
             if (job.attempts > delays.size()) {
                 exhausted = unchanged ? Outcome.UNCHANGED : Outcome.GAVE_UP;
             } else {
@@ -343,12 +382,18 @@ public final class AccountSkinShareService implements AutoCloseable {
         if (exhausted != null) finish(job, exhausted);
     }
 
+    static List<Long> earlyRetries(int seconds) {
+        long interval = Math.min(10, Math.max(2, seconds)) * 1000L;
+        return List.of(interval, interval, interval, interval, interval, interval, interval, interval,
+                interval, interval, interval, interval, 30_000L, 60_000L);
+    }
+
     private void finish(Job job, Outcome outcome) {
         synchronized (this) {
             if (!isCurrentLocked(job)) return;
             if (job.rearm) {
                 startRoundLocked(job, Math.max(
-                        policy.firstAttemptDelayMillis(),
+                        firstDelay(),
                         job.roundStartedMillis + policy.minimumRoundIntervalMillis()
                                 - clockMillis.getAsLong()));
             } else {
@@ -445,6 +490,8 @@ public final class AccountSkinShareService implements AutoCloseable {
     public enum Authentication {
         /** Offline mode, including a backend behind a proxy: nobody verified the profiles. */
         OFFLINE,
+        /** Opt-in public name lookup. This is never proof of account ownership. */
+        OFFLINE_BY_NAME,
         /** Online mode against Mojang's own session server. */
         MOJANG,
         /** Online mode against another Yggdrasil service (authlib-injector, minecraft.api.*). */
@@ -455,6 +502,8 @@ public final class AccountSkinShareService implements AutoCloseable {
     public interface Target {
         /** How the server authenticates its players. */
         Authentication authentication();
+
+        default int pollSeconds() { return 0; }
 
         /** Runs the task on the server thread. */
         void execute(Runnable task);
@@ -540,7 +589,12 @@ public final class AccountSkinShareService implements AutoCloseable {
         long roundStartedMillis;
         ScheduledTask pending;
 
-        Job(UUID playerId, Object session) {
+        final String lookupName;
+        UUID profileId;
+        int pollSeconds;
+
+        Job(UUID playerId, Object session, String lookupName) {
+            this.lookupName = lookupName;
             this.playerId = playerId;
             this.session = session;
         }

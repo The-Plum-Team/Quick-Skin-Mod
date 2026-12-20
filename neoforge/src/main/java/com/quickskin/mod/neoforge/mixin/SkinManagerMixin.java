@@ -235,19 +235,12 @@ public class SkinManagerMixin {
 package com.quickskin.mod.neoforge.mixin;
 
 import com.mojang.authlib.GameProfile;
-//? if <1.21.4 {
-import com.quickskin.mod.platform.QuickSkinInfo;
-//?} else {
-//?}
 import com.quickskin.mod.client.compat.CPMCompatIntegration;
 import com.quickskin.mod.client.services.LocalAssetManager;
 import com.quickskin.mod.client.services.PlayerAppearanceService;
 import com.quickskin.mod.common.data.TextureQuality;
 import com.quickskin.mod.config.ClientConfig;
 import net.minecraft.client.Minecraft;
-//? if <1.21.4 {
-import net.minecraft.client.renderer.texture.HttpTexture;
-//?}
 //? if <1.21.9 {
 import net.minecraft.client.resources.PlayerSkin;
 //?} else {
@@ -267,20 +260,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-//? if <1.21.4 {
-import java.io.File;
-import java.nio.file.Path;
-import java.util.Map;
-//?}
 //? if >=1.21.4 {
 import java.util.Optional;
 //?}
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-//? if <1.21.4 {
-import java.util.concurrent.ConcurrentHashMap;
-//?} else {
-//?}
 
 /**
  * NeoForge-specific mixin on SkinManager to intercept skin resolution at the canonical level.
@@ -299,13 +283,6 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 @Mixin(SkinManager.class)
 public class SkinManagerMixin {
-//? if <1.21.4 {
-
-    // Cache for HttpTexture-backed ResourceLocations (for CPM compat)
-    @Unique
-    private static final Map<String, ResourceLocation> quickskin$httpTextureCache = new ConcurrentHashMap<>();
-//?} else {
-//?}
 
     /**
      * Shared helper that applies QuickSkin overrides to a PlayerSkin.
@@ -345,11 +322,17 @@ public class SkinManagerMixin {
 
             if (hasCustomSkin) {
 //? if <1.21.4 {
-                ResourceLocation customSkin;
+                ResourceLocation customSkin = null;
                 if (CPMCompatIntegration.isAvailable()) {
-                    // When CPM is installed, register skin as HttpTexture so CPM can read pixel data
-                    customSkin = quickskin$getOrRegisterHttpTexture(uuid, service);
-                } else {
+                    // Share the bridge's HD handling and cache eviction with the common lookup.
+                    var appearance = service.getAppearance(uuid);
+                    String skinId = appearance == null ? null : appearance.getSkinId();
+                    if (skinId != null && skinId.startsWith("local_skin:")) {
+                        customSkin = CPMCompatIntegration.getOrRegisterHttpTexture(
+                                skinId.substring("local_skin:".length()));
+                    }
+                }
+                if (customSkin == null) {
                     customSkin = service.getSkinLocation(uuid);
                 }
 //?} else if <1.21.11 {
@@ -563,90 +546,6 @@ public class SkinManagerMixin {
      * SkinManager.createLookup(GameProfile, boolean) returns a Supplier&lt;PlayerSkin&gt; instead of
      * a resolved PlayerSkin, so we wrap the supplier to apply QuickSkin overrides on resolution.
      */
-//? if <1.21.4 {
-    @Unique
-    private static ResourceLocation quickskin$getOrRegisterHttpTexture(UUID uuid, PlayerAppearanceService service) {
-        com.quickskin.mod.common.data.PlayerAppearance appearance = service.getAppearance(uuid);
-        if (appearance == null) return null;
-
-        String skinId = appearance.getSkinId();
-        if (skinId == null || skinId.isEmpty()) return null;
-
-        // Extract hash from skinId (format: "local_skin:hash")
-        String hash = null;
-        if (skinId.startsWith("local_skin:")) {
-            hash = skinId.substring("local_skin:".length());
-        }
-
-        if (hash == null || hash.isEmpty()) {
-            // Not a local skin (could be network skin) - fall back to DynamicTexture
-            return service.getSkinLocation(uuid);
-        }
-
-        // Check cache first
-        ResourceLocation cached = quickskin$httpTextureCache.get(hash);
-        if (cached != null) {
-            // Verify it's still registered in TextureManager
-            if (Minecraft.getInstance().getTextureManager().getTexture(cached, null) != null) {
-                return cached;
-            }
-            quickskin$httpTextureCache.remove(hash);
-        }
-
-        // Find the skin file on disk
-        Path sourcePath = LocalAssetManager.getInstance().getSourcePath(hash);
-
-        // Fallback: network-received textures stored in memory -- write to a temp file for CPM
-        if (sourcePath == null || !sourcePath.toFile().exists()) {
-            sourcePath = com.quickskin.mod.client.storage.NetworkTextureCache.getInstance()
-                    .getOrCreateTempFile(hash, "skin");
-        }
-
-        if (sourcePath == null || !sourcePath.toFile().exists()) {
-            // File not found, fall back to DynamicTexture
-            return service.getSkinLocation(uuid);
-        }
-
-        // Create an HttpTexture pointing to the local file
-        File skinFile = sourcePath.toFile();
-        //? if <1.21 {
-        ResourceLocation location = new ResourceLocation(QuickSkinInfo.MOD_ID, "cpm_bridge/" + hash);
-        ResourceLocation fallback = new ResourceLocation("textures/entity/player/wide/steve.png");
-        //?} else {
-        ResourceLocation location = ResourceLocation.fromNamespaceAndPath(
-                QuickSkinInfo.MOD_ID,
-                "cpm_bridge/" + hash
-        );
-        ResourceLocation fallback = ResourceLocation.withDefaultNamespace("textures/entity/player/wide/steve.png");
-        //?}
-
-        // The HttpTexture constructor: (File file, String urlString, ResourceLocation fallback, boolean processLegacySkin, Runnable onDownloaded)
-        // - file: the local skin file CPM will read
-        // - urlString: dummy URL (CPM prefers file if it exists)
-        // - fallback: fallback texture if loading fails
-        // - processLegacySkin: true to handle old 64x32 skins
-        // - onDownloaded: callback after download (no-op for us)
-        HttpTexture httpTexture = new HttpTexture(
-                skinFile,
-                "file:///" + skinFile.getAbsolutePath().replace('\\', '/'),
-                fallback,
-                true,
-                () -> {}
-        );
-
-        Minecraft.getInstance().getTextureManager().register(location, httpTexture);
-        quickskin$httpTextureCache.put(hash, location);
-
-        return location;
-    }
-
-    /**
-     * Intercept getInsecureSkin (synchronous path).
-     * Used by vanilla code and any mod that calls SkinManager.getInsecureSkin() directly.
-     * NeoForge's patched target has two RETURNs before 1.21.6 and one from 1.21.6 through 1.21.8.
-     */
-//?}
-
 //? if <1.21.9 {
     @Inject(
             method = "getInsecureSkin",

@@ -2,6 +2,7 @@ package com.quickskin.mod.runtime;
 
 import com.mojang.authlib.EnvironmentParser;
 import com.mojang.authlib.GameProfile;
+import com.quickskin.mod.config.ServerConfig;
 import com.quickskin.mod.mixin.ChunkMapAccessor;
 import com.quickskin.mod.mixin.PlayerGameProfileAccessor;
 import com.quickskin.mod.mixin.TrackedEntityAccessor;
@@ -11,6 +12,7 @@ import com.quickskin.mod.server.vanilla.MojangAuthenticationEnvironment;
 import com.quickskin.mod.server.vanilla.SignedTextures;
 import net.minecraft.network.protocol.game.ClientboundPlayerInfoRemovePacket;
 import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket;
+import net.minecraft.network.protocol.game.ClientboundRotateHeadPacket;
 import net.minecraft.network.protocol.game.ClientboundSetCameraPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerEntity;
@@ -61,10 +63,19 @@ public final class AccountSkinProfileTarget implements AccountSkinShareService.T
 
     @Override
     public AccountSkinShareService.Authentication authentication() {
-        if (!server.usesAuthentication()) return AccountSkinShareService.Authentication.OFFLINE;
+        if (!server.usesAuthentication()) {
+            return nonMojangReason.isEmpty() && ServerConfig.getInstance().shareOfflineAccountSkinsByName
+                    ? AccountSkinShareService.Authentication.OFFLINE_BY_NAME
+                    : AccountSkinShareService.Authentication.OFFLINE;
+        }
         return nonMojangReason.isPresent()
                 ? AccountSkinShareService.Authentication.OTHER
                 : AccountSkinShareService.Authentication.MOJANG;
+    }
+
+    @Override
+    public int pollSeconds() {
+        return ServerConfig.getInstance().accountSkinPollSeconds;
     }
 
     @Override
@@ -89,7 +100,8 @@ public final class AccountSkinProfileTarget implements AccountSkinShareService.T
         // Always a new profile: a queued player-info packet may still be encoding the old one.
         GameProfile updated = GameProfileTextures.withTextures(previous, textures);
         ((PlayerGameProfileAccessor) player).quickskin$setGameProfile(updated);
-        updateProfileCache(previous, updated);
+        // The offline session keeps its own UUID. Never cache a name match as a verified identity.
+        if (server.usesAuthentication()) updateProfileCache(previous, updated);
 
         List<ServerPlayer> observers = AccountSkinObservers.withoutQuickSkin(
                 server.getPlayerList().getPlayers(), player, ProtocolNetwork::canReceive);
@@ -139,6 +151,10 @@ public final class AccountSkinProfileTarget implements AccountSkinShareService.T
             // The client's player entity caches its info entry: only a new entity reads the new skin.
             serverEntity.removePairing(observer);
             serverEntity.addPairing(observer);
+            // The tracker still remembers the last head angle. A fresh client entity can
+            // otherwise face the wrong way until the player turns far enough for an update.
+            byte headYaw = (byte) Math.floor(player.getYHeadRot() * 256.0F / 360.0F);
+            observer.connection.send(new ClientboundRotateHeadPacket(player, headYaw));
             if (observer.getCamera() == player) {
                 // A spectator watching through the player's eyes would keep the removed entity
                 // as its camera and freeze; point it at the new one.

@@ -1115,11 +1115,16 @@ public final class CPMCompatIntegration {
         ResourceLocation location = ResourceLocation.fromNamespaceAndPath(QuickSkinInfo.MOD_ID, "cpm_bridge/" + hash);
         ResourceLocation fallback = ResourceLocation.withDefaultNamespace("textures/entity/player/wide/steve.png");
         //?}
+        // The catalog and network cache already hold square Quick Skin textures. Vanilla's
+        // legacy processor discards HD images, then tries to download the local file over HTTP.
+        var metadata = assets().metadata(hash);
+        boolean legacy = metadata != null
+                && metadata.resolution() == com.quickskin.mod.common.data.SkinResolution.LEGACY;
         HttpTexture httpTexture = new HttpTexture(
                 skinFile,
                 "file:///" + skinFile.getAbsolutePath().replace('\\', '/'),
                 fallback,
-                true,
+                legacy,
                 () -> {
                 }
         );

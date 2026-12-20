@@ -31,6 +31,11 @@ public record AccountTextures(String skinUrl, String skinModel, String capeUrl) 
      * @throws IllegalArgumentException when the value is malformed or names another profile
      */
     public static AccountTextures decode(String value, UUID expectedProfileId) {
+        return decode(value, expectedProfileId, null);
+    }
+
+    /** Check the signed name as well as the UUID when consuming a fresh session profile. */
+    static AccountTextures decode(String value, UUID expectedProfileId, String expectedName) {
         Objects.requireNonNull(expectedProfileId, "expectedProfileId");
         if (value == null || value.isEmpty() || value.length() > SignedTextures.MAX_VALUE_CHARS) {
             throw new IllegalArgumentException("The textures value is missing or too long");
@@ -45,6 +50,9 @@ public record AccountTextures(String skinUrl, String skinModel, String capeUrl) 
         String profileId = StrictJson.string(root, "profileId");
         if (profileId == null || !profileId.equalsIgnoreCase(undashed(expectedProfileId))) {
             throw new IllegalArgumentException("The textures value belongs to another profile");
+        }
+        if (expectedName != null && !expectedName.equals(StrictJson.string(root, "profileName"))) {
+            throw new IllegalArgumentException("The signed profile name does not match");
         }
         JsonElement texturesElement = root.get("textures");
         if (texturesElement == null || !texturesElement.isJsonObject()) {

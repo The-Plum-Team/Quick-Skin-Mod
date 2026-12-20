@@ -28,13 +28,6 @@ import net.minecraft.resources.Identifier;
 @Environment(EnvType.CLIENT)
 public class SkinPreviewOverlay {
 
-    //? if >=1.20.2 {
-    private static final int PADDING = 10;
-
-    // Overlay position (default: bottom-right)
-    private static OverlayPosition position = OverlayPosition.BOTTOM_RIGHT;
-    //?}
-
     // Customization state
     private static boolean isDragging = false;
     private static int dragStartX, dragStartY;
@@ -60,16 +53,6 @@ public class SkinPreviewOverlay {
     //?}
     private static String cachedModelType = "classic";
     private static String lastCheckedSkinHash = null; // Use null to force initial update
-    //? if >=1.20.2 {
-
-    public enum OverlayPosition {
-        TOP_LEFT,
-        TOP_RIGHT,
-        BOTTOM_LEFT,
-        BOTTOM_RIGHT
-    }
-    //?}
-
     /**
      * Render the skin preview overlay
      */
@@ -158,36 +141,15 @@ public class SkinPreviewOverlay {
         }
 
         // Calculate scale from config percentage
-        int percentage = config.sizeModelPreviewPercentageHudOverlay;
+        int percentage = Clamp.clamp(config.sizeModelPreviewPercentageHudOverlay, 0, 100);
         if (percentage == 0) percentage = 30; // default
         float percentageAsFloat = (percentage - 1) / 99.0f;
         float scale = 20.0f + percentageAsFloat * (200.0f - 20.0f); // Replicating PlayerWidget's scale logic
 
-        //? if <1.20.2 {
-        int screenWidth = mc.getWindow().getGuiScaledWidth();
-        int screenHeight = mc.getWindow().getGuiScaledHeight();
-        //?} else {
-        // Calculate a dynamic preview size based on scale for positioning
-        int PREVIEW_SIZE = (int)(scale * 0.8f);
-        //?}
-
-        //? if <1.20.2 {
-        int hotbarCenterX = screenWidth / 2;
-        int hotbarCenterY = screenHeight - 22; // Hotbar is typically 22 pixels from bottom
-        //?} else {
-        // Calculate base position
-        int baseX = calculateX(mc.getWindow().getGuiScaledWidth(), PREVIEW_SIZE);
-        int baseY = calculateY(mc.getWindow().getGuiScaledHeight(), PREVIEW_SIZE);
-        //?}
-
-        //? if <1.20.2 {
-        int modelCenterX = hotbarCenterX + config.positionOffsetXHudOverlay;
-        int modelCenterY = hotbarCenterY + config.positionOffsetYHudOverlay;
-        //?} else {
-        // Calculate model center with offsets
-        int modelCenterX = baseX + PREVIEW_SIZE / 2 + config.positionOffsetXHudOverlay;
-        int modelCenterY = baseY + (int)(PREVIEW_SIZE * 0.85f) + config.positionOffsetYHudOverlay;
-        //?}
+        var anchor = HudAnchor.place(config.overlayPosition, mc.getWindow().getGuiScaledWidth(),
+                mc.getWindow().getGuiScaledHeight(), scale);
+        int modelCenterX = anchor.x() + config.positionOffsetXHudOverlay;
+        int modelCenterY = anchor.feet() + config.positionOffsetYHudOverlay;
 
         // Cache for mouse events
         cachedModelCenterX = modelCenterX;
@@ -227,10 +189,11 @@ public class SkinPreviewOverlay {
         int top = centerY - modelHeight;
 
         net.minecraft.client.gui.Font font = Minecraft.getInstance().font;
-        String instructionText = "LMB: move | RMB: rotate | Wheel: resize";
+        String instructionText = net.minecraft.network.chat.Component.translatable("quickskin.hud.edit_help").getString();
         int textWidth = font.width(instructionText);
-        int textX = centerX - textWidth / 2;
-        int textY = top - 12;
+        int width = Minecraft.getInstance().getWindow().getGuiScaledWidth();
+        int textX = Math.max(2, Math.min(centerX - textWidth / 2, width - textWidth - 2));
+        int textY = top >= 14 ? top - 12 : 1;
         int textColor = 0xFFFFFFFF;
         //? if <26.1 {
         graphics.drawString(font, instructionText, textX, textY, textColor, true);
@@ -250,28 +213,6 @@ public class SkinPreviewOverlay {
         graphics.fill(centerX - 1, centerY - crosshairSize, centerX + 1, centerY + crosshairSize, crosshairColor);
     }
 
-    //? if >=1.20.2 {
-    /**
-     * Calculate X position based on overlay position
-     */
-    private static int calculateX(int screenWidth, int previewSize) {
-        return switch (position) {
-            case TOP_LEFT, BOTTOM_LEFT -> PADDING;
-            case TOP_RIGHT, BOTTOM_RIGHT -> screenWidth - previewSize - PADDING;
-        };
-    }
-
-    /**
-     * Calculate Y position based on overlay position
-     */
-    private static int calculateY(int screenHeight, int previewSize) {
-        return switch (position) {
-            case TOP_LEFT, TOP_RIGHT -> PADDING;
-            case BOTTOM_LEFT, BOTTOM_RIGHT -> screenHeight - previewSize - PADDING;
-        };
-    }
-
-    //?}
     /**
      * Render the player model preview
      */
@@ -444,20 +385,4 @@ public class SkinPreviewOverlay {
         }
         return HookResult.pass();
     }
-    //? if >=1.20.2 {
-
-    /**
-     * Set the overlay position
-     */
-    public static void setPosition(OverlayPosition newPosition) {
-        position = newPosition;
-    }
-
-    /**
-     * Get the current overlay position
-     */
-    public static OverlayPosition getPosition() {
-        return position;
-    }
-    //?}
 }

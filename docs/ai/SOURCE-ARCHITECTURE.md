@@ -208,6 +208,9 @@ mesh, beside `SkinBustRasterizer`, whose camera and light they share; `SkinBustT
 CPM consumes `CpmAssetAccess`, accepted packets target `RemoteAppearanceTarget`, and feature code
 uses `ClientNetworkActions` without depending on the mixed client/server networking implementation.
 The runtime supplies CustomNPCs' skin listener and the current connection identity supplier.
+The 1.20.1 common overlay owns `LegacyProfileSkins` and the player-head and Distant Friends
+renderer hooks. They reuse `PlayerAppearanceService`. A placed head may retain a reference
+to the supplied owner on the block entity, without a second global profile or file cache.
 `TextureRequestCoordinator` compares connection identity with `==`, preserving session isolation;
 its clock and connection source are injectable for bounded retry regression tests.
 `PreviewAnimationState` belongs to client infrastructure instead of global event registration.
@@ -226,6 +229,17 @@ scale need to keep it below the logo and the splash text (`TitleSplashClearance`
 position the player set is drawn as configured. `hud-preview` owns its overlay,
 mouse/tick/render callbacks and drag state independently of menu widgets. Bootstrap keeps CPM's
 frame-boundary callback after HUD extraction, including when the HUD is hidden.
+`HudAnchor` places the HUD at a configured corner before applying drag offsets. The settings
+screen resets offsets when picking another corner. With Essential installed the separate
+preview is opt-in. The vanilla animation preference selects the standalone renderer.
+`client-input` owns `KeyPress` and all three key registrations. Bootstrap passes the outer-layer
+action to `SkinLayersPanel` so input stays independent of `skin-menu`. A tap toggles the
+favourites fan, while releasing a held key uses its existing selection and cooldown checks.
+`appearance-services` owns anonymous link downloads (`DirectSkinLink`) and the separate
+account-only Minecraft Services requests (`AccountCapes`). `skin-import` shares the file
+normalisation path with downloaded images. `cape-menu` owns the account confirmation dialog.
+`KnownCapes` resolves display strings at read time so translations can reload without replacing
+ids. `configuration` holds `CapePolicy`, usable on the dedicated server without client classes.
 The shared library folder is `SharedLibrary` in `configuration`.
 `favourites-fan` owns the favourites fan: its key (registered through `KeybindRegistry`), its HUD
 layer, the mouse buttons, wheel and Esc it takes while open, and the arithmetic of its cards

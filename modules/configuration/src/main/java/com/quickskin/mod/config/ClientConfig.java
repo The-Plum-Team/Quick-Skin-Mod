@@ -41,6 +41,8 @@ public class ClientConfig {
     public int configVersion = 0;
 
     // GUI Settings
+    public boolean vanillaPreviewAnimations = false;
+    public boolean showPreviewWithEssential = false;
     public boolean showSkinPreviewOverlay = false;
     public String overlayPosition = "BOTTOM_RIGHT"; // TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT
     public int previewScale = 30;

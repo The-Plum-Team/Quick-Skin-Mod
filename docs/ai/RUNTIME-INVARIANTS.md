@@ -109,18 +109,25 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   server writes its settings back at stop, so it is edited while the server is stopped. A setting
   with an invalid number is clamped or ignored on its own, and a file that cannot be parsed is
   left untouched (defaults apply until it is fixed), never overwritten.
-- `ServerConfig.maxSkinResolution` (0, the default, for no limit; at least 64) is the widest skin
-  a server takes, read from the PNG header; capes are never limited by it. `ServerRuntime` sets it
-  on `ServerTextureCache` before the cache loads: an upload of a wider skin is refused and logged,
-  and a stored square PNG wider than it (only skins are square; capes are 2:1 or taller atlases)
-  is kept on disk but not loaded, like a texture over the size limit, so a larger limit serves it
-  again. It travels to clients in the synchronized server configuration, never in the protocol
-  acknowledgement, so older clients ignore it: a client that reads it keeps a wider skin local (an
-  empty skin id in the synced appearance, a chat message once), and an older client's upload is
-  simply refused. The Server tab's **Allow HD skins** checkbox (operators only) sends
-  `update_server_config` `allowHdSkins`, which sets 0 or 64, applies it to the cache at once and
-  broadcasts the settings; a client whose synced limit changed sends its own look again, so an HD
-  skin is withdrawn or sent. Older servers ignore the key.
+- `ServerConfig.maxSkinResolution` limits skin width, with `0` for no additional limit.
+  `allowHdCapes` and `allowAnimatedCapes` default to true and independently cover capes and
+  elytra. `CapePolicy` applies the same rules to built-in ids on each side. Check the PNG
+  dimensions and animation metadata on upload and recheck at commit, cache load, appearance
+  publication and texture request. A two-frame cape can be square. Use typed ownership and keep
+  all claims when a skin and cape share bytes. Preserve blocked entries and sidecars on disk.
+  The operator keys `allowHdSkins` (0 or 64), `allowHdCapes` and `allowAnimatedCapes` use
+  `update_server_config`. Send a fresh bounded appearance snapshot after changing the policy.
+  New clients keep prohibited assets local, explain the limit and resync the rest of the look.
+  The client learns the limits through server config JSON. Wire acknowledgements stay unchanged.
+- `DirectSkinLink` accepts public HTTPS destinations on port 443, checks each redirect and
+  connects to the validated address with TLS hostname verification. Keep access anonymous,
+  exclude local and special-use networks, bound response framing, bytes and time, and avoid
+  putting links in logs or file names. Decode on the client I/O worker. Only the still-open
+  screen may import the result through `SkinImporter`.
+- `AccountCapes` uses the launcher's signed-in account on the client. Never pass the bearer
+  token, cape inventory or a proposed account change through the game protocol. Disable
+  redirects, check the profile id in every successful reply and confirm each change with the
+  user. Keep per-skin, cape and elytra choices independent of account state.
 - What a packet looks like on the wire does not depend on what registers it. Releases up to
   5.0.2 sent through Architectury, so from Minecraft 1.20.5 every payload body is a VarInt length
   followed by its codec's bytes, and a NeoForge channel is optional at version `quickskin`;
@@ -311,13 +318,15 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   `shareAccountSkinWithVanillaClients` server option (ADR 0012): after an explicit, successful
   Upload to Mojang, a client whose v2 session negotiated `account-skin-refresh` reports
   `account_skin_changed` from the upload's own success path (closing the dialog must not lose
-  it); nothing ever uploads a skin automatically. The server does nothing while the option is
-  off, in offline mode (proxy backends included), or when it does not authenticate with Mojang's
-  own session server (`minecraft.api.*` properties, authlib's environment parser, authlib-injector,
-  a rewritten session-server URL), logging the latter two; it then never sends a profile id to
-  Mojang. Otherwise `AccountSkinShareService` reads the signed profile anonymously from Mojang's
+  it); nothing ever uploads a skin automatically. The server ignores reports while the option
+  is off or when the JVM uses custom authentication. Offline mode also requires the explicit
+  `shareOfflineAccountSkinsByName` opt-in. Resolve only the server-side session name via
+  Mojang, never an id supplied by a packet. Compare the public id and the signed name to the
+  lookup, leave the session UUID and offline profile cache alone, and never infer identity or
+  permissions from that name. Otherwise `AccountSkinShareService` reads the signed profile anonymously from Mojang's
   session server on its own bounded daemon worker, never the server thread, paced by its
-  server-wide bucket, per-player round interval, re-arm-once coalescing and bounded backoff, and
+  server-wide bucket, per-player round interval, re-arm-once coalescing and bounded backoff.
+  `accountSkinPollSeconds` controls the early interval (default 2, 0 for legacy pacing). It
   accepts only a bounded strict response naming the exact profile and the connected player's name
   with exactly one `textures` property signed by Mojang's own published keys
   (`TexturesSignatureVerifier`, never the running authlib's key set). A player whose current
@@ -327,7 +336,7 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   refresh (player-info removal and re-addition plus a new entity pairing, and a camera packet for
   a spectator viewing through the player) goes only to observers without Quick Skin; the uploader
   and Quick Skin observers keep their own path. The synchronized server configuration carries the
-  computed `accountSkinVisibility`, which is never persisted. Capes, HD skins and CPM models are
+  computed `accountSkinVisibility`, which is never persisted. Custom capes, HD skins and CPM models are
   never shared, and no third-party signing service is called.
 - A player whose exact connection still has no protocol and registers no Quick Skin receiver a
   minute after the join is told, once per world, that the server uses Quick Skin
@@ -524,6 +533,12 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   Fabric asks its cape render event. Forge and NeoForge use Caelus when installed, passing the
   same player or render state that its version of Elytra Slot inspects. The editor can still
   preview the selected cape, and equipping wings keeps their selected texture.
+- For Elytra Slot, a server-backed wardrobe reads the visible cosmetic stack from the
+  rendered player's synchronized Curios inventory. The equipment handler identity and
+  index must match the render-state read. Earlier versions supply wings only to
+  `getElytraRender`. Keep that lookup out of equipment and flight checks. Cache it for at
+  most one entity tick and retain no strong references to players, handlers or stacks.
+  The older client-only wardrobe may substitute items only for the local player.
 
 ## Optional integrations
 
@@ -552,11 +567,37 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   installed, whatever the player or the server chose, because the bridge parses Ears' features
   from the stored original (`EarsCompatIntegration.parseAndStoreFeatures`). Only the places that
   show a skin ask `shouldDisableSkinTransparency`.
+- Create: Chromeware 1.4.x (Forge 1.20.1 and NeoForge 1.21.1) sends the worn body's profile
+  under the controller's UUID. `ChromewareEngramMixin` gives `ChromewareSkins` a live view of
+  `EngramClient.looks`, which Chromeware replaces on changes and clears at logout. Read one
+  mapping only, outside Chromeware's own nested resolution. The client player mixins use the
+  body's UUID only for skin texture and arm width, and NeoForge marks that texture visible.
+  Keep selections, capes, permissions and sync on the original player. If the body is absent
+  from the player list, use its exact profile fallback and its available Quick Skin texture.
+  Never match another player by name or infer an offline UUID. Leave private projections and
+  visibility to Chromeware. This optional hook has no dedicated compatibility lane.
+- On 1.20.1, `PlayerHeadSkinMixin` and the resource-gated `DistantFriendRendererMixin` use
+  `LegacyProfileSkins` for the two renderers that otherwise pass a profile texture to the
+  HTTP downloader. Only a nonzero, exact player UUID with an available Quick Skin texture
+  participates. Never substitute by name, turn a CPM file URL into an HTTP request, or
+  assign a player model to an NPC. Missing textures, other skull types and fictional profiles
+  keep the renderer's fallback. `PlayerHeadOwnerMixin` retains the supplied profile on the
+  block entity until its owner changes. Only the placed-head draw can use that original
+  UUID if vanilla resolves the name to a different account. Never change profile resolution,
+  vanilla's saved owner or the profile used for game logic. The renderer redirects its one
+  `getOwnerProfile` call. Using `@ModifyArgs` there crashes Forge 47.4.9 at startup when it
+  loads the synthetic `Args` class. Newer versions use `PlayerSkin`.
+- The CPM file bridge gives vanilla only actual legacy 64×32 skins for legacy processing.
+  Registered square PNGs already have the intended pixels. Running them through the legacy
+  processor discards HD images and can alter the alpha channel used by embedded models.
+  Use `CPMCompatIntegration.getOrRegisterHttpTexture` in the common, legacy and NeoForge
+  skin lookups. NeoForge replaces the common mixin. A separate cache there bypassed both
+  this size check and the shared eviction path.
 - Real Camera finds the first-person body by a captured texture id containing `minecraft:skins/`.
   `RealCameraTextureIdMixin` prefixes Quick Skin skin ids inside Real Camera's own buffer record
   only; it is a fail-open shim without a compatibility lane. Do not rename the registered
   `quickskin:` texture locations for another mod.
-- JourneyMap draws player head icons from a face it crops itself, and no JourneyMap build reaches
+- JourneyMap 6 draws player head icons from a face it crops itself. These builds cannot reach
   a Quick Skin skin on its own: 1.20.1 downloads the Mojang skin, 1.21.1 to 1.21.3 accept only
   Mojang's `HttpTexture`, and every build caches the first face per player for the session.
   `JourneyMapIgnSkinMixin` (`IgnSkin.getFace`, every build) and `JourneyMapTextureCacheMixin`
@@ -565,8 +606,9 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   under one `quickskin:journeymap_face/<uuid>` id per player that a new skin replaces. Without a
   Quick Skin skin, or before it has loaded, JourneyMap keeps its own face. They are fail-open
   shims named by string without a compatibility lane; the face cache is bounded and cleared with
-  the session. Xaero's Minimap and World Map read the player's skin through `PlayerInfo` and the
-  renderer, which Quick Skin already overrides, and need no shim.
+  the session. JourneyMap 5.10.3 for 1.20.1 uses `getFaceImage(UUID, String)` instead and falls
+  back to its own icons. Xaero's Minimap and World Map read the player's skin through
+  `PlayerInfo` and the renderer, which Quick Skin already overrides, and need no shim.
 - The previews' own posed models (`PlayerModelRenderer.ensureModelsLoaded`: the skin menu's
   model, the title preview and every other preview that does not draw the live player) are baked
   from vanilla's layer definitions (`PlayerModel.createMesh`, `PlayerCapeModel.createCapeLayer`,
@@ -589,6 +631,10 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   draw to the walk cycle, so two previews turned to different rotations in one frame, as the pause
   menu's and the HUD's are once one is rotated, made the walking player shake. The pack's
   animations stay on in these previews; never pause them or force the vanilla model there.
+- With `vanillaPreviewAnimations` enabled, local previews use the classic humanoid idle, walk
+  and seated angles from `PreviewLoops.vanilla`. Suppress the skin-change move and sit jump.
+  Menus and the HUD use the standalone rig. Apply the same preference to the local immersive
+  pose only. Keep remote pose playback independent and leave the live player's model alone.
 - A player who plays an immersive pose is the one exception: Entity Model Features plays a pack's
   animations right before the model is drawn, after `ImmersivePlayerModelMixin` set the menu's
   pose, so with Fresh Animations' Player Extension the pose buttons changed nothing. Quick Skin
@@ -978,6 +1024,9 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   writer, found by its shape since its name differs by loader; without it, or without the pose
   hook, a preview keeps vanilla's light. Vanilla's inventory doll, other mods' GUIs and the
   world are never lit by it. The skin list's bust pictures are shaded by their own rasterizer.
+  Before 1.20.5, `PoseStack.mulPoseMatrix` flips depth while leaving the normals alone.
+  Both lamps need negative Z there, including on 1.20.4. The newer `mulPose` also
+  transforms the normals and needs positive Z.
 - A preview hides everything the previewed player wears or holds, except the pause menu's and the
   skin menu's previews, which show the live local player's armour, elytra, held items and worn head
   as the world does, without the pieces the player hides (`PreviewPlayerData.isEquipmentVisible`,
@@ -1266,6 +1315,9 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   the file without bringing the own skin back; a stale saved skin id whose file vanished must
   fall back to the vanilla default without a manual reset. The catalog checkpoints run on the
   menu instance that the Rename and Delete dialogs return to.
+- If there is no room for the text button beside the title or pause controls, use the icon
+  and fit the default preview beside it or in the opposite margin. Keep the saved size,
+  position and compact-button preference unchanged when the GUI scale changes.
 - The Change Skin button of the title screen and the pause menu can be hidden in settings
   (`ClientConfig.hideChangeSkinButton`) whether or not a key is bound. The skin menu, and the
   settings that open from it, stay reachable without the button: from the loader's mod list

@@ -61,23 +61,35 @@ public class ServerConfig {
     /**
      * Widest skin, in pixels, this server accepts, stores and serves: 64 allows no HD skins, 128
      * allows up to 128x128, and so on; 0 (the default) sets no limit. A value from 1 to 63 is
-     * raised to 64, a negative one or one that is not a number means no limit. Capes are not
-     * limited. Read when the server starts, like {@link #maxTextureUploadKilobytes}.
+     * raised to 64, a negative one or one that is not a number means no limit. Capes have
+     * independent limits in {@link #capePolicy()}. Read when the server starts.
      *
      * <p>Clients that include this setting learn it with the server's settings, keep a wider skin
      * on their own screen and sync the rest of their appearance. Older clients still send it; the
      * server refuses it, so other players see them without that skin.</p>
      */
     public int maxSkinResolution = 0;
+    /** Applied before the server loads stored appearances, including separate elytra textures. */
+    public boolean allowHdCapes = true;
+    public boolean allowAnimatedCapes = true;
+
+    public CapePolicy capePolicy() {
+        return new CapePolicy(allowHdCapes, allowAnimatedCapes);
+    }
+
     /** False when the file could not be read; such a file is never overwritten. */
     private transient boolean persistable = true;
 
     /**
      * After a Quick Skin player uploads a skin to their own Mojang account, fetch that account's
      * freshly signed textures and show them to players who do not run Quick Skin without a rejoin.
-     * Only online-mode servers can do this; capes and HD skins are never shared (ADR 0012).
+     * Offline servers additionally require explicit same-name lookup consent.
      */
     public boolean shareAccountSkinWithVanillaClients = false;
+    /** Cosmetic only. An offline name does not prove ownership of the corresponding account. */
+    public boolean shareOfflineAccountSkinsByName = false;
+    /** 0 selects the original exponential schedule. Other values set the early polling interval. */
+    public int accountSkinPollSeconds = 2;
 
     /** Longest {@link #playersWithoutQuickSkinMessage} and {@link #playersWithoutQuickSkinLink}. */
     public static final int MAX_NOTICE_TEXT_LENGTH = 512;
@@ -193,6 +205,7 @@ public class ServerConfig {
         sanitizeInteger(object, "skinChangeCooldownSeconds");
         sanitizeInteger(object, "maxTextureUploadKilobytes");
         sanitizeInteger(object, "maxSkinResolution");
+        sanitizeInteger(object, "accountSkinPollSeconds");
         return GSON.fromJson(object, ServerConfig.class);
     }
 
@@ -283,6 +296,8 @@ public class ServerConfig {
         normalize();
         JsonObject json = GSON.toJsonTree(this).getAsJsonObject();
         json.remove("notifyPlayersWithoutQuickSkin");
+        json.remove("shareOfflineAccountSkinsByName");
+        json.remove("accountSkinPollSeconds");
         json.remove("playersWithoutQuickSkinMessage");
         json.remove("playersWithoutQuickSkinLink");
         String visibility = knownVisibility(accountSkinVisibility);
@@ -321,6 +336,7 @@ public class ServerConfig {
         maxTextureUploadKilobytes = Math.max(MIN_TEXTURE_UPLOAD_KILOBYTES,
                 Math.min(maxTextureUploadKilobytes, MAX_TEXTURE_UPLOAD_KILOBYTES));
         maxSkinResolution = normalizedSkinResolution(maxSkinResolution);
+        if (accountSkinPollSeconds != 0) accountSkinPollSeconds = Math.max(2, Math.min(10, accountSkinPollSeconds));
         accountSkinVisibility = knownVisibility(accountSkinVisibility);
         playersWithoutQuickSkinMessage = boundedText(playersWithoutQuickSkinMessage);
         playersWithoutQuickSkinLink = playersWithoutQuickSkinLink == null

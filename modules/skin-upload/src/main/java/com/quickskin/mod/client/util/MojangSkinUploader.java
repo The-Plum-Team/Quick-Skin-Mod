@@ -88,6 +88,7 @@ public class MojangSkinUploader {
             // Create HTTP connection
             connection = (HttpURLConnection) URI.create(UPLOAD_URL).toURL().openConnection();
             connection.setRequestMethod("POST");
+            connection.setInstanceFollowRedirects(false);
             connection.setDoOutput(true);
             connection.setRequestProperty("Authorization", "Bearer " + accessToken);
             connection.setRequestProperty("Content-Type", "multipart/form-data; boundary=" + boundary);

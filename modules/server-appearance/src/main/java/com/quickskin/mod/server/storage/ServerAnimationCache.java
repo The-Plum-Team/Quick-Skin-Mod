@@ -157,6 +157,7 @@ public class ServerAnimationCache {
 
     @Nullable
     public synchronized String getMetadata(String hash) {
+        if (!ServerTextureCache.getInstance().animationsAllowed()) return null;
         if (!NetworkSecurity.isValidContentId(hash)) return null;
         String primary = ServerTextureCache.getInstance().resolveContentId(hash);
         return primary == null ? null : metadataCache.get(primary);

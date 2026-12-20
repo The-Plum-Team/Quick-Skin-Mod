@@ -76,6 +76,6 @@ public record SessionProfile(String name, SignedTextures textures, AccountTextur
         if (textures == null) {
             throw new IllegalArgumentException("The session profile response has no textures");
         }
-        return new SessionProfile(name, textures, AccountTextures.decode(textures.value(), expectedProfileId));
+        return new SessionProfile(name, textures, AccountTextures.decode(textures.value(), expectedProfileId, name));
     }
 }

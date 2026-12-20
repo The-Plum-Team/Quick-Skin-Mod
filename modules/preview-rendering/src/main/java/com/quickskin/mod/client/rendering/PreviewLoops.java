@@ -49,6 +49,32 @@ public final class PreviewLoops {
     private PreviewLoops() {
     }
 
+    /**
+     * Classic humanoid motion without a live player, including on the title screen.
+     * The preview skeleton uses degrees. A walk in place advances at a steady speed.
+     */
+    static Pose vanilla(double seconds, float walk, boolean sitting) {
+        double ticks = seconds * 20.0;
+        double speed = sitting ? 0.0 : 0.65 * walk;
+        double stride = speed * Math.cos(ticks * 0.65 * 0.6662);
+        float pitch = (float) Math.toDegrees(0.05 * Math.sin(ticks * 0.067) - stride);
+        float roll = (float) Math.toDegrees(0.05 * (1.0 + Math.cos(ticks * 0.09)));
+        float step = (float) Math.toDegrees(1.4 * stride);
+        float arms = sitting ? -36.0f : 0.0f;
+        Pose.Builder pose = new Pose.Builder()
+                .set(Bone.RIGHT_ARM, Axis.ROT_X, arms + pitch)
+                .set(Bone.LEFT_ARM, Axis.ROT_X, arms - pitch)
+                .set(Bone.RIGHT_ARM, Axis.ROT_Z, roll)
+                .set(Bone.LEFT_ARM, Axis.ROT_Z, -roll)
+                .set(Bone.RIGHT_LEG, Axis.ROT_X, sitting ? -81.0f : step)
+                .set(Bone.LEFT_LEG, Axis.ROT_X, sitting ? -81.0f : -step);
+        if (sitting) {
+            pose.set(Bone.RIGHT_LEG, Axis.ROT_Y, 18.0f).set(Bone.LEFT_LEG, Axis.ROT_Y, -18.0f)
+                    .set(Bone.RIGHT_LEG, Axis.ROT_Z, 4.5f).set(Bone.LEFT_LEG, Axis.ROT_Z, -4.5f);
+        }
+        return pose.build();
+    }
+
     /** The preview's idles. */
     public enum Idle {
         /** Stands squarely and breathes, the head drifting: the skin menu's first stance. */

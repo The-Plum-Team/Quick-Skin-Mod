@@ -106,6 +106,20 @@ SESSION_SCENARIO = (
 
 
 class CpmSkinResetPolicyTest(unittest.TestCase):
+    def test_skin_lookups_share_the_cpm_texture_bridge_for_hd_skins(self) -> None:
+        # A separate NeoForge bridge used to force vanilla legacy decoding on a square PNG.
+        # This discarded HD textures and attempted an HTTP download of the local file.
+        for lookup in (SKIN_MANAGER_MIXIN, LEGACY_SKIN_MANAGER_MIXIN, NEOFORGE_SKIN_MANAGER_MIXIN):
+            with self.subTest(path=lookup.relative_to(ROOT)):
+                source = lookup.read_text(encoding="utf-8")
+                self.assertIn("CPMCompatIntegration.getOrRegisterHttpTexture(", source)
+                self.assertNotIn("new HttpTexture(", source)
+        integration = CPM_INTEGRATION.read_text(encoding="utf-8")
+        bridge = integration[integration.index("getOrRegisterHttpTexture(String hash)") :]
+        bridge = bridge[: bridge.index("httpTextureCache.put(")]
+        self.assertIn("metadata.resolution() == com.quickskin.mod.common.data.SkinResolution.LEGACY", bridge)
+        self.assertRegex(bridge, r"new HttpTexture\([^;]*?fallback,\s*legacy,")
+
     def test_explicit_skin_clear_refreshes_cpm_even_without_a_texture_location(self) -> None:
         source = PLAYER_APPEARANCE_SERVICE.read_text(encoding="utf-8")
         apply_look = source[

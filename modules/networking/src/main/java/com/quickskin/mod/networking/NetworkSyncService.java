@@ -306,6 +306,13 @@ public class NetworkSyncService {
         if (syncSequence.get() != token || !isCurrentConnection(sourceConnection)) return null;
         List<PreparedUpload> uploads = new ArrayList<>(3);
         String serverSkinId = skinId;
+        var limits = com.quickskin.mod.config.ClientConfig.getInstance().getServerOverride();
+        if (limits != null) {
+            var policy = limits.capePolicy();
+            if (!policy.permits(capeId, 0, false) || !policy.permits(elytraId, 0, false)) reportBlockedCape();
+            capeId = policy.filterBuiltIn(capeId);
+            elytraId = policy.filterBuiltIn(elytraId);
+        }
         String serverCapeId = capeId;
         PreparedMetadata metadata = null;
         PreparedMetadata expectedMetadata = null;
@@ -406,6 +413,16 @@ public class NetworkSyncService {
             return new PreparedUpload(
                     key, null, textureType, new byte[0][], true, protocolProfile);
         }
+        var server = com.quickskin.mod.config.ClientConfig.getInstance().getServerOverride();
+        if (server != null && "cape".equals(textureType)) {
+            int width = NetworkSecurity.pngWidth(textureData);
+            boolean animation = NetworkSecurity.pngHeight(textureData) > width / 2
+                    || LocalAssetManager.getInstance().getAnimationMetadata(localHash) != null;
+            if (!server.capePolicy().permits("", width, animation)) {
+                reportBlockedCape();
+                return new PreparedUpload(key, null, textureType, new byte[0][], true, protocolProfile);
+            }
+        }
         int skinResolution = serverSkinResolution();
         if ("skin".equals(textureType) && NetworkSecurity.isSkinOverResolution(textureData, skinResolution)) {
             reportOverResolution(NetworkSecurity.pngWidth(textureData), NetworkSecurity.pngHeight(textureData),
@@ -496,6 +513,20 @@ public class NetworkSyncService {
                 com.quickskin.mod.config.ClientConfig.getInstance().getServerOverride();
         return server == null ? 0
                 : com.quickskin.mod.config.ServerConfig.normalizedSkinResolution(server.maxSkinResolution);
+    }
+
+    private void reportBlockedCape() {
+        Minecraft client = Minecraft.getInstance();
+        if (client == null) return;
+        client.execute(() -> {
+            if (client.player == null || !reportedOversizedUploads.add("cape_policy")) return;
+            var message = net.minecraft.network.chat.Component.translatable("quickskin.network.cape_policy");
+            //? if <26.1 {
+            client.player.displayClientMessage(message, false);
+            //?} else {
+            client.player.sendSystemMessage(message);
+            //?}
+        });
     }
 
     private void reportOverResolution(int width, int height, int limit) {

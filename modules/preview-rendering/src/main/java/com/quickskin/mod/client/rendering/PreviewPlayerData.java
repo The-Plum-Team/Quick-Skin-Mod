@@ -40,6 +40,7 @@ public class PreviewPlayerData {
     private boolean showcaseIdle;
     private boolean ownPose;
     private boolean elytraPreview;
+    private boolean vanillaMotion;
     private java.nio.file.Path cpmModelFile;
     private boolean cpmModelOnly;
     private boolean cpmModelDrawn;
@@ -123,7 +124,7 @@ public class PreviewPlayerData {
      * finish, so browsing quickly never stacks moves.
      */
     private void startSkinSwap() {
-        if (!showcaseIdle || !drawn || skinSwapVariant != null) {
+        if (vanillaMotion || !showcaseIdle || !drawn || skinSwapVariant != null) {
             return;
         }
         skinSwapVariant = SkinSwapAnimation.next(ThreadLocalRandom.current()::nextInt);
@@ -383,6 +384,22 @@ public class PreviewPlayerData {
 
     public void setHeadPitch(float headPitch) {
         this.headPitch = headPitch;
+    }
+
+    /** Local render preference. A remote pose always keeps the moves its sender chose. */
+    void setVanillaMotion(boolean enabled) {
+        vanillaMotion = enabled;
+        if (enabled) {
+            skinSwapVariant = null;
+            skinSwapPose = SkinSwapAnimation.Pose.REST;
+            armWidthMorphing = false;
+            sitJump = null;
+            sitJumpPose = null;
+        }
+    }
+
+    boolean usesVanillaMotion() {
+        return vanillaMotion;
     }
 
     public String getCurrentAnimation() {

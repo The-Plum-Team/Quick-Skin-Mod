@@ -13,7 +13,7 @@ import java.util.UUID;
  * Reads a profile with its signed properties from Mojang's public session server.
  *
  * <p>The request is anonymous: it sends no player token, server key or other credential, only the
- * profile id that Mojang already authenticated when the player joined.</p>
+ * profile id or, with explicit offline opt-in, a validated player name.</p>
  */
 public final class MojangSessionProfileFetcher implements SessionProfileFetcher {
     public static final String SESSION_PROFILE_URL =
@@ -39,6 +39,16 @@ public final class MojangSessionProfileFetcher implements SessionProfileFetcher 
     @Override
     public Response fetch(UUID profileId) throws IOException {
         URI uri = URI.create(String.format(urlTemplate, AccountTextures.undashed(profileId)));
+        return get(uri);
+    }
+
+    @Override
+    public Response lookupName(String name) throws IOException {
+        if (!name.matches("[a-zA-Z0-9_]{1,16}")) throw new IOException("Invalid profile name");
+        return get(URI.create("https://api.mojang.com/users/profiles/minecraft/" + name));
+    }
+
+    private Response get(URI uri) throws IOException {
         HttpURLConnection connection = (HttpURLConnection) uri.toURL().openConnection();
         try {
             connection.setRequestMethod("GET");
@@ -66,7 +76,7 @@ public final class MojangSessionProfileFetcher implements SessionProfileFetcher 
         try {
             long seconds = Long.parseLong(header.trim());
             if (seconds <= 0L) return 0L;
-            return Math.min(MAX_RETRY_AFTER_MILLIS, seconds * 1000L);
+            return Math.min(MAX_RETRY_AFTER_MILLIS / 1000L, seconds) * 1000L;
         } catch (NumberFormatException ignored) {
             // An HTTP-date is legal too; the bounded backoff already waits long enough.
             return 0L;

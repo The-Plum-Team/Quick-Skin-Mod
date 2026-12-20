@@ -94,7 +94,9 @@ certify those images. Version-branch synchronization is retired under the shared
 ## Features
 
 - Change skins and capes from the title screen or pause menu.
-- Import PNG, WebP, and JPEG skins, including HD skins up to 2048x1024.
+- Import PNG, WebP and JPEG skins from files or direct HTTPS links, including square HD skins
+  up to 2048×2048. Switch favourites with a configurable key.
+- Choose or hide an official cape on your Minecraft account from the cape menu.
 - Import static capes from PNG, JPEG, and WebP images and animated capes from GIFs, with
   server-configurable change cooldowns.
 - Snow Golem appears under New when an active resource pack provides
@@ -108,6 +110,9 @@ certify those images. Version-branch synchronization is retired under the shared
   Your character’s lighting eases into the preview and back as the menu opens and closes.
 - Synchronize Quick Skin appearances between players who run Quick Skin when the mod is also
   installed on the server.
+- In Create: Chromeware 1.4.x (Forge 1.20.1 and NeoForge 1.21.1), keep the body's skin and
+  arm width when an engram takes control. Each viewer needs the integration. On offline servers,
+  a shared Quick Skin skin works even after its owner logs out, while the texture is available.
 - Pick a cosmetic nickname for roleplay by clicking your name above the model in the skin menu;
   admins can give players nicknames, or random names for a game, with commands.
 - As an admin, give players a skin for now (yours, from the server's pool, random or swapped) from
@@ -116,7 +121,7 @@ certify those images. Version-branch synchronization is retired under the shared
   armour there to hide it from everyone, players without Quick Skin included.
 - Use optional integrations with Customizable Player Models (`.cpmmodel`), Ears, 3D Skin Layers,
   CustomNPCs, Essential, ReplayMod, FancyMenu (whose layouts can hide, move, and resize the
-  title and pause player preview), JourneyMap (whose player icons show the Quick Skin face) and
+  title and pause player preview), JourneyMap 6 (whose icons show the Quick Skin face) and
   Mod Menu (whose Config button opens the skin menu) when the matching third-party mod is
   installed.
 
@@ -152,12 +157,15 @@ on Quick Skin 3.1.0 or older are the exception: while one of their textures is o
 their whole appearance (skin, cape and model) does not sync until they update or choose a smaller
 texture, and the server cannot change that. Lower the limit only when those players can update.
 
-To turn HD skins off, set `maxSkinResolution` in the same file to the widest skin the server
-takes: `64` allows only standard skins, `128` skins up to 128x128, and so on; `0`, the default,
-sets no limit. Capes are not limited. An operator can also tick or untick **Allow HD skins**
-in the Server tab of Quick Skin's settings, which sets no limit or `64`, at once. A player whose skin is wider keeps it on their own screen and
-sees a chat message, and the rest of their appearance still syncs; players on older Quick Skin
-versions still send it, the server refuses it, and others see them without that skin.
+Operators can change three texture limits in **Settings › Server**. The server applies the
+change to uploads and existing appearances. A blocked texture stays local and the other parts
+of the look still sync. The menu shows a warning on the affected skins and capes.
+
+| Setting in `config/quickskin-server.json` | Default | Effect |
+| --- | --- | --- |
+| `maxSkinResolution` | `0` | The widest skin in pixels. Set `64` for standard only, `128` for up to 128×128 or `0` for no additional limit. The in-game switch selects `64` or `0`. |
+| `allowHdCapes` | `true` | Set `false` to block capes and elytra wider than 64 pixels. |
+| `allowAnimatedCapes` | `true` | Set `false` to block animated capes and elytra, including those in the built-in catalogue. |
 
 A server with Quick Skin tells each player who joins without it, once per world, that the server
 uses Quick Skin and where to get it: one chat message in the language of their game, beside a
@@ -169,24 +177,27 @@ say so; Bedrock players joining through Geyser are not told, since they cannot i
 link). The players already told are listed in the world's `quickskin/missing_mod_notices` folder;
 delete a player's file there to tell them again.
 
-Players who do not run Quick Skin never see a Quick Skin appearance, even on a server that has
-Quick Skin. An unmodded client only shows a skin that Mojang hosts and signs, so those players see
-your Mojang account skin, or a default skin on an offline-mode server. With a paid account on an
-online-mode server you can change your account skin from Quick Skin: hover a skin in the Quick Skin
-menu and press the ↑ button (Upload to Mojang). Quick Skin never uploads a skin unless you press it.
-Mojang accepts only standard 64x64 or legacy 64x32 skins; custom capes, HD skins and CPM models
-stay visible only to players who run Quick Skin.
+### Showing an uploaded account skin to players without Quick Skin
 
-Other players without Quick Skin see the new account skin after you rejoin the server (if you host
-a LAN world, restart the game instead). An online-mode server that runs Quick Skin can show it to
-them without a rejoin: set `"shareAccountSkinWithVanillaClients": true` in
-`config/quickskin-server.json` and restart the server. After each upload the server then reads your
-newly signed skin from Mojang's session server, usually within a minute or two, and refreshes you
-for the players without Quick Skin. The option is off by default. It has no effect on an
-offline-mode server, including a backend behind a BungeeCord or Velocity proxy (the backend runs
-in offline mode), or on a server that logs players in through another service than Mojang's
-(authlib-injector, Ely.by, LittleSkin, Drasl or custom `minecraft.api.*` hosts); the server log
-says so. The upload dialog tells you which case applies to the server you are on.
+Sign in with a Minecraft account, hover over a skin and click **↑ Upload to Mojang** to
+change the skin on your account. Only standard 64×64 and legacy 64×32 skins are eligible.
+This action is optional. Players without the mod see the account skin through Minecraft.
+They cannot see custom Quick Skin capes, HD skins or CPM models through this feature.
+
+On an online-mode server, rejoin to refresh the skin for other players. For a LAN world,
+restart the game. To refresh after an upload without reconnecting, the server owner can
+enable `shareAccountSkinWithVanillaClients` in `config/quickskin-server.json` and restart.
+The server checks Mojang for a signed update after half a second, then at two-second
+intervals while the upload propagates, with longer waits at the end. Server-wide rate
+limits and Mojang's retry instructions still apply. Set `accountSkinPollSeconds` to a
+value from `2` to `10` for the early interval or `0` for the previous backoff schedule.
+
+On an **offline-mode server**, the owner must also enable `shareOfflineAccountSkinsByName`.
+Both switches default to `false`. This sends the connected player's name to Mojang for a
+public lookup. **Anyone who can join under that name can appear with that account's skin.**
+A match is cosmetic and proves nothing about account ownership. The server keeps the
+session's UUID. Leave this option off on public offline servers and proxy backends where
+names are untrusted. Custom authentication services such as authlib-injector remain excluded.
 
 With the option on, a skin plugin such as SkinsRestorer is overridden for players without Quick
 Skin after each upload, until it applies its own skin again. The refresh briefly removes and
@@ -275,7 +286,9 @@ Click the framed face at the bottom right of the skin menu. Each row toggles one
 outer layer, including separate controls for each sleeve and trouser leg. Escape closes
 the list. Each change saves immediately to Minecraft's skin customization settings
 and applies across skins.
-Equipping armour leaves these settings alone.
+To hide them all at once, assign **Toggle outer skin layers** in **Settings › Client** or
+Minecraft's controls. Press the key again to restore the previous combination during that
+session. The cape and armour are independent.
 
 ### Cosmetic wardrobe
 
@@ -290,6 +303,11 @@ respawn and only change how you see yourself. Cosmetic Armor Reworked takes over
 when installed. Empty any previous Quick Skin slots first. Curios adds its enabled cosmetic
 slots to the same picker. Both integrations use the other mod's storage and synchronization.
 Take your items out before removing the mod that stores them.
+
+With Elytra Slot, you can also put elytra in an enabled Curios cosmetic back slot. Players
+with the integration see the wings. You still need functional elytra to glide. See the
+[Curios compatibility notes](docs/architecture/COMPATIBILITY.md#curios-and-elytra-slot) for tested versions
+and a server reload limitation on 1.21.4.
 
 On older servers without wardrobe support, you can still preview items locally. Confirm saves
 the appearance for the launcher account and Escape discards the preview. Items stay in your
@@ -318,9 +336,51 @@ on the server; a server owner who prefers everyone's armour to show, for example
    (Mod Menu on Fabric, the Mods list on NeoForge and Forge), or with its configurable key, which
    also works on the title screen and in the pause menu. The Change Skin button can be hidden in
    Settings › Client; the other ways stay.
-2. Import a skin or place it under `.minecraft/quickskin/skins/`.
-3. Import a cape or place it under `.minecraft/quickskin/capes/`.
-4. Select an appearance, preview it, and choose automatic, classic, or slim arms.
+2. Import a file, drop it on the menu, or paste a direct HTTPS image link into **Username or
+   image URL** and press Enter. A link must return a PNG, JPEG or WebP skin of at most 2 MiB.
+   Public HTTPS hosts on port 443 are supported, including `textures.minecraft.net`. Links to
+   web pages, file paths and private networks are rejected. The same field accepts Java names.
+3. Choose automatic, classic or slim arms. Check the preview and confirm to wear the skin.
+4. Open **Cape** to choose a local cape or set the elytra independently.
+
+**Bedrock classic skins.** Import your own classic skin PNG, or one you have permission to
+use, just like a Java file. The familiar 64×32, 64×64 and double-resolution 128×128 layouts
+work. Select the matching arm width. Character Creator geometry and Marketplace assets are
+outside this importer. There is no lookup by Xbox gamertag.
+
+**Favourites.** Mark a skin with the star and assign the favourites key in **Settings › Client**.
+Tap to open the selector and click a skin, or hold the key, point at a skin and release to
+wear it. Use the wheel for more pages. Escape and right click cancel.
+
+**Previews.** In **Settings › Interface**, cycle the HUD corner to reset the drag offset.
+If a model covers a button, enable moving and resizing previews. Scroll over the
+model to change its size and left-drag to reposition it. Each menu remembers its
+own adjustments.
+Choose **Vanilla preview animations** for the classic idle, walk and seated poses, without
+the random gestures or skin-change moves. The standalone model in menus and the HUD may
+omit some equipment and custom animations. Essential supplies its own preview by default.
+If a pack hides it, enable **Show Quick Skin preview with Essential**. Both models may appear.
+The title and pause switches in **Settings › Client** still apply.
+
+**Account capes.** Click **M** beside the Cape and Elytra tabs. Sign in with a Minecraft
+account to list the official capes you own. Choose a cape or **Hide account cape**, then
+confirm to change your account. Rejoin to refresh it for other players. Your local Quick Skin
+selection is separate and can still cover the account cape. Choose **None** and leave
+official capes visible if you want to see the account cape.
+
+**Resource packs.** Override built-in cape names and descriptions in
+`assets/quickskin/lang/en_us.json` or the file for your language. The two entries below
+rename the Migrator cape. Reload the resource pack with F3+T.
+
+```json
+{
+  "quickskin.cape.builtin.migrator.name": "Voyager",
+  "quickskin.cape.builtin.migrator.description": "Red with gold trim"
+}
+```
+
+See the [compatibility notes](docs/architecture/COMPATIBILITY.md) for Figura, Geyser and Floodgate,
+Distant Friends, Bedrock skins and known limits.
 
 On Android launchers such as MJLauncher, Import opens a file browser inside Minecraft, starting
 in the phone's Downloads folder. Use the Phone storage or Game folder buttons to choose another

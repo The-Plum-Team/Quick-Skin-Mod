@@ -11,6 +11,8 @@
     "ItemInHandRendererMixin",
     "MixinAbstractClientPlayer",
     "MixinSkinManager",
+    "PlayerHeadOwnerMixin",
+    "PlayerHeadSkinMixin",
     "PanoramaRendererMixin",
     "PreviewEquipmentMixin",
     "PreviewSkinSwapPoseMixin",

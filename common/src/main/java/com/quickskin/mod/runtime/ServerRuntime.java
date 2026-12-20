@@ -81,11 +81,12 @@ public final class ServerRuntime implements AutoCloseable {
         int uploadLimit = ProtocolSessions.getInstance().configureServerUploadLimit(
                 ServerConfig.getInstance().maxTextureUploadBytes());
         textureCache.configureUploadLimit(uploadLimit);
+        textureCache.configureCapes(ServerConfig.getInstance().capePolicy());
         int skinResolution = textureCache.configureMaxSkinResolution(
                 ServerConfig.getInstance().maxSkinResolutionPixels());
         if (skinResolution > 0) {
             QuickSkinInfo.LOGGER.info("Quick Skin accepts skins up to {} pixels wide (maxSkinResolution"
-                    + " in quickskin-server.json); capes are not limited", skinResolution);
+                    + " in quickskin-server.json)", skinResolution);
         }
         QuickSkinInfo.LOGGER.info("Quick Skin accepts skins and capes up to {} KiB per texture"
                 + " (maxTextureUploadKilobytes in quickskin-server.json)", uploadLimit / 1024);
@@ -134,7 +135,10 @@ public final class ServerRuntime implements AutoCloseable {
 
     private static void logAccountSkinSharing(MinecraftServer server, AccountSkinProfileTarget target) {
         if (!ServerConfig.getInstance().shareAccountSkinWithVanillaClients) return;
-        if (!server.usesAuthentication()) {
+        if (target.authentication() == AccountSkinShareService.Authentication.OFFLINE_BY_NAME) {
+            QuickSkinInfo.LOGGER.warn("Offline skin sharing looks up public Mojang names. "
+                    + "A matching appearance does not authenticate a player.");
+        } else if (!server.usesAuthentication()) {
             QuickSkinInfo.LOGGER.info("shareAccountSkinWithVanillaClients has no effect: this "
                     + "server runs in offline mode, so Mojang never signed its players' skins");
         } else if (target.nonMojangReason().isPresent()) {

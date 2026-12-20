@@ -2,30 +2,12 @@ package com.quickskin.mod.client.util;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.User;
-//? if >=1.20.2 {
-import net.minecraft.client.player.AbstractClientPlayer;
-    //? if <1.21.9 {
-import net.minecraft.client.resources.PlayerSkin;
-    //?} else {
-import net.minecraft.world.entity.player.PlayerSkin;
-    //?}
-//?}
 
 public class PremiumDetector {
     public static boolean isPremiumAccount() {
         Minecraft mc = Minecraft.getInstance();
 
-        //? if >=1.20.2 {
-        // Try to get from player first (if in a world)
-        AbstractClientPlayer clientPlayer = mc.player;
-        if (clientPlayer != null) {
-            PlayerSkin skin = clientPlayer.getSkin();
-            return skin != null && skin.secure();
-        }
-
-        // Fallback: Check User object (works in main menu)
-        //?}
-        // Premium accounts have valid access tokens
+        // A server's offline player profile says nothing about the launcher's account.
         User user = mc.getUser();
         return user != null &&
                user.getAccessToken() != null &&

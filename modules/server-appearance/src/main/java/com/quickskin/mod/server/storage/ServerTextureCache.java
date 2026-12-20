@@ -1,6 +1,7 @@
 package com.quickskin.mod.server.storage;
 
 import com.quickskin.mod.networking.NetworkSecurity;
+import com.quickskin.mod.config.CapePolicy;
 import com.quickskin.mod.networking.TextureTransferLimits;
 import com.quickskin.mod.common.data.ContentAliasIndex;
 import com.quickskin.mod.common.data.ContentAliases;
@@ -55,7 +56,29 @@ public class ServerTextureCache {
     private int uploadLimitBytes = TextureTransferLimits.DEFAULT_SERVER_UPLOAD_BYTES;
     /** The widest skin this server takes (maxSkinResolution), or 0 for no limit. */
     private int maxSkinResolution = 0;
-    /** Stored textures left unloaded only for their size, bounded by the listing's entry cap. */
+    private volatile CapePolicy capes = CapePolicy.UNLIMITED;
+
+    /** Set before loading the world and again after operator edits. */
+    public void configureCapes(CapePolicy policy) {
+        capes = policy;
+    }
+
+    public boolean animationsAllowed() {
+        return capes.animated();
+    }
+
+    private boolean acceptsCape(byte[] png, String metadata) {
+        int width = NetworkSecurity.pngWidth(png);
+        // A cape frame is 2:1. Even an atlas without its sidecar must obey the animation limit.
+        return capes.permits("", width, metadata != null || NetworkSecurity.pngHeight(png) > width / 2);
+    }
+
+    private boolean allowed(String type, byte[] png, @Nullable String metadata) {
+        return "cape".equals(type) ? acceptsCape(png, metadata)
+                : !NetworkSecurity.isSkinOverResolution(png, maxSkinResolution);
+    }
+
+    /** Stored textures left unloaded only for their limits, bounded by the listing's entry cap. */
     private final Set<String> retainedOverLimit = new HashSet<>();
     private Path storageDirectory;
     private long generation;
@@ -196,6 +219,7 @@ public class ServerTextureCache {
             LOGGER.warn("Rejected malformed animation identity in texture {}", computedHash);
             return null;
         }
+        if ("cape".equals(textureType) && !acceptsCape(copy, embeddedAnimationMetadata)) return null;
         if (embeddedAnimationMetadata != null
                 && NetworkSecurity.parseAnimationMetadata(embeddedAnimationMetadata) == null) {
             LOGGER.warn("Rejected invalid embedded animation metadata in texture {}", computedHash);
@@ -245,6 +269,7 @@ public class ServerTextureCache {
     public synchronized boolean storePreparedTexture(PreparedTexture prepared) {
         if (prepared == null || !prepared.beginCommit()
                 || prepared.generation != generation
+                || !allowed(prepared.textureType, prepared.data, prepared.embeddedAnimationMetadata)
                 || storageDirectory == null
                 || !storageDirectory.equals(prepared.storageDirectory)) return false;
 
@@ -268,9 +293,23 @@ public class ServerTextureCache {
                 return false;
             }
             if (previous.owners.contains(uploader)) return true;
-            if (previous.owners.size() >= MAX_OWNERS_PER_TEXTURE) return false;
+        } else if (retainedOverLimit.contains(primary)) {
+            // A blocked atlas can be uploaded later as an allowed skin (or vice versa).
+            // Preserve its bounded sidecar before replacing either file. The worker already
+            // decoded the PNG and authenticated this SHA-256, so only check the other layouts.
+            Ownership retained = readOwnership(primary);
+            if (retained == null || retained.owners.stream().anyMatch(owner ->
+                    NetworkSecurity.getTexturePixelCount(prepared.data, owner.textureType) < 1)) {
+                if (aliasesWereNew) contentAliases.removePrimary(primary);
+                return false;
+            }
+            owners.addAll(retained.owners);
         }
         owners.add(uploader);
+        if (owners.size() > MAX_OWNERS_PER_TEXTURE) {
+            if (aliasesWereNew) contentAliases.removePrimary(primary);
+            return false;
+        }
 
         CacheEntry candidate = new CacheEntry(
                 prepared.data, prepared.embeddedAnimationMetadata, owners);
@@ -279,6 +318,7 @@ public class ServerTextureCache {
             return false;
         }
 
+        retainedOverLimit.remove(primary);
         previous = textureCache.put(primary, candidate);
         if (previous != null) cachedBytes -= previous.data.length;
         cachedBytes += candidate.data.length;
@@ -309,7 +349,8 @@ public class ServerTextureCache {
             return false;
         }
         CacheEntry entry = textureCache.get(resolvePrimary(hash));
-        return entry != null && entry.owners.contains(new OwnerBinding(ownerId, textureType));
+        return entry != null && allowed(textureType, entry.data, entry.embeddedAnimationMetadata)
+                && entry.owners.contains(new OwnerBinding(ownerId, textureType));
     }
 
     /**
@@ -383,7 +424,7 @@ public class ServerTextureCache {
         if (!NetworkSecurity.isValidContentId(hash)) return false;
         String primary = resolvePrimary(hash);
         CacheEntry entry = primary == null ? null : textureCache.get(primary);
-        if (entry == null
+        if (entry == null || !allowed(textureType, entry.data, entry.embeddedAnimationMetadata)
                 || !entry.owners.contains(new OwnerBinding(playerId, textureType))) return false;
         Integer previous = requested.putIfAbsent(primary, entry.data.length);
         return previous == null || previous == entry.data.length;
@@ -395,7 +436,7 @@ public class ServerTextureCache {
             return false;
         }
         CacheEntry entry = textureCache.get(resolvePrimary(hash));
-        if (entry == null) return false;
+        if (entry == null || !allowed(textureType, entry.data, entry.embeddedAnimationMetadata)) return false;
         for (OwnerBinding owner : entry.owners) {
             if (textureType.equals(owner.textureType)) return true;
         }
@@ -404,11 +445,15 @@ public class ServerTextureCache {
 
     /**
      * Whether this content ID names a stored texture that was left unloaded only because it is
-     * over this server's upload limit. Its files stay for a later, larger limit, and so must the
-     * animation metadata bound to it.
+     * over a server limit, or a cached skin whose identical cape data is currently blocked.
+     * Its files and animation metadata stay available for a later policy.
      */
     public synchronized boolean isRetainedOverLimit(String contentId) {
-        return NetworkSecurity.isValidContentId(contentId) && retainedOverLimit.contains(contentId);
+        if (!NetworkSecurity.isValidContentId(contentId)) return false;
+        if (retainedOverLimit.contains(contentId)) return true;
+        CacheEntry entry = textureCache.get(resolvePrimary(contentId));
+        return entry != null && !acceptsCape(entry.data, entry.embeddedAnimationMetadata)
+                && entry.owners.stream().anyMatch(owner -> "cape".equals(owner.textureType));
     }
 
     /** Returns the cache's stable storage key for either authenticated wire alias. */
@@ -420,8 +465,12 @@ public class ServerTextureCache {
 
     /** The appearance id unchanged, or empty when it names a local texture this cache does not hold. */
     public String heldTextureOrEmpty(String appearanceId, String prefix) {
-        if (appearanceId == null || !appearanceId.startsWith(prefix)) return appearanceId;
-        return resolveContentId(appearanceId.substring(prefix.length())) == null ? "" : appearanceId;
+        boolean cape = "local_cape:".equals(prefix);
+        if (appearanceId == null || !appearanceId.startsWith(prefix)) {
+            return cape ? capes.filterBuiltIn(appearanceId) : appearanceId;
+        }
+        String id = appearanceId.substring(prefix.length());
+        return isRequestable(id, cape ? "cape" : "skin") ? appearanceId : "";
     }
 
     /** Translates only aliases proven to describe the same cached canonical PNG. */
@@ -617,18 +666,18 @@ public class ServerTextureCache {
                             + " server's {} byte upload limit", hash, size, uploadLimitBytes);
                     continue;
                 }
-                if (maxSkinResolution > 0 && isWideSquare(path, maxSkinResolution)) {
-                    // Only skins are square (capes are 2:1 or taller atlases): an HD skin over the
-                    // limit, kept on disk for a later, larger one.
-                    retainedOverLimit.add(hash);
-                    LOGGER.info("Not loading stored skin {}: it is wider than this server's {}"
-                            + " pixel limit (maxSkinResolution)", hash, maxSkinResolution);
-                    continue;
-                }
                 Ownership ownership = readOwnership(hash);
                 if (ownership == null) {
                     LOGGER.warn("Ignoring unowned legacy texture cache entry {}", hash);
                     scheduleEntryDeletion(hash);
+                    continue;
+                }
+                if (maxSkinResolution > 0 && isWideSquare(path, maxSkinResolution)
+                        && ownership.owners.stream().allMatch(owner -> "skin".equals(owner.textureType))) {
+                    // A two-frame cape can be square too. Only skip the decode for skin-only blobs.
+                    retainedOverLimit.add(hash);
+                    LOGGER.info("Not loading stored skin {}: it is wider than this server's {}"
+                            + " pixel limit (maxSkinResolution)", hash, maxSkinResolution);
                     continue;
                 }
                 byte[] data = BoundedFileReader.readBytes(
@@ -641,6 +690,13 @@ public class ServerTextureCache {
                                         embeddedAnimationMetadata) == null)) {
                     LOGGER.warn("Ignoring invalid texture cache entry {}", hash);
                     scheduleEntryDeletion(hash);
+                    continue;
+                }
+                // A skin and a cape may share bytes. Preserve both ownership claims on later
+                // writes and apply the current limit separately to each typed use.
+                if (ownership.owners.stream().noneMatch(owner ->
+                        allowed(owner.textureType, data, embeddedAnimationMetadata))) {
+                    retainedOverLimit.add(hash);
                     continue;
                 }
                 ContentAliases aliases = ContentAliases.forBytes(data);

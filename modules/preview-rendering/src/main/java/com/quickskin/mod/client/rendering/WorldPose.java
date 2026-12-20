@@ -350,6 +350,7 @@ public final class WorldPose {
                     || !standsForAPose(entity)) {
                 return null;
             }
+            preview.setVanillaMotion(com.quickskin.mod.config.ClientConfig.getInstance().vanillaPreviewAnimations);
             binding = new Binding(who, entity, preview, System.nanoTime(), faceYaw, facing);
         } else if (entity instanceof Player) {
             // Cheapest first: only a player the server says plays a pose is looked at further

@@ -170,8 +170,13 @@ public enum KnownCapes {
                 //?}
     }
 
+    private String translated(String field, String fallback) {
+        String key = "quickskin.cape.builtin." + (this == NONE ? "none" : id) + "." + field;
+        return net.minecraft.network.chat.Component.translatableWithFallback(key, fallback).getString();
+    }
+
     public String getDisplayName() {
-        return displayName;
+        return translated("name", displayName);
     }
 
     public String getId() {
@@ -179,7 +184,7 @@ public enum KnownCapes {
     }
 
     public String getDescription() {
-        return description;
+        return translated("description", description);
     }
 
     /**

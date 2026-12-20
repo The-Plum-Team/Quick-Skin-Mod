@@ -2,6 +2,7 @@ package com.quickskin.mod.client.gui.screen;
 
 import com.quickskin.mod.common.data.AssetMetadata;
 import com.quickskin.mod.common.data.KnownCapes;
+import net.minecraft.network.chat.Component;
 //? if <1.21.11 {
 import net.minecraft.resources.ResourceLocation;
 //?} else {
@@ -79,19 +80,23 @@ public class CapeEntry {
         return knownCape;
     }
 
+    private static String unknown() {
+        return Component.translatableWithFallback("quickskin.cape.unknown", "Unknown cape").getString();
+    }
+
     public String getFriendlyName() {
         if (isLocal) {
-            return localCape != null ? localCape.friendlyName() : "Unknown";
+            return localCape != null ? localCape.friendlyName() : unknown();
         } else {
-            return knownCape != null ? knownCape.getDisplayName() : "Unknown";
+            return knownCape != null ? knownCape.getDisplayName() : unknown();
         }
     }
 
     public String getDescription() {
         if (isLocal) {
-            return "Custom cape";
+            return Component.translatableWithFallback("quickskin.cape.custom", "Custom cape").getString();
         } else {
-            return knownCape != null ? knownCape.getDescription() : "Unknown";
+            return knownCape != null ? knownCape.getDescription() : unknown();
         }
     }
 

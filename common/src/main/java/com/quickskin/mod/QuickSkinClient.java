@@ -51,7 +51,8 @@ public class QuickSkinClient {
         // Register client events and keybinds after all their dependencies are available.
         ClientEvents.init(RUNTIME);
         KeybindRegistry.init(() -> com.quickskin.mod.client.gui.GuiCompat.openScreen(
-                skinMenu(com.quickskin.mod.client.gui.GuiCompat.currentScreen())));
+                skinMenu(com.quickskin.mod.client.gui.GuiCompat.currentScreen())),
+                com.quickskin.mod.client.gui.panel.SkinLayersPanel::toggleAll);
 
         // Auto-select player's own skin if no skin is currently selected.
         ClientEvents.autoSelectPlayerOwnSkin();

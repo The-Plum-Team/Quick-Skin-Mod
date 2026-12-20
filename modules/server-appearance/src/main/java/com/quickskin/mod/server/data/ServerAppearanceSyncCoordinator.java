@@ -145,6 +145,16 @@ public final class ServerAppearanceSyncCoordinator {
         return coveredSessions;
     }
 
+    /** A server limit changed. Refresh old clients too, through the normal bounded scheduler. */
+    public synchronized void refreshShownAppearances() {
+        for (SessionState state : sessions.values()) {
+            state.snapshotActive = true;
+            state.serverInitiatedSnapshot = true;
+            resetSnapshotCursor(state);
+            schedule(state);
+        }
+    }
+
     /**
      * Coalesces a target whose shown appearance changed while the repository's revision did not,
      * such as a skin an admin assigned, into every registered session, including those with a

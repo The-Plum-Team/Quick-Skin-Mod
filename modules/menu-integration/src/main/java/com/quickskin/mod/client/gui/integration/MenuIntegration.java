@@ -202,7 +202,9 @@ public final class MenuIntegration {
             boolean hideButton = com.quickskin.mod.config.ClientConfig.getInstance().hideChangeSkinButton;
             // Without the button the preview's controls stack as they do above a compact one,
             // one row lower: the rotate control stands where the icon would
-            boolean compactButton = !essentialPresent && (hideButton
+            TitleMenuRow.PreviewSlot narrow = essentialPresent ? null
+                    : TitleMenuRow.narrowPreview(screen.width, buttonX, buttonWidth, buttonHeight, spacing);
+            boolean compactButton = !essentialPresent && (hideButton || narrow != null
                     || com.quickskin.mod.config.ClientConfig.getInstance().compactChangeSkinButton);
             if (hideButton) {
                 changeSkinButton = null;
@@ -236,9 +238,9 @@ public final class MenuIntegration {
                 screenAccess.addRenderableWidget(changeSkinButton);
             }
 
-            // Skip PlayerWidget, rotate button, and animation buttons when Essential is present
-            // (Essential has its own player model rendering) or the preview is hidden in settings
-            if (!essentialPresent && previewEnabled(screenType)) {
+            // Essential normally owns the model. Let packs with a hidden Essential model opt in.
+            if (previewEnabled(screenType) && (!essentialPresent
+                    || com.quickskin.mod.config.ClientConfig.getInstance().showPreviewWithEssential)) {
                 // Create and add the PlayerWidget above the button using debug offsets
                 int widgetSize = 144;
                 int offsetX = DebugOffsetManager.getOffsetX(screenType);
@@ -246,7 +248,30 @@ public final class MenuIntegration {
 
                 int widgetX = buttonX + offsetX;
                 int widgetY = buttonY + offsetY;
-                if (compactButton) {
+                TitleMenuRow.PreviewSlot slot = null;
+                if (essentialPresent) {
+                    slot = TitleMenuRow.besideEssential(screen.width, buttonX);
+                    widgetX = slot.centerX() - widgetSize / 2;
+                    // Stand above the accessibility button beside Quit, even when Essential
+                    // moves its last row below the vanilla footer.
+                    int feet = buttonY + buttonHeight;
+                    if ("title".equals(screenType)) {
+                        for (var child : screen.children()) {
+                            if (child instanceof AbstractWidget other && GuiCompat.isVisible(other) && other != changeSkinButton
+                                    && other.getX() >= screen.width / 2 + 100 && other.getX() < buttonX
+                                    && other.getY() > screen.height / 2) {
+                                feet = Math.min(feet, other.getY() - spacing);
+                            }
+                        }
+                    }
+                    widgetY = feet - widgetSize / 2 - 10;
+                } else if (narrow != null) {
+                    slot = narrow;
+                    widgetX = slot.centerX() - widgetSize / 2;
+                    // If the model moved to the left margin, leave the language button clear.
+                    int feet = slot.centerX() < screen.width / 2 ? buttonY - spacing : buttonY + buttonHeight;
+                    widgetY = feet - widgetSize / 2 - 10;
+                } else if (compactButton) {
                     // Stand the model on the icon's row, centred in the slot right of the control column
                     int column = buttonHeight + spacing;
                     widgetX += column / 2;
@@ -379,6 +404,11 @@ public final class MenuIntegration {
                 }
 
                 playerWidget = new PlayerWidget(widgetX, widgetY, widgetSize, widgetSize, skinLocation, capeLocation, capeId, modelType);
+                if (slot != null && ("title".equals(screenType)
+                        ? config.sizeModelPreviewPercentageTitleScreen == 0
+                        : config.sizeModelPreviewPercentagePauseMenu == 0)) {
+                    playerWidget.setScaleCap(slot.maxScale());
+                }
                 // While a CPM model is the look and no world is loaded, CPM draws that model on
                 // the preview's own model; the skin above stays the fallback
                 playerWidget.setCpmModel(
@@ -412,6 +442,21 @@ public final class MenuIntegration {
                 int rotateButtonSize = 20;
                 int rotateButtonX = buttonX;
                 int rotateButtonY = hideButton ? buttonY : buttonY - rotateButtonSize - spacing;
+                if (essentialPresent) {
+                    // Essential's picture and update controls occupy the two rows above Account.
+                    rotateButtonY = Math.max(rotateButtonSize + spacing,
+                            buttonY - 3 * (rotateButtonSize + spacing));
+                } else if (!hideButton && "pause".equals(screenType)) {
+                    java.util.List<TitleMenuRow.Box> buttons = new java.util.ArrayList<>();
+                    for (var child : screen.children()) {
+                        if (child instanceof AbstractWidget other && other != playerWidget && GuiCompat.isVisible(other)) {
+                            buttons.add(new TitleMenuRow.Box(
+                                    other.getX(), other.getY(), other.getWidth(), other.getHeight()));
+                        }
+                    }
+                    rotateButtonY = TitleMenuRow.pauseRotationY(rotateButtonX, buttonY,
+                            rotateButtonSize, spacing, screen.height, buttons);
+                }
 
                 com.quickskin.mod.client.gui.widget.RotateButton newRotateButton =
                         new com.quickskin.mod.client.gui.widget.RotateButton(
@@ -440,8 +485,8 @@ public final class MenuIntegration {
                 if ("title".equals(screenType)) {
                     // Create animation toggle button (right of rotate button, or above it beside a compact button)
                     int animToggleWidth = 20;
-                    int animToggleX = compactButton ? rotateButtonX : buttonX + buttonWidth - animToggleWidth;
-                    int animToggleY = compactButton ? rotateButtonY - rotateButtonSize - spacing : rotateButtonY;
+                    int animToggleX = compactButton || essentialPresent ? rotateButtonX : buttonX + buttonWidth - animToggleWidth;
+                    int animToggleY = compactButton || essentialPresent ? rotateButtonY - rotateButtonSize - spacing : rotateButtonY;
 
                     animationToggleButton = Button.builder(
                             Component.literal(">"),

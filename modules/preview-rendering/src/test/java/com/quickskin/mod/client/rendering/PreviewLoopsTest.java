@@ -18,6 +18,33 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class PreviewLoopsTest {
 
+    @Test
+    void vanillaIdleKeepsStillFeetAndMovesOnlyTheArms() {
+        for (int tick = 0; tick < 200; tick++) {
+            Pose idle = PreviewLoops.vanilla(tick / 20.0, 0, false);
+            for (Bone bone : Bone.values()) {
+                if (bone == Bone.LEFT_ARM || bone == Bone.RIGHT_ARM) continue;
+                for (Axis axis : Axis.values()) assertEquals(0.0f, idle.get(bone, axis), 0.0f);
+            }
+            assertEquals(-idle.get(Bone.RIGHT_ARM, Axis.ROT_Z), idle.get(Bone.LEFT_ARM, Axis.ROT_Z), 0.0001f);
+            assertEquals(-idle.get(Bone.RIGHT_ARM, Axis.ROT_X), idle.get(Bone.LEFT_ARM, Axis.ROT_X), 0.0001f);
+        }
+        assertTrue(PreviewLoops.vanilla(0, 0, false).get(Bone.RIGHT_ARM, Axis.ROT_Z) > 5.0f);
+    }
+
+    @Test
+    void vanillaWalkSwingsOppositeLimbsAndTheSeatStopsTheStride() {
+        Pose walk = PreviewLoops.vanilla(0, 1, false);
+        assertTrue(walk.get(Bone.RIGHT_LEG, Axis.ROT_X) > 0);
+        assertTrue(walk.get(Bone.RIGHT_ARM, Axis.ROT_X) < 0);
+        assertEquals(-walk.get(Bone.LEFT_LEG, Axis.ROT_X), walk.get(Bone.RIGHT_LEG, Axis.ROT_X));
+        Pose seat = PreviewLoops.vanilla(0, 1, true);
+        assertEquals(-81.0f, seat.get(Bone.RIGHT_LEG, Axis.ROT_X));
+        assertEquals(-81.0f, seat.get(Bone.LEFT_LEG, Axis.ROT_X));
+        assertEquals(-36.0f, seat.get(Bone.RIGHT_ARM, Axis.ROT_X));
+        assertEquals(18.0f, seat.get(Bone.RIGHT_LEG, Axis.ROT_Y));
+    }
+
     private static final double FRAME = 1.0 / 60.0;
     /** Where the soles touch the ground, in model pixels below the neck. */
     private static final double GROUND = 24.0;

@@ -1,6 +1,7 @@
 package com.quickskin.mod.server.storage;
 
 import com.quickskin.mod.common.data.ContentAliases;
+import com.quickskin.mod.config.CapePolicy;
 import com.quickskin.mod.networking.TextureTransferLimits;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -20,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** maxSkinResolution: a server that takes no skin wider than it, while capes stay unlimited. */
+/** Skin width and cape limits are independent, including for shared content. */
 class ServerSkinResolutionLimitTest {
     @TempDir
     Path directory;
@@ -31,6 +32,7 @@ class ServerSkinResolutionLimitTest {
     void release() {
         textures.clear();
         textures.configureMaxSkinResolution(0);
+        textures.configureCapes(CapePolicy.UNLIMITED);
         textures.configureUploadLimit(TextureTransferLimits.DEFAULT_SERVER_UPLOAD_BYTES);
     }
 
@@ -45,7 +47,101 @@ class ServerSkinResolutionLimitTest {
     }
 
     @Test
-    void capesAreNotLimited() throws IOException {
+    void capeLimitsApplyToBothAliasesAndDoNotDeleteStoredCapes() throws IOException {
+        var world = directory.resolve("world");
+        var owner = UUID.randomUUID();
+        byte[] hd = noise(128, 64);
+        byte[] atlas = noise(64, 96);
+        var high = ContentAliases.forBytes(hd);
+        var animated = ContentAliases.forBytes(atlas);
+        textures.init(world);
+        assertTrue(textures.storeTexture(high.sha1(), owner, "cape", hd));
+        assertTrue(textures.storeTexture(animated.sha256(), owner, "cape", atlas));
+        textures.configureCapes(new CapePolicy(false, false));
+        textures.init(world);
+        assertNull(textures.getTexture(high.sha256()));
+        assertNull(textures.getTexture(animated.sha1()));
+        assertFalse(textures.isRequestable(high.sha1(), "cape"));
+        assertFalse(textures.isRequestable(animated.sha256(), "cape"));
+        assertFalse(textures.storeTexture(high.sha256(), owner, "cape", hd));
+        assertFalse(textures.storeTexture(animated.sha1(), owner, "cape", atlas));
+        assertEquals("", textures.heldTextureOrEmpty("known:RICKROLL", "local_cape:"));
+        assertEquals("", textures.heldTextureOrEmpty("known:cubed", "local_cape:"));
+        assertEquals("known:hero", textures.heldTextureOrEmpty("known:hero", "local_cape:"));
+        byte[] standard = noise(64, 32);
+        assertTrue(textures.storeTexture(ContentAliases.forBytes(standard).sha1(), owner, "cape", standard));
+        textures.configureCapes(CapePolicy.UNLIMITED);
+        textures.init(world);
+        assertTrue(textures.isRequestable(high.sha256(), "cape"));
+        assertTrue(textures.isRequestable(animated.sha1(), "cape"));
+    }
+
+    @Test
+    void aBlockedCapeOwnerSurvivesRewritingASharedSkin() throws IOException {
+        var world = directory.resolve("world");
+        var owner = UUID.randomUUID();
+        byte[] square = noise(64, 64);
+        var id = ContentAliases.forBytes(square);
+        textures.init(world);
+        assertTrue(textures.storeTexture(id.sha256(), owner, "cape", square));
+        assertTrue(textures.storeTexture(id.sha1(), owner, "skin", square));
+        textures.configureCapes(new CapePolicy(true, false));
+        textures.init(world);
+        assertTrue(textures.isRequestable(id.sha256(), "skin"));
+        assertFalse(textures.isOwnedBy(id.sha1(), owner, "cape"));
+        assertTrue(textures.isRetainedOverLimit(id.sha1()));
+        assertFalse(textures.tryReplaceAppearancePins(owner, "", "local_cape:" + id.sha1()));
+        assertTrue(textures.storeTexture(id.sha256(), UUID.randomUUID(), "skin", square));
+        textures.configureCapes(CapePolicy.UNLIMITED);
+        textures.init(world);
+        assertTrue(textures.isOwnedBy(id.sha1(), owner, "cape"));
+    }
+
+    @Test
+    void aReuploadAsAnotherTypePreservesAnUnloadedOwnersClaim() throws IOException {
+        for (String first : new String[]{"skin", "cape"}) {
+            var world = directory.resolve(first);
+            var original = UUID.randomUUID();
+            var other = UUID.randomUUID();
+            String next = first.equals("skin") ? "cape" : "skin";
+            byte[] square = noise(128, 128);
+            var id = ContentAliases.forBytes(square);
+            textures.init(world);
+            assertTrue(textures.storeTexture(id.sha1(), original, first, square));
+
+            textures.configureMaxSkinResolution(first.equals("skin") ? 64 : 0);
+            textures.configureCapes(new CapePolicy(true, first.equals("skin")));
+            textures.init(world);
+            assertNull(textures.getTexture(id.sha256()));
+            assertTrue(textures.isRetainedOverLimit(id.sha256()));
+            assertTrue(textures.storeTexture(id.sha1(), other, next, square));
+            assertTrue(textures.isOwnedBy(id.sha256(), other, next));
+            assertFalse(textures.isRequestable(id.sha256(), first));
+
+            textures.configureCapes(CapePolicy.UNLIMITED);
+            textures.configureMaxSkinResolution(0);
+            textures.init(world);
+            assertTrue(textures.isOwnedBy(id.sha1(), original, first));
+            assertTrue(textures.isOwnedBy(id.sha256(), other, next));
+            assertFalse(textures.isOwnedBy(id.sha1(), other, first));
+        }
+    }
+
+    @Test
+    void aLimitChangedWhileAnUploadWasStagedStillAppliesAtCommit() throws IOException {
+        textures.init(directory.resolve("world"));
+        byte[] hdCape = noise(128, 64);
+        var id = ContentAliases.forBytes(hdCape);
+        try (var prepared = textures.prepareTexture(id.sha256(), UUID.randomUUID(), "cape", hdCape)) {
+            assertNotNull(prepared);
+            textures.configureCapes(new CapePolicy(false, true));
+            assertFalse(textures.storePreparedTexture(prepared));
+            assertNull(textures.getTexture(id.sha256()));
+        }
+    }
+
+    @Test
+    void theSkinResolutionLimitDoesNotAffectCapes() throws IOException {
         textures.configureMaxSkinResolution(64);
         textures.init(directory.resolve("world"));
         byte[] hdCape = noise(128, 64);

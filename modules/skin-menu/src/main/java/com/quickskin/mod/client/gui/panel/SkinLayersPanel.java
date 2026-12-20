@@ -23,6 +23,27 @@ public final class SkinLayersPanel {
             PlayerModelPart.HAT, PlayerModelPart.JACKET,
             PlayerModelPart.LEFT_SLEEVE, PlayerModelPart.RIGHT_SLEEVE,
             PlayerModelPart.LEFT_PANTS_LEG, PlayerModelPart.RIGHT_PANTS_LEG);
+    private static List<PlayerModelPart> previous = PARTS;
+
+    /** Hide the visible layers, then restore that combination without changing the cape. */
+    public static void toggleAll() {
+        if (GuiCompat.currentScreen() != null) return;
+        var options = Minecraft.getInstance().options;
+        var visible = PARTS.stream().filter(options::isModelPartEnabled).toList();
+        if (!visible.isEmpty()) previous = visible;
+        for (var part : previous) setPart(part, visible.isEmpty());
+        options.save();
+    }
+
+    private static void setPart(PlayerModelPart part, boolean enabled) {
+        var options = Minecraft.getInstance().options;
+        //? if <1.21.2 {
+        options.toggleModelPart(part, enabled);
+        //?} else {
+        options.setModelPart(part, enabled);
+        //?}
+    }
+
     private static final int ROW = 18;
     private static final int HEIGHT = ROW * PARTS.size();
     private static final int LABEL_PADDING = 35;
@@ -69,11 +90,7 @@ public final class SkinLayersPanel {
             var options = Minecraft.getInstance().options;
             PlayerModelPart part = PARTS.get(row);
             boolean enabled = !options.isModelPartEnabled(part);
-            //? if <1.21.2 {
-            options.toggleModelPart(part, enabled);
-            //?} else {
-            options.setModelPart(part, enabled);
-            //?}
+            setPart(part, enabled);
             options.save();
         }
         return true;

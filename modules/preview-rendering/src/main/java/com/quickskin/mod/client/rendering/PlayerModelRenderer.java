@@ -1116,6 +1116,7 @@ public class PlayerModelRenderer {
         // here and its bones where the model is posed; its lift and scale are kept fractional, so
         // the model glides instead of stepping a pixel or a scale unit at a time. Packaged E2E pins
         // every preview pose, so the move never plays there.
+        playerData.setVanillaMotion(com.quickskin.mod.config.ClientConfig.getInstance().vanillaPreviewAnimations);
         SkinSwapAnimation.Pose swap = DETERMINISTIC_E2E_RENDER
                 ? SkinSwapAnimation.Pose.REST
                 : playerData.advanceSkinSwap(System.nanoTime());
@@ -1183,7 +1184,7 @@ public class PlayerModelRenderer {
         ensureModelsLoaded();
         // The live player cannot wear wings it may not have, so a preview of the elytra draws its own
         // model as well
-        if (playerData.isOwnPose() || playerData.isElytraPreview()) {
+        if (playerData.isOwnPose() || playerData.isElytraPreview() || playerData.usesVanillaMotion()) {
             renderPlayerModelManual(graphics, x, y, scale, yRotation, playerData, mouseX, mouseY, followMouse);
             return;
         }
@@ -2847,18 +2848,18 @@ public class PlayerModelRenderer {
 
         double seconds = previewSeconds();
 
-        // Apply animation based on type
-        switch (mode) {
-            case "walk":
-                setupWalkingPose(model, playerData, seconds, walk);
-                break;
-            case "sit":
-                setupSittingPose(model, seconds);
-                break;
-            case "idle":
-            default:
-                setupIdlePose(model, playerData, seconds);
-                break;
+        MinecraftCompat.INSTANCE.setYoung(model, false);
+        MinecraftCompat.INSTANCE.setCrouching(model, false);
+        MinecraftCompat.INSTANCE.setRiding(model, "sit".equals(mode));
+        MinecraftCompat.INSTANCE.setAttackTime(model, 0.0f);
+        if (playerData.usesVanillaMotion()) {
+            SkinSwapPoser.loop(model, PreviewLoops.vanilla(seconds, walk, "sit".equals(mode)));
+        } else if ("walk".equals(mode)) {
+            setupWalkingPose(model, playerData, seconds, walk);
+        } else if ("sit".equals(mode)) {
+            SkinSwapPoser.loop(model, PreviewLoops.sit(seconds));
+        } else {
+            SkinSwapPoser.loop(model, idleLoop(playerData, seconds));
         }
 
         // The skin-change move, on top of the animation's own pose.
@@ -2909,14 +2910,6 @@ public class PlayerModelRenderer {
      * The idle: one of several, picked at random and changed every so often (see
      * {@link IdleShuffle}). Deterministic E2E renders always show the calm one at the fixed time.
      */
-    private static void setupIdlePose(PlayerModel model, PreviewPlayerData playerData, double seconds) {
-        MinecraftCompat.INSTANCE.setYoung(model, false);
-        MinecraftCompat.INSTANCE.setCrouching(model, false);
-        MinecraftCompat.INSTANCE.setRiding(model, false);
-        MinecraftCompat.INSTANCE.setAttackTime(model, 0.0f);
-        SkinSwapPoser.loop(model, idleLoop(playerData, seconds));
-    }
-
     private static SkinSwapAnimation.Pose idleLoop(PreviewPlayerData playerData, double seconds) {
         return DETERMINISTIC_E2E_RENDER
                 ? PreviewLoops.idle(PreviewLoops.Idle.CALM, seconds)
@@ -2928,21 +2921,8 @@ public class PlayerModelRenderer {
      * idle, as the model eases into the walk or out of it (see {@link GaitBlend}).
      */
     private static void setupWalkingPose(PlayerModel model, PreviewPlayerData playerData, double seconds, float amount) {
-        MinecraftCompat.INSTANCE.setYoung(model, false);
-        MinecraftCompat.INSTANCE.setCrouching(model, false);
-        MinecraftCompat.INSTANCE.setRiding(model, false);
-        MinecraftCompat.INSTANCE.setAttackTime(model, 0.0f);
         SkinSwapAnimation.Pose walk = PreviewLoops.walk(seconds);
         SkinSwapPoser.loop(model, amount >= 1.0f ? walk : SkinSwapAnimation.Pose.mix(idleLoop(playerData, seconds), walk, amount));
-    }
-
-    /** The sit: seated on the block with the legs out in front (see {@link PreviewLoops#sit}). */
-    private static void setupSittingPose(PlayerModel model, double seconds) {
-        MinecraftCompat.INSTANCE.setYoung(model, false);
-        MinecraftCompat.INSTANCE.setCrouching(model, false);
-        MinecraftCompat.INSTANCE.setRiding(model, true); // Enable riding flag for sitting pose
-        MinecraftCompat.INSTANCE.setAttackTime(model, 0.0f);
-        SkinSwapPoser.loop(model, PreviewLoops.sit(seconds));
     }
 
 //? if >=1.21.9 && <26.1 {

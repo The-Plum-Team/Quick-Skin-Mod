@@ -34,6 +34,7 @@ import com.quickskin.mod.client.services.LocalHiddenArmor;
 import com.quickskin.mod.client.services.LocalNicknameService;
 import com.quickskin.mod.client.api.ClientNetworkActions;
 import com.quickskin.mod.client.services.MojangApiService;
+import com.quickskin.mod.client.services.DirectSkinLink;
 //? if <1.20.2 {
 //?} else {
 //?}
@@ -408,7 +409,7 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
                 Component.translatable("quickskin.search.placeholder")
         );
         usernameSearchField.setSuggestion(Component.translatable("quickskin.search.suggestion").getString());
-        usernameSearchField.setMaxLength(16);
+        usernameSearchField.setMaxLength(2048);
         usernameSearchField.setResponder(text -> {
             onUsernameFieldChanged(text);
             // Update suggestion visibility
@@ -1050,6 +1051,19 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
         } else if (WorldArmor.placed(com.quickskin.mod.client.immersive.ImmersiveMode.session())) {
             renderArmorHover(graphics, mouseX, mouseY);
             renderWorldPedestalTooltip(graphics, mouseX, mouseY);
+        }
+
+        if (skinListPanel != null && !isDeleteMode() && GuiCompat.currentScreen() == this) {
+            var list = skinListPanel.getSkinListWidget();
+            var hovered = list != null && GuiCompat.isVisible(list) ? list.getHoveredEntry() : null;
+            int limit = hovered != null ? hovered.exceededSkinLimit() : 0;
+            if (limit > 0) {
+                int x = mouseX;
+                int y = mouseY;
+                var text = Component.translatable("quickskin.skin.server_limit", limit);
+                com.quickskin.mod.client.immersive.ImmersiveMode.above(this,
+                        () -> GuiCompat.tooltip(graphics, font, text, x, y));
+            }
         }
 
         // Render error toasts (on top of everything)
@@ -3306,6 +3320,37 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
         searchButton.setMessage(Component.translatable("quickskin.button.searching"));
         searchButton.setLoading(true);
         searchButton.setTooltip(Tooltip.create(Component.translatable("quickskin.button.searching")));
+
+        // Never put a pasted link or its query parameters into the username search log.
+        if (username.contains(":") || username.contains("/") || username.contains("?")) {
+            boolean transparency = !com.quickskin.mod.config.ClientConfig.getInstance().shouldFlattenImportedSkins();
+            DirectSkinLink.fetch(username, transparency).whenCompleteAsync((image, error) -> {
+                try {
+                    if (GuiCompat.currentScreen() != this) return;
+                    if (error != null) {
+                        showError(Component.translatable(DirectSkinLink.errorKey(error)));
+                        return;
+                    }
+                    var metadata = SkinImporter.importProcessedSkin(image, "download.png");
+                    if (metadata == null) {
+                        showError(Component.translatable("quickskin.error.link.image"));
+                        return;
+                    }
+                    relistOwnSkin(metadata);
+                    refreshSkinList();
+                    if (skinListPanel != null) skinListPanel.setSelected(metadata);
+                    usernameSearchField.setValue("");
+                } finally {
+                    resetSearchButton();
+                }
+            }, Minecraft.getInstance()::execute);
+            return;
+        }
+        if (!username.matches("[A-Za-z0-9_]{1,16}")) {
+            showError(Component.translatable("quickskin.error.invalid_username"));
+            resetSearchButton();
+            return;
+        }
 
         // Fetch skin asynchronously
         MojangApiService.getInstance().fetchSkinByUsername(username)

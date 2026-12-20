@@ -411,7 +411,8 @@ public class PlayerCapeMenuScreen extends Screen implements com.quickskin.mod.cl
         int tabsLeft = this.gridX - 6;
         {
         int tabsWidth = this.gridWidth + 12;
-        int half = tabsWidth / 2;
+        int accountWidth = this.skinTarget == null ? 22 : 0;
+        int half = (tabsWidth - accountWidth) / 2;
         Component capeTab = Component.translatable("quickskin.cape.tab.cape");
         Component elytraTabLabel = Component.translatable("quickskin.cape.tab.elytra");
         this.capeTabButton = this.addRenderableWidget(new com.quickskin.mod.client.gui.widget.CapeToolButton(
@@ -421,11 +422,19 @@ public class PlayerCapeMenuScreen extends Screen implements com.quickskin.mod.cl
         this.capeTabButton.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
                 Component.translatable("quickskin.cape.tab.cape_tip")));
         this.elytraTabButton = this.addRenderableWidget(new com.quickskin.mod.client.gui.widget.CapeToolButton(
-                tabsLeft + half + 1, MARGIN, tabsWidth - half - 1, TAB_HEIGHT,
+                tabsLeft + half + 1, MARGIN, tabsWidth - accountWidth - half - 1, TAB_HEIGHT,
                 com.quickskin.mod.client.gui.widget.CapeEditorStyle.ICON_WINGS, elytraTabLabel, elytraTabLabel,
                 b -> setElytraTab(true)));
         this.elytraTabButton.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
                 Component.translatable("quickskin.cape.tab.elytra_tip")));
+        if (accountWidth > 0) {
+            Component label = Component.translatable("quickskin.account.title");
+            var account = addRenderableWidget(new com.quickskin.mod.client.gui.widget.CapeToolButton(
+                    tabsLeft + tabsWidth - accountWidth + 2, MARGIN, accountWidth - 2, TAB_HEIGHT,
+                    ICON_MOJANG, Component.empty(), label,
+                    b -> GuiCompat.openScreen(new AccountCapeScreen(this))));
+            account.setTooltip(net.minecraft.client.gui.components.Tooltip.create(label));
+        }
         updateTabButtons();
         }
 
@@ -2145,6 +2154,12 @@ public class PlayerCapeMenuScreen extends Screen implements com.quickskin.mod.cl
         tooltip.add(Component.literal(cape.getFriendlyName()).withStyle(s -> s.withBold(true)
                 .withColor(cape.isKnown() ? 0xFFD700 : 0x55FF55))); // Gold for known, green for local
 
+        var server = ClientConfig.getInstance().getServerOverride();
+        var local = cape.getLocalCape();
+        int width = local == null || local.resolution() == null ? 0 : local.resolution().getWidth();
+        if (server != null && !server.capePolicy().permits(cape.getCapeId(), width, cape.isAnimated())) {
+            tooltip.add(Component.translatable("quickskin.network.cape_policy").withStyle(s -> s.withColor(0xFF9955)));
+        }
         tooltip.add(Component.literal(cape.getDescription()).withStyle(s -> s.withColor(0xCCCCCC)));
 
         if (cape.isAnimated()) {
@@ -2154,7 +2169,8 @@ public class PlayerCapeMenuScreen extends Screen implements com.quickskin.mod.cl
         }
 
         if (cape.isLocal() && cape.getLocalCape() != null && cape.getLocalCape().resolution() != null) {
-            String resolutionText = cape.getLocalCape().resolution().name();
+            var resolution = cape.getLocalCape().resolution();
+            String resolutionText = resolution.getWidth() + " × " + resolution.getHeight() + " px";
             tooltip.add(Component.translatable("quickskin.tooltip.resolution", resolutionText).withStyle(s -> s.withColor(0x55FFFF)));
         }
 
