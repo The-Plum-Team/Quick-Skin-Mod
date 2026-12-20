@@ -1,6 +1,7 @@
 package com.quickskin.mod.mixin;
 
 import com.quickskin.mod.QuickSkin;
+import com.quickskin.mod.client.compat.ChromewareSkins;
 import com.quickskin.mod.client.compat.CPMCompatIntegration;
 import com.quickskin.mod.client.immersive.ImmersiveMode;
 import com.quickskin.mod.client.immersive.ImmersiveScreen;
@@ -58,10 +59,11 @@ public class MixinAbstractClientPlayer {
 
         // Get QuickSkin's texture for this player
         PlayerAppearanceService service = PlayerAppearanceService.getInstance();
+        var skinOwner = ChromewareSkins.owner(self.getUUID());
 
         // Only override if QuickSkin has an active custom skin for this player
-        if (service.hasActiveSkin(self.getUUID())) {
-            ResourceLocation customSkin = service.getSkinLocation(self.getUUID());
+        if (service.hasActiveSkin(skinOwner)) {
+            ResourceLocation customSkin = service.getSkinLocation(skinOwner);
             if (customSkin != null) {
                 cir.setReturnValue(customSkin); // QuickSkin wins here
                 return;
@@ -106,10 +108,11 @@ public class MixinAbstractClientPlayer {
         }
 
         PlayerAppearanceService service = PlayerAppearanceService.getInstance();
+        var skinOwner = ChromewareSkins.owner(self.getUUID());
 
         // Override if QuickSkin has an active custom model OR a model override for this player
-        if (service.hasActiveSkin(self.getUUID()) || service.hasModelOverride(self.getUUID())) {
-            String customModel = service.getModelName(self.getUUID());
+        if (service.hasActiveSkin(skinOwner) || service.hasModelOverride(skinOwner)) {
+            String customModel = service.getModelName(skinOwner);
             if (customModel != null) {
                 // Quick Skin's "classic" is "default" to the game and to every mod that reads this
                 cir.setReturnValue(PlayerAppearance.vanillaModelName(customModel));

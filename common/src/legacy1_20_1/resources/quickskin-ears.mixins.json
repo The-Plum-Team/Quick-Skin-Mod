@@ -18,6 +18,7 @@
     "WardrobeWingsMixin",
     "CpmRenderDepthMixin",
     "CpmSubmitCollectorMixin",
+    "ChromewareEngramMixin",
     "RealCameraTextureIdMixin",
     "JourneyMapIgnSkinMixin",
     "JourneyMapTextureCacheMixin",

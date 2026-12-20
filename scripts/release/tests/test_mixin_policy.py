@@ -169,6 +169,7 @@ OPTIONAL_MIXINS = {
     "main:com/quickskin/mod/mixin/compat/EarsFiveMixin.java",
     "main:com/quickskin/mod/mixin/compat/EarsLayerRendererMixin.java",
     "main:com/quickskin/mod/mixin/compat/EarsModMixin.java",
+    "main:com/quickskin/mod/mixin/compat/ChromewareEngramMixin.java",
     "main:com/quickskin/mod/mixin/compat/RealCameraTextureIdMixin.java",
     "main:com/quickskin/mod/mixin/compat/IrisTerrainProgramMixin.java",
     "main:com/quickskin/mod/mixin/compat/IrisTerrainShaderMixin.java",
@@ -426,6 +427,8 @@ class MixinPolicyTest(unittest.TestCase):
         ).read_text(encoding="utf-8")
         self.assertIn('"CpmModelDefinitionLoaderMixin"', plugin)
         self.assertIn('"CpmRenderDepthMixin"', plugin)
+        self.assertIn('"ChromewareEngramMixin"', plugin)
+        self.assertIn('"com/chromeware/client/engram/EngramClient.class"', plugin)
         self.assertIn('"RealCameraTextureIdMixin"', plugin)
         self.assertIn('"JourneyMapIgnSkinMixin"', plugin)
         self.assertIn('"JourneyMapTextureCacheMixin"', plugin)
@@ -863,6 +866,30 @@ class MixinPolicyTest(unittest.TestCase):
     def test_packaged_clients_enable_expect_counting(self) -> None:
         runtime = (ROOT / "e2e" / "packaged_runtime.py").read_text(encoding="utf-8")
         self.assertIn('"-Dmixin.debug.countInjections=true"', runtime)
+
+    def test_chromeware_uses_the_body_uuid_on_both_client_paths(self) -> None:
+        # Forge replaces the common mixins and their list. NeoForge has its own entity
+        # mixin but still loads the common optional list.
+        for family in ("legacy1_20_1", "main"):
+            config = ROOT / "common" / "src" / family / "resources" / "quickskin-ears.mixins.json"
+            self.assertIn("ChromewareEngramMixin", json.loads(config.read_text(encoding="utf-8"))["client"])
+        for player in (
+            ROOT / "common/src/legacy1_20_1/java/com/quickskin/mod/mixin/MixinAbstractClientPlayer.java",
+            ROOT / "neoforge/src/main/java/com/quickskin/mod/neoforge/mixin/MixinAbstractClientPlayer.java",
+        ):
+            with self.subTest(player=relative(player)):
+                source = player.read_text(encoding="utf-8")
+                self.assertIn("ChromewareSkins.owner(self.getUUID())", source)
+                self.assertIn("service.getSkinLocation(skinOwner)", source)
+                self.assertIn("service.getModelName(skinOwner)", source)
+                self.assertNotIn("service.getCapeLocation(skinOwner)", source)
+                self.assertNotIn("service.getSeparateElytraLocation(skinOwner)", source)
+        bridge = (CANONICAL_JAVA / "com/quickskin/mod/mixin/compat/ChromewareEngramMixin.java").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("@Pseudo", bridge)
+        self.assertIn("getPlayerInfo(body.getId())", bridge)
+        self.assertNotIn("getName()", bridge)
 
     def test_etf_bridge_is_registered_for_every_target(self) -> None:
         # An overlay config replaces the canonical one, and the plugin rejects unknown mixins, so

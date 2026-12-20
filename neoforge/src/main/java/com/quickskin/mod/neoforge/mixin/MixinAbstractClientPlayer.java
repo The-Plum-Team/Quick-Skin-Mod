@@ -1,6 +1,7 @@
 //? if <1.21.6 {
 package com.quickskin.mod.neoforge.mixin;
 
+import com.quickskin.mod.client.compat.ChromewareSkins;
 import com.quickskin.mod.client.services.PlayerAppearanceService;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -41,10 +42,11 @@ public abstract class MixinAbstractClientPlayer {
         }
 
         AbstractClientPlayer self = (AbstractClientPlayer) (Object) this;
+        var skinOwner = ChromewareSkins.owner(self.getUUID());
 
-        boolean hasCustomSkin = service.hasActiveSkin(self.getUUID());
+        boolean hasCustomSkin = service.hasActiveSkin(skinOwner);
         boolean hasCustomCape = service.hasActiveCape(self.getUUID());
-        boolean hasModelOverride = service.hasModelOverride(self.getUUID());
+        boolean hasModelOverride = service.hasModelOverride(skinOwner);
         boolean hasSeparateElytra = service.hasSeparateElytra(self.getUUID());
 
         if (!hasCustomSkin && !hasCustomCape && !hasModelOverride && !hasSeparateElytra) {
@@ -67,14 +69,14 @@ public abstract class MixinAbstractClientPlayer {
         ResourceLocation elytraTexture = originalSkin.elytraTexture();
 
         if (hasCustomSkin) {
-            ResourceLocation customSkin = service.getSkinLocation(self.getUUID());
+            ResourceLocation customSkin = service.getSkinLocation(skinOwner);
             if (customSkin != null) {
                 skinTexture = customSkin;
             }
         }
 
         if (hasCustomSkin || hasModelOverride) {
-            String customModel = service.getModelName(self.getUUID());
+            String customModel = service.getModelName(skinOwner);
             if (customModel != null) {
                 skinModel = "slim".equals(customModel) ? PlayerSkin.Model.SLIM : PlayerSkin.Model.WIDE;
             }
