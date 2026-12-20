@@ -31,6 +31,7 @@
 - **Armour clicks with shaders.** In the immersive skin menu, click armour on your character to hide it and click the item at your feet to bring it back. Both clicks now work with shaders enabled, even at low frame rates.
 - **Fresh Animations: Player Extension.** The pose you choose in the immersive menu now takes priority until it ends. The pack's animations then resume. Requires a version of Entity Model Features that supports pausing animations.
 - **Just Expressions.** Fixed the black rectangle over the eyes when skin opacity is enforced. Blinking and facial expressions are preserved, including when Entity Texture Features loads skins asynchronously.
+- **NeoForge 26.4.** Quick Skin works again with current NeoForge 26.4 betas, which renamed an event Quick Skin uses in 26.4.0.6-beta. It now needs NeoForge 26.4.0.6-beta or newer.
 - **ImmersiveVFX.** Fixed disappearing terrain on Minecraft 26.3 with Fabric and NeoForge, including when opening the menu next to a wall.
 
 ## 5.0.4 (2026-12-09)
