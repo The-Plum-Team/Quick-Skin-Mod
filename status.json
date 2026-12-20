@@ -1,6 +1,6 @@
 {
-  "coverage_sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-  "observed_at": "2026-12-18T21:04:40Z",
+  "coverage_sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+  "observed_at": "2026-12-20T09:24:09Z",
   "repository": "The-Plum-Team/Quick-Skin-Mod",
   "schema_version": 1,
   "targets": [
@@ -8,11 +8,11 @@
       "build": {
         "execution": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50358504108,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "expected_jobs": [
           "Resolve tested build reuse",
@@ -24,70 +24,28 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50367108940,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367108940/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "jobs": [
           {
-            "conclusion": "success",
-            "id": 155354061898,
+            "conclusion": null,
+            "id": 156155177670,
             "name": "Resolve tested build reuse",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354061898"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153649,
-            "name": "Validate release policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153649"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153687,
-            "name": "Validate CI policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153687"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153702,
-            "name": "Validate repository policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153702"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153975,
-            "name": "compile / Plan every supported build target",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153975"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354341641,
-            "name": "compile / Compile Minecraft 26.4",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354341641"
+            "status": "in_progress",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/job/156155177670"
           }
         ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "reason": "Required target jobs or shared prerequisites are running.",
+        "reused": false,
+        "state": "running",
+        "tested_sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8"
       },
       "e2e": {
-        "execution": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50358503956,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/attempts/1"
-        },
+        "execution": null,
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -95,55 +53,12 @@
           "fabric-26_4--26_4--pr-behavior - contract scenarios",
           "neoforge-26_4--26_4--pr-behavior - contract scenarios"
         ],
-        "generation": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50367265925,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367265925/attempts/1"
-        },
-        "jobs": [
-          {
-            "conclusion": "success",
-            "id": 155354060914,
-            "name": "Classify packaged runtime impact",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354060914"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354117415,
-            "name": "Resolve the exact source Build bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354117415"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360414391,
-            "name": "Build immutable E2E input bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360414391"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360689085,
-            "name": "neoforge-26_4--26_4--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360689085"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360689302,
-            "name": "fabric-26_4--26_4--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360689302"
-          }
-        ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "generation": null,
+        "jobs": [],
+        "reason": "No workflow execution has been observed for this commit.",
+        "reused": false,
+        "state": "pending",
+        "tested_sha": null
       },
       "java": [
         25
@@ -158,11 +73,11 @@
       "build": {
         "execution": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50358504108,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "expected_jobs": [
           "Resolve tested build reuse",
@@ -174,70 +89,28 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50367108940,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367108940/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "jobs": [
           {
-            "conclusion": "success",
-            "id": 155354061898,
+            "conclusion": null,
+            "id": 156155177670,
             "name": "Resolve tested build reuse",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354061898"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153649,
-            "name": "Validate release policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153649"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153687,
-            "name": "Validate CI policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153687"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153702,
-            "name": "Validate repository policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153702"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153975,
-            "name": "compile / Plan every supported build target",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153975"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354341629,
-            "name": "compile / Compile Minecraft 26.3",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354341629"
+            "status": "in_progress",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/job/156155177670"
           }
         ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "reason": "Required target jobs or shared prerequisites are running.",
+        "reused": false,
+        "state": "running",
+        "tested_sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8"
       },
       "e2e": {
-        "execution": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50358503956,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/attempts/1"
-        },
+        "execution": null,
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -245,55 +118,12 @@
           "fabric-26_3--26_3--pr-behavior - contract scenarios",
           "neoforge-26_3--26_3--pr-behavior - contract scenarios"
         ],
-        "generation": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50367265925,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367265925/attempts/1"
-        },
-        "jobs": [
-          {
-            "conclusion": "success",
-            "id": 155354060914,
-            "name": "Classify packaged runtime impact",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354060914"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354117415,
-            "name": "Resolve the exact source Build bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354117415"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360414391,
-            "name": "Build immutable E2E input bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360414391"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360689148,
-            "name": "neoforge-26_3--26_3--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360689148"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360689247,
-            "name": "fabric-26_3--26_3--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360689247"
-          }
-        ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "generation": null,
+        "jobs": [],
+        "reason": "No workflow execution has been observed for this commit.",
+        "reused": false,
+        "state": "pending",
+        "tested_sha": null
       },
       "java": [
         25
@@ -308,11 +138,11 @@
       "build": {
         "execution": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50358504108,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "expected_jobs": [
           "Resolve tested build reuse",
@@ -324,70 +154,28 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50367108940,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367108940/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "jobs": [
           {
-            "conclusion": "success",
-            "id": 155354061898,
+            "conclusion": null,
+            "id": 156155177670,
             "name": "Resolve tested build reuse",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354061898"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153649,
-            "name": "Validate release policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153649"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153687,
-            "name": "Validate CI policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153687"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153702,
-            "name": "Validate repository policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153702"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153975,
-            "name": "compile / Plan every supported build target",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153975"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354341508,
-            "name": "compile / Compile Minecraft 26.2",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354341508"
+            "status": "in_progress",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/job/156155177670"
           }
         ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "reason": "Required target jobs or shared prerequisites are running.",
+        "reused": false,
+        "state": "running",
+        "tested_sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8"
       },
       "e2e": {
-        "execution": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50358503956,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/attempts/1"
-        },
+        "execution": null,
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -395,55 +183,12 @@
           "fabric-26_2--26_2--pr-behavior - contract scenarios",
           "neoforge-26_2--26_2--pr-behavior - contract scenarios"
         ],
-        "generation": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50367265925,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367265925/attempts/1"
-        },
-        "jobs": [
-          {
-            "conclusion": "success",
-            "id": 155354060914,
-            "name": "Classify packaged runtime impact",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354060914"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354117415,
-            "name": "Resolve the exact source Build bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354117415"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360414391,
-            "name": "Build immutable E2E input bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360414391"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360689263,
-            "name": "neoforge-26_2--26_2--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360689263"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360689309,
-            "name": "fabric-26_2--26_2--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360689309"
-          }
-        ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "generation": null,
+        "jobs": [],
+        "reason": "No workflow execution has been observed for this commit.",
+        "reused": false,
+        "state": "pending",
+        "tested_sha": null
       },
       "java": [
         25
@@ -458,11 +203,11 @@
       "build": {
         "execution": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50358504108,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "expected_jobs": [
           "Resolve tested build reuse",
@@ -474,70 +219,28 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50367108940,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367108940/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "jobs": [
           {
-            "conclusion": "success",
-            "id": 155354061898,
+            "conclusion": null,
+            "id": 156155177670,
             "name": "Resolve tested build reuse",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354061898"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153649,
-            "name": "Validate release policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153649"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153687,
-            "name": "Validate CI policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153687"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153702,
-            "name": "Validate repository policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153702"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153975,
-            "name": "compile / Plan every supported build target",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153975"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354341557,
-            "name": "compile / Compile Minecraft 26.1.2",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354341557"
+            "status": "in_progress",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/job/156155177670"
           }
         ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "reason": "Required target jobs or shared prerequisites are running.",
+        "reused": false,
+        "state": "running",
+        "tested_sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8"
       },
       "e2e": {
-        "execution": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50358503956,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/attempts/1"
-        },
+        "execution": null,
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -545,55 +248,12 @@
           "fabric-26_1_2--26_1_2--pr-behavior - contract scenarios",
           "neoforge-26_1_2--26_1_2--pr-behavior - contract scenarios"
         ],
-        "generation": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50367265925,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367265925/attempts/1"
-        },
-        "jobs": [
-          {
-            "conclusion": "success",
-            "id": 155354060914,
-            "name": "Classify packaged runtime impact",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354060914"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354117415,
-            "name": "Resolve the exact source Build bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354117415"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360414391,
-            "name": "Build immutable E2E input bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360414391"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360689210,
-            "name": "fabric-26_1_2--26_1_2--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360689210"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360689270,
-            "name": "neoforge-26_1_2--26_1_2--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360689270"
-          }
-        ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "generation": null,
+        "jobs": [],
+        "reason": "No workflow execution has been observed for this commit.",
+        "reused": false,
+        "state": "pending",
+        "tested_sha": null
       },
       "java": [
         25
@@ -608,11 +268,11 @@
       "build": {
         "execution": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50358504108,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "expected_jobs": [
           "Resolve tested build reuse",
@@ -624,70 +284,28 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50367108940,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367108940/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "jobs": [
           {
-            "conclusion": "success",
-            "id": 155354061898,
+            "conclusion": null,
+            "id": 156155177670,
             "name": "Resolve tested build reuse",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354061898"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153649,
-            "name": "Validate release policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153649"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153687,
-            "name": "Validate CI policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153687"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153702,
-            "name": "Validate repository policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153702"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153975,
-            "name": "compile / Plan every supported build target",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153975"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354341658,
-            "name": "compile / Compile Minecraft 26.1.1",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354341658"
+            "status": "in_progress",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/job/156155177670"
           }
         ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "reason": "Required target jobs or shared prerequisites are running.",
+        "reused": false,
+        "state": "running",
+        "tested_sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8"
       },
       "e2e": {
-        "execution": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50358503956,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/attempts/1"
-        },
+        "execution": null,
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -695,55 +313,12 @@
           "fabric-26_1_1--26_1_1--pr-behavior - contract scenarios",
           "neoforge-26_1_1--26_1_1--pr-behavior - contract scenarios"
         ],
-        "generation": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50367265925,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367265925/attempts/1"
-        },
-        "jobs": [
-          {
-            "conclusion": "success",
-            "id": 155354060914,
-            "name": "Classify packaged runtime impact",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354060914"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354117415,
-            "name": "Resolve the exact source Build bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354117415"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360414391,
-            "name": "Build immutable E2E input bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360414391"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360689319,
-            "name": "fabric-26_1_1--26_1_1--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360689319"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360689353,
-            "name": "neoforge-26_1_1--26_1_1--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360689353"
-          }
-        ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "generation": null,
+        "jobs": [],
+        "reason": "No workflow execution has been observed for this commit.",
+        "reused": false,
+        "state": "pending",
+        "tested_sha": null
       },
       "java": [
         25
@@ -758,11 +333,11 @@
       "build": {
         "execution": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50358504108,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "expected_jobs": [
           "Resolve tested build reuse",
@@ -774,70 +349,28 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50367108940,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367108940/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "jobs": [
           {
-            "conclusion": "success",
-            "id": 155354061898,
+            "conclusion": null,
+            "id": 156155177670,
             "name": "Resolve tested build reuse",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354061898"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153649,
-            "name": "Validate release policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153649"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153687,
-            "name": "Validate CI policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153687"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153702,
-            "name": "Validate repository policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153702"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153975,
-            "name": "compile / Plan every supported build target",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153975"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354341679,
-            "name": "compile / Compile Minecraft 26.1",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354341679"
+            "status": "in_progress",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/job/156155177670"
           }
         ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "reason": "Required target jobs or shared prerequisites are running.",
+        "reused": false,
+        "state": "running",
+        "tested_sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8"
       },
       "e2e": {
-        "execution": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50358503956,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/attempts/1"
-        },
+        "execution": null,
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -845,55 +378,12 @@
           "fabric-26_1--26_1--pr-behavior - contract scenarios",
           "neoforge-26_1--26_1--pr-behavior - contract scenarios"
         ],
-        "generation": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50367265925,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367265925/attempts/1"
-        },
-        "jobs": [
-          {
-            "conclusion": "success",
-            "id": 155354060914,
-            "name": "Classify packaged runtime impact",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354060914"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354117415,
-            "name": "Resolve the exact source Build bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354117415"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360414391,
-            "name": "Build immutable E2E input bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360414391"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360689205,
-            "name": "neoforge-26_1--26_1--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360689205"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360689315,
-            "name": "fabric-26_1--26_1--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360689315"
-          }
-        ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "generation": null,
+        "jobs": [],
+        "reason": "No workflow execution has been observed for this commit.",
+        "reused": false,
+        "state": "pending",
+        "tested_sha": null
       },
       "java": [
         25
@@ -908,11 +398,11 @@
       "build": {
         "execution": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50358504108,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "expected_jobs": [
           "Resolve tested build reuse",
@@ -924,70 +414,28 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50367108940,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367108940/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "jobs": [
           {
-            "conclusion": "success",
-            "id": 155354061898,
+            "conclusion": null,
+            "id": 156155177670,
             "name": "Resolve tested build reuse",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354061898"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153649,
-            "name": "Validate release policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153649"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153687,
-            "name": "Validate CI policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153687"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153702,
-            "name": "Validate repository policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153702"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153975,
-            "name": "compile / Plan every supported build target",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153975"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354341647,
-            "name": "compile / Compile Minecraft 1.21.11",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354341647"
+            "status": "in_progress",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/job/156155177670"
           }
         ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "reason": "Required target jobs or shared prerequisites are running.",
+        "reused": false,
+        "state": "running",
+        "tested_sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8"
       },
       "e2e": {
-        "execution": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50358503956,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/attempts/1"
-        },
+        "execution": null,
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -995,55 +443,12 @@
           "fabric-1_21_11--1_21_11--pr-behavior - contract scenarios",
           "neoforge-1_21_11--1_21_11--pr-behavior - contract scenarios"
         ],
-        "generation": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50367265925,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367265925/attempts/1"
-        },
-        "jobs": [
-          {
-            "conclusion": "success",
-            "id": 155354060914,
-            "name": "Classify packaged runtime impact",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354060914"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354117415,
-            "name": "Resolve the exact source Build bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354117415"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360414391,
-            "name": "Build immutable E2E input bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360414391"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360689059,
-            "name": "fabric-1_21_11--1_21_11--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360689059"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360689179,
-            "name": "neoforge-1_21_11--1_21_11--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360689179"
-          }
-        ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "generation": null,
+        "jobs": [],
+        "reason": "No workflow execution has been observed for this commit.",
+        "reused": false,
+        "state": "pending",
+        "tested_sha": null
       },
       "java": [
         21
@@ -1058,11 +463,11 @@
       "build": {
         "execution": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50358504108,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "expected_jobs": [
           "Resolve tested build reuse",
@@ -1074,70 +479,28 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50367108940,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367108940/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "jobs": [
           {
-            "conclusion": "success",
-            "id": 155354061898,
+            "conclusion": null,
+            "id": 156155177670,
             "name": "Resolve tested build reuse",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354061898"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153649,
-            "name": "Validate release policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153649"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153687,
-            "name": "Validate CI policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153687"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153702,
-            "name": "Validate repository policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153702"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153975,
-            "name": "compile / Plan every supported build target",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153975"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354341488,
-            "name": "compile / Compile Minecraft 1.21.10",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354341488"
+            "status": "in_progress",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/job/156155177670"
           }
         ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "reason": "Required target jobs or shared prerequisites are running.",
+        "reused": false,
+        "state": "running",
+        "tested_sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8"
       },
       "e2e": {
-        "execution": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50358503956,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/attempts/1"
-        },
+        "execution": null,
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -1145,55 +508,12 @@
           "fabric-1_21_10--1_21_10--pr-behavior - contract scenarios",
           "neoforge-1_21_10--1_21_10--pr-behavior - contract scenarios"
         ],
-        "generation": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50367265925,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367265925/attempts/1"
-        },
-        "jobs": [
-          {
-            "conclusion": "success",
-            "id": 155354060914,
-            "name": "Classify packaged runtime impact",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354060914"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354117415,
-            "name": "Resolve the exact source Build bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354117415"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360414391,
-            "name": "Build immutable E2E input bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360414391"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360689168,
-            "name": "neoforge-1_21_10--1_21_10--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360689168"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360689229,
-            "name": "fabric-1_21_10--1_21_10--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360689229"
-          }
-        ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "generation": null,
+        "jobs": [],
+        "reason": "No workflow execution has been observed for this commit.",
+        "reused": false,
+        "state": "pending",
+        "tested_sha": null
       },
       "java": [
         21
@@ -1208,11 +528,11 @@
       "build": {
         "execution": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50358504108,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "expected_jobs": [
           "Resolve tested build reuse",
@@ -1224,70 +544,28 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50367108940,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367108940/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "jobs": [
           {
-            "conclusion": "success",
-            "id": 155354061898,
+            "conclusion": null,
+            "id": 156155177670,
             "name": "Resolve tested build reuse",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354061898"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153649,
-            "name": "Validate release policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153649"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153687,
-            "name": "Validate CI policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153687"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153702,
-            "name": "Validate repository policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153702"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153975,
-            "name": "compile / Plan every supported build target",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153975"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354341614,
-            "name": "compile / Compile Minecraft 1.21.9",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354341614"
+            "status": "in_progress",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/job/156155177670"
           }
         ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "reason": "Required target jobs or shared prerequisites are running.",
+        "reused": false,
+        "state": "running",
+        "tested_sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8"
       },
       "e2e": {
-        "execution": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50358503956,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/attempts/1"
-        },
+        "execution": null,
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -1295,55 +573,12 @@
           "fabric-1_21_9--1_21_9--pr-behavior - contract scenarios",
           "neoforge-1_21_9--1_21_9--pr-behavior - contract scenarios"
         ],
-        "generation": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50367265925,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367265925/attempts/1"
-        },
-        "jobs": [
-          {
-            "conclusion": "success",
-            "id": 155354060914,
-            "name": "Classify packaged runtime impact",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354060914"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354117415,
-            "name": "Resolve the exact source Build bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354117415"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360414391,
-            "name": "Build immutable E2E input bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360414391"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360689250,
-            "name": "fabric-1_21_9--1_21_9--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360689250"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360689424,
-            "name": "neoforge-1_21_9--1_21_9--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360689424"
-          }
-        ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "generation": null,
+        "jobs": [],
+        "reason": "No workflow execution has been observed for this commit.",
+        "reused": false,
+        "state": "pending",
+        "tested_sha": null
       },
       "java": [
         21
@@ -1358,11 +593,11 @@
       "build": {
         "execution": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50358504108,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "expected_jobs": [
           "Resolve tested build reuse",
@@ -1374,70 +609,28 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50367108940,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367108940/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "jobs": [
           {
-            "conclusion": "success",
-            "id": 155354061898,
+            "conclusion": null,
+            "id": 156155177670,
             "name": "Resolve tested build reuse",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354061898"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153649,
-            "name": "Validate release policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153649"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153687,
-            "name": "Validate CI policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153687"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153702,
-            "name": "Validate repository policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153702"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153975,
-            "name": "compile / Plan every supported build target",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153975"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354341547,
-            "name": "compile / Compile Minecraft 1.21.8",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354341547"
+            "status": "in_progress",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/job/156155177670"
           }
         ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "reason": "Required target jobs or shared prerequisites are running.",
+        "reused": false,
+        "state": "running",
+        "tested_sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8"
       },
       "e2e": {
-        "execution": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50358503956,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/attempts/1"
-        },
+        "execution": null,
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -1445,55 +638,12 @@
           "fabric-1_21_8--1_21_8--pr-behavior - contract scenarios",
           "neoforge-1_21_8--1_21_8--pr-behavior - contract scenarios"
         ],
-        "generation": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50367265925,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367265925/attempts/1"
-        },
-        "jobs": [
-          {
-            "conclusion": "success",
-            "id": 155354060914,
-            "name": "Classify packaged runtime impact",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354060914"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354117415,
-            "name": "Resolve the exact source Build bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354117415"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360414391,
-            "name": "Build immutable E2E input bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360414391"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360688937,
-            "name": "neoforge-1_21_8--1_21_8--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360688937"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360689194,
-            "name": "fabric-1_21_8--1_21_8--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360689194"
-          }
-        ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "generation": null,
+        "jobs": [],
+        "reason": "No workflow execution has been observed for this commit.",
+        "reused": false,
+        "state": "pending",
+        "tested_sha": null
       },
       "java": [
         21
@@ -1508,11 +658,11 @@
       "build": {
         "execution": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50358504108,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "expected_jobs": [
           "Resolve tested build reuse",
@@ -1524,70 +674,28 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50367108940,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367108940/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "jobs": [
           {
-            "conclusion": "success",
-            "id": 155354061898,
+            "conclusion": null,
+            "id": 156155177670,
             "name": "Resolve tested build reuse",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354061898"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153649,
-            "name": "Validate release policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153649"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153687,
-            "name": "Validate CI policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153687"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153702,
-            "name": "Validate repository policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153702"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153975,
-            "name": "compile / Plan every supported build target",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153975"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354341797,
-            "name": "compile / Compile Minecraft 1.21.7",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354341797"
+            "status": "in_progress",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/job/156155177670"
           }
         ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "reason": "Required target jobs or shared prerequisites are running.",
+        "reused": false,
+        "state": "running",
+        "tested_sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8"
       },
       "e2e": {
-        "execution": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50358503956,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/attempts/1"
-        },
+        "execution": null,
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -1595,55 +703,12 @@
           "fabric-1_21_7--1_21_7--pr-behavior - contract scenarios",
           "neoforge-1_21_7--1_21_7--pr-behavior - contract scenarios"
         ],
-        "generation": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50367265925,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367265925/attempts/1"
-        },
-        "jobs": [
-          {
-            "conclusion": "success",
-            "id": 155354060914,
-            "name": "Classify packaged runtime impact",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354060914"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354117415,
-            "name": "Resolve the exact source Build bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354117415"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360414391,
-            "name": "Build immutable E2E input bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360414391"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360688811,
-            "name": "neoforge-1_21_7--1_21_7--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360688811"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360688877,
-            "name": "fabric-1_21_7--1_21_7--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360688877"
-          }
-        ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "generation": null,
+        "jobs": [],
+        "reason": "No workflow execution has been observed for this commit.",
+        "reused": false,
+        "state": "pending",
+        "tested_sha": null
       },
       "java": [
         21
@@ -1658,11 +723,11 @@
       "build": {
         "execution": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50358504108,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "expected_jobs": [
           "Resolve tested build reuse",
@@ -1674,70 +739,28 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50367108940,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367108940/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "jobs": [
           {
-            "conclusion": "success",
-            "id": 155354061898,
+            "conclusion": null,
+            "id": 156155177670,
             "name": "Resolve tested build reuse",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354061898"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153649,
-            "name": "Validate release policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153649"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153687,
-            "name": "Validate CI policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153687"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153702,
-            "name": "Validate repository policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153702"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153975,
-            "name": "compile / Plan every supported build target",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153975"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354341573,
-            "name": "compile / Compile Minecraft 1.21.6",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354341573"
+            "status": "in_progress",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/job/156155177670"
           }
         ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "reason": "Required target jobs or shared prerequisites are running.",
+        "reused": false,
+        "state": "running",
+        "tested_sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8"
       },
       "e2e": {
-        "execution": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50358503956,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/attempts/1"
-        },
+        "execution": null,
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -1745,55 +768,12 @@
           "fabric-1_21_6--1_21_6--pr-behavior - contract scenarios",
           "neoforge-1_21_6--1_21_6--pr-behavior - contract scenarios"
         ],
-        "generation": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50367265925,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367265925/attempts/1"
-        },
-        "jobs": [
-          {
-            "conclusion": "success",
-            "id": 155354060914,
-            "name": "Classify packaged runtime impact",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354060914"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354117415,
-            "name": "Resolve the exact source Build bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354117415"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360414391,
-            "name": "Build immutable E2E input bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360414391"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360688779,
-            "name": "neoforge-1_21_6--1_21_6--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360688779"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360688885,
-            "name": "fabric-1_21_6--1_21_6--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360688885"
-          }
-        ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "generation": null,
+        "jobs": [],
+        "reason": "No workflow execution has been observed for this commit.",
+        "reused": false,
+        "state": "pending",
+        "tested_sha": null
       },
       "java": [
         21
@@ -1808,11 +788,11 @@
       "build": {
         "execution": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50358504108,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "expected_jobs": [
           "Resolve tested build reuse",
@@ -1824,70 +804,28 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50367108940,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367108940/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "jobs": [
           {
-            "conclusion": "success",
-            "id": 155354061898,
+            "conclusion": null,
+            "id": 156155177670,
             "name": "Resolve tested build reuse",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354061898"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153649,
-            "name": "Validate release policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153649"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153687,
-            "name": "Validate CI policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153687"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153702,
-            "name": "Validate repository policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153702"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153975,
-            "name": "compile / Plan every supported build target",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153975"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354341529,
-            "name": "compile / Compile Minecraft 1.21.5",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354341529"
+            "status": "in_progress",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/job/156155177670"
           }
         ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "reason": "Required target jobs or shared prerequisites are running.",
+        "reused": false,
+        "state": "running",
+        "tested_sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8"
       },
       "e2e": {
-        "execution": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50358503956,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/attempts/1"
-        },
+        "execution": null,
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -1895,55 +833,12 @@
           "fabric-1_21_5--1_21_5--pr-behavior - contract scenarios",
           "neoforge-1_21_5--1_21_5--pr-behavior - contract scenarios"
         ],
-        "generation": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50367265925,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367265925/attempts/1"
-        },
-        "jobs": [
-          {
-            "conclusion": "success",
-            "id": 155354060914,
-            "name": "Classify packaged runtime impact",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354060914"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354117415,
-            "name": "Resolve the exact source Build bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354117415"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360414391,
-            "name": "Build immutable E2E input bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360414391"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360688765,
-            "name": "fabric-1_21_5--1_21_5--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360688765"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360688872,
-            "name": "neoforge-1_21_5--1_21_5--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360688872"
-          }
-        ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "generation": null,
+        "jobs": [],
+        "reason": "No workflow execution has been observed for this commit.",
+        "reused": false,
+        "state": "pending",
+        "tested_sha": null
       },
       "java": [
         21
@@ -1958,11 +853,11 @@
       "build": {
         "execution": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50358504108,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "expected_jobs": [
           "Resolve tested build reuse",
@@ -1974,70 +869,28 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50367108940,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367108940/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "jobs": [
           {
-            "conclusion": "success",
-            "id": 155354061898,
+            "conclusion": null,
+            "id": 156155177670,
             "name": "Resolve tested build reuse",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354061898"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153649,
-            "name": "Validate release policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153649"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153687,
-            "name": "Validate CI policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153687"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153702,
-            "name": "Validate repository policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153702"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153975,
-            "name": "compile / Plan every supported build target",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153975"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354341598,
-            "name": "compile / Compile Minecraft 1.21.4",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354341598"
+            "status": "in_progress",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/job/156155177670"
           }
         ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "reason": "Required target jobs or shared prerequisites are running.",
+        "reused": false,
+        "state": "running",
+        "tested_sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8"
       },
       "e2e": {
-        "execution": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50358503956,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/attempts/1"
-        },
+        "execution": null,
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -2045,55 +898,12 @@
           "fabric-1_21_4--1_21_4--pr-behavior - contract scenarios",
           "neoforge-1_21_4--1_21_4--pr-behavior - contract scenarios"
         ],
-        "generation": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50367265925,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367265925/attempts/1"
-        },
-        "jobs": [
-          {
-            "conclusion": "success",
-            "id": 155354060914,
-            "name": "Classify packaged runtime impact",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354060914"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354117415,
-            "name": "Resolve the exact source Build bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354117415"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360414391,
-            "name": "Build immutable E2E input bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360414391"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360688817,
-            "name": "neoforge-1_21_4--1_21_4--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360688817"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360688847,
-            "name": "fabric-1_21_4--1_21_4--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360688847"
-          }
-        ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "generation": null,
+        "jobs": [],
+        "reason": "No workflow execution has been observed for this commit.",
+        "reused": false,
+        "state": "pending",
+        "tested_sha": null
       },
       "java": [
         21
@@ -2108,11 +918,11 @@
       "build": {
         "execution": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50358504108,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "expected_jobs": [
           "Resolve tested build reuse",
@@ -2124,70 +934,28 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50367108940,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367108940/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "jobs": [
           {
-            "conclusion": "success",
-            "id": 155354061898,
+            "conclusion": null,
+            "id": 156155177670,
             "name": "Resolve tested build reuse",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354061898"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153649,
-            "name": "Validate release policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153649"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153687,
-            "name": "Validate CI policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153687"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153702,
-            "name": "Validate repository policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153702"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153975,
-            "name": "compile / Plan every supported build target",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153975"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354341519,
-            "name": "compile / Compile Minecraft 1.21.3",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354341519"
+            "status": "in_progress",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/job/156155177670"
           }
         ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "reason": "Required target jobs or shared prerequisites are running.",
+        "reused": false,
+        "state": "running",
+        "tested_sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8"
       },
       "e2e": {
-        "execution": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50358503956,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/attempts/1"
-        },
+        "execution": null,
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -2195,55 +963,12 @@
           "fabric-1_21_3--1_21_3--pr-behavior - contract scenarios",
           "neoforge-1_21_3--1_21_3--pr-behavior - contract scenarios"
         ],
-        "generation": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50367265925,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367265925/attempts/1"
-        },
-        "jobs": [
-          {
-            "conclusion": "success",
-            "id": 155354060914,
-            "name": "Classify packaged runtime impact",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354060914"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354117415,
-            "name": "Resolve the exact source Build bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354117415"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360414391,
-            "name": "Build immutable E2E input bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360414391"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360688729,
-            "name": "fabric-1_21_3--1_21_3--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360688729"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360688930,
-            "name": "neoforge-1_21_3--1_21_3--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360688930"
-          }
-        ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "generation": null,
+        "jobs": [],
+        "reason": "No workflow execution has been observed for this commit.",
+        "reused": false,
+        "state": "pending",
+        "tested_sha": null
       },
       "java": [
         21
@@ -2258,11 +983,11 @@
       "build": {
         "execution": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50358504108,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "expected_jobs": [
           "Resolve tested build reuse",
@@ -2274,70 +999,28 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50367108940,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367108940/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "jobs": [
           {
-            "conclusion": "success",
-            "id": 155354061898,
+            "conclusion": null,
+            "id": 156155177670,
             "name": "Resolve tested build reuse",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354061898"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153649,
-            "name": "Validate release policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153649"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153687,
-            "name": "Validate CI policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153687"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153702,
-            "name": "Validate repository policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153702"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153975,
-            "name": "compile / Plan every supported build target",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153975"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354341556,
-            "name": "compile / Compile Minecraft 1.21.2",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354341556"
+            "status": "in_progress",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/job/156155177670"
           }
         ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "reason": "Required target jobs or shared prerequisites are running.",
+        "reused": false,
+        "state": "running",
+        "tested_sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8"
       },
       "e2e": {
-        "execution": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50358503956,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/attempts/1"
-        },
+        "execution": null,
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -2345,55 +1028,12 @@
           "fabric-1_21_2--1_21_2--pr-behavior - contract scenarios",
           "neoforge-1_21_2--1_21_2--pr-behavior - contract scenarios"
         ],
-        "generation": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50367265925,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367265925/attempts/1"
-        },
-        "jobs": [
-          {
-            "conclusion": "success",
-            "id": 155354060914,
-            "name": "Classify packaged runtime impact",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354060914"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354117415,
-            "name": "Resolve the exact source Build bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354117415"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360414391,
-            "name": "Build immutable E2E input bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360414391"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360688820,
-            "name": "neoforge-1_21_2--1_21_2--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360688820"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360688823,
-            "name": "fabric-1_21_2--1_21_2--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360688823"
-          }
-        ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "generation": null,
+        "jobs": [],
+        "reason": "No workflow execution has been observed for this commit.",
+        "reused": false,
+        "state": "pending",
+        "tested_sha": null
       },
       "java": [
         21
@@ -2408,11 +1048,11 @@
       "build": {
         "execution": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50358504108,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "expected_jobs": [
           "Resolve tested build reuse",
@@ -2424,70 +1064,28 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50367108940,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367108940/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "jobs": [
           {
-            "conclusion": "success",
-            "id": 155354061898,
+            "conclusion": null,
+            "id": 156155177670,
             "name": "Resolve tested build reuse",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354061898"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153649,
-            "name": "Validate release policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153649"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153687,
-            "name": "Validate CI policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153687"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153702,
-            "name": "Validate repository policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153702"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153975,
-            "name": "compile / Plan every supported build target",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153975"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354341384,
-            "name": "compile / Compile Minecraft 1.21.1",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354341384"
+            "status": "in_progress",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/job/156155177670"
           }
         ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "reason": "Required target jobs or shared prerequisites are running.",
+        "reused": false,
+        "state": "running",
+        "tested_sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8"
       },
       "e2e": {
-        "execution": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50358503956,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/attempts/1"
-        },
+        "execution": null,
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -2495,55 +1093,12 @@
           "fabric-1_21_1--1_21_1--pr-behavior - contract scenarios",
           "neoforge-1_21_1--1_21_1--pr-behavior - contract scenarios"
         ],
-        "generation": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50367265925,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367265925/attempts/1"
-        },
-        "jobs": [
-          {
-            "conclusion": "success",
-            "id": 155354060914,
-            "name": "Classify packaged runtime impact",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354060914"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354117415,
-            "name": "Resolve the exact source Build bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354117415"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360414391,
-            "name": "Build immutable E2E input bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360414391"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360688862,
-            "name": "fabric-1_21_1--1_21_1--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360688862"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360688863,
-            "name": "neoforge-1_21_1--1_21_1--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360688863"
-          }
-        ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "generation": null,
+        "jobs": [],
+        "reason": "No workflow execution has been observed for this commit.",
+        "reused": false,
+        "state": "pending",
+        "tested_sha": null
       },
       "java": [
         21
@@ -2558,11 +1113,11 @@
       "build": {
         "execution": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50358504108,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "expected_jobs": [
           "Resolve tested build reuse",
@@ -2574,70 +1129,28 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50367108940,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367108940/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "jobs": [
           {
-            "conclusion": "success",
-            "id": 155354061898,
+            "conclusion": null,
+            "id": 156155177670,
             "name": "Resolve tested build reuse",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354061898"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153649,
-            "name": "Validate release policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153649"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153687,
-            "name": "Validate CI policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153687"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153702,
-            "name": "Validate repository policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153702"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153975,
-            "name": "compile / Plan every supported build target",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153975"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354341477,
-            "name": "compile / Compile Minecraft 1.21",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354341477"
+            "status": "in_progress",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/job/156155177670"
           }
         ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "reason": "Required target jobs or shared prerequisites are running.",
+        "reused": false,
+        "state": "running",
+        "tested_sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8"
       },
       "e2e": {
-        "execution": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50358503956,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/attempts/1"
-        },
+        "execution": null,
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -2645,55 +1158,12 @@
           "fabric-1_21--1_21--pr-behavior - contract scenarios",
           "neoforge-1_21--1_21--pr-behavior - contract scenarios"
         ],
-        "generation": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50367265925,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367265925/attempts/1"
-        },
-        "jobs": [
-          {
-            "conclusion": "success",
-            "id": 155354060914,
-            "name": "Classify packaged runtime impact",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354060914"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354117415,
-            "name": "Resolve the exact source Build bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354117415"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360414391,
-            "name": "Build immutable E2E input bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360414391"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360688758,
-            "name": "fabric-1_21--1_21--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360688758"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360688824,
-            "name": "neoforge-1_21--1_21--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360688824"
-          }
-        ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "generation": null,
+        "jobs": [],
+        "reason": "No workflow execution has been observed for this commit.",
+        "reused": false,
+        "state": "pending",
+        "tested_sha": null
       },
       "java": [
         21
@@ -2708,11 +1178,11 @@
       "build": {
         "execution": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50358504108,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "expected_jobs": [
           "Resolve tested build reuse",
@@ -2724,70 +1194,28 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50367108940,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367108940/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "jobs": [
           {
-            "conclusion": "success",
-            "id": 155354061898,
+            "conclusion": null,
+            "id": 156155177670,
             "name": "Resolve tested build reuse",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354061898"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153649,
-            "name": "Validate release policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153649"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153687,
-            "name": "Validate CI policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153687"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153702,
-            "name": "Validate repository policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153702"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153975,
-            "name": "compile / Plan every supported build target",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153975"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354341485,
-            "name": "compile / Compile Minecraft 1.20.6",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354341485"
+            "status": "in_progress",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/job/156155177670"
           }
         ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "reason": "Required target jobs or shared prerequisites are running.",
+        "reused": false,
+        "state": "running",
+        "tested_sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8"
       },
       "e2e": {
-        "execution": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50358503956,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/attempts/1"
-        },
+        "execution": null,
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -2795,55 +1223,12 @@
           "fabric-1_20_6--1_20_6--pr-behavior - contract scenarios",
           "neoforge-1_20_6--1_20_6--pr-behavior - contract scenarios"
         ],
-        "generation": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50367265925,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367265925/attempts/1"
-        },
-        "jobs": [
-          {
-            "conclusion": "success",
-            "id": 155354060914,
-            "name": "Classify packaged runtime impact",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354060914"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354117415,
-            "name": "Resolve the exact source Build bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354117415"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360414391,
-            "name": "Build immutable E2E input bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360414391"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360688866,
-            "name": "neoforge-1_20_6--1_20_6--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360688866"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360688893,
-            "name": "fabric-1_20_6--1_20_6--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360688893"
-          }
-        ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "generation": null,
+        "jobs": [],
+        "reason": "No workflow execution has been observed for this commit.",
+        "reused": false,
+        "state": "pending",
+        "tested_sha": null
       },
       "java": [
         21
@@ -2858,11 +1243,11 @@
       "build": {
         "execution": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50358504108,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "expected_jobs": [
           "Resolve tested build reuse",
@@ -2874,118 +1259,40 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50367108940,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367108940/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "jobs": [
           {
-            "conclusion": "success",
-            "id": 155354061898,
+            "conclusion": null,
+            "id": 156155177670,
             "name": "Resolve tested build reuse",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354061898"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153649,
-            "name": "Validate release policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153649"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153687,
-            "name": "Validate CI policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153687"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153702,
-            "name": "Validate repository policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153702"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153975,
-            "name": "compile / Plan every supported build target",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153975"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354341642,
-            "name": "compile / Compile Minecraft 1.20.4",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354341642"
+            "status": "in_progress",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/job/156155177670"
           }
         ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "reason": "Required target jobs or shared prerequisites are running.",
+        "reused": false,
+        "state": "running",
+        "tested_sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8"
       },
       "e2e": {
-        "execution": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50358503956,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/attempts/1"
-        },
+        "execution": null,
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
           "Build immutable E2E input bundle",
           "fabric-1_20_4--1_20_4--pr-behavior - contract scenarios"
         ],
-        "generation": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50367265925,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367265925/attempts/1"
-        },
-        "jobs": [
-          {
-            "conclusion": "success",
-            "id": 155354060914,
-            "name": "Classify packaged runtime impact",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354060914"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354117415,
-            "name": "Resolve the exact source Build bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354117415"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360414391,
-            "name": "Build immutable E2E input bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360414391"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360688841,
-            "name": "fabric-1_20_4--1_20_4--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360688841"
-          }
-        ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "generation": null,
+        "jobs": [],
+        "reason": "No workflow execution has been observed for this commit.",
+        "reused": false,
+        "state": "pending",
+        "tested_sha": null
       },
       "java": [
         17
@@ -2999,11 +1306,11 @@
       "build": {
         "execution": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50358504108,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "expected_jobs": [
           "Resolve tested build reuse",
@@ -3015,70 +1322,28 @@
         ],
         "generation": {
           "attempt": 1,
-          "conclusion": "success",
-          "id": 50367108940,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367108940/attempts/1"
+          "conclusion": null,
+          "id": 50607217866,
+          "sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8",
+          "status": "in_progress",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/attempts/1"
         },
         "jobs": [
           {
-            "conclusion": "success",
-            "id": 155354061898,
+            "conclusion": null,
+            "id": 156155177670,
             "name": "Resolve tested build reuse",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354061898"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153649,
-            "name": "Validate release policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153649"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153687,
-            "name": "Validate CI policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153687"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153702,
-            "name": "Validate repository policy",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153702"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354153975,
-            "name": "compile / Plan every supported build target",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354153975"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354341587,
-            "name": "compile / Compile Minecraft 1.20.1",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358504108/job/155354341587"
+            "status": "in_progress",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50607217866/job/156155177670"
           }
         ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "reason": "Required target jobs or shared prerequisites are running.",
+        "reused": false,
+        "state": "running",
+        "tested_sha": "42c09e031bc5524ae644c07c74cadb65b5f3d8f8"
       },
       "e2e": {
-        "execution": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50358503956,
-          "sha": "a77b86d8eb417d675aa210113717b879c010d5c7",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/attempts/1"
-        },
+        "execution": null,
         "expected_jobs": [
           "Classify packaged runtime impact",
           "Resolve the exact source Build bundle",
@@ -3086,55 +1351,12 @@
           "fabric-1_20_1--1_20_1--pr-behavior - contract scenarios",
           "forge-1_20_1--1_20_1--pr-behavior - contract scenarios"
         ],
-        "generation": {
-          "attempt": 1,
-          "conclusion": "success",
-          "id": 50367265925,
-          "sha": "d99ea3ec88d392df69727e0cb92ed1cfbb6e019b",
-          "status": "completed",
-          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50367265925/attempts/1"
-        },
-        "jobs": [
-          {
-            "conclusion": "success",
-            "id": 155354060914,
-            "name": "Classify packaged runtime impact",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354060914"
-          },
-          {
-            "conclusion": "success",
-            "id": 155354117415,
-            "name": "Resolve the exact source Build bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155354117415"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360414391,
-            "name": "Build immutable E2E input bundle",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360414391"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360688671,
-            "name": "forge-1_20_1--1_20_1--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360688671"
-          },
-          {
-            "conclusion": "success",
-            "id": 155360688763,
-            "name": "fabric-1_20_1--1_20_1--pr-behavior - contract scenarios",
-            "status": "completed",
-            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50358503956/job/155360688763"
-          }
-        ],
-        "reason": "All target jobs and shared prerequisites passed.",
-        "reused": true,
-        "state": "success",
-        "tested_sha": "2c66963c9ce14faa5ad287f785de12890b784095"
+        "generation": null,
+        "jobs": [],
+        "reason": "No workflow execution has been observed for this commit.",
+        "reused": false,
+        "state": "pending",
+        "tested_sha": null
       },
       "java": [
         17
