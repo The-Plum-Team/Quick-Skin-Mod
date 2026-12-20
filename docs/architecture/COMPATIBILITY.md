@@ -69,7 +69,7 @@ With CPM 0.6.27a, the test model appeared in the skin menu and on the title scre
 without joining a world. We checked Fabric and Forge 1.20.1, then Fabric and NeoForge
 1.21.1. Selecting a regular skin restored the ordinary preview in all four launches.
 The local `.cpmmodel` used the repository's own
-[106-byte model definition](../modules/image-core/src/test/resources/cpm/README.txt).
+[106-byte model definition](../../modules/image-core/src/test/resources/cpm/README.txt).
 It deliberately hides the head and moves the limbs away from the torso.
 
 CPM models can extend outside the standard player box. In this example the legs
@@ -150,7 +150,7 @@ range. Proxies and custom UUID mappings were outside this test.
 ## Account skins on offline servers
 
 On a local Fabric 1.20.1 server with both
-[sharing switches](../README.md#showing-an-uploaded-account-skin-to-players-without-quick-skin)
+[sharing switches](../../README.md#showing-an-uploaded-account-skin-to-players-without-quick-skin)
 enabled, a client sent the notification that follows a successful upload. A second Fabric
 client without Quick Skin saw the stationary player's default skin change to the matching
 public account skin without reconnecting. The name lookup, signed texture retrieval and
@@ -163,7 +163,7 @@ retest the head kept its direction.
 ## Bedrock classic skins
 
 Use a classic skin file you own or have permission to reuse. Follow the
-[import instructions](../README.md#using-quick-skin) for a PNG in the usual Java UV layout.
+[import instructions](../../README.md#using-quick-skin) for a PNG in the usual Java UV layout.
 A 128×128 file must use that layout at twice the resolution. A model with extra geometry
 cannot be reconstructed from a PNG alone.
 
@@ -340,7 +340,7 @@ The logs show common setup starting, Minecraft dropping the failing pack, then a
 resource reload and another common setup. In FML 4.0.45, `ModLoader.cancelLoading` clears
 the loaded mod list on failure. Architectury 13.0.11 looks for its bus in that list. A
 failure there can be secondary even when the Architectury jar is present. Quick Skin has
-used its [own loader integration](architecture/decisions/0020-own-the-loader-layer.md)
+used its [own loader integration](decisions/0020-own-the-loader-layer.md)
 since 5.0.3. As a timing control, a later shader reload failure with the same combinations
 caused a second resource reload without repeating common setup. In a separate control,
 the early failure on NeoForge alone led to a duplicate vanilla cauldron registration.

@@ -306,7 +306,7 @@ Take your items out before removing the mod that stores them.
 
 With Elytra Slot, you can also put elytra in an enabled Curios cosmetic back slot. Players
 with the integration see the wings. You still need functional elytra to glide. See the
-[Curios compatibility notes](docs/compatibility.md#curios-and-elytra-slot) for tested versions
+[Curios compatibility notes](docs/architecture/COMPATIBILITY.md#curios-and-elytra-slot) for tested versions
 and a server reload limitation on 1.21.4.
 
 On older servers without wardrobe support, you can still preview items locally. Confirm saves
@@ -379,7 +379,7 @@ rename the Migrator cape. Reload the resource pack with F3+T.
 }
 ```
 
-See the [compatibility notes](docs/compatibility.md) for Figura, Geyser and Floodgate,
+See the [compatibility notes](docs/architecture/COMPATIBILITY.md) for Figura, Geyser and Floodgate,
 Distant Friends, Bedrock skins and known limits.
 
 On Android launchers such as MJLauncher, Import opens a file browser inside Minecraft, starting
