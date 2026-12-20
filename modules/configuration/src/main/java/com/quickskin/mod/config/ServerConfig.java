@@ -83,9 +83,13 @@ public class ServerConfig {
     /**
      * After a Quick Skin player uploads a skin to their own Mojang account, fetch that account's
      * freshly signed textures and show them to players who do not run Quick Skin without a rejoin.
-     * Only online-mode servers can do this; capes and HD skins are never shared (ADR 0012).
+     * Offline servers additionally require explicit same-name lookup consent.
      */
     public boolean shareAccountSkinWithVanillaClients = false;
+    /** Cosmetic only. An offline name does not prove ownership of the corresponding account. */
+    public boolean shareOfflineAccountSkinsByName = false;
+    /** 0 selects the original exponential schedule. Other values set the early polling interval. */
+    public int accountSkinPollSeconds = 2;
 
     /** Longest {@link #playersWithoutQuickSkinMessage} and {@link #playersWithoutQuickSkinLink}. */
     public static final int MAX_NOTICE_TEXT_LENGTH = 512;
@@ -201,6 +205,7 @@ public class ServerConfig {
         sanitizeInteger(object, "skinChangeCooldownSeconds");
         sanitizeInteger(object, "maxTextureUploadKilobytes");
         sanitizeInteger(object, "maxSkinResolution");
+        sanitizeInteger(object, "accountSkinPollSeconds");
         return GSON.fromJson(object, ServerConfig.class);
     }
 
@@ -291,6 +296,8 @@ public class ServerConfig {
         normalize();
         JsonObject json = GSON.toJsonTree(this).getAsJsonObject();
         json.remove("notifyPlayersWithoutQuickSkin");
+        json.remove("shareOfflineAccountSkinsByName");
+        json.remove("accountSkinPollSeconds");
         json.remove("playersWithoutQuickSkinMessage");
         json.remove("playersWithoutQuickSkinLink");
         String visibility = knownVisibility(accountSkinVisibility);
@@ -329,6 +336,7 @@ public class ServerConfig {
         maxTextureUploadKilobytes = Math.max(MIN_TEXTURE_UPLOAD_KILOBYTES,
                 Math.min(maxTextureUploadKilobytes, MAX_TEXTURE_UPLOAD_KILOBYTES));
         maxSkinResolution = normalizedSkinResolution(maxSkinResolution);
+        if (accountSkinPollSeconds != 0) accountSkinPollSeconds = Math.max(2, Math.min(10, accountSkinPollSeconds));
         accountSkinVisibility = knownVisibility(accountSkinVisibility);
         playersWithoutQuickSkinMessage = boundedText(playersWithoutQuickSkinMessage);
         playersWithoutQuickSkinLink = playersWithoutQuickSkinLink == null

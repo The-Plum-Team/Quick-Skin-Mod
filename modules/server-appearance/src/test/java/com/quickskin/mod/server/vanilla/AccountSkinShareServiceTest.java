@@ -46,6 +46,52 @@ class AccountSkinShareServiceTest {
     }
 
     @Test
+    void fasterPollingKeepsServerPacingAndCanBeSwitchedOff() {
+        target.pollSeconds = 2;
+        service.start(target);
+        target.textures = SessionProfileFixtures.signed(PLAYER, OLD_SKIN, null, 1L);
+        fetcher.respond(200, SessionProfileFixtures.response(PLAYER, OLD_SKIN, null, 5L));
+        fetcher.respond(200, SessionProfileFixtures.response(PLAYER, NEW_SKIN, null, 6L));
+        service.request(PLAYER, session);
+        scheduler.advance(499L);
+        assertEquals(0, fetcher.calls);
+        scheduler.advance(1L);
+        assertEquals(1, fetcher.calls);
+        scheduler.advance(1999L);
+        assertEquals(1, fetcher.calls);
+        scheduler.advance(1L);
+        assertEquals(2, fetcher.calls);
+        assertEquals(1, target.applied.size());
+    }
+
+    @Test
+    void explicitOfflineOptInResolvesTheSessionNameAndKeepsTheLocalIdentity() {
+        target.authentication = AccountSkinShareService.Authentication.OFFLINE_BY_NAME;
+        service.start(target);
+        fetcher.respond(200, "{\"name\":\"Tester\",\"id\":\"" + AccountTextures.undashed(SECOND) + "\"}");
+        fetcher.respond(200, SessionProfileFixtures.response(SECOND, OLD_SKIN, null, 5L));
+        fetcher.respond(200, SessionProfileFixtures.response(SECOND, NEW_SKIN, null, 6L));
+        assertEquals(Admission.ACCEPTED, service.request(PLAYER, session));
+        scheduler.advance(5000L);
+        assertEquals(3, fetcher.calls);
+        assertEquals(NEW_SKIN, AccountTextures.decode(target.textures.value(), SECOND).skinUrl());
+        assertEquals(List.of(PLAYER + ":APPLIED"), outcomes);
+        assertSame(session, target.appliedSessions.get(0));
+    }
+
+    @Test
+    void offlineLookupRejectsOtherNamesEvenIfMojangSignedThem() {
+        target.authentication = AccountSkinShareService.Authentication.OFFLINE_BY_NAME;
+        service.start(target);
+        fetcher.respond(200, "{\"name\":\"Other\",\"id\":\"" + AccountTextures.undashed(SECOND) + "\"}");
+        service.request(PLAYER, session);
+        scheduler.advance(5000L);
+        assertEquals(1, fetcher.calls);
+        assertEquals(List.of(PLAYER + ":REJECTED"), outcomes);
+        assertTrue(target.applied.isEmpty());
+    }
+
+    @Test
     void appliesTheNewSignedTexturesAfterMojangReportsThem() {
         service.start(target);
         target.textures = SessionProfileFixtures.signed(PLAYER, OLD_SKIN, null, 1L);
@@ -445,6 +491,12 @@ class AccountSkinShareServiceTest {
         }
 
         @Override
+        public Response lookupName(String name) throws IOException {
+            assertEquals("Tester", name);
+            return fetch(null);
+        }
+
+        @Override
         public Response fetch(UUID profileId) throws IOException {
             calls++;
             Object answer = answers.poll();
@@ -457,6 +509,8 @@ class AccountSkinShareServiceTest {
     private static final class FakeTarget implements AccountSkinShareService.Target {
         AccountSkinShareService.Authentication authentication =
                 AccountSkinShareService.Authentication.MOJANG;
+        int pollSeconds;
+        @Override public int pollSeconds() { return pollSeconds; }
         boolean gone;
         String name = "Tester";
         SignedTextures textures;

@@ -80,6 +80,13 @@ class SessionProfileTest {
     }
 
     @Test
+    void rejectsASignedNameDifferentFromTheClaimedAccount() {
+        String valid = response(PLAYER, SKIN, null, 1L);
+        assertThrows(IllegalArgumentException.class, () -> SessionProfile.parse(
+                valid.replace("\"name\":\"Tester\"", "\"name\":\"Other\""), PLAYER));
+    }
+
+    @Test
     void rejectsMissingOrDuplicateTextures() {
         String noTextures = "{\"id\":\"" + AccountTextures.undashed(PLAYER) + "\",\"properties\":[]}";
         String value = texturesValue(PLAYER, SKIN, null, 1L);
@@ -151,5 +158,6 @@ class SessionProfileTest {
         assertEquals(0L, MojangSessionProfileFetcher.retryAfterMillis("-3"));
         assertEquals(7_000L, MojangSessionProfileFetcher.retryAfterMillis(" 7 "));
         assertEquals(300_000L, MojangSessionProfileFetcher.retryAfterMillis("86400"));
+        assertEquals(300_000L, MojangSessionProfileFetcher.retryAfterMillis(Long.toString(Long.MAX_VALUE)));
     }
 }

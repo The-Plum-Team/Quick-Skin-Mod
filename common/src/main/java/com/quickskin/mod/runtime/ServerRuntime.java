@@ -135,7 +135,10 @@ public final class ServerRuntime implements AutoCloseable {
 
     private static void logAccountSkinSharing(MinecraftServer server, AccountSkinProfileTarget target) {
         if (!ServerConfig.getInstance().shareAccountSkinWithVanillaClients) return;
-        if (!server.usesAuthentication()) {
+        if (target.authentication() == AccountSkinShareService.Authentication.OFFLINE_BY_NAME) {
+            QuickSkinInfo.LOGGER.warn("Offline skin sharing looks up public Mojang names. "
+                    + "A matching appearance does not authenticate a player.");
+        } else if (!server.usesAuthentication()) {
             QuickSkinInfo.LOGGER.info("shareAccountSkinWithVanillaClients has no effect: this "
                     + "server runs in offline mode, so Mojang never signed its players' skins");
         } else if (target.nonMojangReason().isPresent()) {
