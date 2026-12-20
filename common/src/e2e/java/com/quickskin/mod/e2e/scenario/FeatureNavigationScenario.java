@@ -473,6 +473,9 @@ public final class FeatureNavigationScenario implements Scenario {
                     if (current == null || current == parent.get()
                             || current.getClass() != parent.get().getClass())
                         return Step.Result.fail("settings did not reconstruct its declared parent");
+                    // This step opens a fresh menu in the connected world, after the title-button step.
+                    if (skin && (mc.player == null || mc.level == null))
+                        return Step.Result.fail("the rebuilt skin menu requires an active player and world");
                     ClientConfig config = ClientConfig.getInstance();
                     String applied = skin
                             ? "menuBackgroundStyle=" + config.menuBackgroundStyle
