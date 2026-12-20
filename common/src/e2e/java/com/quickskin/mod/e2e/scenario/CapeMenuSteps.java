@@ -362,11 +362,12 @@ final class CapeMenuSteps {
                     List<String> lines = tooltipLines(screen, hovered);
                     if (lines == null) return Step.Result.fail("getCapeTooltip reflection failed");
                     String name = hovered.getFriendlyName();
+                    String description = Component.translatable("quickskin.cape.custom").getString();
                     String staticLine = Component.translatable("quickskin.tooltip.static_cape").getString();
                     String resolutionLine = Component.translatable(
-                            "quickskin.tooltip.resolution", resolution).getString();
+                            "quickskin.tooltip.resolution", "256 × 128 px").getString();
                     String previewLine = Component.translatable("quickskin.tooltip.click_preview").getString();
-                    for (String expected : new String[] {name, staticLine, resolutionLine, previewLine}) {
+                    for (String expected : new String[] {name, description, staticLine, resolutionLine, previewLine}) {
                         if (!lines.contains(expected))
                             return Step.Result.fail("tooltip lacks \"" + expected + "\": " + lines);
                     }

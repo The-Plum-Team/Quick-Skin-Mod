@@ -2163,7 +2163,8 @@ public class PlayerCapeMenuScreen extends Screen implements com.quickskin.mod.cl
         }
 
         if (cape.isLocal() && cape.getLocalCape() != null && cape.getLocalCape().resolution() != null) {
-            String resolutionText = cape.getLocalCape().resolution().name();
+            var resolution = cape.getLocalCape().resolution();
+            String resolutionText = resolution.getWidth() + " × " + resolution.getHeight() + " px";
             tooltip.add(Component.translatable("quickskin.tooltip.resolution", resolutionText).withStyle(s -> s.withColor(0x55FFFF)));
         }
 
