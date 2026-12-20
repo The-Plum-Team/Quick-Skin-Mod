@@ -12,6 +12,22 @@ class RemoteSkinSwapTest {
     private static final long SECOND = 1_000_000_000L;
 
     @Test
+    void aLocalVanillaPreviewCancelsCustomMovesWithoutChangingRemotePlayback() {
+        PreviewPlayerData local = new PreviewPlayerData();
+        PreviewPlayerData remote = new PreviewPlayerData();
+        local.playSkinSwap(SkinSwapAnimation.Variant.WAVE, 0L);
+        local.pickAnimation("sit", 0L);
+        remote.playSkinSwap(SkinSwapAnimation.Variant.WAVE, 0L);
+        local.setVanillaMotion(true);
+        assertTrue(local.advanceSkinSwap(SECOND / 4).isRest());
+        local.advancePoseMoves(SECOND / 4);
+        assertNull(local.getSitJumpPose());
+        assertEquals("sit", local.getCurrentAnimation());
+        assertFalse(remote.usesVanillaMotion());
+        assertFalse(remote.advanceSkinSwap(SECOND / 4).isRest());
+    }
+
+    @Test
     void theToldMovePlaysOnceAndEnds() {
         PreviewPlayerData remote = new PreviewPlayerData();
         remote.setShowcaseIdle(true);

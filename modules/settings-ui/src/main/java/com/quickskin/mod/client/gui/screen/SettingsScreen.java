@@ -135,6 +135,8 @@ public class SettingsScreen extends Screen {
 
     // Client setting widgets
     private Checkbox showOverlayCheckbox;
+    private Checkbox vanillaPreviewCheckbox;
+    private Checkbox essentialPreviewCheckbox;
     private Checkbox disableSkinTransparencyCheckbox;
     private Checkbox enablePlayerPreviewCustomizationCheckbox;
     private Checkbox hideBuiltInCapesCheckbox;
@@ -309,11 +311,10 @@ public class SettingsScreen extends Screen {
 
     private void createGuiEditSettings() {
         ClientConfig config = ClientConfig.getInstance();
-        int spacing = 30;
-        // Settings content area starts below tabs
-        int startY = DialogFrame.bodyTop(dialogY) + 14;
+        int spacing = Math.min(30, (DialogFrame.bodyBottom(dialogY, dialogHeight)
+                - DialogFrame.bodyTop(dialogY) - 12) / 7);
         int leftColumnX = contentX;
-        int currentY = startY;
+        int currentY = DialogFrame.bodyTop(dialogY) + 8;
 
         showOverlayCheckbox = checkbox(leftColumnX, currentY,
                 "quickskin.settings.enable_preview",
@@ -341,6 +342,31 @@ public class SettingsScreen extends Screen {
                 config.getMenuBackgroundStyle() == BackgroundStyle.VANILLA_BLUR,
                 "quickskin.settings.menu_background.tooltip", this::applyClientSettings);
         guiEditSettingWidgets.add(menuBackgroundCheckbox);
+        currentY += spacing;
+
+        vanillaPreviewCheckbox = checkbox(leftColumnX, currentY, "quickskin.settings.vanilla_preview",
+                config.vanillaPreviewAnimations, "quickskin.settings.vanilla_preview.tooltip", this::applyClientSettings);
+        guiEditSettingWidgets.add(vanillaPreviewCheckbox);
+        currentY += spacing;
+
+        essentialPreviewCheckbox = checkbox(leftColumnX, currentY, "quickskin.settings.essential_preview",
+                config.showPreviewWithEssential, "quickskin.settings.essential_preview.tooltip", this::applyClientSettings);
+        guiEditSettingWidgets.add(essentialPreviewCheckbox);
+        currentY += spacing;
+
+        var corners = List.of("BOTTOM_RIGHT", "BOTTOM_LEFT", "TOP_LEFT", "TOP_RIGHT");
+        int initial = Math.max(0, corners.indexOf(config.overlayPosition == null ? "" : config.overlayPosition));
+        guiEditSettingWidgets.add(Button.builder(cornerLabel(corners.get(initial)), button -> {
+            int index = corners.indexOf(config.overlayPosition == null ? "" : config.overlayPosition);
+            config.overlayPosition = corners.get((Math.max(0, index) + 1) % corners.size());
+            config.positionOffsetXHudOverlay = config.positionOffsetYHudOverlay = 0;
+            config.save();
+            button.setMessage(cornerLabel(config.overlayPosition));
+        }).bounds(leftColumnX, currentY, contentWidth, 20).build());
+    }
+
+    private static Component cornerLabel(String corner) {
+        return Component.translatable("quickskin.settings.corner." + corner.toLowerCase(java.util.Locale.ROOT));
     }
 
     private void createClientSettings() {
@@ -1061,6 +1087,8 @@ public class SettingsScreen extends Screen {
         ClientConfig config = ClientConfig.getInstance();
         boolean oldTransparencySetting = config.disableSkinTransparency;
 
+        config.vanillaPreviewAnimations = vanillaPreviewCheckbox.selected();
+        config.showPreviewWithEssential = essentialPreviewCheckbox.selected();
         config.showSkinPreviewOverlay = showOverlayCheckbox.selected();
         if (!ClientConfig.isEarsInstalled()) {
             config.disableSkinTransparency = disableSkinTransparencyCheckbox.selected();

@@ -22,6 +22,42 @@ final class TitleMenuRow {
         }
     }
 
+    /** A player model is 1.2 times its scale wide. Leave a gap to both control columns. */
+    record PreviewSlot(int centerX, float maxScale) {}
+
+    static PreviewSlot besideEssential(int screenWidth, int controlsX) {
+        return previewBetween(screenWidth, screenWidth / 2 + 100, controlsX);
+    }
+
+    /** At larger GUI scales there may be room for an icon but not for a full text button. */
+    static PreviewSlot narrowPreview(int screenWidth, int controlsX, int buttonWidth, int iconWidth, int gap) {
+        if (controlsX + buttonWidth + gap <= screenWidth) return null;
+        return previewBetween(screenWidth, controlsX + iconWidth + gap, screenWidth);
+    }
+
+    private static PreviewSlot previewBetween(int screenWidth, int left, int right) {
+        int available = right - left;
+        // A very narrow menu can have no room to the right of the vanilla controls.
+        if (available < 28) {
+            left = 0;
+            available = screenWidth / 2 - 100;
+        }
+        return new PreviewSlot(left + available / 2, Math.max(12.0f, (available - 8) / 1.2f));
+    }
+
+    /** Figura, for example, places its wardrobe beside Options, right above Change Skin. */
+    static int pauseRotationY(int x, int rowY, int size, int gap, int height, List<Box> buttons) {
+        int step = size + gap;
+        for (int candidate : new int[] {rowY - step, rowY + step, rowY - 2 * step}) {
+            if (candidate < 0 || candidate + size > height) continue;
+            if (buttons.stream().noneMatch(b -> x < b.right() && x + size > b.x()
+                    && candidate < b.y() + b.height() && candidate + size > b.y())) {
+                return candidate;
+            }
+        }
+        return rowY - step;
+    }
+
     private TitleMenuRow() {
     }
 
