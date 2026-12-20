@@ -1053,6 +1053,19 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
             renderWorldPedestalTooltip(graphics, mouseX, mouseY);
         }
 
+        if (skinListPanel != null && !isDeleteMode() && GuiCompat.currentScreen() == this) {
+            var list = skinListPanel.getSkinListWidget();
+            var hovered = list != null && GuiCompat.isVisible(list) ? list.getHoveredEntry() : null;
+            int limit = hovered != null ? hovered.exceededSkinLimit() : 0;
+            if (limit > 0) {
+                int x = mouseX;
+                int y = mouseY;
+                var text = Component.translatable("quickskin.skin.server_limit", limit);
+                com.quickskin.mod.client.immersive.ImmersiveMode.above(this,
+                        () -> GuiCompat.tooltip(graphics, font, text, x, y));
+            }
+        }
+
         // Render error toasts (on top of everything)
         renderErrorToasts(graphics);
 //? if <1.21.6 {

@@ -648,7 +648,8 @@ public class ClientNetworkHandler {
             boolean skinResolutionChanged = !firstConfig
                     && com.quickskin.mod.config.ServerConfig.normalizedSkinResolution(oldServerConfig.maxSkinResolution)
                             != com.quickskin.mod.config.ServerConfig.normalizedSkinResolution(serverConfig.maxSkinResolution);
-            configChanged |= skinResolutionChanged;
+            boolean capesChanged = !firstConfig && !oldServerConfig.capePolicy().equals(serverConfig.capePolicy());
+            configChanged |= skinResolutionChanged || capesChanged;
             if (configChanged) {
                 clientConfig.applyServerOverride(serverConfig);
             }
@@ -663,7 +664,7 @@ public class ClientNetworkHandler {
             if (policyChanged) {
                 requestTransparencyReload(now);
             }
-            if (skinResolutionChanged) {
+            if (skinResolutionChanged || capesChanged) {
                 // An HD skin the server now refuses is withdrawn, or one it now allows is sent
                 resyncOwnAppearance();
             }

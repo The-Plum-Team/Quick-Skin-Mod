@@ -46,21 +46,19 @@ public class ServerPlayerAppearanceRepository {
     }
 
     /**
-     * The appearance to send to other players: a connected player's as it is, and that of a
-     * player who left without each texture the cache no longer holds, since nothing pins it.
+     * Apply the current server limits to connected and offline players alike. Unpinned
+     * offline textures may also have been evicted since the player left.
      */
     @Nullable
     public synchronized PlayerAppearance getAppearanceToShare(UUID playerId) {
-        PlayerAppearance connected = appearances.get(playerId);
-        if (connected != null) return connected;
-        PlayerAppearance left = offline.get(playerId);
-        if (left == null) return null;
+        PlayerAppearance stored = getAppearance(playerId);
+        if (stored == null) return null;
         ServerTextureCache textures = ServerTextureCache.getInstance();
         return new PlayerAppearance(playerId,
-                textures.heldTextureOrEmpty(left.getSkinId(), "local_skin:"),
-                textures.heldTextureOrEmpty(left.getCapeId(), "local_cape:"),
-                textures.heldTextureOrEmpty(left.getElytraId(), "local_cape:"),
-                left.getModel());
+                textures.heldTextureOrEmpty(stored.getSkinId(), "local_skin:"),
+                textures.heldTextureOrEmpty(stored.getCapeId(), "local_cape:"),
+                textures.heldTextureOrEmpty(stored.getElytraId(), "local_cape:"),
+                stored.getModel());
     }
 
     /**

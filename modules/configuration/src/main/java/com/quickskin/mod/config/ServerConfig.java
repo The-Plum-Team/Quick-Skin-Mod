@@ -61,14 +61,22 @@ public class ServerConfig {
     /**
      * Widest skin, in pixels, this server accepts, stores and serves: 64 allows no HD skins, 128
      * allows up to 128x128, and so on; 0 (the default) sets no limit. A value from 1 to 63 is
-     * raised to 64, a negative one or one that is not a number means no limit. Capes are not
-     * limited. Read when the server starts, like {@link #maxTextureUploadKilobytes}.
+     * raised to 64, a negative one or one that is not a number means no limit. Capes have
+     * independent limits in {@link #capePolicy()}. Read when the server starts.
      *
      * <p>Clients that include this setting learn it with the server's settings, keep a wider skin
      * on their own screen and sync the rest of their appearance. Older clients still send it; the
      * server refuses it, so other players see them without that skin.</p>
      */
     public int maxSkinResolution = 0;
+    /** Applied before the server loads stored appearances, including separate elytra textures. */
+    public boolean allowHdCapes = true;
+    public boolean allowAnimatedCapes = true;
+
+    public CapePolicy capePolicy() {
+        return new CapePolicy(allowHdCapes, allowAnimatedCapes);
+    }
+
     /** False when the file could not be read; such a file is never overwritten. */
     private transient boolean persistable = true;
 

@@ -2154,6 +2154,12 @@ public class PlayerCapeMenuScreen extends Screen implements com.quickskin.mod.cl
         tooltip.add(Component.literal(cape.getFriendlyName()).withStyle(s -> s.withBold(true)
                 .withColor(cape.isKnown() ? 0xFFD700 : 0x55FF55))); // Gold for known, green for local
 
+        var server = ClientConfig.getInstance().getServerOverride();
+        var local = cape.getLocalCape();
+        int width = local == null || local.resolution() == null ? 0 : local.resolution().getWidth();
+        if (server != null && !server.capePolicy().permits(cape.getCapeId(), width, cape.isAnimated())) {
+            tooltip.add(Component.translatable("quickskin.network.cape_policy").withStyle(s -> s.withColor(0xFF9955)));
+        }
         tooltip.add(Component.literal(cape.getDescription()).withStyle(s -> s.withColor(0xCCCCCC)));
 
         if (cape.isAnimated()) {

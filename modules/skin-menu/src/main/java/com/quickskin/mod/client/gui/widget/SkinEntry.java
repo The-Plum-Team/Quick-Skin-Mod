@@ -247,6 +247,16 @@ public class SkinEntry {
             UiText.drawCentered(graphics, mc.font, "?", faceX + faceSize / 2, faceY + faceSize / 2 - 4, 0xFFFFFFFF);
         }
 
+        // Keep the bottom corner free of the star and the cape ribbon. The screen draws
+        // the translated explanation outside the scrolling list's clip.
+        if (!marked && exceededSkinLimit() > 0) {
+            int x = tileRight - 7;
+            int y = tileBottom - 10;
+            graphics.fill(x, y, x + 6, y + 9, 0xEE201812);
+            graphics.fill(x + 2, y + 1, x + 4, y + 5, LOCAL_ONLY_COLOR);
+            graphics.fill(x + 2, y + 6, x + 4, y + 8, LOCAL_ONLY_COLOR);
+        }
+
         // The skin's own cape hangs from the top-right corner
         if ((capeId != null || ownElytra) && !departing) {
             int ribbonWidth = Math.max(6, Math.min(10, tileSize / 4));
@@ -286,6 +296,7 @@ public class SkinEntry {
     private static final int SELECTED_COLOR = 0xFF6FA0FF;
     private static final int OWN_SKIN_COLOR = 0xFFA020F0;
     private static final int FAVORITE_COLOR = 0xFFFFC23A;
+    private static final int LOCAL_ONLY_COLOR = 0xFFFFB54D;
     /** A skin marked for deletion in the delete mode: a red frame, a red name and a grey picture. */
     private static final int MARKED_COLOR = 0xFFE04040;
     private static final int MARKED_NAME_COLOR = 0xFFFF9090;
@@ -421,9 +432,15 @@ public class SkinEntry {
         graphics.fill(textLeft, middle, textRight, middle + 1, 0x38FFFFFF);
 
         String resolution = metadata.resolution() == null ? "" : metadata.resolution().getWidth() + "x";
+        boolean localOnly = exceededSkinLimit() > 0;
+        if (localOnly) {
+            String warning = net.minecraft.network.chat.Component.translatable("quickskin.skin.local_only").getString();
+            resolution = mc.font.width(warning) + 10 <= textRight - textLeft ? warning : "!";
+        }
         int resolutionWidth = mc.font.width(resolution);
         drawText(graphics, resolution, textRight - resolutionWidth + 1, middle + 4,
-                metadata.resolution() != null && metadata.resolution().isHD() ? HD_COLOR : RESOLUTION_COLOR);
+                localOnly ? LOCAL_ONLY_COLOR
+                        : metadata.resolution() != null && metadata.resolution().isHD() ? HD_COLOR : RESOLUTION_COLOR);
         String[] icon;
         String model;
         int modelColor;
@@ -443,6 +460,14 @@ public class SkinEntry {
         if (mc.font.width(model) <= textRight - resolutionWidth - 6 - (textLeft + 10)) {
             drawText(graphics, model, textLeft + 10, middle + 4, modelColor);
         }
+    }
+
+    /** The server's pixel limit when it would leave this skin local, otherwise zero. */
+    public int exceededSkinLimit() {
+        var server = ClientConfig.getInstance().getServerOverride();
+        if (server == null || metadata.isCpmModel() || metadata.resolution() == null) return 0;
+        int limit = com.quickskin.mod.config.ServerConfig.normalizedSkinResolution(server.maxSkinResolution);
+        return limit > 0 && metadata.resolution().getWidth() > limit ? limit : 0;
     }
 
     private boolean isSlim() {

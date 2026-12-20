@@ -2,8 +2,10 @@ package com.quickskin.mod.client;
 
 import com.google.gson.JsonParser;
 import com.quickskin.mod.common.data.KnownCapes;
+import com.quickskin.mod.config.CapePolicy;
 import org.junit.jupiter.api.Test;
 
+import javax.imageio.ImageIO;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -25,6 +27,20 @@ class KnownCapeLanguageTest {
                         assertFalse(keys.get(prefix + field).getAsString().isBlank(), prefix + field);
                     }
                 }
+            }
+        }
+    }
+
+    @Test
+    void serverLimitsMatchTheBundledImagesWithoutLoadingClientClassesOnTheServer() throws Exception {
+        var noHd = new CapePolicy(false, true);
+        var noAnimation = new CapePolicy(true, false);
+        for (KnownCapes cape : KnownCapes.values()) {
+            String id = "known:" + cape.getId();
+            assertEquals(!cape.isAnimated(), noAnimation.permits(id, 0, false), id);
+            try (var png = getClass().getResourceAsStream("/assets/quickskin/textures/capes/" + cape.getId() + ".png")) {
+                if (png == null) continue; // NONE and optional resource-pack-only entries
+                assertEquals(ImageIO.read(png).getWidth() <= 64, noHd.permits(id, 0, false), id);
             }
         }
     }

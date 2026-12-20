@@ -81,11 +81,12 @@ public final class ServerRuntime implements AutoCloseable {
         int uploadLimit = ProtocolSessions.getInstance().configureServerUploadLimit(
                 ServerConfig.getInstance().maxTextureUploadBytes());
         textureCache.configureUploadLimit(uploadLimit);
+        textureCache.configureCapes(ServerConfig.getInstance().capePolicy());
         int skinResolution = textureCache.configureMaxSkinResolution(
                 ServerConfig.getInstance().maxSkinResolutionPixels());
         if (skinResolution > 0) {
             QuickSkinInfo.LOGGER.info("Quick Skin accepts skins up to {} pixels wide (maxSkinResolution"
-                    + " in quickskin-server.json); capes are not limited", skinResolution);
+                    + " in quickskin-server.json)", skinResolution);
         }
         QuickSkinInfo.LOGGER.info("Quick Skin accepts skins and capes up to {} KiB per texture"
                 + " (maxTextureUploadKilobytes in quickskin-server.json)", uploadLimit / 1024);

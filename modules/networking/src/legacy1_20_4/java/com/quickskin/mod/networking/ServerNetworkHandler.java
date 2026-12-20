@@ -702,10 +702,22 @@ public class ServerNetworkHandler {
             com.quickskin.mod.config.ServerConfig serverConfig =
                 com.quickskin.mod.config.ServerConfig.getInstance();
 
+            var previousCapePolicy = serverConfig.capePolicy();
+            int previousSkinLimit = serverConfig.maxSkinResolutionPixels();
             boolean nicknamesToggled = false;
             switch (key) {
                 case "disableSkinTransparency":
                     serverConfig.disableSkinTransparency = value;
+                    break;
+                case "allowHdSkins":
+                    serverConfig.maxSkinResolution = value ? 0 : 64;
+                    ServerTextureCache.getInstance().configureMaxSkinResolution(serverConfig.maxSkinResolutionPixels());
+                    break;
+                case "allowHdCapes":
+                    serverConfig.allowHdCapes = value;
+                    break;
+                case "allowAnimatedCapes":
+                    serverConfig.allowAnimatedCapes = value;
                     break;
                 case "allowNicknames":
                     nicknamesToggled = serverConfig.allowNicknames != value;
@@ -715,11 +727,15 @@ public class ServerNetworkHandler {
                     return;
             }
 
-            // Save config to disk
+            ServerTextureCache.getInstance().configureCapes(serverConfig.capePolicy());
             serverConfig.save();
 
             // Broadcast config change to ALL clients (including the admin who made the change)
             broadcastServerConfigToAllPlayers(player.server);
+            if (!previousCapePolicy.equals(serverConfig.capePolicy())
+                    || previousSkinLimit != serverConfig.maxSkinResolutionPixels()) {
+                APPEARANCE_COORDINATOR.refreshShownAppearances();
+            }
             if (nicknamesToggled) ServerNicknames.nicknamesToggled(player.server);
         });
     }
@@ -1139,6 +1155,9 @@ public class ServerNetworkHandler {
             ServerUploadCoordinator.PendingAppearance appearance,
             boolean supersedeOlder
     ) {
+        var policy = com.quickskin.mod.config.ServerConfig.getInstance().capePolicy();
+        appearance = new ServerUploadCoordinator.PendingAppearance(appearance.skinId(),
+                policy.filterBuiltIn(appearance.capeId()), policy.filterBuiltIn(appearance.elytraId()), appearance.model());
         if (!NetworkSecurity.isValidModel(appearance.model())
                 || !NetworkSecurity.isValidLocalAppearanceId(appearance.skinId(), "skin")
                 || !NetworkSecurity.isValidLocalAppearanceId(appearance.capeId(), "cape")
@@ -1221,6 +1240,7 @@ public class ServerNetworkHandler {
             ServerUploadCoordinator.PendingMetadata metadata,
             boolean supersedeOlder
     ) {
+        if (!ServerTextureCache.getInstance().animationsAllowed()) return;
         if (!NetworkSecurity.isValidContentId(metadata.hash())
                 || !NetworkSecurity.isValidAnimationMetadata(metadata.metadataJson())) {
             LOGGER.warn("Rejected invalid animation metadata from {}", player.getUUID());

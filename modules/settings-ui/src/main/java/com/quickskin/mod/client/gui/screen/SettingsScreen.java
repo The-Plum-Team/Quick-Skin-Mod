@@ -160,6 +160,7 @@ public class SettingsScreen extends Screen {
     // Server setting checkboxes
     private Checkbox serverDisableSkinTransparencyCheckbox;
     private Checkbox serverAllowHdSkinsCheckbox;
+    private Checkbox serverHdCapes, serverAnimatedCapes;
     private EditBox skinChangeCooldownEditBox;
     private Button playerSkinsButton;
 
@@ -545,6 +546,21 @@ public class SettingsScreen extends Screen {
                 "quickskin.settings.allow_hd_skins_server.tooltip", this::applyServerHdSkins);
         serverAllowHdSkinsCheckbox.active = isAdmin;
         serverSettingWidgets.add(serverAllowHdSkinsCheckbox);
+        currentY += spacing;
+
+        serverHdCapes = checkbox(leftColumnX, currentY, "quickskin.settings.hd_capes",
+                serverOverride == null || serverOverride.allowHdCapes,
+                "quickskin.settings.hd_capes.tooltip", () -> updateCapePolicy("allowHdCapes", serverHdCapes));
+        serverHdCapes.active = isAdmin;
+        serverSettingWidgets.add(serverHdCapes);
+        currentY += spacing;
+
+        serverAnimatedCapes = checkbox(leftColumnX, currentY, "quickskin.settings.animated_capes",
+                serverOverride == null || serverOverride.allowAnimatedCapes,
+                "quickskin.settings.animated_capes.tooltip",
+                () -> updateCapePolicy("allowAnimatedCapes", serverAnimatedCapes));
+        serverAnimatedCapes.active = isAdmin;
+        serverSettingWidgets.add(serverAnimatedCapes);
         currentY += spacing;
 
         // Skin Change Cooldown Setting
@@ -1132,6 +1148,11 @@ public class SettingsScreen extends Screen {
         }
         com.quickskin.mod.client.api.ClientNetworkApi.actions().updateServerConfig(
                 "allowHdSkins", serverAllowHdSkinsCheckbox.selected());
+    }
+
+    private void updateCapePolicy(String key, Checkbox control) {
+        if (isAdmin()) com.quickskin.mod.client.api.ClientNetworkApi.actions()
+                .updateServerConfig(key, control.selected());
     }
 
     /** Whether this client hosts the server it plays on (singleplayer or LAN). */

@@ -271,6 +271,23 @@ class ServerAppearanceSyncCoordinatorTest {
     }
 
     @Test
+    void changedLimitsRefreshEvenAnInFlightSnapshotWithoutLosingItsAcknowledgement() {
+        var coordinator = new ServerAppearanceSyncCoordinator();
+        var rosterIds = ids(3);
+        var roster = new ServerAppearanceSyncCoordinator.RosterView(8L, rosterIds);
+        coordinator.requestSnapshot(uuid(56000), new Object(), 322L);
+        assertEquals(rosterIds.get(0), coordinator.tick(roster).get(0).targetPlayerId());
+        coordinator.refreshShownAppearances();
+        coordinator.refreshShownAppearances();
+        var actions = drain(coordinator, roster, 20);
+        assertEquals(4, actions.size());
+        for (int i = 0; i < rosterIds.size(); i++) assertEquals(rosterIds.get(i), actions.get(i).targetPlayerId());
+        assertEquals(ServerAppearanceSyncCoordinator.ActionType.SNAPSHOT_COMPLETE, actions.get(3).type());
+        coordinator.refreshShownAppearances();
+        assertEquals(3, drain(coordinator, roster, 20).size());
+    }
+
+    @Test
     void shownChangeOfATargetTheSnapshotAlreadySentReachesThatSession() {
         ServerAppearanceSyncCoordinator coordinator =
                 new ServerAppearanceSyncCoordinator();
