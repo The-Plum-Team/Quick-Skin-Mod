@@ -63,6 +63,11 @@ public class EarsMixinPlugin implements IMixinConfigPlugin {
         }
         // Use resource lookup instead of Class.forName() to avoid loading the class
         // (which would transitively load AbstractClientPlayer before mixins can transform it)
+        //? if <1.20.2 {
+        if (mixinNamed(mixinClassName, "DistantFriendRendererMixin")) {
+            return classFileExists("com/mrbysco/distantfriends/client/renderer/FriendRenderer.class");
+        }
+        //?}
         //? if <1.21.2 {
         if (mixinNamed(mixinClassName, "ChromewareEngramMixin")) {
             return classFileExists("com/chromeware/client/engram/EngramClient.class");
