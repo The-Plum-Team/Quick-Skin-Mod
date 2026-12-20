@@ -54,13 +54,18 @@ public class SkinImporter {
         String fileName = sourcePath.getFileName().toString();
 
         try {
-            // Process the skin using the new HDTextureProcessor
-            // The saved skin keeps its transparency unless the player or the server turned it off
             boolean allowTransparency = !ClientConfig.getInstance().shouldFlattenImportedSkins();
-            BufferedImage sourceImage = SafeImageReader.readSkin(sourcePath);
-            byte[] processedImageBytes = HDTextureProcessor.processHDSkin(
-                    sourceImage, allowTransparency);
+            return importProcessedSkin(HDTextureProcessor.processHDSkin(
+                    SafeImageReader.readSkin(sourcePath), allowTransparency), fileName);
+        } catch (IOException | RuntimeException e) {
+            QuickSkinInfo.LOGGER.warn("Unable to read skin {}", sourcePath, e);
+            return null;
+        }
+    }
 
+    /** Catalogs PNG data normalized by HDTextureProcessor for a local file or a direct link. */
+    public static AssetMetadata importProcessedSkin(byte[] processedImageBytes, String fileName) {
+        try {
             if (processedImageBytes == null) {
                 return null;
             }
@@ -87,10 +92,11 @@ public class SkinImporter {
             }
 
         } catch (IOException | RuntimeException e) {
-            QuickSkinInfo.LOGGER.warn("Unable to import skin {}", sourcePath, e);
+            QuickSkinInfo.LOGGER.warn("Unable to import skin {}", fileName, e);
         }
         return null;
     }
+
     public static AssetMetadata importCpmModel(Path sourcePath) {
         if (sourcePath == null || sourcePath.getFileName() == null
                 || !Files.isRegularFile(sourcePath)) {
