@@ -38,6 +38,7 @@ public class KeybindRegistry {
     public static KeyMapping OPEN_SKIN_MENU;
     /** Opens the favourites fan; see the favourites-fan module. */
     public static KeyMapping FAVOURITES_FAN;
+    public static KeyMapping TOGGLE_OUTER_LAYERS;
 
     /**
      * Registers Quick Skin's keys, once. Forge and NeoForge call this while the mod is built,
@@ -48,6 +49,7 @@ public class KeybindRegistry {
     public static synchronized void registerKeys() {
         if (OPEN_SKIN_MENU != null) return;
         OPEN_SKIN_MENU = register("open_menu");
+        TOGGLE_OUTER_LAYERS = register("toggle_outer_layers");
         FAVOURITES_FAN = register("favourites_fan");
     }
 
@@ -71,13 +73,14 @@ public class KeybindRegistry {
      * Registers all keybinds
      * Called from QuickSkinClient.init()
      */
-    public static void init(Runnable openSkinMenu) {
+    public static void init(Runnable openSkinMenu, Runnable toggleLayers) {
         java.util.Objects.requireNonNull(openSkinMenu, "openSkinMenu");
         registerKeys();
 
-        // Register tick handler to check for key presses
+        KeyPress layers = new KeyPress();
         ClientHooks.CLIENT_TICK_END.register(client -> {
             handleKeyPresses(client, openSkinMenu);
+            if (layers.poll(TOGGLE_OUTER_LAYERS) && client.player != null) toggleLayers.run();
         });
 
         // Over a screen the game hands no key to its key mappings, so the title screen and the

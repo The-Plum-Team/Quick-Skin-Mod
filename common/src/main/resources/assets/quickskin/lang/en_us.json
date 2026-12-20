@@ -1,4 +1,7 @@
 {
+  "quickskin.settings.layers_keybind_assign": "Assign a key to toggle outer skin layers",
+  "quickskin.settings.layers_keybind_change": "Change the key for outer skin layers",
+  "key.quickskin.toggle_outer_layers": "Toggle outer skin layers",
   "key.categories.quickskin": "QuickSkin",
   "key.quickskin.open_menu": "Open Skin Menu",
   "key.quickskin.favourites_fan": "Favourite Skins (Quick Change)",

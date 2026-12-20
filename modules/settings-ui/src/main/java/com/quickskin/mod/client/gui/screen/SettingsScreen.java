@@ -148,6 +148,8 @@ public class SettingsScreen extends Screen {
     private AbstractWidget keybindLabel;
     private Button fanKeybindButton;
     private AbstractWidget fanKeybindLabel;
+    private Button layersKeybindButton;
+    private int clientRowPadding;
 
     // State for keybind editing
     @Nullable
@@ -188,7 +190,7 @@ public class SettingsScreen extends Screen {
 
         // Make dialog responsive to screen size
         dialogWidth = Math.min(480, this.width - 40);
-        dialogHeight = Math.min(280, this.height - 20);
+        dialogHeight = Math.min(280, this.height - 8);
 
         // Center the dialog
         dialogX = (this.width - dialogWidth) / 2;
@@ -343,16 +345,18 @@ public class SettingsScreen extends Screen {
 
     private void createClientSettings() {
         ClientConfig config = ClientConfig.getInstance();
-        int spacing = 30;
-        // Settings content area starts below tabs
-        int startY = DialogFrame.bodyTop(dialogY) + 14;
+        // Fit all three key bindings and six toggles even at Minecraft's smallest GUI height.
+        int body = DialogFrame.bodyBottom(dialogY, dialogHeight) - DialogFrame.bodyTop(dialogY);
+        int spacing = Math.min(27, (body - 8) / 9);
+        clientRowPadding = Math.max(0, (spacing - 21) / 2);
+        int startY = DialogFrame.bodyTop(dialogY) + (body - 8 * spacing - 20) / 2;
         int leftColumnX = contentX;
         int currentLeftY = startY;
         // The checkboxes go under the keybind, in the same column
         int rightColumnX = leftColumnX;
         int currentRightY = startY + spacing;
 
-        // The keys, one row each: the skin menu's, then the favourites fan's
+        // The skin menu, favourites fan and outer layers each have an independent binding.
         keybindButton = keybindButton(KeybindRegistry.OPEN_SKIN_MENU, leftColumnX, currentLeftY);
         keybindLabel = keybindLabel(KeybindRegistry.OPEN_SKIN_MENU, "quickskin.settings.keybind",
                 leftColumnX, currentLeftY);
@@ -366,6 +370,13 @@ public class SettingsScreen extends Screen {
                 leftColumnX, currentLeftY);
         clientSettingWidgets.add(fanKeybindButton);
         clientSettingWidgets.add(fanKeybindLabel);
+        currentLeftY += spacing;
+        currentRightY += spacing;
+
+        layersKeybindButton = keybindButton(KeybindRegistry.TOGGLE_OUTER_LAYERS, leftColumnX, currentLeftY);
+        clientSettingWidgets.add(layersKeybindButton);
+        clientSettingWidgets.add(keybindLabel(KeybindRegistry.TOGGLE_OUTER_LAYERS,
+                "quickskin.settings.layers_keybind", leftColumnX, currentLeftY));
 
         // Under it, the checkboxes
         // With Ears installed skins are always shown opaque (it keeps data in the body's alpha),
@@ -679,6 +690,7 @@ public class SettingsScreen extends Screen {
         // Update keybind button text before rendering
         this.keybindButton.setMessage(keybindButtonText(KeybindRegistry.OPEN_SKIN_MENU));
         this.fanKeybindButton.setMessage(keybindButtonText(KeybindRegistry.FAVOURITES_FAN));
+        this.layersKeybindButton.setMessage(keybindButtonText(KeybindRegistry.TOGGLE_OUTER_LAYERS));
         //? if <1.21.6 {
         graphics.pose().pushPose();
         graphics.pose().translate(0, 0, 100); // Move modal forward in Z
@@ -702,7 +714,8 @@ public class SettingsScreen extends Screen {
 
         // A line under each row that is not a checkbox: the keybind, the cooldown and player skins
         for (AbstractWidget widget : activeTabWidgets()) {
-            if (widget == keybindButton || widget == fanKeybindButton || widget == skinChangeCooldownEditBox || widget == playerSkinsButton) {
+            if (widget == keybindButton || widget == fanKeybindButton || widget == layersKeybindButton
+                    || widget == skinChangeCooldownEditBox || widget == playerSkinsButton) {
                 int lineY = widget.getY() + widget.getHeight() + ROW_PADDING;
                 graphics.fill(contentX - ROW_PADDING * 2, lineY, contentX + contentWidth + ROW_PADDING * 2, lineY + 1, ROW_LINE);
             }
@@ -794,8 +807,9 @@ public class SettingsScreen extends Screen {
         boolean hovered = enabled && checkbox.isHovered();
         int left = contentX - ROW_PADDING * 2;
         int right = contentX + contentWidth + ROW_PADDING * 2;
-        int top = checkbox.getY() - ROW_PADDING;
-        int bottom = checkbox.getY() + checkbox.getHeight() + ROW_PADDING;
+        int padding = activeTab == Tab.CLIENT ? clientRowPadding : ROW_PADDING;
+        int top = checkbox.getY() - padding;
+        int bottom = checkbox.getY() + checkbox.getHeight() + padding;
         graphics.fill(left, top, right, bottom, hovered ? ROW_HOVER : ROW_BG);
         graphics.fill(left, bottom, right, bottom + 1, ROW_LINE);
 

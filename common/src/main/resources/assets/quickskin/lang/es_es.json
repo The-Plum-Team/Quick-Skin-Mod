@@ -1,4 +1,7 @@
 {
+  "quickskin.settings.layers_keybind_assign": "Asignar tecla para las capas exteriores",
+  "quickskin.settings.layers_keybind_change": "Cambiar tecla para las capas exteriores",
+  "key.quickskin.toggle_outer_layers": "Alternar capas exteriores del aspecto",
   "key.categories.quickskin": "QuickSkin",
   "key.quickskin.open_menu": "Abrir menú de aspecto",
   "key.quickskin.favourites_fan": "Aspectos favoritos (cambio rápido)",
