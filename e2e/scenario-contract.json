@@ -2009,7 +2009,7 @@
               "capture": {
                 "title": "Transparent skin base layer",
                 "review_tier": "key",
-                "expectation": "A stable FOV-50 rear view of the plaid skin whose torso back has a fully transparent rectangular window: instead of plaid, the hole shows the inside of the model, so the cyan accent of the torso front face appears through it, and both sleeves are half-transparent so the background shows faintly through them.",
+                "expectation": "A stable FOV-50 rear view of the plaid skin. In the ordinary run, a fully transparent rectangular window in the torso back shows the cyan accent of the torso front face through it. The background shows faintly through both half-transparent sleeves. Only in the Ears compatibility run, the same source must display opaque plaid across the window and both sleeves, with the original colours intact.",
                 "probes": []
               },
               "requires": [
@@ -2033,7 +2033,7 @@
               "capture": {
                 "title": "Translucent first-person arm",
                 "review_tier": "all",
-                "expectation": "A normal first-person world view with the half-transparent plaid sleeve in the lower right; the world shows faintly through the sleeve away from the hand. The brown hand rim and checker-pattern end cap remain intact and opaque. In this pose the nearer sleeve overlays the back of that cap, so its brown checks can look dark through the sleeve. Shading may differ across versions, but the cap must not be missing or replaced by unobstructed world.",
+                "expectation": "A normal first-person world view with the half-transparent plaid sleeve in the lower right. The world shows faintly through the sleeve away from the hand. The brown hand rim and checker-pattern end cap remain intact and opaque. In this pose the nearer sleeve overlays the back of that cap, so its brown checks can look dark through the sleeve. Shading may differ across versions, but the cap must not be missing or replaced by unobstructed world. Only in the Ears compatibility run, require a solid sleeve with the same plaid colours and opaque hand.",
                 "probes": []
               },
               "requires": [
@@ -2056,7 +2056,7 @@
               "capture": {
                 "title": "Transparency disabled",
                 "review_tier": "key",
-                "expectation": "From the same FOV-50 rear view, after Disable Skin Transparency was enabled through the real settings checkbox, the former torso window is filled with opaque black and both sleeves are fully solid; nothing shows through the model.",
+                "expectation": "In the ordinary run, enabling Disable Skin Transparency through the real settings checkbox returns to the same FOV-50 rear view. The former torso window is filled with opaque black and both sleeves are fully solid. Nothing shows through the model. Only in the Ears compatibility run, this checkpoint shows the Client settings tab with Show transparent parts of skins as opaque switched on and locked. Closing it must preserve the player preference.",
                 "probes": []
               },
               "requires": [
@@ -3067,7 +3067,7 @@
               "capture": {
                 "title": "Settings screen",
                 "review_tier": "all",
-                "expectation": "The Quick Skin settings screen is open on its Client tab (tabs Client, Interface, Modpack and Server): Minecraft's own key-binding button reading Not Bound right of the readable label Assign a key to open the skin menu, a second such button reading Not Bound right of Assign a key to open your favourite skins, then four rows with toggles, Show transparent parts of skins as opaque off, Show your character on the title screen and Show your character in the pause menu on, and Compact the Change Skin button to make it smaller off, with a close X in the slate header. Labels too long for one line wrap onto a second line inside their row.",
+                "expectation": "Quick Skin settings is open on the Client tab alongside Interface, Modpack and Server, with a close X in the slate header. Three buttons read Not Bound beside the labels Assign a key to open the skin menu, Assign a key to open your favourite skins and Assign a key to toggle outer skin layers. Show transparent parts of skins as opaque is off, except in the Ears compatibility run where it must be on and locked. The title and pause preview switches are on. Compact the Change Skin button, Hide the Change Skin button and Immersive skin menu are off. Long labels wrap inside their row.",
                 "probes": [
                   {
                     "kind": "required-gui-text",
@@ -3641,7 +3641,7 @@
               "capture": {
                 "title": "Server transparency policy enforced",
                 "review_tier": "key",
-                "expectation": "A stable FOV-50 rear view of the transparent-window plaid skin on a server whose policy disables skin transparency: even though the client setting allows transparency, the torso window is filled with opaque black and both sleeves are fully solid.",
+                "expectation": "A stable FOV-50 rear view of the plaid skin on a server whose policy disables skin transparency. Even though the client setting allows transparency, the torso window and both sleeves are fully solid. The window must be opaque black in the ordinary run. Only in the Ears compatibility run, it must be opaque with its original colour.",
                 "probes": []
               },
               "requires": [
@@ -3700,7 +3700,7 @@
               "capture": {
                 "title": "Cape change during cooldown",
                 "review_tier": "key",
-                "expectation": "The player is seen from behind wearing the bundled gold-and-orange test cape over the plaid skin, so the cape covers the torso back where that skin's black-filled window is; the skin identity is proven by the runtime evidence. The cape change was accepted by the server while the second skin change stayed on cooldown.",
+                "expectation": "The player is seen from behind wearing the bundled gold-and-orange test cape over the plaid skin. The cape covers the opaque torso window (black in the ordinary run, plaid with Ears). The runtime evidence proves the skin identity. The server accepted the cape change while the second skin change stayed on cooldown.",
                 "probes": []
               },
               "requires": [

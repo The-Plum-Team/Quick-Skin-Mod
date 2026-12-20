@@ -135,7 +135,8 @@ final class SettingsSteps {
                     ClientConfig c = ClientConfig.getInstance();
                     return Step.Result.pass("SettingsScreen open on tab CLIENT (clientTabButton "
                             + "selected); disableSkinTransparencyCheckbox.selected="
-                            + transparency.selected() + " == config.disableSkinTransparency="
+                            + transparency.selected() + ", active=" + transparency.active
+                            + ", config.disableSkinTransparency="
                             + c.disableSkinTransparency + "; keybindButton reads '"
                             + keybind.getMessage().getString() + "' == OPEN_SKIN_MENU translated key '"
                             + KeybindRegistry.OPEN_SKIN_MENU.getTranslatedKeyMessage().getString()
@@ -420,10 +421,11 @@ final class SettingsSteps {
         if (transparency == null) return "SettingsScreen.disableSkinTransparencyCheckbox not built";
         if (!s.children().contains(transparency))
             return "disableSkinTransparencyCheckbox is not among the Client tab's children";
-        boolean expected = ClientConfig.getInstance().disableSkinTransparency;
-        if (transparency.selected() != expected)
+        boolean ears = SkinFidelitySteps.earsLane();
+        boolean expected = ears || ClientConfig.getInstance().disableSkinTransparency;
+        if (transparency.selected() != expected || transparency.active == ears)
             return "disableSkinTransparencyCheckbox.selected=" + transparency.selected()
-                    + " expected config.disableSkinTransparency=" + expected;
+                    + " active=" + transparency.active + " expected selected=" + expected + " active=" + !ears;
         Button keybind = widget(s, "keybindButton", Button.class);
         if (keybind == null) return "SettingsScreen.keybindButton not built";
         if (!s.children().contains(keybind))

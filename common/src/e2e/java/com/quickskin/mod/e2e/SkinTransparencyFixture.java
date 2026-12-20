@@ -30,6 +30,40 @@ public final class SkinTransparencyFixture {
         return mismatch != null ? mismatch : armAlphaMismatch(image, 32, 48, 48, 48);
     }
 
+    /**
+     * Our ordinary fixtures have no Ears eraser. Ears keeps their RGB and makes only the
+     * base model faces opaque. Check the stored image against the renderer independently of
+     * the production bridge, including the empty corners used for extra Ears geometry.
+     */
+    public static String presentationMismatch(BufferedImage source, BufferedImage shown, boolean ears) {
+        if (source == null || shown == null || source.getWidth() != 64 || source.getHeight() != 64
+                || shown.getWidth() != 64 || shown.getHeight() != 64) {
+            return "expected both the stored and displayed 64x64 skin";
+        }
+        for (int y = 0; y < 64; y++) {
+            for (int x = 0; x < 64; x++) {
+                int expected = source.getRGB(x, y);
+                if (ears && bodyFace(x, y)) expected |= 0xFF000000;
+                int actual = shown.getRGB(x, y);
+                if (actual != expected) {
+                    return "displayed pixel (" + x + "," + y + ")=" + Integer.toHexString(actual)
+                            + " expected " + Integer.toHexString(expected);
+                }
+            }
+        }
+        return null;
+    }
+
+    private static boolean bodyFace(int x, int y) {
+        if (y < 8) return x >= 8 && x < 24;
+        if (y < 16) return x < 32;
+        if (y < 20) return (x >= 4 && x < 12) || (x >= 20 && x < 36) || (x >= 44 && x < 52);
+        if (y < 32) return x < 56;
+        if (y < 48) return false;
+        if (y < 52) return (x >= 20 && x < 28) || (x >= 36 && x < 44);
+        return x >= 16 && x < 48;
+    }
+
     private static String armAlphaMismatch(BufferedImage image, int u, int v, int overlayU, int overlayV) {
         String mismatch = alphaMismatch(image, u, v + 4, 16, 11, 128);
         if (mismatch == null) mismatch = alphaMismatch(image, u, v + 15, 16, 1, 255);

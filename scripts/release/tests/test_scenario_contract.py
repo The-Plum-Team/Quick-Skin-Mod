@@ -709,6 +709,20 @@ class ScenarioContractTest(unittest.TestCase):
         self.assertEqual(((0.7, 0.42, 1.0, 0.98),), self.contract.review_regions_for(capture.capture_id))
         self.assertEqual("all", capture.review_tier)
 
+    def test_transparency_evidence_distinguishes_the_ears_run(self) -> None:
+        for scenario, step, ordinary, ears in (
+            ("full", "base_layer_transparency", "fully transparent rectangular window", "opaque plaid"),
+            ("full", "base_layer_transparency_first_person", "half-transparent plaid sleeve", "solid sleeve"),
+            ("full", "transparency_disabled", "opaque black", "locked"),
+            ("full", "settings_screen", "toggle outer skin layers", "locked"),
+            ("server-policy", "transparent_skin_server_policy", "opaque black", "original colour"),
+        ):
+            with self.subTest(step=step):
+                text = self.contract.capture(scenario, "client_a", step).expectation
+                self.assertIn(ordinary, text)
+                self.assertIn("Ears", text)
+                self.assertIn(ears, text)
+
     def test_comparisons_preserve_thresholds_regions_and_order(self) -> None:
         def values(scenario: str, role: str) -> list[tuple[object, ...]]:
             return [
