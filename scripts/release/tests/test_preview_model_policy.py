@@ -70,11 +70,16 @@ class PreviewModelPolicyTest(unittest.TestCase):
         # Before 26.2 the cape lookup also keys the picture by its rotation.
         self.assertEqual(pip.count("submittedRotationY, -1.0625f, x - boxHalfWidth"), 2)
 
-    def test_skin_menu_anchors_the_picture_and_equipment_outline_at_the_feet(self) -> None:
+    def test_title_and_skin_menu_anchor_the_picture_at_the_feet_without_sharing_the_turn(self) -> None:
+        widget = java_source("client/gui/widget/PlayerWidget.java", repository=ROOT).read_text(encoding="utf-8")
+        context = widget.split("public void setContext(WidgetContext context)", 1)[1].split("\n    }", 1)[0]
+        self.assertIn("setShowcaseIdle(context == WidgetContext.SKIN_MENU)", context)
+        self.assertIn("setTitlePreview(context == WidgetContext.TITLE_SCREEN)", context)
         manual = self.renderer.split("private static void renderPlayerModelManual(", 1)[1].split("\n    }", 1)[0]
         self.assertIn("poseStack.translate(0.0F, -1.501F, 0.0F)", manual)
         self.assertEqual(manual.count("float submittedScale ="), 1)
-        self.assertIn("showcase ? (PIP_MODEL_ROOT - 1.501f) * submittedScale : 0.0f", manual)
+        self.assertIn("boolean anchorAtFeet = showcase || playerData.isTitlePreview();", manual)
+        self.assertIn("anchorAtFeet ? (PIP_MODEL_ROOT - 1.501f) * submittedScale : 0.0f", manual)
         anchor = manual.index("y -= Math.round(swap.get(SkinSwapAnimation.Whole.LIFT) * scale - drop)")
         self.assertLess(anchor, manual.index("PreviewEquipment.rememberPreview(model, new Matrix4f()"))
         self.assertIn(".scale(submittedScale, submittedScale, -submittedScale)", manual[anchor:])

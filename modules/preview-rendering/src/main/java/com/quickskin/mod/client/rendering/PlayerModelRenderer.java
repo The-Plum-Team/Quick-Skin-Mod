@@ -1989,9 +1989,10 @@ public class PlayerModelRenderer {
         // The skin menu faces the viewer at zero yaw. Keep its drag and skin-swap turns.
         boolean showcase = playerData.isShowcaseIdle();
         float submittedRotationY = showcase ? yRotation : yRotation - 45.0f;
-        // GuiSkinRenderer places the root higher than the immediate renderer. Put the feet
-        // back on the menu's ring, rounding once with the lift to whole GUI pixels.
-        float drop = showcase ? (PIP_MODEL_ROOT - 1.501f) * submittedScale : 0.0f;
+        // GuiSkinRenderer places the root higher than the immediate renderer. Keep the feet on
+        // the title widget's bottom edge or the skin menu's ring as the picture changes size.
+        boolean anchorAtFeet = showcase || playerData.isTitlePreview();
+        float drop = anchorAtFeet ? (PIP_MODEL_ROOT - 1.501f) * submittedScale : 0.0f;
         y -= Math.round(swap.get(SkinSwapAnimation.Whole.LIFT) * scale - drop);
         if (playerData.isEquipmentVisible()) {
             // Where the picture-in-picture pass puts the model on screen, for the skin menu's

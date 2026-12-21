@@ -625,9 +625,11 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   draw uses the requested turn for the showcase stance (`PreviewPlayerData.isShowcaseIdle()`),
   including a drag or skin swap. Only the other previews keep the 45-degree offset. The picture,
   cape lookup and equipment outline must all use the same turn, with the opposite sign in the
-  outline's model matrix. The skin menu's picture also compensates for the 0.1-block difference
-  between the two renderers' model roots, at the submitted scale, to keep the feet on the ring.
-  Round that shift together with the skin swap's lift before positioning the outline and picture.
+  outline's model matrix. Both the title screen and the skin menu compensate for the 0.1-block
+  difference between the two renderers' model roots at the submitted scale. The feet stay on the
+  title widget's bottom edge or the skin menu's ring as the picture changes size. The title
+  screen keeps its own turn. Round the shift together with the skin swap's lift before positioning
+  the outline and picture.
 - A preview that draws the live player never sets the player's body yaw to its own rotation. For
   the draw it gives the player the body yaw the world draws this frame (`Mth.rotLerp` of the
   previous and current `yBodyRot` at the frame's partial tick, pinned as the previous-tick value
