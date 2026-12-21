@@ -1368,6 +1368,9 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   leaves it without one. Cape-menu evidence must click
   real tiles through the screen's mouse handlers so selection, the None tile, the speed slider,
   the GIF badge, the scrollbar, the tooltip, and Hide Built-in Capes are exercised as a user does.
+  Drag the speed slider to the fractional track position for 200%. Require the label, saved
+  multiplier and live animation to agree exactly for the capture. Only the subsequent click
+  back toward 100% allows one GUI pixel of rounding. Reload and verify the exact default.
   The worn-cape capture must also pass its contract-owned pixel probe: the yellow border encloses
   a teal surface with repeated plaid bands visible through it. Atlas alpha alone cannot certify
   framebuffer transparency; a closed cape mesh must cull its opaque inward-facing back surface.
