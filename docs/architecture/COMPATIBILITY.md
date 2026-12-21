@@ -280,6 +280,18 @@ On the 1.21.4 setup, configure the back slot **before starting the server**. Aft
 sequence occurred on the control server without Quick Skin. Check the slot in Curios
 itself if it is missing in the wardrobe.
 
+## Entity Texture Features
+
+With ETF 7.2.11 on NeoForge 21.0.167 (Minecraft 1.21) and 21.1.77 (1.21.1), join a
+world, switch to third person and open the immersive skin menu. Check the client log
+after joining. The title screen alone did not reproduce the problem.
+
+On both versions, Quick Skin 5.0.3 logged an `InvalidMixinException` for the missing
+`checkTexture` method in `EtfPlayerTextureMixin`. The client stayed connected but the
+integration failed to load. Repeating the test with Quick Skin 5.1.0 and the same ETF
+file, or with Quick Skin 5.0.3 alone, produced no such error. ETF's asynchronous loader
+and its older `checkTexture(boolean)` entry point must both remain optional.
+
 ## Create: Chromeware
 
 Tested Chromeware 1.4.3 on two dedicated offline-mode servers, each with two Quick Skin
