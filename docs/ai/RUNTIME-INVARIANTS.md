@@ -676,8 +676,11 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   that API is present does the preview report its drawn model box as its size, and only from its
   screen's first rendered frame; while the screen is being built it reports 0x0, so mods that
   measure overlaps during init (In-Game Account Switcher) never move away from it. A hidden
-  preview hides its rotate and animation controls. FancyMenu's compatibility lane locks its required
-  Konkrete and Melody JARs beside it; every scenario runs with FancyMenu installed and nothing
+  preview hides its rotate and animation controls. FancyMenu 3.5.1 can reactivate that widget
+  during a screen tick even while its layout hides it. When FancyMenu is present, restore the
+  inactive state at client tick end only if that hidden preview was reactivated. Leave visible
+  previews and Change Skin alone. FancyMenu's compatibility lane locks its required Konkrete
+  and Melody JARs beside it. Every scenario runs with FancyMenu installed and nothing
   customized, and only the `mod-compatibility` scenario seeds the layouts that hide the title
   preview and move and enlarge the pause preview.
 - `BlurHandler` clears the depth buffer right after its blur up to 1.21.4. NeoForge moves the GUI's

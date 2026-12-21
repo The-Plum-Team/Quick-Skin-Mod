@@ -119,6 +119,18 @@ class FancyMenuLayoutPolicyTest(unittest.TestCase):
         self.assertIn("reportModelBoundsForLayout(screen)", guarded)
         self.assertIn("FancyMenuWidgets.PREVIEW_ID", guarded)
 
+    def test_fancymenu_cannot_reactivate_an_already_hidden_preview_during_a_tick(self) -> None:
+        after_layout = between(self.menu_integration, RENDER_PRE, RENDER_POST)
+        self.assertIn("if (FancyMenuWidgets.isPresent())", after_layout)
+        installed = block_after(after_layout, "if (FancyMenuWidgets.isPresent())")
+        self.assertIn("ClientHooks.CLIENT_TICK_END.register(", installed)
+        tick_end = block_after(installed, "ClientHooks.CLIENT_TICK_END.register(")
+        self.assertIn("!previewControlsShown", tick_end)
+        self.assertIn("widget.active", tick_end)
+        self.assertIn("FancyMenuWidgets.isHidden(widget)", tick_end)
+        self.assertIn("applyPreviewControlVisibility(false)", tick_end)
+        self.assertNotIn("applyPreviewControlVisibility(true)", tick_end)
+
     def test_hidden_preview_hides_its_own_controls_but_not_change_skin(self) -> None:
         apply = block_after(self.menu_integration, "private static void applyPreviewControlVisibility(")
         for control in ("rotateButton", "animationToggleButton", "animationButtons"):
