@@ -38,6 +38,7 @@ public class PreviewPlayerData {
     // Animation state
     private String currentAnimation; // For future animation support
     private boolean showcaseIdle;
+    private boolean titlePreview;
     private boolean ownPose;
     private boolean elytraPreview;
     private boolean vanillaMotion;
@@ -416,6 +417,15 @@ public class PreviewPlayerData {
 
     public void setShowcaseIdle(boolean showcaseIdle) {
         this.showcaseIdle = showcaseIdle;
+    }
+
+    /** The title preview stands on the layout's bottom edge and keeps its own turn. */
+    public boolean isTitlePreview() {
+        return titlePreview;
+    }
+
+    public void setTitlePreview(boolean titlePreview) {
+        this.titlePreview = titlePreview;
     }
 
     /**
