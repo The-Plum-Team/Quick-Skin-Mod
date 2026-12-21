@@ -172,6 +172,23 @@ class CpmTransitionPolicyTest(unittest.TestCase):
             feature,
         )
 
+    def test_cpm_hand_callback_alone_does_not_claim_a_plain_skin(self) -> None:
+        integration = CPM_INTEGRATION.read_text(encoding="utf-8")
+        hand = integration.split("public static boolean shouldPreserveFirstPersonHandRenderType()", 1)[1]
+        hand = hand.split("/** Monotonic E2E-visible proof", 1)[0]
+        self.assertNotIn("shouldDeferToCPM() || isCPMActivelyRendering()", hand)
+        self.assertLess(hand.index("activeCpmModelHash"), hand.index("isCPMActivelyRendering()"))
+        self.assertIn("probeCpmModel(getLocalPlayerUuid()) != LoadedModel.PLAIN", hand)
+        self.assertNotIn("isWearingCpmModel(", hand)  # Its 100 ms cache can predate the bound model.
+        fidelity = (
+            ROOT / "common/src/e2e/java/com/quickskin/mod/e2e/scenario/SkinFidelitySteps.java"
+        ).read_text(encoding="utf-8")
+        step = fidelity.split('Step.of("base_layer_transparency_first_person")', 1)[1]
+        step = step.split('Step.of("transparency_disabled")', 1)[0]
+        self.assertEqual(step.count("CPMCompatIntegration.firstPersonRenderTypePreservationCount()"), 2)
+        self.assertIn("if (preserved != 0)", step)
+        self.assertIn('Step.Result.fail("CPM kept the original hand render type', step)
+
     def test_neoforge_immediate_hand_redirect_preserves_cpm_render_type(self) -> None:
         neoforge_source_path = (
             ROOT

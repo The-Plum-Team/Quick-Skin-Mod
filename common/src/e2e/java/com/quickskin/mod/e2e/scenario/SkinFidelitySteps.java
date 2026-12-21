@@ -76,6 +76,7 @@ final class SkinFidelitySteps {
     volatile String legacySkinHash;
     volatile String hdSkinHash;
     volatile String transparentSkinHash;
+    private volatile long handPreservationsBefore;
 
     private volatile Path oddSkinTarget;
     private volatile Path oddCapeTarget;
@@ -459,6 +460,7 @@ final class SkinFidelitySteps {
         steps.add(Step.of("base_layer_transparency_first_person")
                 .action(() -> {
                     owner.restoreModelEvidenceView(mc);
+                    handPreservationsBefore = CPMCompatIntegration.firstPersonRenderTypePreservationCount();
                     DefaultSkinEvidenceView.enterFirstPerson(mc);
                     owner.pinRearEvidenceView(mc);
                 })
@@ -510,6 +512,14 @@ final class SkinFidelitySteps {
                     if (mismatch != null) return Step.Result.fail(mismatch);
                     String palmMismatch = SkinTransparencyFixture.rightPalmMismatch(decoded);
                     if (palmMismatch != null) return Step.Result.fail(palmMismatch);
+                    // This fixture is a plain skin even when CPM is installed. Its model-specific
+                    // scenario separately requires preservation on both actual model draws.
+                    long preserved = CPMCompatIntegration.firstPersonRenderTypePreservationCount()
+                            - handPreservationsBefore;
+                    if (preserved != 0) {
+                        return Step.Result.fail("CPM kept the original hand render type " + preserved
+                                + " times for an ordinary translucent skin");
+                    }
                     // The Ears check above already compared every texel on the opaque body and overlays.
                     if (!ears) {
                         String armMismatch = SkinTransparencyFixture.armAlphaMismatch(decoded);

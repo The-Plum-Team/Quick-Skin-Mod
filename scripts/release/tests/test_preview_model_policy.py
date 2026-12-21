@@ -54,6 +54,32 @@ class PreviewModelPolicyTest(unittest.TestCase):
         self.assertIn('classicRoot.getChild("cloak")', self.renderer)
         self.assertIn('slimRoot.getChild("cloak")', self.renderer)
 
+    def test_skin_menu_keeps_its_front_facing_yaw_in_every_picture_in_picture_path(self) -> None:
+        widget = java_source("client/gui/widget/PlayerWidget.java", repository=ROOT).read_text(encoding="utf-8")
+        self.assertIn("setShowcaseIdle(context == WidgetContext.SKIN_MENU)", widget)
+        manual = self.renderer.split("private static void renderPlayerModelManual(", 1)[1]
+        self.assertIn("Axis.YP.rotationDegrees(-yRotation)", manual)
+        pip = manual.split("\n    }", 1)[0].rsplit("PreviewEquipment.Worn worn = PreviewEquipment.prepare(", 1)[1]
+        self.assertEqual(pip.count("float submittedRotationY ="), 1)
+        self.assertIn("boolean showcase = playerData.isShowcaseIdle();", pip)
+        self.assertIn("submittedRotationY = showcase ? yRotation : yRotation - 45.0f", pip)
+        self.assertIn(".rotateY((float) Math.toRadians(-submittedRotationY))", pip)
+        # Two versions of the skin API and the Model.Simple path draw the same turn.
+        angles = re.findall(r"graphics\.(?:submitSkinRenderState|skin)\((.*?)\);", pip, re.DOTALL)
+        self.assertEqual([call.split(",")[4].strip() for call in angles], ["submittedRotationY"] * 3)
+        # Before 26.2 the cape lookup also keys the picture by its rotation.
+        self.assertEqual(pip.count("submittedRotationY, -1.0625f, x - boxHalfWidth"), 2)
+
+    def test_skin_menu_anchors_the_picture_and_equipment_outline_at_the_feet(self) -> None:
+        manual = self.renderer.split("private static void renderPlayerModelManual(", 1)[1].split("\n    }", 1)[0]
+        self.assertIn("poseStack.translate(0.0F, -1.501F, 0.0F)", manual)
+        self.assertEqual(manual.count("float submittedScale ="), 1)
+        self.assertIn("showcase ? (PIP_MODEL_ROOT - 1.501f) * submittedScale : 0.0f", manual)
+        anchor = manual.index("y -= Math.round(swap.get(SkinSwapAnimation.Whole.LIFT) * scale - drop)")
+        self.assertLess(anchor, manual.index("PreviewEquipment.rememberPreview(model, new Matrix4f()"))
+        self.assertIn(".scale(submittedScale, submittedScale, -submittedScale)", manual[anchor:])
+        self.assertIn(".translate(0.0F, -PIP_MODEL_ROOT, 0.0F)", manual[anchor:])
+
 
 class ImmersivePoseAnimationPolicyTest(unittest.TestCase):
     """A pack's player animations sit out exactly the draws of a player who plays an immersive pose.
