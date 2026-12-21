@@ -285,7 +285,7 @@ public final class FullScenario implements Scenario {
                     return Step.Result.pass("PlayerSkinMenuScreen open, layout settled at the "
                             + "menu's scale " + scale + " with the GUI Scale option left at " + option
                             + ". Four buttons per side: body width, websites, upload and disabled lock on the left,"
-                            + " cape, wardrobe, poses and skin layers on the right. Both middle rows bow out.");
+                            + " cape, wardrobe, skin layers and poses on the right. Both middle rows bow out.");
                 }));
 
         // 2c. external drop -----------------------------------------------------------------------
@@ -1642,7 +1642,7 @@ public final class FullScenario implements Scenario {
                 .sorted(Comparator.comparingInt(IconButton::getY).thenComparingInt(IconButton::getX))
                 .toList();
         String[] icons = {"body_wide", "cape", "skin_websites", "vestuario",
-                "upload_skin", "poses", "coming_soon", "skin_layers"};
+                "upload_skin", "skin_layers", "coming_soon", "poses"};
         if (actions.size() != icons.length) return "expected eight model actions, found " + actions.size();
         int size = actions.get(0).getWidth();
         for (int i = 0; i < actions.size(); i++) {

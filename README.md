@@ -282,7 +282,7 @@ Mojang skins, a CPM model stays the look of whoever wears one, and capes are not
 
 ### Outer skin layers
 
-Click the framed face at the bottom right of the skin menu. Each row toggles one
+Click the layered figure on the right, just above the pose button. Each row toggles one
 outer layer, including separate controls for each sleeve and trouser leg. Escape closes
 the list. Each change saves immediately to Minecraft's skin customization settings
 and applies across skins.

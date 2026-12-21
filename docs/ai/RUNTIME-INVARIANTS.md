@@ -1377,7 +1377,7 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   skin menu's packaged checkpoint asserts the menu's scale on the window, the unchanged option
   and the two columns of four square actions around the model. In each column the middle two
   buttons sit farther out. From top to bottom, the left side has body width, skin websites,
-  account upload and the disabled lock. The right side has cape, wardrobe, poses and skin layers.
+  account upload and the disabled lock. The right side has cape, wardrobe, skin layers and poses.
 - The game's toasts (the tutorial, advancements, unlocked recipes, other mods' notices) never show
   over a Quick Skin menu, whose header and buttons they would cover. While the current screen is
   drawn at a menu's scale (`MenuGuiScale.isScaled`: the skin and cape menus and the dialogs that
