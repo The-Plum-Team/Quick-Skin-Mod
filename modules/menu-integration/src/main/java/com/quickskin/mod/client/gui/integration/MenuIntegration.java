@@ -569,6 +569,17 @@ public final class MenuIntegration {
             return com.quickskin.mod.platform.HookResult.pass();
         });
 
+        // FancyMenu 3.5.1 can reactivate a hidden preview at the start of each screen tick.
+        // Restore its inactive state at tick end, leaving visible layouts alone.
+        if (FancyMenuWidgets.isPresent()) {
+            ClientHooks.CLIENT_TICK_END.register(client -> {
+                PlayerWidget widget = playerWidget;
+                if (widget != null && !previewControlsShown && widget.active && FancyMenuWidgets.isHidden(widget)) {
+                    applyPreviewControlVisibility(false);
+                }
+            });
+        }
+
         /*
          * Post-screen overlay pass for the preview injected into a vanilla screen.
          *
