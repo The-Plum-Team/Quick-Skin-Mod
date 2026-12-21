@@ -186,8 +186,10 @@ class CpmTransitionPolicyTest(unittest.TestCase):
         step = fidelity.split('Step.of("base_layer_transparency_first_person")', 1)[1]
         step = step.split('Step.of("transparency_disabled")', 1)[0]
         self.assertEqual(step.count("CPMCompatIntegration.firstPersonRenderTypePreservationCount()"), 2)
-        self.assertIn("if (preserved != 0)", step)
-        self.assertIn('Step.Result.fail("CPM kept the original hand render type', step)
+        self.assertNotIn("if (preserved != 0)", step)
+        self.assertIn("screenshotReady(", step)
+        self.assertIn("SkinTransparencyFixture.visiblePalmMismatch(", step)
+        self.assertIn("Step.Result.fail(cpmHandMismatch", step)
 
     def test_neoforge_immediate_hand_redirect_preserves_cpm_render_type(self) -> None:
         neoforge_source_path = (

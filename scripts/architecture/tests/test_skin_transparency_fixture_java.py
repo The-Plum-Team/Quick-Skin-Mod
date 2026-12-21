@@ -124,7 +124,28 @@ public final class FixtureCanary {
         }
     }
 
+    static void renderedPalm() {
+        BufferedImage frame = new BufferedImage(1920, 1080, BufferedImage.TYPE_INT_RGB);
+        if (SkinTransparencyFixture.visiblePalmMismatch(frame) == null)
+            throw new AssertionError("an opaque sleeve passed");
+        for (int stripe : new int[] {40, 80, 2}) {
+            // The dark colours stand in for the shaded palm. Two solid halves and fine
+            // noise contain both colours in equal measure but do not show the four checks.
+            for (int y = 810; y < 913; y++) {
+                for (int x = 1422; x < 1584; x++) {
+                    int square = (x - 1422) / stripe + (y - 810) / 30;
+                    frame.setRGB(x, y, (square & 1) == 0 ? 0x722972 : 0x838323);
+                }
+            }
+            boolean visible = SkinTransparencyFixture.visiblePalmMismatch(frame) == null;
+            if (visible != (stripe == 40)) throw new AssertionError("stripe width " + stripe);
+        }
+        if (SkinTransparencyFixture.visiblePalmMismatch(new BufferedImage(64, 64, BufferedImage.TYPE_INT_RGB)) == null)
+            throw new AssertionError("a texture was accepted as the captured frame");
+    }
+
     public static void main(String[] args) throws Exception {
+        renderedPalm();
         BufferedImage image = ImageIO.read(new File(args[0]));
         int[] before = image.getRGB(0, 0, 64, 64, null, 0, 64);
         SkinTransparencyFixture.apply(image);
@@ -183,7 +204,9 @@ public final class FixtureCanary {
         self.assertNotIn("SkinTransparencyFixture.apply(", first_person)
         self.assertNotIn("SkinTransparencyFixture.markRightPalm(", first_person)
         self.assertNotIn("arm mixin renders", first_person)
-        self.assertIn("not framebuffer occlusion measurements", first_person)
+        self.assertIn("FullScenario.readShot(handShot)", first_person)
+        self.assertIn("SkinTransparencyFixture.visiblePalmMismatch(", first_person)
+        self.assertIn("if (cpmHandMismatch != null)", first_person)
 
 
 if __name__ == "__main__":

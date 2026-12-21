@@ -381,9 +381,12 @@ checkerboard behind the nearer sleeve must be visible. A hole or unobstructed wo
 With Ears the solid sleeve hides the checks and the brown hand remains visible.
 
 With Custom Player Models installed, the ordinary test skin must still show the checks
-through its sleeve. The first-person step fails if the hand redirect preserves a CPM
-model buffer during this draw. The dedicated CPM scenario then covers the opposite case
-with a real custom model, including a second hand capture after ten seconds.
+through its sleeve. The first-person step waits for its own PNG within the step deadline.
+In the centre of the palm each colour must cover more than a fifth of the sample, with
+at least four alternating squares on 20 or more rows. The step also reports how often
+the redirect kept the incoming buffer. That buffer can already be translucent from
+Minecraft 1.21.2 onward. The dedicated CPM scenario still checks that a real custom
+model keeps its own hand rendering, including a second capture after ten seconds.
 
 Catalog checkpoints rename, sort, protect, and delete entries through the real skin-menu paths and show
 the own-skin deletion toast and the stale-id fallback. Cape checkpoints import a translucent cape

@@ -325,8 +325,15 @@ public final class E2EHarness {
         Step s = steps.get(stepIndex);
 
         if (captureDispatched) {
-            // The captured frame is on disk; give the assertion the real playback state back.
             AnimationHold.release();
+            // The PNG writer is asynchronous. Only a step that inspects its own capture needs
+            // to wait here. Never run its action again or capture a different rendered frame.
+            if (captureSucceeded && s.screenshotReady != null && !safe(s.screenshotReady)) {
+                if (tick - actionTick <= s.timeoutTicks) return;
+                report.record(s.name, "timeout", "captured PNG did not become readable", s.screenshot);
+                advance();
+                return;
+            }
             completeStep(s, captureSucceeded ? s.screenshot : null, !captureSucceeded);
             return;
         }
