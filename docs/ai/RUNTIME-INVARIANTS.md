@@ -1262,6 +1262,14 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   fixture keeps its original colours. Check both the registered palm texels and the visible
   first-person hand. The near sleeve must show the checkerboard through it, except with
   Ears, where the opaque sleeve hides it. Keep the brown side rows and the entire arm review region.
+- CPM calls its hand hook even for ordinary skins. Before 1.21.9 the immediate buffer
+  redirects must let the plain skin use its translucent arm buffer. In a CPM callback
+  check the already loaded local player for this draw, without starting a load or reusing
+  an earlier negative result. Preserve the incoming buffer for a renderable model, uncertain
+  ownership inside the callback, a selected CPM model, the CPM screen and a pending reset.
+  The ordinary first-person fixture must record no CPM preservations. The dedicated CPM
+  fixture must still record them on both immediate-render checkpoints. Keep the vanilla
+  translucent collector untouched from 1.21.9 onward.
 - Animated-cape evidence must use a valid cape-frame atlas, hold explicitly selected distinct
   frames through screenshot settlement, and compare the rendered cape region by a material pixel
   threshold. A changing logical frame counter alone does not prove that Minecraft sampled the

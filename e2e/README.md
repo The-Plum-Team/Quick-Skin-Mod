@@ -380,6 +380,11 @@ texels. Visual review separately checks the rendered hand. Both the brown rim an
 checkerboard behind the nearer sleeve must be visible. A hole or unobstructed world in its place fails.
 With Ears the solid sleeve hides the checks and the brown hand remains visible.
 
+With Custom Player Models installed, the ordinary test skin must still show the checks
+through its sleeve. The first-person step fails if the hand redirect preserves a CPM
+model buffer during this draw. The dedicated CPM scenario then covers the opposite case
+with a real custom model, including a second hand capture after ten seconds.
+
 Catalog checkpoints rename, sort, protect, and delete entries through the real skin-menu paths and show
 the own-skin deletion toast and the stale-id fallback. Cape checkpoints import a translucent cape
 through the real drop workflow (vanilla elytra composited into its transparent elytra area), open
