@@ -62,7 +62,7 @@ This `master` shared source exercises the following exact packaged lanes:
 | `fabric-26.4` | `26.4` | Fabric | `25` | `11` |
 | `neoforge-26.4` | `26.4` | NeoForge | `25` | `11` |
 
-Scenario contract SHA-256: `91b59a128c23916a3a0723f3a4c9c6fb5409997279d188bf0ac4d98c1945d290`
+Scenario contract SHA-256: `6f4516e9d4dd40197e1f87d2afa717f9b86451959edc0cdc3c43ed08ddb1f2ba`
 Contract totals: `136` ordered steps, `99` captures.
 
 | Scenario | Profiles | Orchestration | Roles | Ordered steps | Captures |

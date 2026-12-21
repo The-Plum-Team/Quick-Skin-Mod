@@ -1694,7 +1694,7 @@
               "capture": {
                 "title": "Skin menu",
                 "review_tier": "key",
-                "expectation": "The Quick Skin skin menu is open without a panel: a column of skin face tiles under a Skins counter with a sort button and, under them, the import zone (corner marks, a tray icon and Drop skin files here / or click to import) on the left, the player-name search field with a flat search button at the top centre, a row of four link icons (Modrinth, CurseForge, Discord, settings) at the top right, the large player model in the middle on a white turntable ring with the player's name above it, five square icon buttons in a shallow arc beside the model, the middle one of each side standing out (body width, skin websites and a greyed-out coming-soon lock on its left, upload to Mojang and cape on its right), a large CONFIRM button at the bottom, all over a dark, subtly starred background; there is no bright blur, radial wash or other background-compositing artifact.",
+                "expectation": "The Quick Skin menu is open without a panel. A large player stands on a white turntable ring under the player's name, above CONFIRM. There are eight square action buttons, four on each side. From top to bottom the left column shows body width, skin websites, upload to Mojang (account card) and a disabled lock. The right column shows cape, wardrobe, poses and outer skin layers (a back view, shirt, outstretched figure and layered figure). The two middle buttons on each side sit farther from the player than the top and bottom buttons. The top centre has a Username or image URL field and a flat search button. Modrinth, CurseForge, Discord and settings icons line the top right. On the left, the Skins counter and delete, view and sort controls sit above the face tiles and an import zone with corner marks, a tray icon and Drop skin files here / or click to import. The dark, subtly starred background has no bright blur, radial wash or compositing artefacts.",
                 "probes": [
                   {
                     "kind": "opaque-stars-background",
@@ -2937,7 +2937,7 @@
               "capture": {
                 "title": "Cape tile tooltip",
                 "review_tier": "all",
-                "expectation": "A tooltip over the HD cape's card lists the cape name, Static cape, Resolution: CAPE_256 and Click to preview, and the large player wears that magenta-and-yellow HD cape while the mouse is over it.",
+                "expectation": "A tooltip over the HD cape's card lists the cape name, Custom cape, Static cape, Resolution: 256 × 128 px and Click to preview. The large player wears that magenta-and-yellow HD cape while the mouse is over it.",
                 "probes": [
                   {
                     "kind": "required-gui-text",
@@ -3123,7 +3123,7 @@
               "capture": {
                 "title": "Interface tab",
                 "review_tier": "all",
-                "expectation": "The settings Interface tab lists four rows with toggles: Show your character in a corner while you play, Allow moving and resizing the previews, Hide the official Minecraft capes and Minecraft's blurred background instead of stars; the first and last toggles are on and the other two are off.",
+                "expectation": "The Interface tab has six toggles. Show your character in a corner while you play and Minecraft's blurred background instead of stars are on. Allow moving and resizing the previews, Hide the official Minecraft capes, Vanilla preview animations and Show Quick Skin preview with Essential are off. A wide button below them reads HUD position · Bottom right.",
                 "probes": []
               },
               "requires": [
@@ -3165,7 +3165,7 @@
               "capture": {
                 "title": "Server tab as non-admin",
                 "review_tier": "all",
-                "expectation": "The settings Server tab shows the greyed Turn off Quick Skin's transparency system for every player row, its label on one or two lines, with its toggle off and the Seconds to wait between skin changes box reading 0, plus the yellow notice Only admins can change these settings near the bottom of the dialog. That both controls are inactive for this non-admin player is proven by the runtime evidence.",
+                "expectation": "The Server tab shows greyed controls for a non-admin player. Turn off Quick Skin's transparency system for every player is off, with its label on one or two lines. Allow HD skins, Allow HD capes and Allow animated capes are on. The unobstructed Seconds to wait between skin changes box reads 0. The Player skins row has an inactive Open button. A yellow notice near the bottom reads Only admins can change these settings. The runtime evidence confirms the controls are inactive.",
                 "probes": [
                   {
                     "kind": "required-gui-text",
@@ -3275,7 +3275,7 @@
               "capture": {
                 "title": "Stale skin falls back",
                 "review_tier": "all",
-                "expectation": "A centered third-person rear view shows the intact UUID-selected vanilla default skin again because the saved active skin id pointed at a file that no longer exists; no custom plaid texture and no cape are worn. The in-game mini player preview enabled earlier in the run shows the same default skin from the front: on 1.20.1 its legacy anchor above the hotbar places it over the lower half of the centred model, on later versions it stands near the right edge of the screen.",
+                "expectation": "A centred third-person rear view shows the intact UUID-selected vanilla default skin again because the saved active skin id pointed at a file that no longer exists. No custom plaid texture or cape is worn. The mini player preview shows the same default skin from the front in the lower-right corner, clear of the centred model and hotbar.",
                 "probes": []
               },
               "requires": [
@@ -4675,7 +4675,7 @@
               "capture": {
                 "title": "Skin menu opened through its key binding",
                 "review_tier": "key",
-                "expectation": "The registered key opens the settled skin menu: its skin column holds only the import zone with its tray icon and drop text, its search field and floating buttons are visible, and its large centred player model wears the UUID-selected vanilla default skin.",
+                "expectation": "The registered key opens the settled skin menu. Its empty skin column holds the import zone with its tray icon and drop text. The Username or image URL field and floating buttons are visible. With no skin selected, the centred model shows the classic preview with a teal shirt and blue trousers.",
                 "probes": []
               }
             },
@@ -4696,7 +4696,7 @@
               "capture": {
                 "title": "Skin menu opened through the vanilla-menu button",
                 "review_tier": "key",
-                "expectation": "The injected Quick Skin button opens the settled skin menu: its skin column holds only the import zone with its tray icon and drop text, its search field and floating buttons are visible, and its large centred player model wears the UUID-selected vanilla default skin. That the vanilla title screen stays the menu's parent is proven by the runtime evidence.",
+                "expectation": "The injected Quick Skin button opens the settled skin menu. Its empty skin column holds the import zone with its tray icon and drop text. The Username or image URL field and floating buttons are visible. With no skin selected, the centred model shows the classic preview with a teal shirt and blue trousers. The runtime evidence confirms the vanilla title screen remains the menu's parent.",
                 "probes": []
               }
             },

@@ -1318,7 +1318,9 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   deleting the last listed skin, a custom one, must be refused with the real error toast, keeping
   its file and the own skin deleted; and a real deletion, beside a dropped spare skin, must remove
   the file without bringing the own skin back; a stale saved skin id whose file vanished must
-  fall back to the vanilla default without a manual reset. The catalog checkpoints run on the
+  fall back to the vanilla default without a manual reset. The HUD preview stays in the configured
+  lower-right corner on all versions, including 1.20.1. The empty menu uses its classic preview
+  independently of the world's UUID-selected player skin. The catalog checkpoints run on the
   menu instance that the Rename and Delete dialogs return to.
 - If there is no room for the text button beside the title or pause controls, use the icon
   and fit the default preview beside it or in the opposite margin. Keep the saved size,
@@ -1344,8 +1346,10 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   Skin dialog drawn over a menu (Delete, Rename, Nickname, Player skins, Settings, Upload to Mojang) takes the menu's
   scale instead (`MenuGuiScale.follow`), so the menu behind it keeps its size, and puts back the
   player's scale when it goes away. The
-  skin menu's packaged checkpoint asserts both the menu's scale on the window and the unchanged
-  option.
+  skin menu's packaged checkpoint asserts the menu's scale on the window, the unchanged option
+  and the two columns of four square actions around the model. In each column the middle two
+  buttons sit farther out. From top to bottom, the left side has body width, skin websites,
+  account upload and the disabled lock. The right side has cape, wardrobe, poses and skin layers.
 - The game's toasts (the tutorial, advancements, unlocked recipes, other mods' notices) never show
   over a Quick Skin menu, whose header and buttons they would cover. While the current screen is
   drawn at a menu's scale (`MenuGuiScale.isScaled`: the skin and cape menus and the dialogs that
@@ -1369,7 +1373,9 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   framebuffer transparency; a closed cape mesh must cull its opaque inward-facing back surface.
 - Settings evidence must show every tab through the real tab buttons, the keybind capture state,
   the non-admin server notice with inactive server controls, and the skin menu's own buttons over
-  the vanilla in-world background; the captured tab must be the tab whose controls the assertion toggles.
+  the vanilla in-world background. Check the six Interface toggles and bottom-right HUD button.
+  Park the pointer off the Server rows so the cape tooltip leaves the cooldown readable. The
+  captured tab must be the tab whose controls the assertion toggles.
 - The `server-policy` scenario is the only place a non-default `quickskin-server.json` exists. Its
   seed comes solely from the contract's `orchestration.server_config`; the orchestrator writes it
   verbatim before the server starts. Evidence must prove the server override reached the client,

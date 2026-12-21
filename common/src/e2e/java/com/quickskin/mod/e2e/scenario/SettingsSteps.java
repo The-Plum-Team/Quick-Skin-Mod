@@ -266,7 +266,8 @@ final class SettingsSteps {
                     return Step.Result.pass("GUI Edit tab (guiEditTabButton selected) held "
                             + "showOverlayCheckbox=on "
                             + "menuBackgroundCheckbox=on enablePlayerPreviewCustomizationCheckbox=off "
-                            + "hideBuiltInCapesCheckbox=off; onClose persisted showSkinPreviewOverlay="
+                            + "hideBuiltInCapesCheckbox=off vanillaPreviewCheckbox=off essentialPreviewCheckbox=off "
+                            + "HUD position=Bottom right; onClose persisted showSkinPreviewOverlay="
                             + c.showSkinPreviewOverlay
                             + " menuBackgroundStyle=" + c.menuBackgroundStyle + " ("
                             + c.getMenuBackgroundStyle() + ") enablePlayerPreviewCustomization="
@@ -302,6 +303,8 @@ final class SettingsSteps {
                 .action(() -> serverHold.set(0))
                 .minTicks(5)
                 .ready(() -> serverTabReady(mc) == null
+                        // The animated-cape tooltip can otherwise cover the cooldown value.
+                        && VanillaShim.moveMouseTo(mc, 5, 5) == null
                         && serverHold.incrementAndGet() >= TAB_HOLD_TICKS)
                 .timeoutTicks(300)
                 .screenshot(prefix + "full_10a5_settings_server_tab" + suffix)
@@ -326,9 +329,20 @@ final class SettingsSteps {
                     if (cooldown.active)
                         return Step.Result.fail("skinChangeCooldownEditBox is active for a non-admin");
                     Checkbox hdSkins = widget(s, "serverAllowHdSkinsCheckbox", Checkbox.class);
-                    if (hdSkins.active)
-                        return Step.Result.fail("serverAllowHdSkinsCheckbox is active for a non-admin");
+                    Checkbox hdCapes = widget(s, "serverHdCapes", Checkbox.class);
+                    Checkbox animatedCapes = widget(s, "serverAnimatedCapes", Checkbox.class);
+                    Button playerSkins = widget(s, "playerSkinsButton", Button.class);
+                    if (hdSkins == null || hdCapes == null || animatedCapes == null || playerSkins == null)
+                        return Step.Result.fail("missing skin or cape controls on the Server tab");
+                    for (AbstractWidget control : List.of(hdSkins, hdCapes, animatedCapes, playerSkins)) {
+                        if (!s.children().contains(control) || !GuiCompat.isVisible(control) || control.active)
+                            return Step.Result.fail("expected visible inactive server control: "
+                                    + control.getMessage().getString());
+                    }
                     ServerConfig syncedPolicy = ClientConfig.getInstance().getServerOverride();
+                    if (hdCapes.selected() != (syncedPolicy == null || syncedPolicy.allowHdCapes)
+                            || animatedCapes.selected() != (syncedPolicy == null || syncedPolicy.allowAnimatedCapes))
+                        return Step.Result.fail("cape controls differ from the server's synced policy");
                     boolean serverAllowsHd = syncedPolicy == null
                             || ServerConfig.normalizedSkinResolution(syncedPolicy.maxSkinResolution) == 0;
                     if (hdSkins.selected() != serverAllowsHd)
@@ -354,7 +368,9 @@ final class SettingsSteps {
                             + "); skinChangeCooldownEditBox active=false value='"
                             + cooldown.getValue() + "' == server's synced skinChangeCooldownSeconds="
                             + expectedCooldown + "; serverAllowHdSkinsCheckbox active=false selected="
-                            + hdSkins.selected() + " == server allows HD skins; render draws the yellow notice '"
+                            + hdSkins.selected() + " == server allows HD skins; inactive cape controls: HD="
+                            + hdCapes.selected() + " animated=" + animatedCapes.selected()
+                            + "; Player skins inactive; render draws the yellow notice '"
                             + notice + "'";
                     s.onClose();
                     if (VanillaShim.currentScreen(mc) instanceof SettingsScreen)
@@ -474,6 +490,16 @@ final class SettingsSteps {
             if (box.selected() != wanted[i])
                 return names[i] + ".selected=" + box.selected() + " expected " + wanted[i];
         }
+        for (String name : List.of("vanillaPreviewCheckbox", "essentialPreviewCheckbox")) {
+            Checkbox box = widget(s, name, Checkbox.class);
+            if (box == null || !s.children().contains(box) || !GuiCompat.isVisible(box) || box.selected())
+                return name + " must be visible and off";
+        }
+        String corner = Component.translatable("quickskin.settings.corner.bottom_right").getString();
+        if (!"BOTTOM_RIGHT".equals(ClientConfig.getInstance().overlayPosition)
+                || s.children().stream().noneMatch(child -> child instanceof Button button
+                && GuiCompat.isVisible(button) && button.getMessage().getString().equals(corner)))
+            return "missing bottom-right HUD position control";
         return null;
     }
 
