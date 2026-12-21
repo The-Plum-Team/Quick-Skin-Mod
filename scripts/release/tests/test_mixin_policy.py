@@ -967,6 +967,15 @@ class MixinPolicyTest(unittest.TestCase):
         ).read_text(encoding="utf-8")
         self.assertIn('"EtfPlayerTextureMixin"', plugin)
 
+    def test_etf_bridge_does_not_require_the_legacy_texture_method(self) -> None:
+        # ETF 7.2.11 on NeoForge 1.21 and 1.21.1 loads skins asynchronously.
+        # A required shadow fails before Mixin can skip an optional injection.
+        path = CANONICAL_JAVA / "com/quickskin/mod/mixin/compat/EtfPlayerTextureMixin.java"
+        source = JAVA_COMMENT.sub("", path.read_text(encoding="utf-8"))
+        self.assertNotRegex(source, r"@Shadow\b[^;{}]*\bcheckTexture\s*\(")
+        self.assertRegex(source, r'method\s*=\s*"checkTexture\(Z\)V"')
+        self.assertRegex(source, r'method\s*=\s*"loadSkinAsync"')
+
     def test_fabric_renderer_hook_cancels_only_when_vanilla_differs(self) -> None:
         # An unconditional cancel at HEAD skips other mods' RETURN callbacks on this lookup,
         # which is where Entity Texture Features builds a player's skin features.

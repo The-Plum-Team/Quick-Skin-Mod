@@ -145,6 +145,10 @@ Choose the jar whose Minecraft version and loader match your instance. Quick Ski
 - Forge when using the Forge artifact.
 - NeoForge when using the NeoForge artifact.
 
+If NeoForge on 1.21 or 1.21.1 reports `Version string does not start with a number`
+for a GitHub download whose name starts with `Quick.Skin.-.NeoForge.-.`, rename the file to
+`quickskin.jar` before starting the game. Keep just one copy in `mods`.
+
 Install Quick Skin on the client for local appearance management. Install it on the server as well when you want Quick Skin appearance synchronization, shared texture transfer, or server-enforced cooldowns.
 
 Server administrators can limit the size of each synchronized skin or cape with
@@ -282,7 +286,7 @@ Mojang skins, a CPM model stays the look of whoever wears one, and capes are not
 
 ### Outer skin layers
 
-Click the framed face at the bottom right of the skin menu. Each row toggles one
+Click the layered figure on the right, just above the pose button. Each row toggles one
 outer layer, including separate controls for each sleeve and trouser leg. Escape closes
 the list. Each change saves immediately to Minecraft's skin customization settings
 and applies across skins.

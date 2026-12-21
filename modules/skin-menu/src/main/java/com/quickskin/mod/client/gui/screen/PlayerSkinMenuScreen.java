@@ -617,9 +617,7 @@ public class PlayerSkinMenuScreen extends Screen implements com.quickskin.mod.cl
         for (Button button : actionButtonsPanel.buttons()) {
             playerPreviewPanel.addPriorityControl(button);
         }
-        // The pose button is the right column's third button
-        playerPreviewPanel.initPoseControl(this, rightX + ActionButtonsPanel.rightBulge(layout), layout.thirdY(),
-                ActionButtonsPanel.ICON_BUTTON_SIZE, this.width);
+        playerPreviewPanel.initPoseControl(this, layout, this.width);
 
         LinkButtonsPanel linkButtonsPanel = new LinkButtonsPanel(linkRowX, searchY);
         linkButtonsPanel.init(this);

@@ -719,7 +719,8 @@ class ScenarioContractTest(unittest.TestCase):
             "four on each side",
             "body width, skin websites, upload to Mojang",
             "disabled lock",
-            "cape, wardrobe, poses and outer skin layers",
+            "cape, wardrobe, outer skin layers and poses",
+            "a back view, shirt, layered figure and outstretched figure",
             "two middle buttons",
         ):
             with self.subTest(detail=detail):

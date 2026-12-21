@@ -47,13 +47,16 @@ public final class SkinLayersPanel {
     private static final int ROW = 18;
     private static final int HEIGHT = ROW * PARTS.size();
     private static final int LABEL_PADDING = 35;
+    private static final int GAP = 5;
+    private final ActionButtonsPanel.Layout layout;
     private final IconButton anchor;
     private int left, top, width;
     private boolean open;
 
-    SkinLayersPanel(int x, int y, Runnable beforeOpen) {
-        anchor = new IconButton(x, y, ActionButtonsPanel.ICON_BUTTON_SIZE, "skin_layers",
-                Component.translatable("quickskin.button.outer_layers"), button -> {
+    SkinLayersPanel(ActionButtonsPanel.Layout layout, Runnable beforeOpen) {
+        this.layout = layout;
+        anchor = new IconButton(layout.middleRightX(), layout.thirdY(), ActionButtonsPanel.ICON_BUTTON_SIZE,
+                "skin_layers", Component.translatable("quickskin.button.outer_layers"), button -> {
                     if (!open) beforeOpen.run();
                     setOpen(!open);
                 });
@@ -102,12 +105,11 @@ public final class SkinLayersPanel {
     public void draw(GuiGraphicsExtractor g, Font font, int screenWidth, int screenHeight, int mx, int my) {
     //?}
         if (!open) return;
-        // Leave the two middle controls accessible even when the list extends above its anchor.
-        int start = anchor.getX() + anchor.getWidth() + ActionButtonsPanel.ARC_BULGE + 5;
+        int start = anchor.getX() + anchor.getWidth() + GAP;
         int desired = 122;
         for (PlayerModelPart part : PARTS) desired = Math.max(desired, font.width(part.getName()) + LABEL_PADDING);
         width = Math.min(desired, Math.max(75, screenWidth - start - 4));
-        left = start + width <= screenWidth - 4 ? start : Math.max(4, anchor.getX() - width - 5);
+        left = layout.popupX(width, screenWidth, GAP);
         top = Math.max(4, Math.min(screenHeight - HEIGHT - 4, anchor.getY() + anchor.getHeight() / 2 - HEIGHT / 2));
         int hover = rowAt(mx, my);
         var options = Minecraft.getInstance().options;

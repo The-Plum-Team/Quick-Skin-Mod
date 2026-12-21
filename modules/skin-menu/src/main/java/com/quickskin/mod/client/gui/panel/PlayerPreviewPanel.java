@@ -157,12 +157,12 @@ public class PlayerPreviewPanel extends AbstractWidget {
     }
 
     /**
-     * Adds the pose button at {@code (x, y)}: it opens the list of poses to its right, and its
-     * tooltip names the current pose.
+     * Adds the pose button at the bottom right. Its tooltip names the current pose.
      */
     public void initPoseControl(com.quickskin.mod.client.gui.screen.PlayerSkinMenuScreen screen,
-                                int x, int y, int size, int screenWidth) {
-        poseButton = new IconButton(x, y, size, "poses", Component.empty(),
+                                ActionButtonsPanel.Layout layout, int screenWidth) {
+        int size = ActionButtonsPanel.ICON_BUTTON_SIZE;
+        poseButton = new IconButton(layout.rightX(), layout.bottomY(), size, "poses", Component.empty(),
                 button -> setPoseListOpen(poseList != null && !GuiCompat.isVisible(poseList)));
         screen.registerForegroundControl(poseButton);
         addPriorityControl(poseButton);
@@ -174,12 +174,8 @@ public class PlayerPreviewPanel extends AbstractWidget {
             listWidth = Math.max(listWidth, font.width(poseName(pose)) + 16);
         }
         int listHeight = poses.size() * PoseList.ROW_HEIGHT + 2 * PoseList.FRAME;
-        // Beside the button, centred on it; to its left when the screen has no room on the right
-        int listX = x + size + 4;
-        if (listX + listWidth > screenWidth - 4) {
-            listX = x - 4 - listWidth;
-        }
-        int listY = y + size / 2 - listHeight / 2;
+        int listX = layout.popupX(listWidth, screenWidth, 4);
+        int listY = layout.bottomY() + size / 2 - listHeight / 2;
         poseList = new PoseList(listX, listY, listWidth, poses.size());
         screen.registerForegroundControl(poseList);
         for (int i = 0; i < poses.size(); i++) {
