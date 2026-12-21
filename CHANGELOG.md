@@ -1,37 +1,38 @@
 # Changelog
 
-## 5.1.0 (2026-12-18)
+## 5.1.0 (2026-12-21)
 
 ### Added
 
-- **Cosmetic wardrobe**
-> Wear a gold chestplate for looks while keeping the protection of your iron one. Click the chestplate button in the skin menu, pick a slot and choose a matching item from your inventory or hotbar. Cosmetic elytra do not grant flight.
-
-- **Four extra armour slots**
-> In singleplayer and on servers with wardrobe support, Quick Skin saves your cosmetic pieces with your character, even through respawns. Only you see changes made with Quick Skin's own slots. Choosing an item moves it immediately and returns the previous piece. Right-click a slot to take its item back. Closing the menu does not undo a transfer.
-
-- **Cosmetic Armor Reworked and Curios**
-> The wardrobe uses Cosmetic Armor Reworked's armour slots when installed. Enabled Curios cosmetic slots appear alongside them, numbered when you have more than one of the same kind. Each mod handles its own storage and syncing. Empty your slots before removing the mod that stores them.
-
-- **Local previews on older servers**
-> On servers without wardrobe support, items stay in your inventory. Confirm saves the look for your account and Esc discards the preview.
-
-- **Individual skin layers**
-> Hat poking through a helmet? Open the bottom-right button in the skin menu to hide just the hat. You can also toggle the jacket, each sleeve and each trouser leg separately. Minecraft saves your choices immediately and keeps them when you change skins.
-
-- **Snow Golem cape support**
-> Snow Golem appears under New when an active resource pack supplies `assets/quickskin/textures/capes/snow_golem.png`. Each player needs the texture to see it. Snowman remains a separate cape.
+- **Cosmetic wardrobe.** Wear one outfit and keep the protection of another. In a world, click the chestplate beside your character, choose a slot and pick an item from your inventory. Right-click a slot to get the item back. Cosmetic elytra do not grant flight.
+- **Four personal slots.** In singleplayer and on supported servers, items move immediately and stay in their slots through respawns. Only you see this outfit. Closing the menu does not undo a transfer. On older servers, items stay in your inventory. Confirm saves the look locally and Esc cancels the preview.
+- **Cosmetic Armor Reworked and Curios.** The wardrobe uses their cosmetic slots and each mod handles storage and syncing. Empty your slots before removing the mod that stores them. With Elytra Slot, wings in an enabled Curios cosmetic back slot are visible to other players with the integration.
+- **Outer skin layers.** Click the layered figure above Poses to toggle the hat, jacket, sleeves and trouser legs separately. Minecraft saves each change. Bind **Toggle outer skin layers** to hide all six and press it again to restore your previous combination.
+- **Official account capes.** Click **M** beside Cape and Elytra to see the capes you own. Choose one or hide your account cape, then confirm. Your local Quick Skin cape can still cover it.
+- **Import from a link.** Paste a direct HTTPS image link into **Username or image URL** and press Enter. PNG, JPEG and WebP files up to 2 MiB are supported.
+- **Snow Golem cape.** It appears under New when a resource pack supplies `assets/quickskin/textures/capes/snow_golem.png`. Each player needs the texture. Snowman remains separate.
+- **Preview options.** Choose **Vanilla preview animations** for classic idle, walk and sit poses. If a pack hides Essential's preview, you can turn Quick Skin's preview back on in **Settings › Interface**.
+- **Create: Chromeware.** During engram possession, the skin and arm width follow the body. The cape stays with its wearer.
 
 ### Changed
 
-- Spaced the menu buttons evenly on both sides of the player. The wardrobe now centres slot names alongside the page controls and keeps the cosmetic item badge visible when you hover over a hidden piece.
+- **Favourites.** Hold the key, point at a skin and release to wear it. Tapping still opens the picker. Scroll for more pages and press Esc or right-click to cancel.
+- **Skin menu.** The buttons are evenly spaced. The right side now shows Cape, Wardrobe, Outer skin layers and Poses from top to bottom. Wardrobe slot names and page controls line up, and hovering over hidden equipment keeps the cosmetic item badge visible.
+- **Cape catalogue.** Resource packs can translate built-in names and descriptions. Local cape tooltips show the image dimensions in pixels.
+- **Server controls.** Administrators can set independent rules for HD and animated capes and elytra. Blocked textures stay local while the rest of the look still syncs.
+- **Account skin updates.** Servers with account skin sharing enabled check for signed changes sooner after an upload. Offline servers can also opt into looking up public skins by name. This is off by default. A name match cannot verify account ownership.
 
 ### Fixes
 
-- **Armour clicks with shaders.** In the immersive skin menu, click armour on your character to hide it and click the item at your feet to bring it back. Both clicks now work with shaders enabled, even at low frame rates.
-- **Fresh Animations: Player Extension.** The pose you choose in the immersive menu now takes priority until it ends. The pack's animations then resume. Requires a version of Entity Model Features that supports pausing animations.
-- **Just Expressions.** Fixed the black rectangle over the eyes when skin opacity is enforced. Blinking and facial expressions are preserved, including when Entity Texture Features loads skins asynchronously.
-- **ImmersiveVFX.** Fixed disappearing terrain on Minecraft 26.3 with Fabric and NeoForge, including when opening the menu next to a wall.
+- **Entity Texture Features.** Fixed the skin-loading error seen when joining a world with ETF 7.2.11 on NeoForge 1.21 and 1.21.1.
+- **Just Expressions.** Fixed a black rectangle over the eyes when skin opacity is enforced. Blinking and facial expressions are preserved.
+- **Fresh Animations: Player Extension.** The selected pose plays in the immersive skin menu. Pack animations resume afterwards. Requires a version of Entity Model Features that supports pausing animations.
+- **Shaders.** Click armour on your character to hide it and click the item at your feet to bring it back, even at low frame rates.
+- **ImmersiveVFX.** Fixed disappearing terrain on Fabric and NeoForge 26.3, including near walls.
+- **Player heads and Distant Friends.** Placed and held heads and matching mobs follow the player's available Quick Skin texture, including HD skins.
+- **Customizable Player Models.** Translucent sleeves on regular skins keep their transparency in first person with CPM installed.
+- **Player previews.** The HUD preview stays in the selected corner. Fixed preview lighting on 1.20.4. From 1.21.6 onwards, the skin menu opens with the player facing forward on the ring and the title preview keeps its feet in place when resized.
+- **Menu controls.** Fixed the rotation button overlapping Figura in the pause menu and hidden FancyMenu title previews becoming active again. Cape editor guides stay clear of the colour picker.
 
 ## 5.0.4 (2026-12-09)
 
