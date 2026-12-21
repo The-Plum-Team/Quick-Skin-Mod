@@ -1,12 +1,19 @@
 {
   "coverage_sha": "adecae3432647e088df20872c671a32ceb69cbdd",
-  "observed_at": "2026-12-21T17:18:17Z",
+  "observed_at": "2026-12-21T17:18:43Z",
   "repository": "The-Plum-Team/Quick-Skin-Mod",
   "schema_version": 1,
   "targets": [
     {
       "build": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50846771131,
+          "sha": "ac9b404e77d2faab5fdd2cbfce76aa5aa69648f4",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/attempts/1"
+        },
         "expected_jobs": [
           "Resolve tested build reuse",
           "Validate CI policy",
@@ -15,12 +22,62 @@
           "compile / Plan every supported build target",
           "compile / Compile Minecraft 26.4"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50855967870,
+          "sha": "adecae3432647e088df20872c671a32ceb69cbdd",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50855967870/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 156932973776,
+            "name": "Resolve tested build reuse",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156932973776"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072643,
+            "name": "Validate release policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072643"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072789,
+            "name": "Validate CI policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072789"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072887,
+            "name": "Validate repository policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072887"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072931,
+            "name": "compile / Plan every supported build target",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072931"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933199190,
+            "name": "compile / Compile Minecraft 26.4",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933199190"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "47d58aebe863f808845590e676ea9f66f5703ab6"
       },
       "e2e": {
         "execution": null,
@@ -49,7 +106,14 @@
     },
     {
       "build": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50846771131,
+          "sha": "ac9b404e77d2faab5fdd2cbfce76aa5aa69648f4",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/attempts/1"
+        },
         "expected_jobs": [
           "Resolve tested build reuse",
           "Validate CI policy",
@@ -58,12 +122,62 @@
           "compile / Plan every supported build target",
           "compile / Compile Minecraft 26.3"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50855967870,
+          "sha": "adecae3432647e088df20872c671a32ceb69cbdd",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50855967870/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 156932973776,
+            "name": "Resolve tested build reuse",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156932973776"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072643,
+            "name": "Validate release policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072643"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072789,
+            "name": "Validate CI policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072789"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072887,
+            "name": "Validate repository policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072887"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072931,
+            "name": "compile / Plan every supported build target",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072931"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933199422,
+            "name": "compile / Compile Minecraft 26.3",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933199422"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "47d58aebe863f808845590e676ea9f66f5703ab6"
       },
       "e2e": {
         "execution": null,
@@ -92,7 +206,14 @@
     },
     {
       "build": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50846771131,
+          "sha": "ac9b404e77d2faab5fdd2cbfce76aa5aa69648f4",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/attempts/1"
+        },
         "expected_jobs": [
           "Resolve tested build reuse",
           "Validate CI policy",
@@ -101,12 +222,62 @@
           "compile / Plan every supported build target",
           "compile / Compile Minecraft 26.2"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50855967870,
+          "sha": "adecae3432647e088df20872c671a32ceb69cbdd",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50855967870/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 156932973776,
+            "name": "Resolve tested build reuse",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156932973776"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072643,
+            "name": "Validate release policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072643"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072789,
+            "name": "Validate CI policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072789"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072887,
+            "name": "Validate repository policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072887"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072931,
+            "name": "compile / Plan every supported build target",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072931"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933199269,
+            "name": "compile / Compile Minecraft 26.2",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933199269"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "47d58aebe863f808845590e676ea9f66f5703ab6"
       },
       "e2e": {
         "execution": null,
@@ -135,7 +306,14 @@
     },
     {
       "build": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50846771131,
+          "sha": "ac9b404e77d2faab5fdd2cbfce76aa5aa69648f4",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/attempts/1"
+        },
         "expected_jobs": [
           "Resolve tested build reuse",
           "Validate CI policy",
@@ -144,12 +322,62 @@
           "compile / Plan every supported build target",
           "compile / Compile Minecraft 26.1.2"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50855967870,
+          "sha": "adecae3432647e088df20872c671a32ceb69cbdd",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50855967870/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 156932973776,
+            "name": "Resolve tested build reuse",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156932973776"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072643,
+            "name": "Validate release policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072643"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072789,
+            "name": "Validate CI policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072789"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072887,
+            "name": "Validate repository policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072887"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072931,
+            "name": "compile / Plan every supported build target",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072931"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933199232,
+            "name": "compile / Compile Minecraft 26.1.2",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933199232"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "47d58aebe863f808845590e676ea9f66f5703ab6"
       },
       "e2e": {
         "execution": null,
@@ -178,7 +406,14 @@
     },
     {
       "build": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50846771131,
+          "sha": "ac9b404e77d2faab5fdd2cbfce76aa5aa69648f4",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/attempts/1"
+        },
         "expected_jobs": [
           "Resolve tested build reuse",
           "Validate CI policy",
@@ -187,12 +422,62 @@
           "compile / Plan every supported build target",
           "compile / Compile Minecraft 26.1.1"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50855967870,
+          "sha": "adecae3432647e088df20872c671a32ceb69cbdd",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50855967870/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 156932973776,
+            "name": "Resolve tested build reuse",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156932973776"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072643,
+            "name": "Validate release policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072643"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072789,
+            "name": "Validate CI policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072789"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072887,
+            "name": "Validate repository policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072887"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072931,
+            "name": "compile / Plan every supported build target",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072931"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933199386,
+            "name": "compile / Compile Minecraft 26.1.1",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933199386"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "47d58aebe863f808845590e676ea9f66f5703ab6"
       },
       "e2e": {
         "execution": null,
@@ -221,7 +506,14 @@
     },
     {
       "build": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50846771131,
+          "sha": "ac9b404e77d2faab5fdd2cbfce76aa5aa69648f4",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/attempts/1"
+        },
         "expected_jobs": [
           "Resolve tested build reuse",
           "Validate CI policy",
@@ -230,12 +522,62 @@
           "compile / Plan every supported build target",
           "compile / Compile Minecraft 26.1"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50855967870,
+          "sha": "adecae3432647e088df20872c671a32ceb69cbdd",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50855967870/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 156932973776,
+            "name": "Resolve tested build reuse",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156932973776"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072643,
+            "name": "Validate release policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072643"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072789,
+            "name": "Validate CI policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072789"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072887,
+            "name": "Validate repository policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072887"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072931,
+            "name": "compile / Plan every supported build target",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072931"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933199231,
+            "name": "compile / Compile Minecraft 26.1",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933199231"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "47d58aebe863f808845590e676ea9f66f5703ab6"
       },
       "e2e": {
         "execution": null,
@@ -264,7 +606,14 @@
     },
     {
       "build": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50846771131,
+          "sha": "ac9b404e77d2faab5fdd2cbfce76aa5aa69648f4",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/attempts/1"
+        },
         "expected_jobs": [
           "Resolve tested build reuse",
           "Validate CI policy",
@@ -273,12 +622,62 @@
           "compile / Plan every supported build target",
           "compile / Compile Minecraft 1.21.11"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50855967870,
+          "sha": "adecae3432647e088df20872c671a32ceb69cbdd",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50855967870/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 156932973776,
+            "name": "Resolve tested build reuse",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156932973776"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072643,
+            "name": "Validate release policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072643"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072789,
+            "name": "Validate CI policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072789"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072887,
+            "name": "Validate repository policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072887"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072931,
+            "name": "compile / Plan every supported build target",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072931"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933199263,
+            "name": "compile / Compile Minecraft 1.21.11",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933199263"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "47d58aebe863f808845590e676ea9f66f5703ab6"
       },
       "e2e": {
         "execution": null,
@@ -307,7 +706,14 @@
     },
     {
       "build": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50846771131,
+          "sha": "ac9b404e77d2faab5fdd2cbfce76aa5aa69648f4",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/attempts/1"
+        },
         "expected_jobs": [
           "Resolve tested build reuse",
           "Validate CI policy",
@@ -316,12 +722,62 @@
           "compile / Plan every supported build target",
           "compile / Compile Minecraft 1.21.10"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50855967870,
+          "sha": "adecae3432647e088df20872c671a32ceb69cbdd",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50855967870/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 156932973776,
+            "name": "Resolve tested build reuse",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156932973776"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072643,
+            "name": "Validate release policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072643"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072789,
+            "name": "Validate CI policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072789"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072887,
+            "name": "Validate repository policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072887"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072931,
+            "name": "compile / Plan every supported build target",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072931"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933199304,
+            "name": "compile / Compile Minecraft 1.21.10",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933199304"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "47d58aebe863f808845590e676ea9f66f5703ab6"
       },
       "e2e": {
         "execution": null,
@@ -350,7 +806,14 @@
     },
     {
       "build": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50846771131,
+          "sha": "ac9b404e77d2faab5fdd2cbfce76aa5aa69648f4",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/attempts/1"
+        },
         "expected_jobs": [
           "Resolve tested build reuse",
           "Validate CI policy",
@@ -359,12 +822,62 @@
           "compile / Plan every supported build target",
           "compile / Compile Minecraft 1.21.9"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50855967870,
+          "sha": "adecae3432647e088df20872c671a32ceb69cbdd",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50855967870/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 156932973776,
+            "name": "Resolve tested build reuse",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156932973776"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072643,
+            "name": "Validate release policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072643"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072789,
+            "name": "Validate CI policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072789"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072887,
+            "name": "Validate repository policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072887"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072931,
+            "name": "compile / Plan every supported build target",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072931"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933199239,
+            "name": "compile / Compile Minecraft 1.21.9",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933199239"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "47d58aebe863f808845590e676ea9f66f5703ab6"
       },
       "e2e": {
         "execution": null,
@@ -393,7 +906,14 @@
     },
     {
       "build": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50846771131,
+          "sha": "ac9b404e77d2faab5fdd2cbfce76aa5aa69648f4",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/attempts/1"
+        },
         "expected_jobs": [
           "Resolve tested build reuse",
           "Validate CI policy",
@@ -402,12 +922,62 @@
           "compile / Plan every supported build target",
           "compile / Compile Minecraft 1.21.8"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50855967870,
+          "sha": "adecae3432647e088df20872c671a32ceb69cbdd",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50855967870/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 156932973776,
+            "name": "Resolve tested build reuse",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156932973776"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072643,
+            "name": "Validate release policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072643"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072789,
+            "name": "Validate CI policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072789"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072887,
+            "name": "Validate repository policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072887"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072931,
+            "name": "compile / Plan every supported build target",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072931"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933199246,
+            "name": "compile / Compile Minecraft 1.21.8",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933199246"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "47d58aebe863f808845590e676ea9f66f5703ab6"
       },
       "e2e": {
         "execution": null,
@@ -436,7 +1006,14 @@
     },
     {
       "build": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50846771131,
+          "sha": "ac9b404e77d2faab5fdd2cbfce76aa5aa69648f4",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/attempts/1"
+        },
         "expected_jobs": [
           "Resolve tested build reuse",
           "Validate CI policy",
@@ -445,12 +1022,62 @@
           "compile / Plan every supported build target",
           "compile / Compile Minecraft 1.21.7"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50855967870,
+          "sha": "adecae3432647e088df20872c671a32ceb69cbdd",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50855967870/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 156932973776,
+            "name": "Resolve tested build reuse",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156932973776"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072643,
+            "name": "Validate release policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072643"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072789,
+            "name": "Validate CI policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072789"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072887,
+            "name": "Validate repository policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072887"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072931,
+            "name": "compile / Plan every supported build target",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072931"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933199366,
+            "name": "compile / Compile Minecraft 1.21.7",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933199366"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "47d58aebe863f808845590e676ea9f66f5703ab6"
       },
       "e2e": {
         "execution": null,
@@ -479,7 +1106,14 @@
     },
     {
       "build": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50846771131,
+          "sha": "ac9b404e77d2faab5fdd2cbfce76aa5aa69648f4",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/attempts/1"
+        },
         "expected_jobs": [
           "Resolve tested build reuse",
           "Validate CI policy",
@@ -488,12 +1122,62 @@
           "compile / Plan every supported build target",
           "compile / Compile Minecraft 1.21.6"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50855967870,
+          "sha": "adecae3432647e088df20872c671a32ceb69cbdd",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50855967870/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 156932973776,
+            "name": "Resolve tested build reuse",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156932973776"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072643,
+            "name": "Validate release policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072643"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072789,
+            "name": "Validate CI policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072789"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072887,
+            "name": "Validate repository policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072887"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072931,
+            "name": "compile / Plan every supported build target",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072931"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933199214,
+            "name": "compile / Compile Minecraft 1.21.6",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933199214"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "47d58aebe863f808845590e676ea9f66f5703ab6"
       },
       "e2e": {
         "execution": null,
@@ -522,7 +1206,14 @@
     },
     {
       "build": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50846771131,
+          "sha": "ac9b404e77d2faab5fdd2cbfce76aa5aa69648f4",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/attempts/1"
+        },
         "expected_jobs": [
           "Resolve tested build reuse",
           "Validate CI policy",
@@ -531,12 +1222,62 @@
           "compile / Plan every supported build target",
           "compile / Compile Minecraft 1.21.5"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50855967870,
+          "sha": "adecae3432647e088df20872c671a32ceb69cbdd",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50855967870/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 156932973776,
+            "name": "Resolve tested build reuse",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156932973776"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072643,
+            "name": "Validate release policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072643"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072789,
+            "name": "Validate CI policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072789"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072887,
+            "name": "Validate repository policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072887"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072931,
+            "name": "compile / Plan every supported build target",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072931"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933199193,
+            "name": "compile / Compile Minecraft 1.21.5",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933199193"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "47d58aebe863f808845590e676ea9f66f5703ab6"
       },
       "e2e": {
         "execution": null,
@@ -565,7 +1306,14 @@
     },
     {
       "build": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50846771131,
+          "sha": "ac9b404e77d2faab5fdd2cbfce76aa5aa69648f4",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/attempts/1"
+        },
         "expected_jobs": [
           "Resolve tested build reuse",
           "Validate CI policy",
@@ -574,12 +1322,62 @@
           "compile / Plan every supported build target",
           "compile / Compile Minecraft 1.21.4"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50855967870,
+          "sha": "adecae3432647e088df20872c671a32ceb69cbdd",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50855967870/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 156932973776,
+            "name": "Resolve tested build reuse",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156932973776"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072643,
+            "name": "Validate release policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072643"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072789,
+            "name": "Validate CI policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072789"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072887,
+            "name": "Validate repository policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072887"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072931,
+            "name": "compile / Plan every supported build target",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072931"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933199265,
+            "name": "compile / Compile Minecraft 1.21.4",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933199265"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "47d58aebe863f808845590e676ea9f66f5703ab6"
       },
       "e2e": {
         "execution": null,
@@ -608,7 +1406,14 @@
     },
     {
       "build": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50846771131,
+          "sha": "ac9b404e77d2faab5fdd2cbfce76aa5aa69648f4",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/attempts/1"
+        },
         "expected_jobs": [
           "Resolve tested build reuse",
           "Validate CI policy",
@@ -617,12 +1422,62 @@
           "compile / Plan every supported build target",
           "compile / Compile Minecraft 1.21.3"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50855967870,
+          "sha": "adecae3432647e088df20872c671a32ceb69cbdd",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50855967870/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 156932973776,
+            "name": "Resolve tested build reuse",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156932973776"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072643,
+            "name": "Validate release policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072643"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072789,
+            "name": "Validate CI policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072789"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072887,
+            "name": "Validate repository policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072887"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072931,
+            "name": "compile / Plan every supported build target",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072931"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933199118,
+            "name": "compile / Compile Minecraft 1.21.3",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933199118"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "47d58aebe863f808845590e676ea9f66f5703ab6"
       },
       "e2e": {
         "execution": null,
@@ -651,7 +1506,14 @@
     },
     {
       "build": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50846771131,
+          "sha": "ac9b404e77d2faab5fdd2cbfce76aa5aa69648f4",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/attempts/1"
+        },
         "expected_jobs": [
           "Resolve tested build reuse",
           "Validate CI policy",
@@ -660,12 +1522,62 @@
           "compile / Plan every supported build target",
           "compile / Compile Minecraft 1.21.2"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50855967870,
+          "sha": "adecae3432647e088df20872c671a32ceb69cbdd",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50855967870/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 156932973776,
+            "name": "Resolve tested build reuse",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156932973776"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072643,
+            "name": "Validate release policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072643"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072789,
+            "name": "Validate CI policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072789"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072887,
+            "name": "Validate repository policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072887"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072931,
+            "name": "compile / Plan every supported build target",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072931"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933199203,
+            "name": "compile / Compile Minecraft 1.21.2",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933199203"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "47d58aebe863f808845590e676ea9f66f5703ab6"
       },
       "e2e": {
         "execution": null,
@@ -694,7 +1606,14 @@
     },
     {
       "build": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50846771131,
+          "sha": "ac9b404e77d2faab5fdd2cbfce76aa5aa69648f4",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/attempts/1"
+        },
         "expected_jobs": [
           "Resolve tested build reuse",
           "Validate CI policy",
@@ -703,12 +1622,62 @@
           "compile / Plan every supported build target",
           "compile / Compile Minecraft 1.21.1"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50855967870,
+          "sha": "adecae3432647e088df20872c671a32ceb69cbdd",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50855967870/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 156932973776,
+            "name": "Resolve tested build reuse",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156932973776"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072643,
+            "name": "Validate release policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072643"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072789,
+            "name": "Validate CI policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072789"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072887,
+            "name": "Validate repository policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072887"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072931,
+            "name": "compile / Plan every supported build target",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072931"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933199117,
+            "name": "compile / Compile Minecraft 1.21.1",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933199117"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "47d58aebe863f808845590e676ea9f66f5703ab6"
       },
       "e2e": {
         "execution": null,
@@ -737,7 +1706,14 @@
     },
     {
       "build": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50846771131,
+          "sha": "ac9b404e77d2faab5fdd2cbfce76aa5aa69648f4",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/attempts/1"
+        },
         "expected_jobs": [
           "Resolve tested build reuse",
           "Validate CI policy",
@@ -746,12 +1722,62 @@
           "compile / Plan every supported build target",
           "compile / Compile Minecraft 1.21"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50855967870,
+          "sha": "adecae3432647e088df20872c671a32ceb69cbdd",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50855967870/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 156932973776,
+            "name": "Resolve tested build reuse",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156932973776"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072643,
+            "name": "Validate release policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072643"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072789,
+            "name": "Validate CI policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072789"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072887,
+            "name": "Validate repository policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072887"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072931,
+            "name": "compile / Plan every supported build target",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072931"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933199213,
+            "name": "compile / Compile Minecraft 1.21",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933199213"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "47d58aebe863f808845590e676ea9f66f5703ab6"
       },
       "e2e": {
         "execution": null,
@@ -780,7 +1806,14 @@
     },
     {
       "build": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50846771131,
+          "sha": "ac9b404e77d2faab5fdd2cbfce76aa5aa69648f4",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/attempts/1"
+        },
         "expected_jobs": [
           "Resolve tested build reuse",
           "Validate CI policy",
@@ -789,12 +1822,62 @@
           "compile / Plan every supported build target",
           "compile / Compile Minecraft 1.20.6"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50855967870,
+          "sha": "adecae3432647e088df20872c671a32ceb69cbdd",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50855967870/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 156932973776,
+            "name": "Resolve tested build reuse",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156932973776"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072643,
+            "name": "Validate release policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072643"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072789,
+            "name": "Validate CI policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072789"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072887,
+            "name": "Validate repository policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072887"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072931,
+            "name": "compile / Plan every supported build target",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072931"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933199175,
+            "name": "compile / Compile Minecraft 1.20.6",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933199175"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "47d58aebe863f808845590e676ea9f66f5703ab6"
       },
       "e2e": {
         "execution": null,
@@ -823,7 +1906,14 @@
     },
     {
       "build": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50846771131,
+          "sha": "ac9b404e77d2faab5fdd2cbfce76aa5aa69648f4",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/attempts/1"
+        },
         "expected_jobs": [
           "Resolve tested build reuse",
           "Validate CI policy",
@@ -832,12 +1922,62 @@
           "compile / Plan every supported build target",
           "compile / Compile Minecraft 1.20.4"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50855967870,
+          "sha": "adecae3432647e088df20872c671a32ceb69cbdd",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50855967870/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 156932973776,
+            "name": "Resolve tested build reuse",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156932973776"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072643,
+            "name": "Validate release policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072643"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072789,
+            "name": "Validate CI policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072789"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072887,
+            "name": "Validate repository policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072887"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072931,
+            "name": "compile / Plan every supported build target",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072931"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933199281,
+            "name": "compile / Compile Minecraft 1.20.4",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933199281"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "47d58aebe863f808845590e676ea9f66f5703ab6"
       },
       "e2e": {
         "execution": null,
@@ -864,7 +2004,14 @@
     },
     {
       "build": {
-        "execution": null,
+        "execution": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50846771131,
+          "sha": "ac9b404e77d2faab5fdd2cbfce76aa5aa69648f4",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/attempts/1"
+        },
         "expected_jobs": [
           "Resolve tested build reuse",
           "Validate CI policy",
@@ -873,12 +2020,62 @@
           "compile / Plan every supported build target",
           "compile / Compile Minecraft 1.20.1"
         ],
-        "generation": null,
-        "jobs": [],
-        "reason": "GitHub evidence is unavailable, ambiguous or changed during observation.",
-        "reused": false,
-        "state": "unknown",
-        "tested_sha": null
+        "generation": {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 50855967870,
+          "sha": "adecae3432647e088df20872c671a32ceb69cbdd",
+          "status": "completed",
+          "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50855967870/attempts/1"
+        },
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 156932973776,
+            "name": "Resolve tested build reuse",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156932973776"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072643,
+            "name": "Validate release policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072643"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072789,
+            "name": "Validate CI policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072789"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072887,
+            "name": "Validate repository policy",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072887"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933072931,
+            "name": "compile / Plan every supported build target",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933072931"
+          },
+          {
+            "conclusion": "success",
+            "id": 156933199161,
+            "name": "compile / Compile Minecraft 1.20.1",
+            "status": "completed",
+            "url": "https://github.com/The-Plum-Team/Quick-Skin-Mod/actions/runs/50846771131/job/156933199161"
+          }
+        ],
+        "reason": "All target jobs and shared prerequisites passed.",
+        "reused": true,
+        "state": "success",
+        "tested_sha": "47d58aebe863f808845590e676ea9f66f5703ab6"
       },
       "e2e": {
         "execution": null,
