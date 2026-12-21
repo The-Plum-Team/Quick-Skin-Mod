@@ -621,6 +621,13 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   draws the live player goes through the game's renderer and keeps the pack's model and
   animations, as the world does. `test_preview_model_policy.py` holds the rule; Entity Model
   Features has no compatibility lane.
+- The skin menu's standalone model faces the viewer at zero yaw. From 1.21.6 the picture-in-picture
+  draw uses the requested turn for the showcase stance (`PreviewPlayerData.isShowcaseIdle()`),
+  including a drag or skin swap. Only the other previews keep the 45-degree offset. The picture,
+  cape lookup and equipment outline must all use the same turn, with the opposite sign in the
+  outline's model matrix. The skin menu's picture also compensates for the 0.1-block difference
+  between the two renderers' model roots, at the submitted scale, to keep the feet on the ring.
+  Round that shift together with the skin swap's lift before positioning the outline and picture.
 - A preview that draws the live player never sets the player's body yaw to its own rotation. For
   the draw it gives the player the body yaw the world draws this frame (`Mth.rotLerp` of the
   previous and current `yBodyRot` at the frame's partial tick, pinned as the previous-tick value
