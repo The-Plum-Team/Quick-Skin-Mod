@@ -2,15 +2,23 @@ package com.quickskin.mod.e2e;
 
 import java.awt.image.BufferedImage;
 
-/** Alpha-only edits to the bundled classic skin, shared by first- and third-person evidence. */
+/** Builds and checks the classic skin for first- and third-person transparency evidence. */
 public final class SkinTransparencyFixture {
+
+    private static final int PALM_U = 48;
+    private static final int PALM_V = 16;
 
     private SkinTransparencyFixture() {}
 
-    public static void apply(BufferedImage image) {
+    private static void requireClassic(BufferedImage image) {
         if (image.getWidth() != 64 || image.getHeight() != 64) {
             throw new IllegalArgumentException("the transparency fixture requires a 64x64 classic skin");
         }
+    }
+
+    /** Alpha-only changes shared with the server policy skin. */
+    public static void apply(BufferedImage image) {
+        requireClassic(image);
         setAlpha(image, 34, 23, 4, 6, 0); // torso back window
         setAlpha(image, 40, 20, 16, 11, 128); // all four right sleeve faces, above the hand row
         setAlpha(image, 44, 16, 4, 4, 128); // right shoulder
@@ -19,6 +27,37 @@ public final class SkinTransparencyFixture {
         // An opaque outer sleeve would conceal the base layer this fixture is testing.
         setAlpha(image, 40, 32, 16, 16, 0);
         setAlpha(image, 48, 48, 16, 16, 0);
+    }
+
+    // Both colours survive the darker lighting on the back of the hand from 1.21.9.
+    private static int palmRgb(int u, int v) {
+        return ((u + v) & 1) == 0 ? 0xFF00FF : 0xFFFF00;
+    }
+
+    /** Colour only the 4x4 end face. Preserve the source alpha and the brown side rows. */
+    public static void markRightPalm(BufferedImage image) {
+        requireClassic(image);
+        for (int v = PALM_V; v < PALM_V + 4; v++) {
+            for (int u = PALM_U; u < PALM_U + 4; u++) {
+                image.setRGB(u, v, (image.getRGB(u, v) & 0xFF000000) | palmRgb(u, v));
+            }
+        }
+    }
+
+    /** Check the registered colours and opacity without drawing the marker again. */
+    public static String rightPalmMismatch(BufferedImage image) {
+        requireClassic(image);
+        for (int v = PALM_V; v < PALM_V + 4; v++) {
+            for (int u = PALM_U; u < PALM_U + 4; u++) {
+                int expected = 0xFF000000 | palmRgb(u, v);
+                int actual = image.getRGB(u, v);
+                if (actual != expected) {
+                    return "right palm (" + u + "," + v + ")=" + Integer.toHexString(actual)
+                            + " expected " + Integer.toHexString(expected);
+                }
+            }
+        }
+        return null;
     }
 
     /** Checks every arm texel in the registered image, without repairing or reapplying the fixture. */

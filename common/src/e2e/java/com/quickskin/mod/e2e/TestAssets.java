@@ -147,8 +147,18 @@ public final class TestAssets {
      * cannot hide the base-layer transparency in either camera; other overlay layers are unchanged.
      */
     public static Path makeTransparentSkin() throws Exception {
+        return makeTransparentSkin(false);
+    }
+
+    /** For the full scenario only. Keep the unmarked server-policy fixture unchanged. */
+    public static Path makeTransparentSkinWithPalmChecker() throws Exception {
+        return makeTransparentSkin(true);
+    }
+
+    private static Path makeTransparentSkin(boolean markPalm) throws Exception {
         BufferedImage img = loadPlaidSkinImage();
         SkinTransparencyFixture.apply(img);
+        if (markPalm) SkinTransparencyFixture.markRightPalm(img);
         Path tmp = deterministicFixture("qs_e2e_skin_transparent.png");
         writePng(img, tmp);
         return tmp;

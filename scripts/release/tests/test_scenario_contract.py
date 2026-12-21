@@ -704,6 +704,8 @@ class ScenarioContractTest(unittest.TestCase):
     def test_translucent_first_person_hand_keeps_opaque_cap_and_full_review_region(self) -> None:
         capture = self.contract.capture_by_id("full.client_a.base_layer_transparency_first_person")
         self.assertIn("brown hand rim and checker-pattern end cap remain intact and opaque", capture.expectation)
+        self.assertIn("magenta and yellow", capture.expectation)
+        self.assertIn("solid sleeve hides the checks", capture.expectation)
         self.assertIn("nearer sleeve overlays the back of that cap", capture.expectation)
         self.assertIn("must not be missing or replaced by unobstructed world", capture.expectation)
         self.assertEqual(((0.7, 0.42, 1.0, 0.98),), self.contract.review_regions_for(capture.capture_id))

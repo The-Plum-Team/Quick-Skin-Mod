@@ -1257,6 +1257,11 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   CI disables cloud rendering and locks daylight/weather; E2E-only clocks pin authored stars,
   title panoramas, and preview/player poses without changing ordinary gameplay, and the skin
   column's add, favorite and delete animations are off, so a capture never catches a skin on its way.
+- The `full` transparency fixture marks only the right palm (u48–51, v16–19) in magenta
+  and yellow before import. Preserve all alpha values when marking it. The server-policy
+  fixture keeps its original colours. Check both the registered palm texels and the visible
+  first-person hand. The near sleeve must show the checkerboard through it, except with
+  Ears, where the opaque sleeve hides it. Keep the brown side rows and the entire arm review region.
 - Animated-cape evidence must use a valid cape-frame atlas, hold explicitly selected distinct
   frames through screenshot settlement, and compare the rendered cape region by a material pixel
   threshold. A changing logical frame counter alone does not prove that Minecraft sampled the
