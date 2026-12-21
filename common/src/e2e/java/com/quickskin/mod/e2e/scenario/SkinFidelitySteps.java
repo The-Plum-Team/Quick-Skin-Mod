@@ -385,7 +385,7 @@ final class SkinFidelitySteps {
                             svc.reloadSkinsForTransparencyChange();
                         }
                         owner.prepareModelEvidenceView(mc);
-                        AssetMetadata meta = SkinImporter.importSkin(TestAssets.makeTransparentSkin());
+                        AssetMetadata meta = SkinImporter.importSkin(TestAssets.makeTransparentSkinWithPalmChecker());
                         if (meta == null) {
                             E2ELog.warn("transparent skin import returned null");
                             return;
@@ -508,7 +508,8 @@ final class SkinFidelitySteps {
                     int sleeve = decoded.getRGB(sx, sy);
                     String mismatch = transparentFixtureMismatch(decoded);
                     if (mismatch != null) return Step.Result.fail(mismatch);
-                    // The near sleeve overlaps the back of the opaque end cap in this pose.
+                    String palmMismatch = SkinTransparencyFixture.rightPalmMismatch(decoded);
+                    if (palmMismatch != null) return Step.Result.fail(palmMismatch);
                     // The Ears check above already compared every texel on the opaque body and overlays.
                     if (!ears) {
                         String armMismatch = SkinTransparencyFixture.armAlphaMismatch(decoded);
@@ -521,8 +522,10 @@ final class SkinFidelitySteps {
                             + "; every registered texel checked on both arms: four sleeve faces and shoulders "
                             + (ears ? "stored alpha 128, displayed alpha 255 with Ears" : "alpha 128")
                             + ", hand side rows and end caps alpha 255, complete arm overlays alpha 0. "
-                            + "Right hand UVs u40-55/v31 and u48-51/v16-19 are opaque; the nearer sleeve "
-                            + "overlays the back of the brown checker-pattern end cap in this pose. "
+                            + "Right hand UVs u40-55/v31 and u48-51/v16-19 are opaque. "
+                            + "The 4x4 end cap alternates magenta and yellow. "
+                            + (ears ? "The solid sleeve hides the checks. "
+                                    : "The checks should show through the nearer sleeve. ")
                             + "These are texture-byte checks, not framebuffer occlusion measurements; "
                             + "alpha detector cache[" + location + "]=true, FOV restored to "
                             + VanillaShim.fieldOfView(mc) + "; "
