@@ -77,6 +77,7 @@ final class SkinFidelitySteps {
     volatile String hdSkinHash;
     volatile String transparentSkinHash;
     private volatile long handPreservationsBefore;
+    private String cpmHandMismatch;
 
     private volatile Path oddSkinTarget;
     private volatile Path oddCapeTarget;
@@ -457,6 +458,8 @@ final class SkinFidelitySteps {
                 }));
 
         // 3i. the same translucent sleeve in first person ----------------------------------------
+        boolean cpm = "cpm".equals(ModCompatibilityRemoteEvidence.selectedMod());
+        String handShot = prefix + "full_03e_base_layer_transparency_first_person" + suffix;
         steps.add(Step.of("base_layer_transparency_first_person")
                 .action(() -> {
                     owner.restoreModelEvidenceView(mc);
@@ -480,7 +483,14 @@ final class SkinFidelitySteps {
                 })
                 .settleTicks(12)
                 .timeoutTicks(300)
-                .screenshot(prefix + "full_03e_base_layer_transparency_first_person" + suffix)
+                .screenshot(handShot)
+                .screenshotReady(() -> {
+                    if (!cpm) return true;
+                    BufferedImage frame = FullScenario.readShot(handShot);
+                    if (frame == null) return false;
+                    cpmHandMismatch = SkinTransparencyFixture.visiblePalmMismatch(frame);
+                    return true;
+                })
                 .assertion(() -> {
                     if (transparentSkinHash == null) return Step.Result.fail("transparent skin was never imported");
                     if (mc.options == null || mc.options.getCameraType() != CameraType.FIRST_PERSON) {
@@ -512,13 +522,18 @@ final class SkinFidelitySteps {
                     if (mismatch != null) return Step.Result.fail(mismatch);
                     String palmMismatch = SkinTransparencyFixture.rightPalmMismatch(decoded);
                     if (palmMismatch != null) return Step.Result.fail(palmMismatch);
-                    // This fixture is a plain skin even when CPM is installed. Its model-specific
-                    // scenario separately requires preservation on both actual model draws.
-                    long preserved = CPMCompatIntegration.firstPersonRenderTypePreservationCount()
-                            - handPreservationsBefore;
-                    if (preserved != 0) {
-                        return Step.Result.fail("CPM kept the original hand render type " + preserved
-                                + " times for an ordinary translucent skin");
+                    // Since 1.21.2 the incoming arm buffer can already be translucent. A CPM
+                    // callback without a loaded-player lookup must keep it. Check the visible
+                    // result and retain the counter for diagnosis on both renderer paths.
+                    String handEvidence = "";
+                    if (cpm) {
+                        if (!CPMCompatIntegration.isAvailable()) return Step.Result.fail("CPM is unavailable");
+                        long preserved = CPMCompatIntegration.firstPersonRenderTypePreservationCount()
+                                - handPreservationsBefore;
+                        if (cpmHandMismatch != null) {
+                            return Step.Result.fail(cpmHandMismatch + ", CPM buffer preservations=" + preserved);
+                        }
+                        handEvidence = "Captured palm checks visible, CPM buffer preservations=" + preserved + ". ";
                     }
                     // The Ears check above already compared every texel on the opaque body and overlays.
                     if (!ears) {
@@ -536,7 +551,7 @@ final class SkinFidelitySteps {
                             + "The 4x4 end cap alternates magenta and yellow. "
                             + (ears ? "The solid sleeve hides the checks. "
                                     : "The checks should show through the nearer sleeve. ")
-                            + "These are texture-byte checks, not framebuffer occlusion measurements; "
+                            + handEvidence
                             + "alpha detector cache[" + location + "]=true, FOV restored to "
                             + VanillaShim.fieldOfView(mc) + "; "
                             + rendererRouteNote(mc, svc, uuid));

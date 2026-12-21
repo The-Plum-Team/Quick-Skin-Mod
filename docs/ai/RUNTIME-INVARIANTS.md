@@ -1274,9 +1274,12 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   check the already loaded local player for this draw, without starting a load or reusing
   an earlier negative result. Preserve the incoming buffer for a renderable model, uncertain
   ownership inside the callback, a selected CPM model, the CPM screen and a pending reset.
-  The ordinary first-person fixture must record no CPM preservations. The dedicated CPM
-  fixture must still record them on both immediate-render checkpoints. Keep the vanilla
-  translucent collector untouched from 1.21.9 onward.
+  In the ordinary CPM lane, verify that the palm pattern shows through the sleeve on
+  the captured frame. The preservation count is diagnostic for this skin. From 1.21.2 the
+  incoming arm buffer can already be translucent, including on CPM versions without a
+  loaded-player lookup. The dedicated CPM model fixture must still record preservations
+  on both immediate-render checkpoints. Keep the vanilla translucent collector untouched
+  from 1.21.9 onward.
 - Animated-cape evidence must use a valid cape-frame atlas, hold explicitly selected distinct
   frames through screenshot settlement, and compare the rendered cape region by a material pixel
   threshold. A changing logical frame counter alone does not prove that Minecraft sampled the

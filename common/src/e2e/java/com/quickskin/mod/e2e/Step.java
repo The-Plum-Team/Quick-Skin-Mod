@@ -8,7 +8,7 @@ import java.util.function.BooleanSupplier;
  * <p>Lifecycle per step: run {@link #action} once -> poll {@link #ready} every tick (but at least
  * {@link #minTicks} ticks after the action so a frame renders with the new state) -> hold the ready
  * state for {@link #settleTicks} ticks -> hold through two complete render callbacks -> capture
- * {@link #screenshot} (if set) -> run
+ * {@link #screenshot} (if set) -> wait for {@link #screenshotReady} if the assertion reads the PNG -> run
  * {@link #assertion} -> advance. If {@code ready} never becomes true within {@link #timeoutTicks},
  * the step fails with a timeout.</p>
  *
@@ -34,6 +34,7 @@ public final class Step {
     int settleTicks = 0;             // hold `ready` this many ticks before capturing (see below)
     int timeoutTicks = 200;          // ~10s at 20 tps
     String screenshot;               // nullable: no capture
+    BooleanSupplier screenshotReady; // nullable: assert immediately after dispatch
     Check assertion;                 // nullable: no assertion (records pass)
 
     private Step(String name) { this.name = name; }
@@ -62,5 +63,7 @@ public final class Step {
     public Step settleTicks(int t) { this.settleTicks = t; return this; }
     public Step timeoutTicks(int t) { this.timeoutTicks = t; return this; }
     public Step screenshot(String name) { this.screenshot = name; return this; }
+    /** Poll the original capture without dispatching another grab or resetting the step deadline. */
+    public Step screenshotReady(BooleanSupplier ready) { this.screenshotReady = ready; return this; }
     public Step assertion(Check check) { this.assertion = check; return this; }
 }

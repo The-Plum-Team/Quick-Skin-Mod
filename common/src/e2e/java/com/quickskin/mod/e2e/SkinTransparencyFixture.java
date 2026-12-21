@@ -60,6 +60,46 @@ public final class SkinTransparencyFixture {
         return null;
     }
 
+    /**
+     * The centre of the right palm in the fixed 1920x1080 first-person capture. Count sustained
+     * runs of the two marker colours, allowing for lighting and the translucent plaid in front.
+     * Colour totals alone would also accept solid halves or a few lines of alternating noise.
+     */
+    public static String visiblePalmMismatch(BufferedImage frame) {
+        if (frame.getWidth() != 1920 || frame.getHeight() != 1080) {
+            return "expected the full 1920x1080 first-person capture";
+        }
+        int magenta = 0, yellow = 0, rows = 0;
+        for (int y = 810; y < 913; y++) {
+            int previous = 0, run = 0, lastSquare = 0, squares = 0;
+            for (int x = 1422; x < 1584; x++) {
+                int rgb = frame.getRGB(x, y);
+                int r = (rgb >> 16) & 255, g = (rgb >> 8) & 255, b = rgb & 255;
+                int colour = 0;
+                if (Math.min(r, b) > g + 30 && Math.abs(r - b) < 20) {
+                    colour = 1;
+                    magenta++;
+                } else if (Math.min(r, g) > b + 30 && Math.abs(r - g) < 14) {
+                    colour = 2;
+                    yellow++;
+                }
+                run = colour == previous ? run + 1 : 1;
+                previous = colour;
+                if (run == 7 && colour != 0 && colour != lastSquare) {
+                    squares++;
+                    lastSquare = colour;
+                }
+            }
+            if (squares >= 4) rows++;
+        }
+        int area = (1584 - 1422) * (913 - 810);
+        if (5 * Math.min(magenta, yellow) <= area || rows < 20) {
+            return "right palm checkerboard missing through the sleeve: magenta=" + magenta
+                    + ", yellow=" + yellow + ", alternating rows=" + rows;
+        }
+        return null;
+    }
+
     /** Checks every arm texel in the registered image, without repairing or reapplying the fixture. */
     public static String armAlphaMismatch(BufferedImage image) {
         if (image.getWidth() != 64 || image.getHeight() != 64) {
