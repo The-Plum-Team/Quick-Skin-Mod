@@ -400,6 +400,7 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
         initOpaqueControls();
         initZoomControls();
         initGuideLegend();
+        updatePickerVisibility();
         initFooter();
         initTimelineControls();
         initPlayerPreview();
@@ -663,8 +664,6 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
         CapeGuideChip chip = new CapeGuideChip(x, legendY, CapeGuideChip.width(this.font, label), label, color,
                 message, b -> toggle.accept((CapeGuideChip) b));
         chip.setShown(shown);
-        // Under an open picker in the immersive view (updatePickerVisibility)
-        GuiCompat.setVisible(chip, !(immersiveRoom > 0 && pickerOpen && opaqueFill));
         chip.setTooltip(Tooltip.create(message.copy().append("\n")
                 .append(Component.translatable("quickskin.cape.adjust_guide_tip"))));
         return this.addRenderableWidget(chip);
@@ -1118,8 +1117,6 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
         hexField.setValue(CapeOpaqueFill.toHex(opaqueFillRgb));
         hexField.setResponder(this::onHexTyped);
         this.addRenderableWidget(hexField);
-
-        updatePickerVisibility();
     }
 
     private Component opaqueToggleMessage() {
@@ -1167,18 +1164,20 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
         updatePickerVisibility();
     }
 
+    private boolean isPickerVisible() {
+        return pickerOpen && opaqueFill;
+    }
+
     private void updatePickerVisibility() {
-        boolean visible = pickerOpen && opaqueFill;
+        boolean visible = isPickerVisible();
         setPickerWidgetVisible(redSlider, visible);
         setPickerWidgetVisible(greenSlider, visible);
         setPickerWidgetVisible(blueSlider, visible);
         setPickerWidgetVisible(hexField, visible);
-        if (immersiveRoom > 0) {
-            // The picker hangs over the guide legend there, whose chips would draw over it
-            for (GuiEventListener child : this.children()) {
-                if (child instanceof CapeGuideChip chip) {
-                    GuiCompat.setVisible(chip, !visible);
-                }
+        // The picker covers the legend in both layouts. Its buttons would also receive clicks.
+        for (GuiEventListener child : this.children()) {
+            if (child instanceof CapeGuideChip chip) {
+                setPickerWidgetVisible(chip, !visible);
             }
         }
     }
@@ -1259,7 +1258,7 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
     }
 
     private boolean isInPicker(double mouseX, double mouseY) {
-        return pickerOpen && opaqueFill
+        return isPickerVisible()
                 && mouseX >= pickerX && mouseX < pickerX + pickerW
                 && mouseY >= pickerY && mouseY < pickerY + pickerH;
     }
@@ -1761,7 +1760,9 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
         // Render cape grid overlay
         renderCapeGridOverlay(graphics);
         renderSourceBoundary(graphics);
-        renderGuideLegend(graphics);
+        if (!isPickerVisible()) {
+            renderGuideLegend(graphics);
+        }
 
         renderZoomPanel(graphics);
         renderTimelinePanel(graphics);
@@ -1966,7 +1967,7 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
     //?} else {
     private void renderOpaqueControls(GuiGraphicsExtractor graphics) {
     //?}
-        if (!opaqueFill || !pickerOpen) {
+        if (!isPickerVisible()) {
             return;
         }
         CapeEditorStyle.panel(graphics, pickerX, pickerY, pickerX + pickerW, pickerY + pickerH);
@@ -2341,7 +2342,7 @@ public class CapeAdjustScreen extends Screen implements com.quickskin.mod.client
         // The picker's own widgets already had their chance above. Whatever is left is either the
         // popover's chrome (swallowed) or a click elsewhere, which dismisses it — in both cases the
         // click must not also grab the image underneath.
-        if (pickerOpen && opaqueFill) {
+        if (isPickerVisible()) {
             if (!isInPicker(mouseX, mouseY)) {
                 setPickerOpen(false);
             }

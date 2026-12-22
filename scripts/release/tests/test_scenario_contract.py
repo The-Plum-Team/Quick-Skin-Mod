@@ -704,10 +704,64 @@ class ScenarioContractTest(unittest.TestCase):
     def test_translucent_first_person_hand_keeps_opaque_cap_and_full_review_region(self) -> None:
         capture = self.contract.capture_by_id("full.client_a.base_layer_transparency_first_person")
         self.assertIn("brown hand rim and checker-pattern end cap remain intact and opaque", capture.expectation)
+        self.assertIn("magenta and yellow", capture.expectation)
+        self.assertIn("solid sleeve hides the checks", capture.expectation)
         self.assertIn("nearer sleeve overlays the back of that cap", capture.expectation)
         self.assertIn("must not be missing or replaced by unobstructed world", capture.expectation)
         self.assertEqual(((0.7, 0.42, 1.0, 0.98),), self.contract.review_regions_for(capture.capture_id))
         self.assertEqual("all", capture.review_tier)
+
+    def test_skin_menu_capture_describes_both_action_columns(self) -> None:
+        capture = self.contract.capture_by_id("full.client_a.skin_menu_screen")
+        for detail in (
+            "Username or image URL",
+            "eight square action buttons",
+            "four on each side",
+            "body width, skin websites, upload to Mojang",
+            "disabled lock",
+            "cape, wardrobe, outer skin layers and poses",
+            "a back view, shirt, layered figure and outstretched figure",
+            "two middle buttons",
+        ):
+            with self.subTest(detail=detail):
+                self.assertIn(detail, capture.expectation)
+
+    def test_menu_captures_match_the_visible_controls_and_previews(self) -> None:
+        expected = {
+            "settings_gui_edit_tab": (
+                "six toggles", "Vanilla preview animations", "Show Quick Skin preview with Essential",
+                "HUD position · Bottom right",
+            ),
+            "settings_server_tab": (
+                "Allow HD skins", "Allow HD capes", "Allow animated capes",
+                "Seconds to wait between skin changes", "Only admins can change these settings",
+            ),
+            "cape_tile_tooltip": ("Resolution: 256 × 128 px", "Click to preview"),
+            "stale_skin_fallback": ("lower-right corner", "UUID-selected vanilla default skin"),
+        }
+        for step, details in expected.items():
+            description = self.contract.capture_by_id(f"full.client_a.{step}").expectation
+            for detail in details:
+                with self.subTest(step=step, detail=detail):
+                    self.assertIn(detail, description)
+        for entry in ("open_skin_menu_using_key", "open_skin_menu_using_vanilla_button"):
+            capture = self.contract.capture_by_id(f"feature-navigation.client_a.{entry}")
+            self.assertIn("classic preview", capture.expectation)
+            self.assertNotIn("UUID-selected", capture.expectation)
+
+    def test_transparency_evidence_distinguishes_the_ears_run(self) -> None:
+        for scenario, step, ordinary, ears in (
+            ("full", "base_layer_transparency", "fully transparent rectangular window", "opaque plaid"),
+            ("full", "base_layer_transparency_first_person", "half-transparent plaid sleeve", "solid sleeve"),
+            ("full", "transparency_disabled", "opaque black", "locked"),
+            ("full", "settings_screen", "toggle outer skin layers", "locked"),
+            ("server-policy", "transparent_skin_server_policy", "opaque black", "original colour"),
+        ):
+            with self.subTest(step=step):
+                text = self.contract.capture(scenario, "client_a", step).expectation
+                self.assertIn(ordinary, text)
+                self.assertIn("Ears", text)
+                self.assertIn(ears, text)
 
     def test_comparisons_preserve_thresholds_regions_and_order(self) -> None:
         def values(scenario: str, role: str) -> list[tuple[object, ...]]:

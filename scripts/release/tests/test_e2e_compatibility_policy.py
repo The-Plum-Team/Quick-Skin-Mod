@@ -225,6 +225,21 @@ class E2ECompatibilityPolicyTest(unittest.TestCase):
         self.assertIn("Math.round(configured * 100)", steps)
         self.assertIn("restoreExactDefaultSpeed", steps)
 
+    def test_cape_speed_capture_requires_the_exact_dragged_speed(self) -> None:
+        steps = (E2E_JAVA / "scenario" / "CapeMenuSteps.java").read_text(encoding="utf-8")
+        probe = steps[steps.index('Step.of("cape_speed_slider")'):steps.index('Step.of("cape_tile_tooltip")')]
+        driver = steps[steps.index("private static double sliderValueForSpeed("):]
+        driver = driver[:driver.index("private String menuAnimationId()")]
+        self.assertIn("VanillaShim.mouseDragTo(", driver)
+        self.assertLess(driver.index("VanillaShim.mousePress("), driver.index("VanillaShim.mouseDragTo("))
+        self.assertLess(driver.index("VanillaShim.mouseDragTo("), driver.index("VanillaShim.mouseRelease("))
+        self.assertNotIn("setCapeAnimationSpeed(", driver)
+        self.assertNotIn("setAnimationSpeed(", driver)
+        self.assertEqual(probe.count("speedAgrees(screen, gifId, TARGET_SPEED, SpeedCheck.EXACT)"), 2)
+        self.assertIn("speedAgrees(screen, gifId, DEFAULT_SPEED, SpeedCheck.QUANTIZED_CLICK)", probe)
+        self.assertIn("configured != speed || live != speed", steps)
+        self.assertLess(probe.index(".screenshot("), probe.index("restoreExactDefaultSpeed("))
+
     def test_visual_review_receives_passed_runtime_assertion_evidence(self) -> None:
         evidence = (ROOT / "e2e/visual_evidence.py").read_text(encoding="utf-8")
         review = (ROOT / "e2e/visual_review.py").read_text(encoding="utf-8")

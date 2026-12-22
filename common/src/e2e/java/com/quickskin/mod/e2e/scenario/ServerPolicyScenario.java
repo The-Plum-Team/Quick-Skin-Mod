@@ -48,7 +48,7 @@ import java.util.concurrent.atomic.AtomicReference;
  *   <li>baseline &mdash; the server config has arrived ({@link ClientConfig#getServerOverride()}),
  *       the client's own transparency setting is untouched, and no cooldown is active.</li>
  *   <li>transparent_skin_server_policy &mdash; the transparent-window plaid skin is imported and
- *       applied; the served full-quality texture has the window filled with opaque black and the
+ *       applied; the served full-quality texture has the window opaque (black, or its original RGB with Ears) and the
  *       translucent sleeves made solid, the server echoes the appearance (first accepted change),
  *       and the 600 s cooldown starts.</li>
  *   <li>cooldown_skin_menu &mdash; a second, different skin is applied locally; the server drops it
@@ -218,6 +218,16 @@ public final class ServerPolicyScenario implements Scenario {
                         return Step.Result.fail("transparent skin fixture drifted: window="
                                 + hex(sourceWindow) + " sleeve=" + hex(sourceSleeve));
                     }
+                    if (SkinFidelitySteps.earsLane()) {
+                        BufferedImage stored = LocalAssetManager.getInstance().getSourceImage(hash);
+                        String mismatch = SkinFidelitySteps.presentationMismatch(
+                                stored, SkinFidelitySteps.decodeFull(hash));
+                        if (mismatch != null) return Step.Result.fail(mismatch);
+                        if (!java.util.Arrays.equals(stored.getRGB(0, 0, 64, 64, null, 0, 64),
+                                source.getRGB(0, 0, 64, 64, null, 0, 64))) {
+                            return Step.Result.fail("the server override changed the stored Ears skin");
+                        }
+                    }
                     String served = servedTransparencyEvidence(hash);
                     if (served == null) {
                         return Step.Result.fail("served FULL texture of " + hash
@@ -245,6 +255,10 @@ public final class ServerPolicyScenario implements Scenario {
                     // Stated in full: the reviewer read the former "client setting off" as a client
                     // that disallows transparency, the opposite of what this capture proves.
                     ClientConfig config = ClientConfig.getInstance();
+                    ServerConfig override = config.getServerOverride();
+                    if (override == null || !override.disableSkinTransparency) {
+                        return Step.Result.fail("server transparency override lost after applying the skin");
+                    }
                     if (config.disableSkinTransparency) {
                         return Step.Result.fail("client disableSkinTransparency flipped to true;"
                                 + " the capture must show the server policy overriding a client"
@@ -254,8 +268,8 @@ public final class ServerPolicyScenario implements Scenario {
                     return Step.Result.pass("local_skin:" + hash + " classic at rear FOV "
                             + REAR_EVIDENCE_FOV + "; source window alpha 0 / sleeve alpha "
                             + TestAssets.TRANSLUCENT_SLEEVE_ALPHA + " served as " + served
-                            + " (server policy disableSkinTransparency=true overriding a client"
-                            + " that allows transparency: client disableSkinTransparency=false); "
+                            + " (server policy disableSkinTransparency=true, client disableSkinTransparency=false"
+                            + (SkinFidelitySteps.earsLane() ? ", Ears preserves all stored ARGB values" : "") + "); "
                             + acknowledged
                             + "; cooldown active " + remaining + "s of "
                             + EXPECTED_COOLDOWN_SECONDS + "s");
@@ -500,8 +514,8 @@ public final class ServerPolicyScenario implements Scenario {
 
     /**
      * Decode the FULL-quality texture the client serves for {@code hash} and return a bounded
-     * description when the server policy visibly applied: the transparent window pixel is opaque
-     * black and the translucent sleeve pixel is fully opaque. {@code null} otherwise.
+     * description when the window and sleeve are opaque. Ears keeps the underlying colour,
+     * whereas ordinary transparency removal fills the window with black.
      */
     private static String servedTransparencyEvidence(String hash) {
         try {
@@ -512,7 +526,11 @@ public final class ServerPolicyScenario implements Scenario {
             int window = image.getRGB(WINDOW_PROBE_X, WINDOW_PROBE_Y);
             int sleeve = image.getRGB(TestAssets.TRANSLUCENT_SLEEVE_PROBE_X,
                     TestAssets.TRANSLUCENT_SLEEVE_PROBE_Y);
-            if (window != 0xFF000000 || (sleeve >>> 24) != 0xFF) return null;
+            int expectedWindow = 0xFF000000;
+            if (SkinFidelitySteps.earsLane()) {
+                expectedWindow |= TestAssets.loadPlaidSkinImage().getRGB(WINDOW_PROBE_X, WINDOW_PROBE_Y);
+            }
+            if (window != expectedWindow || (sleeve >>> 24) != 0xFF) return null;
             return "window(" + WINDOW_PROBE_X + "," + WINDOW_PROBE_Y + ")=" + hex(window)
                     + " sleeve(" + TestAssets.TRANSLUCENT_SLEEVE_PROBE_X + ","
                     + TestAssets.TRANSLUCENT_SLEEVE_PROBE_Y + ")=" + hex(sleeve)

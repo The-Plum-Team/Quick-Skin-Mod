@@ -15,9 +15,8 @@ import net.minecraft.network.chat.Component;
 /**
  * One entry of the cape editor's guide legend, in the bottom-left corner of the canvas: a square in
  * the colour of a guide's outline and the guide's name. While {@link #setShown shown} its square is
- * filled and its border takes the guide's colour; a click shows or hides that guide. The Front
- * guide's entry is always shown and is drawn by the screen through the static {@code draw}, not as
- * a button.
+ * filled and its border takes the guide's colour. A click shows or hides that guide. The Front
+ * guide stays enabled. The screen draws its entry with {@code draw} when the legend is visible.
  */
 @Environment(EnvType.CLIENT)
 public class CapeGuideChip extends CapeEditorButton {

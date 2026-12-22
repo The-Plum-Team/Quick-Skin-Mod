@@ -66,10 +66,90 @@ public final class FixtureCanary {
             for (int column = 0; column < 16; column++) alpha(image, overlayU + column, overlayV + row, 0);
         }
     }
+    static void palm(BufferedImage image) {
+        int[] original = image.getRGB(0, 0, 64, 64, null, 0, 64);
+        SkinTransparencyFixture.markRightPalm(image);
+        if (SkinTransparencyFixture.rightPalmMismatch(image) != null)
+            throw new AssertionError("valid palm rejected");
+        for (int y = 0; y < 64; y++) for (int x = 0; x < 64; x++) {
+            int actual = image.getRGB(x, y);
+            if (x < 48 || x > 51 || y < 16 || y > 19) {
+                if (original[y * 64 + x] != actual)
+                    throw new AssertionError("marker changed a pixel outside the palm");
+                continue;
+            }
+            int expected = (x % 2 == y % 2) ? 0xffff00ff : 0xffffff00;
+            if (actual != expected) throw new AssertionError("wrong checker colour at " + x + "," + y);
+            for (int bit : new int[] {1, 0x80000000}) {
+                image.setRGB(x, y, actual ^ bit);
+                String error = SkinTransparencyFixture.rightPalmMismatch(image);
+                if (error == null || !error.contains("(" + x + "," + y + ")"))
+                    throw new AssertionError("missed palm mutation at " + x + "," + y);
+                if (image.getRGB(x, y) != (actual ^ bit)) throw new AssertionError("validator repaired palm");
+                image.setRGB(x, y, actual);
+            }
+        }
+        // Colouring the test palm must not repair an accidentally transparent source hand.
+        image.setRGB(48, 16, 0x40000000);
+        SkinTransparencyFixture.markRightPalm(image);
+        if (image.getRGB(48, 16) != 0x40ff00ff) throw new AssertionError("marker changed alpha");
+    }
+
+    static void ears(BufferedImage source) {
+        BufferedImage shown = new BufferedImage(64, 64, BufferedImage.TYPE_INT_ARGB);
+        shown.setRGB(0, 0, 64, 64, source.getRGB(0, 0, 64, 64, null, 0, 64), 0, 64);
+        // The plaid fixture has no Ears eraser. Make the actual body faces opaque, keeping
+        // the unused corners that Ears can use as extra texture space transparent.
+        int[][] faces = {{8,0,24,8}, {0,8,32,16}, {4,16,12,20}, {20,16,36,20},
+                {44,16,52,20}, {0,20,56,32}, {20,48,28,52}, {36,48,44,52}, {16,52,48,64}};
+        for (int[] face : faces) for (int y = face[1]; y < face[3]; y++) {
+            for (int x = face[0]; x < face[2]; x++) shown.setRGB(x, y, source.getRGB(x, y) | 0xff000000);
+        }
+        String error = SkinTransparencyFixture.presentationMismatch(source, shown, true);
+        if (error != null) throw new AssertionError(error);
+        if (SkinTransparencyFixture.presentationMismatch(source, source, false) != null)
+            throw new AssertionError("unchanged ordinary skin rejected");
+        if (SkinTransparencyFixture.presentationMismatch(source, shown, false) == null)
+            throw new AssertionError("opaque body accepted without Ears");
+        if (SkinTransparencyFixture.presentationMismatch(source, source, true) == null)
+            throw new AssertionError("translucent body accepted with Ears");
+        // Test a lost RGB value, a translucent sleeve, a filled unused corner and a lost overlay.
+        for (int[] point : new int[][] {{35,24,1}, {53,25,0x80000000}, {0,0,0xff000000}, {41,34,0xff000000}}) {
+            int x = point[0], y = point[1], original = shown.getRGB(x, y);
+            shown.setRGB(x, y, original ^ point[2]);
+            String mismatch = SkinTransparencyFixture.presentationMismatch(source, shown, true);
+            if (mismatch == null || !mismatch.contains("(" + x + "," + y + ")"))
+                throw new AssertionError("Ears pixel corruption not detected at " + x + "," + y);
+            shown.setRGB(x, y, original);
+        }
+    }
+
+    static void renderedPalm() {
+        BufferedImage frame = new BufferedImage(1920, 1080, BufferedImage.TYPE_INT_RGB);
+        if (SkinTransparencyFixture.visiblePalmMismatch(frame) == null)
+            throw new AssertionError("an opaque sleeve passed");
+        for (int stripe : new int[] {40, 80, 2}) {
+            // The dark colours stand in for the shaded palm. Two solid halves and fine
+            // noise contain both colours in equal measure but do not show the four checks.
+            for (int y = 810; y < 913; y++) {
+                for (int x = 1422; x < 1584; x++) {
+                    int square = (x - 1422) / stripe + (y - 810) / 30;
+                    frame.setRGB(x, y, (square & 1) == 0 ? 0x722972 : 0x838323);
+                }
+            }
+            boolean visible = SkinTransparencyFixture.visiblePalmMismatch(frame) == null;
+            if (visible != (stripe == 40)) throw new AssertionError("stripe width " + stripe);
+        }
+        if (SkinTransparencyFixture.visiblePalmMismatch(new BufferedImage(64, 64, BufferedImage.TYPE_INT_RGB)) == null)
+            throw new AssertionError("a texture was accepted as the captured frame");
+    }
+
     public static void main(String[] args) throws Exception {
+        renderedPalm();
         BufferedImage image = ImageIO.read(new File(args[0]));
         int[] before = image.getRGB(0, 0, 64, 64, null, 0, 64);
         SkinTransparencyFixture.apply(image);
+        ears(image);
         if (SkinTransparencyFixture.armAlphaMismatch(image) != null) throw new AssertionError("valid arms rejected");
         checkRegisteredAlpha = true;
         arm(image, 40, 16, 40, 32);
@@ -96,6 +176,7 @@ public final class FixtureCanary {
         if (SkinTransparencyFixture.armAlphaMismatch(new BufferedImage(128, 128, BufferedImage.TYPE_INT_ARGB)) == null) {
             throw new AssertionError("registered HD UVs accepted as classic");
         }
+        palm(image);
         System.out.println("transparency fixture canaries passed");
     }
 }
@@ -118,10 +199,14 @@ public final class FixtureCanary {
         first_person = first_person.split('Step.of("transparency_disabled")', 1)[0]
         self.assertIn("BufferedImage decoded = decodeFull(transparentSkinHash)", first_person)
         self.assertIn("SkinTransparencyFixture.armAlphaMismatch(decoded)", first_person)
+        self.assertIn("SkinTransparencyFixture.rightPalmMismatch(decoded)", first_person)
         self.assertIn('Step.Result.fail("first-person arm " + armMismatch)', first_person)
         self.assertNotIn("SkinTransparencyFixture.apply(", first_person)
+        self.assertNotIn("SkinTransparencyFixture.markRightPalm(", first_person)
         self.assertNotIn("arm mixin renders", first_person)
-        self.assertIn("not framebuffer occlusion measurements", first_person)
+        self.assertIn("FullScenario.readShot(handShot)", first_person)
+        self.assertIn("SkinTransparencyFixture.visiblePalmMismatch(", first_person)
+        self.assertIn("if (cpmHandMismatch != null)", first_person)
 
 
 if __name__ == "__main__":

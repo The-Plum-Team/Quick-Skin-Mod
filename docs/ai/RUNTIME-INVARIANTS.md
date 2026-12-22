@@ -621,6 +621,15 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   draws the live player goes through the game's renderer and keeps the pack's model and
   animations, as the world does. `test_preview_model_policy.py` holds the rule; Entity Model
   Features has no compatibility lane.
+- The skin menu's standalone model faces the viewer at zero yaw. From 1.21.6 the picture-in-picture
+  draw uses the requested turn for the showcase stance (`PreviewPlayerData.isShowcaseIdle()`),
+  including a drag or skin swap. Only the other previews keep the 45-degree offset. The picture,
+  cape lookup and equipment outline must all use the same turn, with the opposite sign in the
+  outline's model matrix. Both the title screen and the skin menu compensate for the 0.1-block
+  difference between the two renderers' model roots at the submitted scale. The feet stay on the
+  title widget's bottom edge or the skin menu's ring as the picture changes size. The title
+  screen keeps its own turn. Round the shift together with the skin swap's lift before positioning
+  the outline and picture.
 - A preview that draws the live player never sets the player's body yaw to its own rotation. For
   the draw it gives the player the body yaw the world draws this frame (`Mth.rotLerp` of the
   previous and current `yBodyRot` at the frame's partial tick, pinned as the previous-tick value
@@ -667,8 +676,11 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   that API is present does the preview report its drawn model box as its size, and only from its
   screen's first rendered frame; while the screen is being built it reports 0x0, so mods that
   measure overlaps during init (In-Game Account Switcher) never move away from it. A hidden
-  preview hides its rotate and animation controls. FancyMenu's compatibility lane locks its required
-  Konkrete and Melody JARs beside it; every scenario runs with FancyMenu installed and nothing
+  preview hides its rotate and animation controls. FancyMenu 3.5.1 can reactivate that widget
+  during a screen tick even while its layout hides it. When FancyMenu is present, restore the
+  inactive state at client tick end only if that hidden preview was reactivated. Leave visible
+  previews and Change Skin alone. FancyMenu's compatibility lane locks its required Konkrete
+  and Melody JARs beside it. Every scenario runs with FancyMenu installed and nothing
   customized, and only the `mod-compatibility` scenario seeds the layouts that hide the title
   preview and move and enlarge the pause preview.
 - `BlurHandler` clears the depth buffer right after its blur up to 1.21.4. NeoForge moves the GUI's
@@ -1257,6 +1269,22 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   CI disables cloud rendering and locks daylight/weather; E2E-only clocks pin authored stars,
   title panoramas, and preview/player poses without changing ordinary gameplay, and the skin
   column's add, favorite and delete animations are off, so a capture never catches a skin on its way.
+- The `full` transparency fixture marks only the right palm (u48–51, v16–19) in magenta
+  and yellow before import. Preserve all alpha values when marking it. The server-policy
+  fixture keeps its original colours. Check both the registered palm texels and the visible
+  first-person hand. The near sleeve must show the checkerboard through it, except with
+  Ears, where the opaque sleeve hides it. Keep the brown side rows and the entire arm review region.
+- CPM calls its hand hook even for ordinary skins. Before 1.21.9 the immediate buffer
+  redirects must let the plain skin use its translucent arm buffer. In a CPM callback
+  check the already loaded local player for this draw, without starting a load or reusing
+  an earlier negative result. Preserve the incoming buffer for a renderable model, uncertain
+  ownership inside the callback, a selected CPM model, the CPM screen and a pending reset.
+  In the ordinary CPM lane, verify that the palm pattern shows through the sleeve on
+  the captured frame. The preservation count is diagnostic for this skin. From 1.21.2 the
+  incoming arm buffer can already be translucent, including on CPM versions without a
+  loaded-player lookup. The dedicated CPM model fixture must still record preservations
+  on both immediate-render checkpoints. Keep the vanilla translucent collector untouched
+  from 1.21.9 onward.
 - Animated-cape evidence must use a valid cape-frame atlas, hold explicitly selected distinct
   frames through screenshot settlement, and compare the rendered cape region by a material pixel
   threshold. A changing logical frame counter alone does not prove that Minecraft sampled the
@@ -1292,6 +1320,9 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   The equipped route must assert that the profile-Elytra input equals the selected cape location,
   so an asynchronously arriving profile asset cannot turn visual parity into a timing lottery and
   model interpretation cannot replace the deterministic contract.
+- In both cape editor layouts the open fill-colour picker hides the entire guide legend, including
+  the screen-drawn Front entry. The two guide buttons must lose focus while hidden and return with
+  their selection intact when the picker closes. The canvas guides themselves stay unchanged.
 - Cape-removal evidence must begin from a renderer-confirmed custom-cape elytra, activate the real
   Remove Cape control while leaving the elytra equipped, and then hold the same separated-wing pose.
   Require persisted, service, cloak, and profile-elytra inputs to be empty (or the no-cape id a skin
@@ -1304,16 +1335,20 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   the 64x64 layout with mirrored left limbs and a cleared all-black hat; a 128x128 import must keep
   its resolution and its one-pixel checker on the rendered torso; a base-layer transparent window
   and half-transparent sleeves must show through the model, and enabling Disable Skin Transparency
-  through the real settings checkbox must reload the same skin as opaque black. Each assertion
-  decodes the bytes the client registered for that hash rather than the source file, and the block
-  restores the plaid classic skin before any cape checkpoint.
+  through the real settings checkbox must reload the same skin with an opaque black window.
+  In the Ears compatibility run, check both the stored alpha and all 4096 displayed pixels of
+  the ordinary fixtures. Only the body faces become opaque, with the original RGB. Capture the
+  checked, locked setting and verify that closing Settings preserves the player's preference.
+  Every run restores the plaid classic skin before any cape checkpoint.
 - Catalog evidence drives the real rename, sort, own-skin, and delete paths of the skin menu,
   never the service alone. The own-skin row must be pinned first and highlighted purple;
   deleting it while another skin is listed must delete its file and remember it as deleted;
   deleting the last listed skin, a custom one, must be refused with the real error toast, keeping
   its file and the own skin deleted; and a real deletion, beside a dropped spare skin, must remove
   the file without bringing the own skin back; a stale saved skin id whose file vanished must
-  fall back to the vanilla default without a manual reset. The catalog checkpoints run on the
+  fall back to the vanilla default without a manual reset. The HUD preview stays in the configured
+  lower-right corner on all versions, including 1.20.1. The empty menu uses its classic preview
+  independently of the world's UUID-selected player skin. The catalog checkpoints run on the
   menu instance that the Rename and Delete dialogs return to.
 - If there is no room for the text button beside the title or pause controls, use the icon
   and fit the default preview beside it or in the opposite margin. Keep the saved size,
@@ -1339,8 +1374,10 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   Skin dialog drawn over a menu (Delete, Rename, Nickname, Player skins, Settings, Upload to Mojang) takes the menu's
   scale instead (`MenuGuiScale.follow`), so the menu behind it keeps its size, and puts back the
   player's scale when it goes away. The
-  skin menu's packaged checkpoint asserts both the menu's scale on the window and the unchanged
-  option.
+  skin menu's packaged checkpoint asserts the menu's scale on the window, the unchanged option
+  and the two columns of four square actions around the model. In each column the middle two
+  buttons sit farther out. From top to bottom, the left side has body width, skin websites,
+  account upload and the disabled lock. The right side has cape, wardrobe, skin layers and poses.
 - The game's toasts (the tutorial, advancements, unlocked recipes, other mods' notices) never show
   over a Quick Skin menu, whose header and buttons they would cover. While the current screen is
   drawn at a menu's scale (`MenuGuiScale.isScaled`: the skin and cape menus and the dialogs that
@@ -1359,18 +1396,24 @@ This file is part of the repository-wide instruction set imported by `AGENTS.md`
   leaves it without one. Cape-menu evidence must click
   real tiles through the screen's mouse handlers so selection, the None tile, the speed slider,
   the GIF badge, the scrollbar, the tooltip, and Hide Built-in Capes are exercised as a user does.
+  Drag the speed slider to the fractional track position for 200%. Require the label, saved
+  multiplier and live animation to agree exactly for the capture. Only the subsequent click
+  back toward 100% allows one GUI pixel of rounding. Reload and verify the exact default.
   The worn-cape capture must also pass its contract-owned pixel probe: the yellow border encloses
   a teal surface with repeated plaid bands visible through it. Atlas alpha alone cannot certify
   framebuffer transparency; a closed cape mesh must cull its opaque inward-facing back surface.
 - Settings evidence must show every tab through the real tab buttons, the keybind capture state,
   the non-admin server notice with inactive server controls, and the skin menu's own buttons over
-  the vanilla in-world background; the captured tab must be the tab whose controls the assertion toggles.
+  the vanilla in-world background. Check the six Interface toggles and bottom-right HUD button.
+  Park the pointer off the Server rows so the cape tooltip leaves the cooldown readable. The
+  captured tab must be the tab whose controls the assertion toggles.
 - The `server-policy` scenario is the only place a non-default `quickskin-server.json` exists. Its
   seed comes solely from the contract's `orchestration.server_config`; the orchestrator writes it
   verbatim before the server starts. Evidence must prove the server override reached the client,
-  that the server policy flattens transparency even when the client allows it, that the second
+  that the server policy forces an opaque body even when the client allows transparency, that the second
   skin change stays unacknowledged behind the real cooldown button, and that a cape change during
-  the cooldown is still acknowledged.
+  the cooldown is still acknowledged. The window must be black in the ordinary run. With Ears,
+  require its original colour at full opacity and the unmodified stored skin as well as the override.
 - The `session` scenario proves the vanilla pause menu, inventory paper doll, player-list head,
   and the post-disconnect title preview all consume the saved Quick Skin look, and that the
   client session state is cleared after disconnecting. It must branch on Essential exactly like

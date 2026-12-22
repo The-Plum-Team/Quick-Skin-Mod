@@ -64,7 +64,7 @@ This `master` shared source exercises the following exact packaged lanes:
 | `fabric-26.4.1` | `26.4.1` | Fabric | `25` | `11` |
 | `neoforge-26.4.1` | `26.4.1` | NeoForge | `25` | `11` |
 
-Scenario contract SHA-256: `60ba4442c479c1d4d4370c225d520005db85fcee9a3bd44c2341174daa1c5f98`
+Scenario contract SHA-256: `fff4ffde19ddd196b85677a571973ede920239e4bf86c3d9e1c9d63f401ca5fe`
 Contract totals: `136` ordered steps, `99` captures.
 
 | Scenario | Profiles | Orchestration | Roles | Ordered steps | Captures |
@@ -370,15 +370,27 @@ HD skin whose one-pixel torso checker must survive rendering, and a base-layer t
 captured before and after the real Disable Skin Transparency checkbox flattens it. Its sleeves
 are half-transparent on every base face with opaque hands; cleared arm overlays let both the
 first-person and rear-view captures inspect the base layer. The first-person assertion checks
-every registered arm texel: all sleeve sides and shoulders stay alpha 128, the brown hand side
-rows and end caps stay alpha 255, and the complete arm overlays stay alpha 0. At that camera angle,
-the nearer translucent sleeve overlays the back of the opaque brown checker-pattern end cap.
-The cap's brown checks can therefore look darker than the directly visible opaque brown rim; two-sided
-lighting can also change that shading across Minecraft versions. This is not a claim of framebuffer
-depth or occlusion readback: visual review still requires an intact hand and rejects a missing cap
-or unobstructed world replacing it. Neither the review region nor the independent semantic and
-reference checks are narrowed. Catalog
-checkpoints rename, sort, protect, and delete entries through the real skin-menu paths and show
+every arm texel. The sleeve sides and shoulders have alpha 128, the brown hand side rows and
+end caps have alpha 255, and the arm overlays have alpha 0. With Ears the stored skin keeps
+these values while the displayed base layer is opaque.
+
+The `full` fixture colours just the right palm (u48–51, v16–19) with a magenta and yellow
+checkerboard before import. This preserves the source alpha and makes the end face easy to
+distinguish from the plaid sleeve under the darker back-face lighting from Minecraft 1.21.9.
+The server-policy skin keeps its original colours. The harness checks all 16 registered palm
+texels. Visual review separately checks the rendered hand. Both the brown rim and the filled
+checkerboard behind the nearer sleeve must be visible. A hole or unobstructed world in its place fails.
+With Ears the solid sleeve hides the checks and the brown hand remains visible.
+
+With Custom Player Models installed, the ordinary test skin must still show the checks
+through its sleeve. The first-person step waits for its own PNG within the step deadline.
+In the centre of the palm each colour must cover more than a fifth of the sample, with
+at least four alternating squares on 20 or more rows. The step also reports how often
+the redirect kept the incoming buffer. That buffer can already be translucent from
+Minecraft 1.21.2 onward. The dedicated CPM scenario still checks that a real custom
+model keeps its own hand rendering, including a second capture after ten seconds.
+
+Catalog checkpoints rename, sort, protect, and delete entries through the real skin-menu paths and show
 the own-skin deletion toast and the stale-id fallback. Cape checkpoints import a translucent cape
 through the real drop workflow (vanilla elytra composited into its transparent elytra area), open
 the fill-colour picker, snap-and-mirror the editor, and drive the cape menu with real tile clicks:

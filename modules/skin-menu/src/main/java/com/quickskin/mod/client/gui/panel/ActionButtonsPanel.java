@@ -89,6 +89,16 @@ public class ActionButtonsPanel extends AbstractWidget {
         int secondY() { return topY + rowStep; }
         public int thirdY() { return topY + 2 * rowStep; }
         int bottomY() { return topY + 3 * rowStep; }
+
+        int middleRightX() {
+            return rightX + Math.max(0, Math.min(ARC_BULGE, buttonWidth - ICON_BUTTON_SIZE));
+        }
+
+        /** Keep both lists clear of the entire column, including the two buttons that bow out. */
+        int popupX(int width, int screenWidth, int gap) {
+            int start = middleRightX() + ICON_BUTTON_SIZE + gap;
+            return start + width <= screenWidth - 4 ? start : Math.max(4, rightX - width - gap);
+        }
     }
 
     public ActionButtonsPanel(Layout layout) {
@@ -106,7 +116,6 @@ public class ActionButtonsPanel extends AbstractWidget {
         // left one and may then cover the skin column's edge; it only has to stay on screen
         int leftBulge = Math.max(0, Math.min(ARC_BULGE,
                 iconX - bubbleReach(screen.getFont())));
-        int rightBulge = rightBulge(layout);
         int websitesX = iconX - leftBulge;
         bodyWidthButton = new IconButton(
             iconX, layout.topY(), ICON_BUTTON_SIZE, "body_wide", Component.empty(),
@@ -181,7 +190,7 @@ public class ActionButtonsPanel extends AbstractWidget {
         screen.registerForegroundControl(comingSoonButton);
 
         wardrobeButton = new IconButton(
-            layout.rightX() + rightBulge, layout.secondY(), ICON_BUTTON_SIZE, "vestuario",
+            layout.middleRightX(), layout.secondY(), ICON_BUTTON_SIZE, "vestuario",
             Component.translatable(CosmeticWardrobe.physical() ? "quickskin.button.wardrobe_slots" : "quickskin.button.wardrobe"),
             button -> {
                 skinLayers.close();
@@ -193,7 +202,7 @@ public class ActionButtonsPanel extends AbstractWidget {
         wardrobeButton.setTooltip(Tooltip.create(wardrobeButton.getMessage()));
         screen.registerForegroundControl(wardrobeButton);
 
-        skinLayers = new SkinLayersPanel(layout.rightX(), layout.bottomY(), wardrobe::close);
+        skinLayers = new SkinLayersPanel(layout, wardrobe::close);
         screen.registerForegroundControl(skinLayers.button());
 
         confirmButton = new ConfirmButton(
@@ -276,11 +285,6 @@ public class ActionButtonsPanel extends AbstractWidget {
     public java.util.List<Button> buttons() {
         return java.util.List.of(bodyWidthButton, uploadButton, websitesButton, comingSoonButton,
                 normalWebsiteButton, hdWebsiteButton, capeButton, skinLayers.button(), wardrobeButton, confirmButton);
-    }
-
-    /** How far the right column's middle buttons stand out, within the room its column has. */
-    public static int rightBulge(Layout layout) {
-        return Math.max(0, Math.min(ARC_BULGE, layout.buttonWidth() - ICON_BUTTON_SIZE));
     }
 
     /** The narrowest column of floating buttons: an icon button and its middle row's bulge. */

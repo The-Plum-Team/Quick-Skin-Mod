@@ -2,6 +2,8 @@ package com.quickskin.mod.e2e.scenario;
 
 import com.quickskin.mod.platform.QuickSkinTexture;
 import com.quickskin.mod.client.compat.CPMCompatIntegration;
+import com.quickskin.mod.client.compat.EarsCompatIntegration;
+import com.quickskin.mod.client.gui.GuiCompat;
 import com.quickskin.mod.client.gui.panel.SkinListPanel;
 import com.quickskin.mod.client.gui.screen.PlayerSkinMenuScreen;
 import com.quickskin.mod.client.gui.screen.SettingsScreen;
@@ -74,6 +76,8 @@ final class SkinFidelitySteps {
     volatile String legacySkinHash;
     volatile String hdSkinHash;
     volatile String transparentSkinHash;
+    private volatile long handPreservationsBefore;
+    private String cpmHandMismatch;
 
     private volatile Path oddSkinTarget;
     private volatile Path oddCapeTarget;
@@ -92,6 +96,7 @@ final class SkinFidelitySteps {
     /** Steps inserted right after {@code model_classic}, in this exact order. */
     List<Step> build(Minecraft mc, UUID uuid, PlayerAppearanceService svc, String prefix, String suffix) {
         List<Step> steps = new ArrayList<>();
+        boolean ears = earsLane();
 
         // 3c. slim auto-detect --------------------------------------------------------------------
         steps.add(Step.of("slim_skin_auto_detect")
@@ -131,8 +136,11 @@ final class SkinFidelitySteps {
                     if (!"slim".equals(detected)) {
                         return Step.Result.fail("SkinModelDetector on registered bytes=" + detected);
                     }
-                    String opaque = firstNonTransparent(decoded, 54, 20, 2, 12);
-                    if (opaque == null) opaque = firstNonTransparent(decoded, 46, 52, 2, 12);
+                    BufferedImage stored = LocalAssetManager.getInstance().getSourceImage(slimSkinHash);
+                    String mismatch = presentationMismatch(stored, decoded);
+                    if (mismatch != null) return Step.Result.fail(mismatch);
+                    String opaque = firstNonTransparent(stored, 54, 20, 2, 12);
+                    if (opaque == null) opaque = firstNonTransparent(stored, 46, 52, 2, 12);
                     if (opaque != null) {
                         return Step.Result.fail("slim detector column is not transparent at " + opaque);
                     }
@@ -160,7 +168,8 @@ final class SkinFidelitySteps {
                     String route = rendererRouteMismatch(mc, svc, uuid);
                     if (route != null) return Step.Result.fail(route);
                     return Step.Result.pass("local_skin:" + slimSkinHash + " requested model=auto; catalog "
-                            + "skinModel=slim, detector on registered 64x64 bytes=slim (columns x54-55/y20-31 "
+                            + "skinModel=slim, detector on registered 64x64 bytes=slim ("
+                            + (ears ? "opaque Ears body, stored " : "") + "columns x54-55/y20-31 "
                             + "and x46-47/y52-63 all alpha 0), stored model=slim, renderer model=slim, "
                             + "close rear FOV=" + FullScenario.MODEL_EVIDENCE_FOV + "; "
                             + rendererRouteNote(mc, svc, uuid));
@@ -378,7 +387,7 @@ final class SkinFidelitySteps {
                             svc.reloadSkinsForTransparencyChange();
                         }
                         owner.prepareModelEvidenceView(mc);
-                        AssetMetadata meta = SkinImporter.importSkin(TestAssets.makeTransparentSkin());
+                        AssetMetadata meta = SkinImporter.importSkin(TestAssets.makeTransparentSkinWithPalmChecker());
                         if (meta == null) {
                             E2ELog.warn("transparent skin import returned null");
                             return;
@@ -404,24 +413,16 @@ final class SkinFidelitySteps {
                 .screenshot(prefix + "full_03d_base_layer_transparency" + suffix)
                 .assertion(() -> {
                     if (transparentSkinHash == null) return Step.Result.fail("transparent skin import failed");
-                    if (ClientConfig.getInstance().shouldDisableSkinTransparency()) {
-                        return Step.Result.fail("transparency is disabled by client or server policy");
-                    }
                     BufferedImage decoded = decodeFull(transparentSkinHash);
                     if (decoded == null) return Step.Result.fail("loadTexture(FULL) returned no PNG");
+                    String mismatch = transparentFixtureMismatch(decoded);
+                    if (mismatch != null) return Step.Result.fail(mismatch);
                     int wx = TestAssets.TRANSPARENT_SKIN_WINDOW_X + 1;
                     int wy = TestAssets.TRANSPARENT_SKIN_WINDOW_Y + 1;
                     int window = decoded.getRGB(wx, wy);
-                    if (alpha(window) != 0) {
-                        return Step.Result.fail("torso window " + pixelFact(wx, wy, window) + " expected alpha 0");
-                    }
                     int sx = TestAssets.TRANSLUCENT_SLEEVE_PROBE_X;
                     int sy = TestAssets.TRANSLUCENT_SLEEVE_PROBE_Y;
                     int sleeve = decoded.getRGB(sx, sy);
-                    if (alpha(sleeve) != TestAssets.TRANSLUCENT_SLEEVE_ALPHA) {
-                        return Step.Result.fail("sleeve " + pixelFact(sx, sy, sleeve) + " expected alpha "
-                                + TestAssets.TRANSLUCENT_SLEEVE_ALPHA);
-                    }
                     if (!TextureAlphaDetector.hasTransparentPixels(decoded)) {
                         return Step.Result.fail("hasTransparentPixels is false on the registered bytes");
                     }
@@ -446,18 +447,23 @@ final class SkinFidelitySteps {
                     if (fov != null) return Step.Result.fail(fov);
                     String route = rendererRouteMismatch(mc, svc, uuid);
                     if (route != null) return Step.Result.fail(route);
-                    return Step.Result.pass(expectedId + " with transparency allowed "
-                            + "(shouldDisableSkinTransparency=false): registered bytes torso window "
-                            + pixelFact(wx, wy, window) + " alpha 0, sleeve " + pixelFact(sx, sy, sleeve)
+                    return Step.Result.pass(expectedId + (ears
+                            ? " Ears stored window/sleeve alpha 0/128, opaque body with original RGB"
+                            : " with transparency allowed (shouldDisableSkinTransparency=false)")
+                            + ": registered bytes torso window " + pixelFact(wx, wy, window)
+                            + " alpha " + alpha(window) + ", sleeve " + pixelFact(sx, sy, sleeve)
                             + " alpha " + alpha(sleeve) + ", hasTransparentPixels=true, alpha detector cache["
                             + location + "]=true; renderer model=classic, close rear FOV="
                             + FullScenario.MODEL_EVIDENCE_FOV + "; " + rendererRouteNote(mc, svc, uuid));
                 }));
 
         // 3i. the same translucent sleeve in first person ----------------------------------------
+        boolean cpm = "cpm".equals(ModCompatibilityRemoteEvidence.selectedMod());
+        String handShot = prefix + "full_03e_base_layer_transparency_first_person" + suffix;
         steps.add(Step.of("base_layer_transparency_first_person")
                 .action(() -> {
                     owner.restoreModelEvidenceView(mc);
+                    handPreservationsBefore = CPMCompatIntegration.firstPersonRenderTypePreservationCount();
                     DefaultSkinEvidenceView.enterFirstPerson(mc);
                     owner.pinRearEvidenceView(mc);
                 })
@@ -477,7 +483,14 @@ final class SkinFidelitySteps {
                 })
                 .settleTicks(12)
                 .timeoutTicks(300)
-                .screenshot(prefix + "full_03e_base_layer_transparency_first_person" + suffix)
+                .screenshot(handShot)
+                .screenshotReady(() -> {
+                    if (!cpm) return true;
+                    BufferedImage frame = FullScenario.readShot(handShot);
+                    if (frame == null) return false;
+                    cpmHandMismatch = SkinTransparencyFixture.visiblePalmMismatch(frame);
+                    return true;
+                })
                 .assertion(() -> {
                     if (transparentSkinHash == null) return Step.Result.fail("transparent skin was never imported");
                     if (mc.options == null || mc.options.getCameraType() != CameraType.FIRST_PERSON) {
@@ -505,26 +518,40 @@ final class SkinFidelitySteps {
                     int sx = TestAssets.TRANSLUCENT_SLEEVE_PROBE_X;
                     int sy = TestAssets.TRANSLUCENT_SLEEVE_PROBE_Y;
                     int sleeve = decoded.getRGB(sx, sy);
-                    if (alpha(sleeve) != TestAssets.TRANSLUCENT_SLEEVE_ALPHA) {
-                        return Step.Result.fail("sleeve " + pixelFact(sx, sy, sleeve) + " expected alpha "
-                                + TestAssets.TRANSLUCENT_SLEEVE_ALPHA);
+                    String mismatch = transparentFixtureMismatch(decoded);
+                    if (mismatch != null) return Step.Result.fail(mismatch);
+                    String palmMismatch = SkinTransparencyFixture.rightPalmMismatch(decoded);
+                    if (palmMismatch != null) return Step.Result.fail(palmMismatch);
+                    // Since 1.21.2 the incoming arm buffer can already be translucent. A CPM
+                    // callback without a loaded-player lookup must keep it. Check the visible
+                    // result and retain the counter for diagnosis on both renderer paths.
+                    String handEvidence = "";
+                    if (cpm) {
+                        if (!CPMCompatIntegration.isAvailable()) return Step.Result.fail("CPM is unavailable");
+                        long preserved = CPMCompatIntegration.firstPersonRenderTypePreservationCount()
+                                - handPreservationsBefore;
+                        if (cpmHandMismatch != null) {
+                            return Step.Result.fail(cpmHandMismatch + ", CPM buffer preservations=" + preserved);
+                        }
+                        handEvidence = "Captured palm checks visible, CPM buffer preservations=" + preserved + ". ";
                     }
-                    if (ClientConfig.getInstance().shouldDisableSkinTransparency()) {
-                        return Step.Result.fail("transparency became disabled before the first-person capture");
+                    // The Ears check above already compared every texel on the opaque body and overlays.
+                    if (!ears) {
+                        String armMismatch = SkinTransparencyFixture.armAlphaMismatch(decoded);
+                        if (armMismatch != null) return Step.Result.fail("first-person arm " + armMismatch);
                     }
-                    // The near sleeve overlaps the back of the opaque end cap in this pose.
-                    // Check all registered arm UVs, not just a few representative pixels.
-                    String armMismatch = SkinTransparencyFixture.armAlphaMismatch(decoded);
-                    if (armMismatch != null) return Step.Result.fail("first-person arm " + armMismatch);
                     String route = rendererRouteMismatch(mc, svc, uuid);
                     if (route != null) return Step.Result.fail(route);
                     return Step.Result.pass("first-person camera with " + expectedId + ": registered right-arm "
                             + "sleeve " + pixelFact(sx, sy, sleeve) + " alpha " + alpha(sleeve)
                             + "; every registered texel checked on both arms: four sleeve faces and shoulders "
-                            + "alpha 128, hand side rows and end caps alpha 255, complete arm overlays alpha 0. "
-                            + "Right hand UVs u40-55/v31 and u48-51/v16-19 are opaque; the nearer sleeve "
-                            + "overlays the back of the brown checker-pattern end cap in this pose. "
-                            + "These are texture-byte checks, not framebuffer occlusion measurements; "
+                            + (ears ? "stored alpha 128, displayed alpha 255 with Ears" : "alpha 128")
+                            + ", hand side rows and end caps alpha 255, complete arm overlays alpha 0. "
+                            + "Right hand UVs u40-55/v31 and u48-51/v16-19 are opaque. "
+                            + "The 4x4 end cap alternates magenta and yellow. "
+                            + (ears ? "The solid sleeve hides the checks. "
+                                    : "The checks should show through the nearer sleeve. ")
+                            + handEvidence
                             + "alpha detector cache[" + location + "]=true, FOV restored to "
                             + VanillaShim.fieldOfView(mc) + "; "
                             + rendererRouteNote(mc, svc, uuid));
@@ -551,6 +578,11 @@ final class SkinFidelitySteps {
                         if (!(screen instanceof SettingsScreen settings)) return false;
                         Object cbObj = FullScenario.screenField(settings, "disableSkinTransparencyCheckbox");
                         if (!(cbObj instanceof Checkbox checkbox)) return false;
+                        if (ears) {
+                            // Keep hover tooltips off the settings rows while capturing the lock.
+                            disableFailure = VanillaShim.moveMouseTo(mc, 1, 1);
+                            return true;
+                        }
                         if (checkbox.selected()) {
                             if (!transparencyCheckboxPressed) {
                                 disableFailure = "Disable Skin Transparency was already selected before the press";
@@ -597,6 +629,7 @@ final class SkinFidelitySteps {
                 .screenshot(prefix + "full_03f_transparency_disabled" + suffix)
                 .assertion(() -> {
                     if (disableFailure != null) return Step.Result.fail(disableFailure);
+                    if (ears) return assertEarsTransparencyLock(mc, svc, uuid);
                     ClientConfig config = ClientConfig.getInstance();
                     if (!config.disableSkinTransparency || !config.shouldDisableSkinTransparency()) {
                         return Step.Result.fail("disableSkinTransparency=" + config.disableSkinTransparency
@@ -632,7 +665,7 @@ final class SkinFidelitySteps {
                         return Step.Result.fail("alpha detector cache has no entry for the re-registered "
                                 + location);
                     }
-                    String gpu = registeredWindowPixel(mc, svc.getSkinLocation(uuid), wx, wy);
+                    String gpu = registeredWindowPixel(location, wx, wy, window);
                     if (gpu != null && gpu.startsWith("!")) return Step.Result.fail(gpu.substring(1));
                     PlayerAppearance app = svc.getAppearance(uuid);
                     String expectedId = "local_skin:" + transparentSkinHash;
@@ -660,7 +693,7 @@ final class SkinFidelitySteps {
                             + "; " + rendererRouteNote(mc, svc, uuid));
                 }));
 
-        // 3k. back to the plaid classic skin with transparency allowed (no capture) --------------
+        // 3k. back to the plaid classic skin with the player's original preference (no capture) --
         steps.add(Step.of("restore_classic_skin")
                 .action(() -> {
                     try {
@@ -692,8 +725,8 @@ final class SkinFidelitySteps {
                 .assertion(() -> {
                     if (owner.skinHash == null) return Step.Result.fail("plaid skin hash unavailable");
                     ClientConfig config = ClientConfig.getInstance();
-                    if (config.disableSkinTransparency || config.shouldDisableSkinTransparency()) {
-                        return Step.Result.fail("transparency still disabled: client="
+                    if (config.disableSkinTransparency || config.shouldDisableSkinTransparency() != ears) {
+                        return Step.Result.fail("unexpected restored transparency policy: client="
                                 + config.disableSkinTransparency + " shouldDisable="
                                 + config.shouldDisableSkinTransparency());
                     }
@@ -719,8 +752,8 @@ final class SkinFidelitySteps {
                         return Step.Result.fail("model evidence FOV was not restored: original="
                                 + owner.modelEvidenceOriginalFov + " current=" + VanillaShim.fieldOfView(mc));
                     }
-                    return Step.Result.pass("restored " + expectedId + " classic with transparency allowed "
-                            + "(shouldDisableSkinTransparency=false); service location " + service
+                    return Step.Result.pass("restored " + expectedId + " classic, client preference=false, "
+                            + "shouldDisableSkinTransparency=" + ears + "; service location " + service
                             + " equals the local FULL texture location, renderer model=classic, FOV="
                             + VanillaShim.fieldOfView(mc) + "; " + rendererRouteNote(mc, svc, uuid));
                 }));
@@ -729,6 +762,74 @@ final class SkinFidelitySteps {
     }
 
     // ===== helpers ==============================================================================
+
+    /** Choose expectations from the requested lane, independently of the mod's detection. */
+    static boolean earsLane() {
+        return "ears".equals(ModCompatibilityRemoteEvidence.selectedMod());
+    }
+
+    static String presentationMismatch(BufferedImage source, BufferedImage shown) {
+        boolean ears = earsLane();
+        if (ClientConfig.isEarsInstalled() != ears) return "Ears detection disagrees with the requested lane";
+        if (ears && !EarsCompatIntegration.isAvailable()) return "Ears bridge is unavailable";
+        ClientConfig config = ClientConfig.getInstance();
+        if (config.disableSkinTransparency || config.shouldDisableSkinTransparency() != ears
+                || config.shouldFlattenImportedSkins()) {
+            return "expected unchanged client preference and stored alpha, opaque body=" + ears;
+        }
+        return SkinTransparencyFixture.presentationMismatch(source, shown, ears);
+    }
+
+    private String transparentFixtureMismatch(BufferedImage decoded) {
+        BufferedImage fixture = LocalAssetManager.getInstance().getSourceImage(transparentSkinHash);
+        String mismatch = presentationMismatch(fixture, decoded);
+        if (mismatch != null) return mismatch;
+        String arm = SkinTransparencyFixture.armAlphaMismatch(fixture);
+        if (arm != null) return "stored arm " + arm;
+        int wx = TestAssets.TRANSPARENT_SKIN_WINDOW_X + 1;
+        int wy = TestAssets.TRANSPARENT_SKIN_WINDOW_Y + 1;
+        int sx = TestAssets.TRANSLUCENT_SLEEVE_PROBE_X;
+        int sy = TestAssets.TRANSLUCENT_SLEEVE_PROBE_Y;
+        if (alpha(fixture.getRGB(wx, wy)) != 0) {
+            return "torso window " + pixelFact(wx, wy, fixture.getRGB(wx, wy)) + " expected alpha 0";
+        }
+        if (alpha(fixture.getRGB(sx, sy)) != TestAssets.TRANSLUCENT_SLEEVE_ALPHA) {
+            return "sleeve " + pixelFact(sx, sy, fixture.getRGB(sx, sy)) + " expected alpha "
+                    + TestAssets.TRANSLUCENT_SLEEVE_ALPHA;
+        }
+        return null;
+    }
+
+    private Step.Result assertEarsTransparencyLock(Minecraft mc, PlayerAppearanceService svc, UUID uuid) {
+        if (!(VanillaShim.currentScreen(mc) instanceof SettingsScreen settings)) {
+            return Step.Result.fail("Ears transparency setting is not on screen");
+        }
+        Object widget = FullScenario.screenField(settings, "disableSkinTransparencyCheckbox");
+        if (!(widget instanceof Checkbox box) || !settings.children().contains(box)
+                || !GuiCompat.isVisible(box) || !box.selected() || box.active) {
+            return Step.Result.fail("Ears must show a checked, locked transparency setting");
+        }
+        settings.onClose();
+        if (VanillaShim.currentScreen(mc) != null) return Step.Result.fail("settings did not close");
+        BufferedImage shown = decodeFull(transparentSkinHash);
+        String mismatch = transparentFixtureMismatch(shown);
+        if (mismatch != null) return Step.Result.fail(mismatch);
+        PlayerAppearance app = svc.getAppearance(uuid);
+        if (app == null || !("local_skin:" + transparentSkinHash).equals(app.getSkinId())
+                || !"classic".equals(VanillaShim.playerModel(mc.player))) {
+            return Step.Result.fail("closing the locked setting changed the worn skin or model");
+        }
+        String route = rendererRouteMismatch(mc, svc, uuid);
+        if (route != null) return Step.Result.fail(route);
+        int wx = TestAssets.TRANSPARENT_SKIN_WINDOW_X + 1;
+        int wy = TestAssets.TRANSPARENT_SKIN_WINDOW_Y + 1;
+        String gpu = registeredWindowPixel(svc.getSkinLocation(uuid), wx, wy, shown.getRGB(wx, wy));
+        if (gpu != null && gpu.startsWith("!")) return Step.Result.fail(gpu.substring(1));
+        return Step.Result.pass("Ears transparency setting checked and locked, saved preference still false "
+                + "after closing Settings, stored window/sleeve alpha 0/128, all 4096 displayed pixels "
+                + "match the opaque body and original overlays, "
+                + (gpu == null ? "GPU texture pixel unavailable" : gpu) + ", " + rendererRouteNote(mc, svc, uuid));
+    }
 
     /** The PNG bytes {@link LocalAssetManager} registers for the renderer, decoded. */
     static BufferedImage decodeFull(String hash) {
@@ -931,25 +1032,25 @@ final class SkinFidelitySteps {
     }
 
     /**
-     * Alpha of one pixel in the registered {@code DynamicTexture}. Returns a printable fact, a
-     * {@code "!"}-prefixed failure when the GPU-side pixel is still translucent, or {@code null}
+     * Compare the registered {@code DynamicTexture} with the verified display PNG. Returns a
+     * printable fact, a {@code "!"}-prefixed failure for a wrong pixel, or {@code null}
      * when the texture API is not reachable in this runtime.
      */
-    static String registeredWindowPixel(Minecraft mc, Object location, int x, int y) {
+    static String registeredWindowPixel(Object location, int x, int y, int argb) {
         try {
             if (location == null) return null;
             NativeImage pixels = registeredPixels(location);
             if (pixels == null || x >= pixels.getWidth() || y >= pixels.getHeight()) return null;
-            // The accessor is renamed per era and its channel order is not stable across those
-            // renames, so compare the packed value: opaque black is 0xFF000000 in every order.
+            // NativeImage accessors return ARGB or ABGR depending on the Minecraft version.
             Integer packed = VanillaShim.nativeImagePixel(pixels, x, y);
             if (packed == null) return null;
-            if (packed != 0xFF000000) {
+            int abgr = (argb & 0xFF00FF00) | ((argb & 0xFF) << 16) | ((argb >>> 16) & 0xFF);
+            if (packed != argb && packed != abgr) {
                 return "!registered DynamicTexture " + location + " window (" + x + "," + y
-                        + ") is 0x" + String.format("%08X", packed) + ", expected opaque black";
+                        + ") is 0x" + hex(packed) + ", expected ARGB 0x" + hex(argb);
             }
             return "registered DynamicTexture " + location + " window (" + x + "," + y
-                    + ") is opaque black on the GPU-side image";
+                    + ") matches ARGB 0x" + hex(argb);
         } catch (Throwable t) {
             E2ELog.warn("registeredWindowPixel: " + t);
             return null;

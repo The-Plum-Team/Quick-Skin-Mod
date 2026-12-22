@@ -1984,20 +1984,25 @@ public class PlayerModelRenderer {
                 "slim".equals(playerData.getModelType() != null ? playerData.getModelType().toLowerCase(Locale.ROOT) : null));
         int boxHeight = (int)(scale * 2.3f);
         int boxHalfWidth = (int)(scale * 1.0f);
-        // The skin-change move's scale and lift; the box sits on whole GUI pixels.
         SkinSwapAnimation.Pose swap = playerData.getSkinSwapPose();
-        float swapScale = swap.get(SkinSwapAnimation.Whole.SCALE);
-        y -= Math.round(swap.get(SkinSwapAnimation.Whole.LIFT) * scale);
+        float submittedScale = (int) scale * swap.get(SkinSwapAnimation.Whole.SCALE) + scaleNudge;
+        // The skin menu faces the viewer at zero yaw. Keep its drag and skin-swap turns.
+        boolean showcase = playerData.isShowcaseIdle();
+        float submittedRotationY = showcase ? yRotation : yRotation - 45.0f;
+        // GuiSkinRenderer places the root higher than the immediate renderer. Keep the feet on
+        // the title widget's bottom edge or the skin menu's ring as the picture changes size.
+        boolean anchorAtFeet = showcase || playerData.isTitlePreview();
+        float drop = anchorAtFeet ? (PIP_MODEL_ROOT - 1.501f) * submittedScale : 0.0f;
+        y -= Math.round(swap.get(SkinSwapAnimation.Whole.LIFT) * scale - drop);
         if (playerData.isEquipmentVisible()) {
             // Where the picture-in-picture pass puts the model on screen, for the skin menu's
             // armour outline (ADR 0017): its box's bottom centre, its scale and turn, and the
             // GUI skin renderer's own drop
-            float outlineScale = (float) (int) scale * swapScale + scaleNudge;
             PreviewEquipment.rememberPreview(model, new Matrix4f()
                     .translate(x, y, 0.0F)
-                    .scale(outlineScale, outlineScale, -outlineScale)
-                    .rotateY((float) Math.toRadians(45.0F - yRotation))
-                    .translate(0.0F, -1.601F, 0.0F),
+                    .scale(submittedScale, submittedScale, -submittedScale)
+                    .rotateY((float) Math.toRadians(-submittedRotationY))
+                    .translate(0.0F, -PIP_MODEL_ROOT, 0.0F),
                     "slim".equals(playerData.getModelType() != null ? playerData.getModelType().toLowerCase(Locale.ROOT) : null));
         }
 //?}
@@ -2012,8 +2017,6 @@ public class PlayerModelRenderer {
         // Lighting.setupFor3DItems();
         Lighting.setupFor3DItems();
 //?} else if <26.1 {
-        float submittedScale = (float)(int) scale * swapScale + scaleNudge;
-        float submittedRotationY = -45.0f + yRotation;
         // A CPM model is drawn in the pass in the skin's place: the pass is handed a model that
         // draws nothing, and no cape hangs in the air while CPM is still building the model
         boolean cpmReplacesSkin = cpmModelReplacesSkin(playerData);
@@ -2041,8 +2044,6 @@ public class PlayerModelRenderer {
                 x + boxHalfWidth, y, submittedScale, worn != null && worn.wings() ? null : capeTexture, capeModel,
                 playerData.isElytraPreview() ? elytraModel : null, worn);
 //?} else if <26.2 {
-        float submittedScale = (float)(int) scale * swapScale + scaleNudge;
-        float submittedRotationY = -45.0f + yRotation;
         // A CPM model is drawn in the pass in the skin's place: the pass is handed a model that
         // draws nothing, and no cape hangs in the air while CPM is still building the model
         boolean cpmReplacesSkin = cpmModelReplacesSkin(playerData);
@@ -2082,9 +2083,9 @@ public class PlayerModelRenderer {
         graphics.skin(
                 renderModel,
                 playerData.getSkinLocation(),
-                (float)(int) scale * swapScale + scaleNudge,
+                submittedScale,
                 0.0f,
-                -45.0f + yRotation,
+                submittedRotationY,
                 -1.0625f,
                 x - boxHalfWidth,
                 y - boxHeight,

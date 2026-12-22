@@ -59,6 +59,7 @@ final class CapeMenuSteps {
     private static final double DEFAULT_SPEED = 1.0;
     /** Tight tolerance for config/live-state agreement after accounting for click quantization. */
     private static final double SPEED_TOLERANCE = 5.0e-3;
+    private enum SpeedCheck { EXACT, QUANTIZED_CLICK }
     /** A corner no tile, widget or tooltip trigger occupies. */
     private static final int NEUTRAL_MOUSE_X = 2;
     private static final int NEUTRAL_MOUSE_Y = 2;
@@ -224,7 +225,7 @@ final class CapeMenuSteps {
                             + hdId);
                 }));
 
-        // 9b. animation speed slider to 200% through a real click on its track -------------------
+        // 9b. drag the animation speed slider to exactly 200% -----------------------------------
         steps.add(Step.of("cape_speed_slider")
                 .action(() -> {
                     sliderHold.set(0);
@@ -239,14 +240,14 @@ final class CapeMenuSteps {
                     String gifId = gifCapeId();
                     if (gifId == null) return false;
                     if (!sliderDriven.get()) {
-                        String problem = clickSliderToSpeed(mc, screen, TARGET_SPEED);
+                        String problem = driveSpeedSlider(mc, screen, TARGET_SPEED);
                         if (problem != null) {
                             sliderFailure.compareAndSet(null, problem);
                             return true;
                         }
                         sliderDriven.set(true);
                     }
-                    String disagreement = speedAgrees(screen, gifId, TARGET_SPEED);
+                    String disagreement = speedAgrees(screen, gifId, TARGET_SPEED, SpeedCheck.EXACT);
                     if (disagreement != null) {
                         if (sliderPolls.incrementAndGet() % 40 == 0) {
                             E2ELog.info("cape_speed_slider: waiting; " + disagreement);
@@ -266,18 +267,16 @@ final class CapeMenuSteps {
                     String gifId = gifCapeId();
                     if (gifId == null)
                         return Step.Result.fail("GIF cape " + owner.gifCapeHash + " has no primary");
-                    String disagreement = speedAgrees(screen, gifId, TARGET_SPEED);
+                    String disagreement = speedAgrees(screen, gifId, TARGET_SPEED, SpeedCheck.EXACT);
                     if (disagreement != null) return Step.Result.fail(disagreement);
                     String message = speedSlider(screen).getMessage().getString();
                     float configured = ClientConfig.getInstance().getCapeAnimationSpeed(gifId);
                     float live = animationSpeed();
-                    // Exercise the real control near 100% after the capture. Modern mouse events
-                    // expose one GUI-pixel steps, so 100% is not necessarily representable on a
-                    // 192px track (this layout lands at 99%). Validate that quantized click, then
-                    // restore the exact default through production config for later checkpoints.
-                    String restore = clickSliderToSpeed(mc, screen, DEFAULT_SPEED);
+                    // A plain click may land between whole percentages. Check it independently
+                    // after the capture, then reload the exact default for later checkpoints.
+                    String restore = driveSpeedSlider(mc, screen, DEFAULT_SPEED);
                     if (restore != null) return Step.Result.fail("restoring 100%: " + restore);
-                    String restored = speedAgrees(screen, gifId, DEFAULT_SPEED);
+                    String restored = speedAgrees(screen, gifId, DEFAULT_SPEED, SpeedCheck.QUANTIZED_CLICK);
                     if (restored != null) return Step.Result.fail("restoring 100%: " + restored);
                     String restoredMessage = speedSlider(screen).getMessage().getString();
                     float restoredClickSpeed = ClientConfig.getInstance()
@@ -286,7 +285,7 @@ final class CapeMenuSteps {
                     if (exactDefault != null) {
                         return Step.Result.fail("restoring exact default: " + exactDefault);
                     }
-                    return Step.Result.pass("slider click set \"" + message + "\"; config speed("
+                    return Step.Result.pass("slider drag set \"" + message + "\"; config speed("
                             + gifId + ")=" + configured + "; AnimationState.speedMultiplier("
                             + menuAnimationId() + ")=" + live
                             + "; restore click targeted 100% and settled at \"" + restoredMessage
@@ -1017,22 +1016,29 @@ final class CapeMenuSteps {
     }
 
     /**
-     * Press and release the slider track at the point that maps to {@code speed}, through the
-     * screen's public mouse handlers so {@code AbstractSliderButton.onClick} sets the value,
-     * {@code applyValue} writes config + live animation, and {@code onRelease} saves the config.
-     *
-     * @return null on success, otherwise the failure description
+     * Drag from the default knob to the fractional target. On the event-based input path a
+     * cursor click uses the centre of a GUI pixel (199% here), but the screen's drag event
+     * carries the full coordinate. Keep a plain click for the separate return-to-default test.
      */
-    private static String clickSliderToSpeed(
+    private static String driveSpeedSlider(
             Minecraft mc, PlayerCapeMenuScreen screen, double speed) {
         AbstractSliderButton slider = speedSlider(screen);
         if (slider == null) return "animation speed slider missing";
         if (!GuiCompat.isVisible(slider) || !slider.active) return "animation speed slider is hidden/inactive";
-        double value = sliderValueForSpeed(speed);
         // AbstractSliderButton.setValueFromMouse: (mouseX - (x + 4)) / (width - 8)
-        double mouseX = slider.getX() + 4 + value * (slider.getWidth() - 8);
+        int trackX = slider.getX() + 4;
+        int trackWidth = slider.getWidth() - 8;
+        if (trackWidth <= 0) return "animation speed slider has no usable track";
+        double mouseX = trackX + sliderValueForSpeed(speed) * trackWidth;
         double mouseY = slider.getY() + slider.getHeight() / 2.0;
-        return VanillaShim.clickAt(mc, mouseX, mouseY, InputConstants.MOUSE_BUTTON_LEFT);
+        int left = InputConstants.MOUSE_BUTTON_LEFT;
+        if (speed == DEFAULT_SPEED) return VanillaShim.clickAt(mc, mouseX, mouseY, left);
+        double startX = trackX + sliderValueForSpeed(DEFAULT_SPEED) * trackWidth;
+        String pressed = VanillaShim.mousePress(mc, startX, mouseY, left);
+        if (pressed != null) return pressed;
+        String dragged = VanillaShim.mouseDragTo(mc, mouseX, mouseY, left, startX, mouseY);
+        String released = VanillaShim.mouseRelease(mc, mouseX, mouseY, left);
+        return dragged != null ? dragged : released;
     }
 
     /**
@@ -1077,25 +1083,30 @@ final class CapeMenuSteps {
      *
      * @return null when they agree, otherwise the disagreement
      */
-    private String speedAgrees(PlayerCapeMenuScreen screen, String capeId, double speed) {
+    private String speedAgrees(PlayerCapeMenuScreen screen, String capeId, double speed, SpeedCheck check) {
         AbstractSliderButton slider = speedSlider(screen);
         if (slider == null) return "animation speed slider missing";
         float configured = ClientConfig.getInstance().getCapeAnimationSpeed(capeId);
-        double clickTolerance = Math.max(
-                SPEED_TOLERANCE, sliderClickTolerance(slider, speed));
-        if (Math.abs(configured - speed) > clickTolerance)
-            return "config speed(" + capeId + ")=" + configured + " expected " + speed
-                    + " within one GUI-pixel step (" + clickTolerance + ")";
+        float live = animationSpeed();
+        if (!Float.isFinite(live) || !Float.isFinite(configured))
+            return "invalid speed for " + menuAnimationId() + ": config=" + configured + " live=" + live;
+        if (check == SpeedCheck.EXACT) {
+            if (configured != speed || live != speed)
+                return "expected exactly " + speed + " for " + capeId
+                        + ", config=" + configured + " live=" + live;
+        } else {
+            double clickTolerance = Math.max(SPEED_TOLERANCE, sliderClickTolerance(slider, speed));
+            if (Math.abs(configured - speed) > clickTolerance)
+                return "config speed(" + capeId + ")=" + configured + " expected " + speed
+                        + " within one GUI-pixel step (" + clickTolerance + ")";
+            if (Math.abs(live - configured) > SPEED_TOLERANCE)
+                return "AnimationState.speedMultiplier=" + live + " expected configured " + configured;
+        }
         String message = slider.getMessage().getString();
         String percent = Math.round(configured * 100) + "%";
         if (!message.contains(percent)) {
             return "slider reads \"" + message + "\" expected its configured " + percent;
         }
-        float live = animationSpeed();
-        if (Float.isNaN(live))
-            return "animation " + menuAnimationId() + " is not registered";
-        if (Math.abs(live - configured) > SPEED_TOLERANCE)
-            return "AnimationState.speedMultiplier=" + live + " expected configured " + configured;
         return null;
     }
 
@@ -1113,7 +1124,7 @@ final class CapeMenuSteps {
                     "updateSpeedSliderVisibility");
             reload.setAccessible(true);
             reload.invoke(screen);
-            return speedAgrees(screen, capeId, DEFAULT_SPEED);
+            return speedAgrees(screen, capeId, DEFAULT_SPEED, SpeedCheck.EXACT);
         } catch (Throwable t) {
             return "could not reload the default speed: " + t;
         }

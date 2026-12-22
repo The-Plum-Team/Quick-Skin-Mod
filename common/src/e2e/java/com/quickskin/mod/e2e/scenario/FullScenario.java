@@ -2,6 +2,7 @@ package com.quickskin.mod.e2e.scenario;
 
 import com.quickskin.mod.platform.MinecraftGifDecoder;
 
+import com.quickskin.mod.client.gui.GuiCompat;
 import com.quickskin.mod.client.gui.screen.CapeAdjustScreen;
 import com.quickskin.mod.client.gui.screen.DeletionConfirmScreen;
 import com.quickskin.mod.client.gui.screen.PlayerCapeMenuScreen;
@@ -12,6 +13,7 @@ import com.quickskin.mod.client.gui.util.CapeImportProcessor;
 import com.quickskin.mod.client.gui.util.GuiScaleManager;
 import com.quickskin.mod.client.gui.util.MenuGuiScale;
 import com.quickskin.mod.client.gui.util.SkinImporter;
+import com.quickskin.mod.client.gui.widget.IconButton;
 import com.quickskin.mod.client.gui.widget.PlayerWidget;
 import com.quickskin.mod.client.services.AnimatedTextureManager;
 import com.quickskin.mod.client.services.CapeService;
@@ -55,6 +57,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -267,7 +270,7 @@ public final class FullScenario implements Scenario {
                 .timeoutTicks(400)
                 .screenshot(prefix + "full_02b_skin_menu" + suffix)
                 .assertion(() -> {
-                    if (!(VanillaShim.currentScreen(mc) instanceof PlayerSkinMenuScreen))
+                    if (!(VanillaShim.currentScreen(mc) instanceof PlayerSkinMenuScreen menu))
                         return Step.Result.fail("skin menu not open: " + screenName(mc));
                     int option = mc.options.guiScale().get();
                     if (option != scaleOptionBeforeSkinMenu.get())
@@ -277,8 +280,12 @@ public final class FullScenario implements Scenario {
                     if (scale != MenuGuiScale.scaleFor(mc))
                         return Step.Result.fail("menu GUI scale never settled: window=" + scale
                                 + " expected=" + MenuGuiScale.scaleFor(mc));
+                    String mismatch = skinMenuActionMismatch(menu, mc.getWindow().getGuiScaledWidth() / 2);
+                    if (mismatch != null) return Step.Result.fail(mismatch);
                     return Step.Result.pass("PlayerSkinMenuScreen open, layout settled at the "
-                            + "menu's scale " + scale + " with the GUI Scale option left at " + option);
+                            + "menu's scale " + scale + " with the GUI Scale option left at " + option
+                            + ". Four buttons per side: body width, websites, upload and disabled lock on the left,"
+                            + " cape, wardrobe, skin layers and poses on the right. Both middle rows bow out.");
                 }));
 
         // 2c. external drop -----------------------------------------------------------------------
@@ -434,9 +441,7 @@ public final class FullScenario implements Scenario {
                         AssetMetadata meta = SkinImporter.importSkin(file);
                         if (meta == null) { E2ELog.warn("transparent importSkin returned null"); return; }
                         transparentSkinHash = meta.hash();
-                        byte[] stored = LocalAssetManager.getInstance()
-                                .loadTexture(transparentSkinHash, TextureQuality.FULL);
-                        transparentSkinStored.set(SafeImageReader.readPng(stored));
+                        transparentSkinStored.set(LocalAssetManager.getInstance().getSourceImage(transparentSkinHash));
                         // "auto" so the stored alpha, not a caller-supplied string, picks the model.
                         svc.applySkin(uuid, "local_skin:" + transparentSkinHash, "auto");
                         E2ELog.info("applied transparent local_skin:" + transparentSkinHash);
@@ -474,6 +479,9 @@ public final class FullScenario implements Scenario {
                         return Step.Result.fail("outer arm column was flattened: alpha=" + armAlpha);
                     if (brimAlpha != 255)
                         return Step.Result.fail("hat brim lost its opacity: alpha=" + brimAlpha);
+                    String mismatch = SkinFidelitySteps.presentationMismatch(
+                            stored, SkinFidelitySteps.decodeFull(transparentSkinHash));
+                    if (mismatch != null) return Step.Result.fail(mismatch);
                     PlayerAppearance app = svc.getAppearance(uuid);
                     String expected = "local_skin:" + transparentSkinHash;
                     if (app == null || !expected.equals(app.getSkinId()))
@@ -483,7 +491,8 @@ public final class FullScenario implements Scenario {
                         return Step.Result.fail("transparent skin location did not resolve");
                     return Step.Result.pass("stored skin keeps a transparent hat overlay and empty"
                             + " arm columns (alpha 0) with an opaque brim, and auto detection"
-                            + " resolved slim");
+                            + " resolved slim" + (SkinFidelitySteps.earsLane()
+                            ? ", Ears displays an opaque body and preserves the brim and clear hat overlay" : ""));
                 }));
 
         // Restore the reference skin so every later checkpoint keeps its established appearance.
@@ -1622,6 +1631,48 @@ public final class FullScenario implements Scenario {
     }
 
     // ===== skin-menu layout settle =============================================================
+
+    /** Check the visible actions independently of the layout code, including the preview's pose button. */
+    private static String skinMenuActionMismatch(PlayerSkinMenuScreen menu, int centreX) {
+        // The search field's FieldIconButton is a separate control, not a model action.
+        List<IconButton> actions = menu.children().stream()
+                .filter(child -> child.getClass() == IconButton.class)
+                .map(IconButton.class::cast)
+                .filter(GuiCompat::isVisible)
+                .sorted(Comparator.comparingInt(IconButton::getY).thenComparingInt(IconButton::getX))
+                .toList();
+        String[] icons = {"body_wide", "cape", "skin_websites", "vestuario",
+                "upload_skin", "skin_layers", "coming_soon", "poses"};
+        if (actions.size() != icons.length) return "expected eight model actions, found " + actions.size();
+        int size = actions.get(0).getWidth();
+        for (int i = 0; i < actions.size(); i++) {
+            IconButton button = actions.get(i);
+            String texture = String.valueOf(screenField(button, "icon"));
+            if (!texture.equals("quickskin:textures/gui/icons/" + icons[i] + ".png")
+                    && !(i == 0 && texture.equals("quickskin:textures/gui/icons/body_slim.png")))
+                return "unexpected model action at position " + i + ": " + texture;
+            if (size <= 0 || button.getWidth() != size || button.getHeight() != size)
+                return "model action is not the expected square size: " + icons[i];
+            if (icons[i].equals("coming_soon") && button.active) return "coming-soon lock is active";
+        }
+        int topLeft = actions.get(0).getX(), topRight = actions.get(1).getX();
+        int middleLeft = actions.get(2).getX(), middleRight = actions.get(3).getX();
+        if (middleLeft >= topLeft || middleRight <= topRight)
+            return "middle actions do not bow out on both sides";
+        for (int row = 0; row < 4; row++) {
+            IconButton left = actions.get(2 * row);
+            IconButton right = actions.get(2 * row + 1);
+            if (left.getY() != right.getY() || left.getX() + size > centreX || right.getX() < centreX)
+                return "model actions do not flank the preview at row " + row;
+            if (row > 0 && left.getY() < actions.get(2 * row - 2).getY() + size)
+                return "overlapping model actions at row " + row;
+            boolean middle = row == 1 || row == 2;
+            if (left.getX() != (middle ? middleLeft : topLeft)
+                    || right.getX() != (middle ? middleRight : topRight))
+                return "misaligned model actions at row " + row;
+        }
+        return null;
+    }
 
     /**
      * True once the skin menu is open at its own GUI scale with a tick-over-tick stable layout.

@@ -520,24 +520,27 @@ public final class CPMCompatIntegration {
     /**
      * Returns whether CPM owns the first-person hand texture for this frame.
      *
-     * <p>The render-depth hook is the cheapest signal, but older CPM builds route their stable
-     * outer hand bridge through an overloaded inner method. Keep an explicit Quick Skin selection
-     * and a bounded CPM definition-cache probe as fail-closed fallbacks so our transparency mixin
-     * never replaces CPM's model texture with the ordinary player-skin texture.</p>
+     * <p>CPM enters its hand callback for ordinary skins too. Inside that callback, leave the
+     * buffer alone unless CPM's loaded player confirms there is no model to draw. Older CPM
+     * builds can skip the callback, so keep the bounded local-model fallback for that path.</p>
      */
     public static boolean shouldPreserveFirstPersonHandRenderType() {
         if (!isAvailable()) {
             return false;
         }
 
-        boolean preserve = shouldDeferToCPM() || isCPMActivelyRendering();
+        boolean preserve = shouldDeferToCPM();
         ClientConfig config = ClientConfig.getInstance();
         if (!preserve && config.activeCpmModelHash != null
                 && !config.activeCpmModelHash.isEmpty()) {
             preserve = true;
         }
 
-        if (!preserve) {
+        if (!preserve && isCPMActivelyRendering()) {
+            // A model can have bound since the last cached texture lookup. Read the loaded entry
+            // for this draw without starting a load or resolving a definition.
+            preserve = probeCpmModel(getLocalPlayerUuid()) != LoadedModel.PLAIN;
+        } else if (!preserve) {
             long now = System.nanoTime();
             if (now >= nextFirstPersonModelProbeNanos) {
                 cachedFirstPersonModelActive = isLocalPlayerWearingCpmModel();
@@ -927,7 +930,7 @@ public final class CPMCompatIntegration {
         if (cached != null && now - cached.expiresAtNanos() < 0) {
             return cached.wearing();
         }
-        boolean wearing = probeCpmModel(playerId);
+        boolean wearing = probeCpmModel(playerId) == LoadedModel.RENDERING;
         if (playerModelProbes.size() >= MAX_PLAYER_MODEL_PROBES) {
             playerModelProbes.clear();
         }
@@ -935,27 +938,34 @@ public final class CPMCompatIntegration {
         return wearing;
     }
 
-    private static boolean probeCpmModel(java.util.UUID playerId) {
+    // Unknown ownership keeps the normal skin lookup available, but a hand already in a CPM
+    // callback must keep its incoming render type until this lookup can identify a plain skin.
+    private enum LoadedModel { UNKNOWN, PLAIN, RENDERING }
+
+    private static LoadedModel probeCpmModel(java.util.UUID playerId) {
+        if (playerId == null || playerModelProbeDisabled) return LoadedModel.UNKNOWN;
         ensureRuntimeHandles();
         if (loaderInstance == null || getLoadedPlayerMethod == null
                 || getModelDefinition0Method == null || doRenderMethod == null) {
-            return false;
+            return LoadedModel.UNKNOWN;
         }
         Object profile = gameProfileOf(playerId);
         if (profile == null) {
-            return false;
+            return LoadedModel.UNKNOWN;
         }
         try {
             Object player = getLoadedPlayerMethod.invoke(loaderInstance, profile);
-            Object definition = player != null ? getModelDefinition0Method.invoke(player) : null;
-            return definition != null && Boolean.TRUE.equals(doRenderMethod.invoke(definition));
+            if (player == null) return LoadedModel.UNKNOWN;
+            Object definition = getModelDefinition0Method.invoke(player);
+            return definition != null && Boolean.TRUE.equals(doRenderMethod.invoke(definition))
+                    ? LoadedModel.RENDERING : LoadedModel.PLAIN;
         } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
             playerModelProbeDisabled = true;
             if (playerModelProbeFailedLogged.compareAndSet(false, true)) {
                 CPMLOG.warn("CPM player-model probe failed and has been disabled; Quick Skin skins keep "
                         + "their renderer override", e);
             }
-            return false;
+            return LoadedModel.UNKNOWN;
         }
     }
 
