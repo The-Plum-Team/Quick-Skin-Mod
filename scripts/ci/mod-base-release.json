@@ -691,6 +691,38 @@
         "26.4"
       ],
       "version_type": "release"
+    },
+    "fabric-26.4.1": {
+      "minecraft": "26.4.1",
+      "loaders": [
+        "fabric"
+      ],
+      "game_versions": [
+        "26.4.1"
+      ],
+      "version_type": "release",
+      "modrinth_dependencies": [
+        [
+          "fabric-api",
+          "required"
+        ]
+      ],
+      "curseforge_relations": [
+        [
+          "fabric-api",
+          "requiredDependency"
+        ]
+      ]
+    },
+    "neoforge-26.4.1": {
+      "minecraft": "26.4.1",
+      "loaders": [
+        "neoforge"
+      ],
+      "game_versions": [
+        "26.4.1"
+      ],
+      "version_type": "release"
     }
   }
 }

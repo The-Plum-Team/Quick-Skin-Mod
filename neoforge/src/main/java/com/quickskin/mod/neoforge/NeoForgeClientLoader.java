@@ -30,7 +30,11 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+//? if <26.4 {
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
+//?} else {
+import net.neoforged.neoforge.client.event.RenderHudEvent;
+//?}
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -158,7 +162,8 @@ final class NeoForgeClientLoader implements ClientLoader {
         bus.addListener(EventPriority.HIGH, false, RenderGuiEvent.Post.class,
                 event -> ClientHooks.renderHud(event.getGuiGraphics(), event.getPartialTick()));
         //?} else {
-        bus.addListener(EventPriority.HIGH, false, RenderGuiEvent.Post.class,
+        // NeoForge 26.4.0.6-beta renamed RenderGuiEvent to RenderHudEvent.
+        bus.addListener(EventPriority.HIGH, false, RenderHudEvent.Post.class,
                 event -> ClientHooks.renderHud(event.getGuiGraphics(), event.getGuiGraphics().deltaTracker()));
         //?}
         bus.addListener(EventPriority.HIGH, false, ClientPlayerNetworkEvent.LoggingIn.class,

@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.1.1 (2026-12-22)
+
+This release is only for Minecraft 26.4 and 26.4.1. Other versions stay on 5.1.0.
+
+### Added
+
+- **Minecraft 26.4.1.** Quick Skin is now available for Minecraft 26.4.1 on Fabric and NeoForge (beta).
+
+### Fixes
+
+- **NeoForge 26.4.** Quick Skin now supports current NeoForge 26.4 betas, which renamed an event it uses. NeoForge 26.4.0.6-beta or newer is required. On an older beta, update NeoForge or stay on Quick Skin 5.1.0.
+
 ## 5.1.0 (2026-12-21)
 
 ### Added
