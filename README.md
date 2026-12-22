@@ -1,13 +1,14 @@
 # CI status snapshots
 
 Repository: [The-Plum-Team/Quick-Skin-Mod](https://github.com/The-Plum-Team/Quick-Skin-Mod).
-Covered commit: `6a392bd5aeda1080e80e98a3a2254b84a25abcd6`.
-Observed: 2026-12-22T03:51:11Z (UTC).
+Covered commit: `f60941280890485266bf4b265603b7a55949fa9a`.
+Observed: 2026-12-22T09:32:10Z (UTC).
 
 Each row summarizes target jobs and shared prerequisites. Open a target for the separate overall workflow result and original execution provenance. Snapshots update on CI transitions; caching may delay displayed badges. A badge is a status summary, not an acceptance certificate.
 
 | Minecraft | Build | E2E |
 |---|---|---|
+| [26.4.1](targets/26.4.1.md) | [![Build](badges/26.4.1/build.svg)](targets/26.4.1.md#build) | [![E2E](badges/26.4.1/e2e.svg)](targets/26.4.1.md#e2e) |
 | [26.4](targets/26.4.md) | [![Build](badges/26.4/build.svg)](targets/26.4.md#build) | [![E2E](badges/26.4/e2e.svg)](targets/26.4.md#e2e) |
 | [26.3](targets/26.3.md) | [![Build](badges/26.3/build.svg)](targets/26.3.md#build) | [![E2E](badges/26.3/e2e.svg)](targets/26.3.md#e2e) |
 | [26.2](targets/26.2.md) | [![Build](badges/26.2/build.svg)](targets/26.2.md#build) | [![E2E](badges/26.2/e2e.svg)](targets/26.2.md#e2e) |
